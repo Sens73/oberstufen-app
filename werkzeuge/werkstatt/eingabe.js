@@ -102,7 +102,9 @@ export function wert(text, U, params = null, skalar = false) {
         continue;
       }
       // Name
-      const n = t.text, o = U.get(n);
+      const n = t.text;
+      if (params && params.includes(n)) { if (par) throw new Error('Pro Summand nur ein Parameter.'); par = n; continue; }
+      const o = U.get(n);
       if (o?.art === 'zahl') { faktor = faktor.mal(o.wert); ref.push(n); continue; }
       if (o?.art === 'vektor') { if (vektor) throw new Error('Zwei Vektoren kann man so nicht multiplizieren.'); vektor = o.v; ref.push(n); continue; }
       if (o?.art === 'punkt') throw new Error(`${n} ist ein Punkt. Seinen Ortsvektor schreibst du O${n}.`);
@@ -170,8 +172,15 @@ export function zeileLesen(zeile, U) {
   // Parameterform x = … (auch ohne Namen: „x = OA + t·AB“)
   if ((m = new RegExp(`^(${NAME_K}|${NAME_P})\\s*:\\s*x\\s*=\\s*(.+)$`).exec(z)) || (m = /^()x\s*=\s*(.+)$/.exec(z))) {
     let [, name, rest] = m;
-    const kandidaten = [...new Set((norm(rest).match(/[a-zα-ω](?![0-9a-zA-Z])/g) || []).filter((n) => !U.has(n)))];
-    const r = wert(rest, U, kandidaten);
+    const alle = [...new Set(norm(rest).match(/[a-zα-ω](?![0-9a-zA-Z])/g) || [])];
+    let kandidaten = alle.filter((n) => !U.has(n));
+    let r = wert(rest, U, kandidaten);
+    // Kein freier Buchstabe: ein Regler, der direkt vor einem Vektor steht (z. B. k·AB), ist hier der Parameter
+    const noetig = /^[A-Z]/.test(name || '') ? 2 : 1; // Ebenen groß, Geraden klein
+    if (r.vektor && Object.keys(r.par).length < noetig) {
+      const regler = alle.filter((n) => U.get(n)?.art === 'zahl' && new RegExp(`(^|[^a-zA-Z0-9])${n}\\s*(\\*|\\(|O|[A-Z]|[a-z](?![a-z]))`).test(norm(rest)));
+      if (regler.length) { kandidaten = [...kandidaten, ...regler]; r = wert(rest, U, kandidaten); }
+    }
     if (!r.vektor) throw new Error('Rechts muss ein Vektorausdruck stehen.');
     const ps = Object.keys(r.par);
     if (!name) name = naechsterName(U, ps.length === 2 ? ['E', 'F', 'G', 'H'] : ['g', 'h', 'k', 'l']);
@@ -184,7 +193,7 @@ export function zeileLesen(zeile, U) {
       const E = ebeneParameter(r.vektor, r.par[ps[0]], r.par[ps[1]]);
       return { art: 'ebene', name, ...E, parameter: ps, form: 'parameter', ref: r.ref };
     }
-    throw new Error(ps.length ? 'Mehr als zwei Parameter: Das ist weder Gerade noch Ebene.' : 'Es fehlt ein Parameter, z. B. x = OA + t·AB.');
+    throw new Error(ps.length ? 'Mehr als zwei Parameter: Das ist weder Gerade noch Ebene.' : 'Vor dem Richtungsvektor fehlt der Parameter, also ein Buchstabe wie t: x = OA + t·AB.');
   }
   // Koordinatenform E: 2x1 + x2 − x3 = 4
   if ((m = new RegExp(`^(${NAME_P})\\s*:\\s*(.*x[123].*)=(.+)$`).exec(z))) {
