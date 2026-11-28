@@ -56,7 +56,8 @@ export default {
     if (!Array.isArray(zeilen)) zeilen = ['A(2|1|3)', 'B(-1|4|2)', 'OA', 'AB'];
     let versteckt = new Set(), verlauf = [], bearbeite = null, offenerWeg = null, schnitteZeigen = true;
     let objekte = [], farben = new Map();
-    const schritte = {}; // Lösungsweg-Schlüssel → Anzahl aufgedeckter Schritte
+    const schritte = {};
+    const laufpunkt = {}; // Gerade/Ebene → { t: Wert } für den Punkt, der mit dem Parameter wandert // Lösungsweg-Schlüssel → Anzahl aufgedeckter Schritte
 
     // Lösungsweg schrittweise: erst ausprobieren, dann den nächsten Schritt aufdecken
     function wegZeigen(feld, bloecke, key) {
@@ -139,7 +140,9 @@ export default {
         if (bearbeite === i) return `<li class="obj bearbeiten"><form data-edit="${i}"><input value="${esc(o.zeile)}" spellcheck="false"><button>OK</button></form></li>`;
         if (o.fehler) return `<li class="obj fehlerhaft"><span class="kreis aus"></span><span class="inhalt" data-bearbeite="${i}"><code>${esc(o.zeile)}</code><br><small>${esc(o.fehler)}</small></span><button class="mini" data-weg="${i}" aria-label="löschen">×</button></li>`;
         const f = farbe(o), an = !versteckt.has(o.name), zeichenbar = !['zahl', 'probe', 'betrag'].includes(o.art);
-        const regler = o.art === 'zahl' ? `<input type="range" min="${Math.min(-5, Math.floor(o.wert.zahl()))}" max="${Math.max(5, Math.ceil(o.wert.zahl()))}" step="0.1" value="${o.wert.zahl()}" data-regler="${i}" aria-label="Regler ${esc(o.name)}">` : '';
+        const pars = o.art === 'gerade' ? [o.parameter] : (o.art === 'ebene' && o.form !== 'koordinaten' ? o.parameter : []);
+        const parRegler = pars.map((p) => { const w = laufpunkt[o.name]?.[p] ?? 0; return `<label class="parregler"><i>${esc(p)}</i> = <output>${String(w).replace('.', ',')}</output><input type="range" min="-5" max="5" step="0.1" value="${w}" data-param="${esc(o.name)}|${esc(p)}" aria-label="Parameter ${esc(p)} von ${esc(o.name)}"></label>`; }).join('');
+        const regler = parRegler ? `<div class="parzeile">${parRegler}</div>` : (o.art === 'zahl' ? `<input type="range" min="${Math.min(-5, Math.floor(o.wert.zahl()))}" max="${Math.max(5, Math.ceil(o.wert.zahl()))}" step="0.1" value="${o.wert.zahl()}" data-regler="${i}" aria-label="Regler ${esc(o.name)}">` : '');
         const weg = o.art === 'probe' ? `<button class="mini weg" data-weg-zeigen="p${i}">${offenerWeg === 'p' + i ? 'Lösungsweg ausblenden' : 'Lösungsweg'}</button>` : '';
         const wegHTML = offenerWeg === 'p' + i ? '<div class="rechenweg eingebettet" data-wegfeld></div>' : '';
         return `<li class="obj">
@@ -209,6 +212,14 @@ export default {
         }
         if (o.art === 'gerade') obj.push({ art: 'gerade', s: zahlen(o.stuetz), u: zahlen(o.richtung), name: o.name, farbe: f, gestrichelt: !!o.istVorschau });
         if (o.art === 'ebene') obj.push({ art: 'ebene', n: zahlen(o.n), d: o.d.zahl(), name: o.name, farbe: f });
+        const lp = !o.istVorschau && laufpunkt[o.name];
+        if (lp && (o.art === 'gerade' || o.art === 'ebene')) {
+          const s0 = zahlen(o.stuetz);
+          const X = o.art === 'gerade' ? s0.map((x, k) => x + (lp[o.parameter] ?? 0) * zahlen(o.richtung)[k])
+            : s0.map((x, k) => x + (lp[o.parameter[0]] ?? 0) * zahlen(o.u)[k] + (lp[o.parameter[1]] ?? 0) * zahlen(o.v)[k]);
+          obj.push({ art: 'vektor', von: [0, 0, 0], v: X, name: 'x⃗', farbe: f, gestrichelt: true, frei: true });
+          obj.push({ art: 'punkt', p: X, name: 'X', farbe: f, frei: true });
+        }
       }
       if (schnitteZeigen) for (const { r, name } of schnittListe) {
         if (r.art === 'punkt') obj.push({ art: 'punkt', p: zahlen(r.p), name, farbe: '#151915' });
@@ -284,6 +295,14 @@ export default {
     });
     panel.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bearbeite !== null) { bearbeite = null; liste(); } });
     panel.addEventListener('input', (e) => {
+      const pr = e.target.closest('[data-param]');
+      if (pr) {
+        const [n, p] = pr.dataset.param.split('|');
+        laufpunkt[n] = { ...(laufpunkt[n] || {}), [p]: Number(pr.value) };
+        pr.parentElement.querySelector('output').textContent = String(Number(pr.value)).replace('.', ',');
+        bild();
+        return;
+      }
       const r = e.target.closest('[data-regler]');
       if (!r) return;
       const i = Number(r.dataset.regler), o = objekte[i];
