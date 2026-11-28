@@ -1,0 +1,98 @@
+:root {
+  --tinte: #151915; --blau: #095ae8; --gruen: #23653d; --gruen-hell: #f2f8ee;
+  --orange: #d36f0a; --grau: #737773; --flaeche: #f6f7f6; --linie: #dde2df;
+  --g: #1f4fb8; --h: #c0392b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--tinte); background: var(--flaeche);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+button, input, select { font: inherit; color: inherit; }
+
+.kopf { display: flex; align-items: center; gap: 2rem; padding: .7rem 1.4rem; background: #fff; border-bottom: 1px solid var(--linie); }
+.marke { display: flex; flex-direction: column; line-height: 1.15; }
+.marke strong { font-size: 1.25rem; }
+.eyebrow { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--grau); }
+nav { display: flex; gap: .3rem; }
+nav a { padding: .45rem .9rem; border-radius: 999px; text-decoration: none; color: var(--tinte); }
+nav a[aria-current="page"] { background: var(--tinte); color: #fff; }
+
+.arbeitsflaeche { display: grid; grid-template-columns: minmax(380px, 1fr) minmax(420px, 1.15fr); gap: 1rem; padding: 1rem; align-items: start; }
+.seite { background: #fff; border: 1px solid var(--linie); border-radius: 12px; padding: 1.1rem 1.3rem 1.5rem; min-width: 0; }
+.seite h1 { margin: 0; font-size: 1.4rem; }
+.untertitel { margin: .2rem 0 1rem; color: var(--grau); }
+.raum-bereich { position: sticky; top: 1rem; }
+.raum { position: relative; height: calc(100vh - 9rem); min-height: 380px; background: #fff; border: 1px solid var(--linie); border-radius: 12px; overflow: hidden; touch-action: none; }
+.raum canvas { display: block; width: 100%; height: 100%; }
+.raum-etiketten { position: absolute; inset: 0; pointer-events: none; }
+.raum-etikett { position: absolute; left: 0; top: 0; margin: -1.6em 0 0 .35em; font-size: 15px; font-weight: 600; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+.raum-etikett.zahl { font-size: 11px; font-weight: 400; margin: .1em 0 0 .3em; }
+.raum-etikett.achse { font-size: 15px; font-style: italic; }
+.raum-fehler { padding: 2rem; color: var(--h); }
+.raum-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .5rem; }
+.raum-leiste button { padding: .3rem .7rem; border: 1px solid var(--linie); border-radius: 8px; background: #fff; cursor: pointer; }
+.haken { margin-left: .4rem; }
+.tipp { margin-left: auto; font-size: .8rem; color: var(--grau); }
+
+.feldzeile { display: flex; align-items: center; gap: .6rem; margin-bottom: .9rem; }
+.feldzeile select { padding: .35rem .5rem; border-radius: 8px; border: 1px solid var(--linie); background: #fff; }
+
+/* Geradeneingabe in Buchschreibweise */
+.gerade-eingabe, .vektor-eingabe { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; font-size: 1.15rem; font-family: "Times New Roman", serif; }
+.vektor-eingabe { gap: 1.4rem; }
+.vektor-eingabe > span { display: inline-flex; align-items: center; gap: .35rem; }
+.gerade-eingabe[data-gerade="g"] .name, .gerade-eingabe[data-gerade="g"] .spaltenfeld { color: var(--g); }
+.gerade-eingabe[data-gerade="h"] .name, .gerade-eingabe[data-gerade="h"] .spaltenfeld { color: var(--h); }
+.gerade-eingabe .name, .gerade-eingabe .param { width: 2.1em; text-align: center; font-style: italic; border: 1px dashed var(--linie); border-radius: 6px; padding: .15rem; font-family: inherit; }
+.spaltenfeld { display: inline-flex; flex-direction: column; gap: 2px; padding: 3px 7px; border-left: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 14px / 50%; }
+.komponente { width: 3.4em; text-align: center; border: 1px solid var(--linie); border-radius: 5px; padding: .12rem .2rem; font-family: inherit; color: inherit; }
+.komponente.falsch { border-color: var(--h); background: #fdecea; }
+.zeichen { white-space: nowrap; }
+.hinweis-klein { font-size: .82rem; color: var(--grau); margin: .2rem 0 .8rem; }
+
+.umschalter { display: flex; flex-direction: column; gap: .3rem; margin: .4rem 0 .9rem; }
+.knopfzeile { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.knopfzeile button, .bewegen button { padding: .5rem 1rem; border-radius: 8px; border: 1px solid var(--linie); background: #fff; cursor: pointer; }
+.knopfzeile .primaer { background: var(--tinte); color: #fff; border-color: var(--tinte); }
+.knopfzeile button:disabled { opacity: 1; background: var(--gruen-hell); color: var(--gruen); border-color: var(--gruen); cursor: default; }
+.fehler { color: var(--h); background: #fdecea; padding: .5rem .7rem; border-radius: 8px; }
+
+/* Rechenweg in der Form der Musterlösungen */
+.rechenweg { color: var(--blau); font-size: 1.05rem; line-height: 1.5; }
+.rechenweg math { font-size: 1.1em; }
+.rw-gruppe { animation: ein .35s ease-out; }
+@keyframes ein { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .rw-gruppe { animation: none; } }
+.schritt { color: var(--tinte); font-size: 1.12rem; font-weight: 600; margin: 1.4rem 0 .3rem; }
+.loesung { margin: .35rem 0; }
+.lehrtext { color: var(--orange); margin: .35rem 0; }
+.formel { margin: .5rem 0; overflow-x: auto; }
+.formel math { display: block; text-align: left; }
+.formel math[display="block"] { margin-left: 0; }
+.gleichungen { border-collapse: collapse; margin: .4rem 0 .4rem .5rem; }
+.gleichungen td { padding: .12rem .25rem; white-space: nowrap; }
+.gleichungen .marke { color: var(--tinte); font-family: "Times New Roman", serif; padding-right: .6rem; }
+.gleichungen .links { text-align: right; }
+.gleichungen .rechts { text-align: left; }
+.gleichungen .rand { padding-left: 1.4rem; color: var(--blau); }
+.ergebnis { display: inline-block; margin: 1rem 0 .4rem; padding: .45rem .9rem; color: var(--gruen); background: var(--gruen-hell); border: 1px solid var(--gruen); border-radius: 8px; }
+
+.bewegen { margin-top: 1.4rem; border-top: 1px solid var(--linie); padding-top: .8rem; }
+.bewegen summary { cursor: pointer; font-weight: 600; }
+.regler { display: grid; grid-template-columns: 6rem 1fr; align-items: center; margin: .5rem 0; font-style: italic; }
+.regler input { grid-column: 1 / -1; }
+
+@media (max-width: 900px) {
+  .arbeitsflaeche { grid-template-columns: 1fr; }
+  .raum-bereich { position: static; order: -1; }
+  .raum { height: 55vh; }
+  .kopf { gap: 1rem; flex-wrap: wrap; }
+}
+
+math { font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", math; }
+.punktfeld { display: inline-flex; align-items: center; gap: .2rem; font-family: "Times New Roman", serif; font-size: 1.15rem; }
+.punktfeld .strich { color: var(--grau); }
+[hidden] { display: none !important; }
+.abschnitt { font-size: 1.1rem; margin: 1.8rem 0 .3rem; padding-top: 1rem; border-top: 1px solid var(--linie); }
+.vektor-eingabe .name { width: 2.1em; text-align: center; font-style: italic; border: 1px dashed var(--linie); border-radius: 6px; padding: .15rem; font-family: inherit; color: var(--h); }
+.regler .komponente { width: 4em; }
