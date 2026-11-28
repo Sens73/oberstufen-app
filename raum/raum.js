@@ -236,7 +236,8 @@ export class Raum {
         if (o.bis) { // Gerade über den Würfel hinaus bis zu diesen Punkten verlängern
           const uu = dot(o.u, o.u), tt = o.bis.map((p) => dot(sub(p, o.s), o.u) / uu);
           const [a0, b0] = enden ? enden.map((p) => dot(sub(p, o.s), o.u) / uu) : [0, 0];
-          const lo = Math.min(a0, b0, ...tt), hi = Math.max(a0, b0, ...tt);
+          const rand = (this.ausdehnung * 0.12) / Math.sqrt(uu); // immer ein Stück über X hinaus
+          const lo = Math.min(a0, b0, ...tt.map((t) => t - rand)), hi = Math.max(a0, b0, ...tt.map((t) => t + rand));
           enden = [add(o.s, mul(lo, o.u)), add(o.s, mul(hi, o.u))];
         }
         if (!enden) continue;
