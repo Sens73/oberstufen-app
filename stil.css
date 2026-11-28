@@ -189,3 +189,8 @@ body.ohne-raum .raum-bereich { display: none; }
 .hilfe-eingabe td:first-child { color: var(--grau); white-space: nowrap; }
 .hilfe-eingabe code { background: var(--flaeche); padding: 0 .25rem; border-radius: 4px; }
 .tipp-enter { margin-left: .5rem; font-size: .8rem; color: var(--blau); white-space: nowrap; }
+.parregler { display: inline-flex; align-items: center; gap: .3rem; font-size: .9rem; }
+.parregler input { width: 7rem; }
+.parregler output { min-width: 2.2em; text-align: right; }
+.obj .parzeile { order: 10; width: 100%; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; padding: 0 0 .2rem 2rem; }
+.obj .inhalt { flex: 1 1 60%; }
