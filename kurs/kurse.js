@@ -1,0 +1,76 @@
+// Kursinhalte. Ein Kurs gehört zu Phase (EP, Q) und Niveau (GA, EA) und besteht aus Serien mit
+// einem linearen Verlauf von Schritten. Schrittarten:
+//   video    { youtube: 'ID' | null }            Video (YouTube nicht gelistet, über youtube-nocookie)
+//   wissen   { text }                             Wissenskasten der Serie
+//   beispiel { text, tableau, hilfen: [...] }     Beispiel mit gestuften Hilfen; tableau öffnet den Vektorraum
+//   aufgabe  { text, hilfen? }                    Übungsaufgaben (Arbeitsblatt der Serie)
+//   test     {}                                   Selbsttest (folgt)
+// Jeder Schritt hat eine feste id; der Fortschritt wird über kurs-id/schritt-id gespeichert.
+
+export const KURSE = [
+  {
+    id: 'ea-rk1', phase: 'Q', niveau: 'EA', jahrgang: 'Abitur 2028',
+    titel: 'Raumanschauung und Koordinatisierung I',
+    beschreibung: 'Vektoren, Punkte im Raum, Rechnen mit Vektoren, Geraden und ihre Lagebeziehungen.',
+    serien: [
+      {
+        nr: 6, titel: 'Vektoren und Punkte im Raum',
+        ziele: ['Vektoren und Gegenvektoren erkennen', 'Punkte im räumlichen Koordinatensystem darstellen', 'Lage von Punkten untersuchen'],
+        schritte: [
+          { id: 's6-video', art: 'video', titel: 'Vorlesung 06: Vektoren und Punkte im Raum', youtube: null },
+          { id: 's6-b1', art: 'beispiel', titel: 'Beispiel 1: Vektoren und Gegenvektoren', text: 'Welche Pfeile stellen denselben Vektor dar, welche sind Gegenvektoren?', tableau: 'ea-s6-gegenvektor',
+            hilfen: ['Pfeile gehören zum selben Vektor, wenn sie gleich lang, parallel und gleich gerichtet sind.', 'Ein Gegenvektor ist gleich lang und parallel, zeigt aber in die entgegengesetzte Richtung.', 'Öffne das Tableau: u⃗ = AB⃗ und n⃗ = BA⃗ sind Gegenvektoren, es gilt n⃗ = −u⃗.'] },
+          { id: 's6-b2', art: 'beispiel', titel: 'Beispiel 2: Viereck aus v⃗ und w⃗', text: 'A wird durch v⃗ und −v⃗ sowie durch w⃗ und −w⃗ abgebildet. Was für ein Viereck entsteht?', tableau: 'ea-s6-b2',
+            hilfen: ['Wo liegt A im Vergleich zu A1 und A3?', 'A ist Mittelpunkt der Strecken A1A3 und A2A4: Die Diagonalen halbieren sich.', 'Ein Viereck, dessen Diagonalen sich halbieren, ist ein Parallelogramm. Im Tableau: p⃗ = A1A2⃗ und q⃗ = A4A3⃗ sind gleich.'] },
+          { id: 's6-b4', art: 'beispiel', titel: 'Beispiel 4: Dreieck im Raum', text: 'Zeichne das Dreieck mit A(3 | 2 | 4), B(−2 | −3 | 3) und C(−4 | 1 | 5).', tableau: 'ea-s6-b4',
+            hilfen: ['Gehe vom Ursprung zuerst in x₁-, dann in x₂-, dann in x₃-Richtung (Koordinatenzug).', 'Drehe das Bild im Vektorraum: Aus einer Richtung allein lässt sich ein Punkt im Schrägbild nicht eindeutig ablesen.'] },
+          { id: 's6-ueb', art: 'aufgabe', titel: 'Übungsaufgaben der Serie 6', text: 'Bearbeite die Übungsaufgaben auf dem Arbeitsblatt der Serie 6.' },
+        ],
+      },
+      {
+        nr: 7, titel: 'Vektoren: Rechenoperationen',
+        ziele: ['Vektoren addieren, subtrahieren und vervielfachen', 'Orts- und Verbindungsvektoren nutzen', 'kollinear, komplanar, Linearkombination'],
+        schritte: [
+          { id: 's7-video-a', art: 'video', titel: 'Vorlesung 07: Vektoren im Koordinatensystem', youtube: null },
+          { id: 's7-b1', art: 'beispiel', titel: 'Beispiel 1: Addition, Ortsvektor', text: 'P(1 | 2 | 3), u⃗ = (4 | −2 | 7)ᵀ. Bestimme Q mit OP⃗ + u⃗ = OQ⃗.', tableau: 'ea-s7-b1',
+            hilfen: ['Addiere komponentenweise.', 'OQ⃗ = (1+4 | 2−2 | 3+7)ᵀ.', 'Q(5 | 0 | 10).'] },
+          { id: 's7-b2', art: 'beispiel', titel: 'Beispiel 2: Ortsvektor', text: 'Bestimme T, zu dem t⃗ = PQ⃗ + RS⃗ Ortsvektor ist.', tableau: 'ea-s7-b2',
+            hilfen: ['Berechne zuerst PQ⃗ und RS⃗ („Spitze minus Fuß“).', 'PQ⃗ = (2 | 2 | −4)ᵀ, RS⃗ = (9 | −7 | 6)ᵀ.', 'T(11 | −5 | 2).'] },
+          { id: 's7-b3', art: 'beispiel', titel: 'Beispiel 3: Dreieck und Parallelogramm', text: 'Zeige, dass ABC gleichschenklig ist, und ergänze zu einem Parallelogramm.', tableau: 'ea-s7-b3',
+            hilfen: ['Berechne die drei Seitenlängen |AB⃗|, |BC⃗|, |AC⃗|.', 'Zwei Seiten sind gleich lang, die dritte nicht.', 'Für das Parallelogramm ABCD gilt OD⃗ = OA⃗ + BC⃗.'] },
+          { id: 's7-video-b', art: 'video', titel: 'Vorlesung 08: Kollineare und komplanare Vektoren', youtube: null },
+          { id: 's7-b4', art: 'beispiel', titel: 'Beispiel 4: Parallelogramm?', text: 'Sind A, B, C, D die aufeinanderfolgenden Ecken eines Parallelogramms?', tableau: 'ea-s7-b4',
+            hilfen: ['ABCD ist ein Parallelogramm, wenn AB⃗ = DC⃗ gilt.', 'Vergleiche AB⃗ und DC⃗ im Tableau.'] },
+          { id: 's7-b5', art: 'beispiel', titel: 'Beispiel 5: Abstand zweier Punkte', text: 'Bestimme den Abstand von P(−6 | −2 | 3) und Q(9 | −2 | 11).', tableau: 'ea-s7-b5',
+            hilfen: ['Der Abstand ist die Länge des Verbindungsvektors.', 'PQ⃗ = (15 | 0 | 8)ᵀ.', '|PQ⃗| = √(225 + 0 + 64) = 17.'] },
+          { id: 's7-b7', art: 'beispiel', titel: 'Beispiel 7: Linearkombination', text: 'Stelle a⃗ = (4 | 2 | 1)ᵀ als Linearkombination der drei Vektoren dar.', tableau: 'ea-s7-b7d',
+            hilfen: ['Ansatz a⃗ = r·u⃗ + s·v⃗ + t·w⃗, komponentenweise ein Gleichungssystem.', 'Eliminiere zuerst r.', 'a⃗ = −8·u⃗ + 12·v⃗ + 3·w⃗.'] },
+          { id: 's7-ueb', art: 'aufgabe', titel: 'Übungsaufgaben aus dem Lehrbuch (Serie 7)', text: 'Bearbeite die Lehrbuchaufgaben auf dem Arbeitsblatt der Serie 7.' },
+        ],
+      },
+      {
+        nr: 8, titel: 'Geraden und Lagebeziehungen',
+        ziele: ['Geraden in Parameterform angeben, Punktprobe', 'Lage zweier Geraden bestimmen, Schnittpunkt', 'Spurpunkte'],
+        schritte: [
+          { id: 's8-wissen1', art: 'wissen', titel: 'Wissen 1: Parametergleichung einer Geraden', text: 'g: x⃗ = OA⃗ + t·AB⃗. Für jeden Wert des Parameters t erhält man den Ortsvektor eines Punktes P der Geraden.', werkzeug: 'gerade' },
+          { id: 's8-b1', art: 'beispiel', titel: 'Beispiel 1: Gerade zeichnen', text: 'Zeichne g: x⃗ = (2 | 3)ᵀ + t·(1 | 2)ᵀ und bestimme drei Geradenpunkte.', tableau: 'ea-s8-b1',
+            hilfen: ['Setze für t einfache Werte ein, z. B. 0, 1, −2.', 'Die Punkte liegen alle auf einer Linie durch (2 | 3).'] },
+          { id: 's8-b2', art: 'beispiel', titel: 'Beispiel 2: Punktprobe', text: 'Liegen A(−7 | −5 | 8) und B(3 | −2 | 5) auf g?', tableau: 'ea-s8-b2',
+            hilfen: ['Setze OA⃗ für x⃗ ein und löse jede Koordinate nach t auf.', 'Bei A liefern die Koordinaten verschiedene Werte für t.', 'Weder A noch B liegt auf g.'] },
+          { id: 's8-b3', art: 'beispiel', titel: 'Beispiel 3: Parametergleichung bestimmen', text: 'Gerade durch A(1 | −2 | 5) und B(4 | 6 | −2).', tableau: 'ea-s8-b3',
+            hilfen: ['Stützvektor OA⃗, Richtungsvektor AB⃗.', 'AB⃗ = (3 | 8 | −7)ᵀ.'] },
+          { id: 's8-wissen2', art: 'wissen', titel: 'Wissen 2: Lagebeziehungen zweier Geraden', text: 'Zwei Fragen entscheiden: (1) Sind die Richtungsvektoren kollinear? (2) Gibt es gemeinsame Punkte?', werkzeug: 'lagebeziehung' },
+          { id: 's8-b4', art: 'beispiel', titel: 'Beispiel 4: Lagebeziehungen', text: 'Untersuche die Lage von g und h in a), b), c).', tableau: 'ea-s8-b4b',
+            hilfen: ['Prüfe zuerst, ob die Richtungsvektoren kollinear sind.', 'Nicht kollinear: gleichsetzen und das Gleichungssystem lösen.', 'a) identisch, b) schneiden sich in S(5 | −5 | 1), c) windschief.'] },
+          { id: 's8-a4', art: 'beispiel', titel: 'Vertiefung: Geradenschar (Aufgabe 4)', text: 'Für welche Werte schneiden sich die Geraden, für welche sind sie windschief?', werkzeug: 'lagebeziehung',
+            hilfen: ['Die Richtungsvektoren hängen nicht vom Parameter ab: Prüfe zuerst Kollinearität.', 'Beim Gleichsetzen bleibt eine Bedingung an den Parameter übrig.', 'Nur für den Wert −1 schneiden sich die Geraden; sonst sind sie windschief.'] },
+          { id: 's8-ueb', art: 'aufgabe', titel: 'Vertiefende Übungsaufgaben und Abituraufgaben', text: 'Bearbeite die vertiefenden Aufgaben und die Abituraufgaben (Prüfungsteil A) der Serie 8.' },
+          { id: 's8-test', art: 'test', titel: 'Selbsttest Serie 8', text: 'Kurzer Test mit sofortiger Rückmeldung (folgt).' },
+        ],
+      },
+    ],
+  },
+];
+
+export const PHASEN = { EP: 'Einführungsphase', Q: 'Qualifikationsphase' };
+export const NIVEAUS = { GA: 'grundlegendes Anforderungsniveau', EA: 'erhöhtes Anforderungsniveau' };
