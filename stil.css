@@ -181,3 +181,4 @@ body.ohne-raum .raum-bereich { display: none; }
 .schnitte summary { cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; }
 .schnitte ul { list-style: none; padding: 0; margin: .4rem 0; }
 .schnitte li { padding: .25rem 0; border-top: 1px solid var(--linie); }
+.rw-gruppe.alt { animation: none; }
