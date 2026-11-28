@@ -4,6 +4,8 @@
 // ansicht.js macht daraus HTML.
 import { Bruch, NULL, kgvGanz } from '../../kern/bruch.js';
 import * as V from '../../kern/vektor.js';
+import { Weg } from '../../kern/weg.js';
+export { Weg };
 import { sp as mspace, math, row, mi, mo, mn, mtext, zahl, linear, spalte, vielfaches, pfeil, punkt, name } from '../../kern/mathml.js';
 
 const ROEMISCH = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
@@ -27,16 +29,6 @@ function pruefeGerade(g) {
 }
 
 // ---------- Bausteine des Rechenwegs ----------
-
-export class Weg {
-  constructor() { this.bloecke = []; this.nr = 0; }
-  schritt(text) { this.nr++; this.bloecke.push({ art: 'schritt', text: `${this.nr}. ${text}` }); }
-  text(html) { this.bloecke.push({ art: 'text', html }); }
-  lehr(html) { this.bloecke.push({ art: 'lehr', html }); }
-  formel(mathml) { this.bloecke.push({ art: 'formel', html: math(mathml, true) }); }
-  gleichungen(zeilen) { this.bloecke.push({ art: 'gleichungen', zeilen }); }
-  ergebnis(html) { this.bloecke.push({ art: 'ergebnis', html }); }
-}
 
 const m = (x) => math(x);
 const folgt = (v, wert) => row(mo('⇒'), mi(v), mo('='), zahl(wert));
