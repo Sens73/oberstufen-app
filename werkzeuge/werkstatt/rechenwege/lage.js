@@ -65,18 +65,19 @@ function aufzaehlen(werte, v) {
 
 // Schritt „Richtungsvektoren kollinear?“ – liefert true/false
 function kollinearitaet(w, g, h) {
+  const K = g.name === 'k' || h.name === 'k' ? 'λ' : 'k'; // Faktor nicht wie eine Gerade nennen
   w.schritt('Sind die Richtungsvektoren kollinear?');
-  w.text(`Gesucht ist ein ${m(row(mi('k'), mo('∈'), mi('ℝ')))} mit ${m(row(pfeil('u', g.name), mo('='), mi('k'), mo('·'), pfeil('u', h.name)))}:`);
-  w.formel(row(spalte(g.richtung), mo('='), vielfaches(mi('k'), h.richtung)));
-  const r = komponentenvergleich(g.richtung, h.richtung.map(() => NULL), h.richtung, 'k');
+  w.text(`Gesucht ist ein ${m(row(mi(K), mo('∈'), mi('ℝ')))} mit ${m(row(pfeil('u', g.name), mo('='), mi(K), mo('·'), pfeil('u', h.name)))}:`);
+  w.formel(row(spalte(g.richtung), mo('='), vielfaches(mi(K), h.richtung)));
+  const r = komponentenvergleich(g.richtung, h.richtung.map(() => NULL), h.richtung, K);
   // Darstellung als a_i = k · b_i statt a_i = 0 + b_i k
-  r.zeilen.forEach((z, i) => { z.rechts = row(mi('k'), mo('·'), zahl(h.richtung[i], true)); });
+  r.zeilen.forEach((z, i) => { z.rechts = row(mi(K), mo('·'), zahl(h.richtung[i], true)); });
   w.gleichungen(r.zeilen);
   if (r.wert !== null) {
-    w.text(`Alle Koordinaten liefern denselben Wert ${m(row(mi('k'), mo('='), zahl(r.wert)))}. Die Richtungsvektoren sind kollinear: ${m(row(pfeil('u', g.name), mo('='), zahl(r.wert, true), mo('·'), pfeil('u', h.name)))}. Die Geraden sind also identisch oder echt parallel.`);
+    w.text(`Alle Koordinaten liefern denselben Wert ${m(row(mi(K), mo('='), zahl(r.wert)))}. Die Richtungsvektoren sind kollinear: ${m(row(pfeil('u', g.name), mo('='), zahl(r.wert, true), mo('·'), pfeil('u', h.name)))}. Die Geraden sind also identisch oder echt parallel.`);
     return true;
   }
-  const grund = r.werte.length >= 2 ? `Widerspruch: ${aufzaehlen(r.werte, 'k')}.` : 'Eine Gleichung ist falsch, es gibt kein solches k.';
+  const grund = r.werte.length >= 2 ? `Widerspruch: ${aufzaehlen(r.werte, K)}.` : `Eine Gleichung ist falsch, es gibt kein solches ${K}.`;
   w.text(`${grund} Die Richtungsvektoren sind nicht kollinear. Die Geraden schneiden sich oder sind windschief.`);
   return false;
 }
