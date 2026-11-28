@@ -194,3 +194,5 @@ body.ohne-raum .raum-bereich { display: none; }
 .parregler output { min-width: 2.2em; text-align: right; }
 .obj .parzeile { order: 10; width: 100%; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; padding: 0 0 .2rem 2rem; }
 .obj .inhalt { flex: 1 1 60%; }
+.parzeile.praes { background: var(--flaeche); border-radius: 8px; padding: .4rem .6rem .4rem 2rem; font-size: .88rem; }
+.mini.weg[aria-pressed="true"] { background: var(--blau); color: #fff; }
