@@ -223,7 +223,19 @@ export class Raum {
   baueInhalt() {
     this.leeren(this.inhalt, 'inhalt');
     const e = this.ausdehnung;
+    // Jede Bezeichnung und jeder gleiche Pfeil/Punkt nur einmal (das erste Objekt gewinnt)
+    const r = (v) => v.map((x) => Math.round(x * 1e6) / 1e6).join(',');
+    const gesehen = new Set(), namen = new Set();
+    const liste = [];
     for (const o of this.objekte) {
+      const key = o.art === 'vektor' ? `v${r(o.von)}|${r(o.v)}` : o.art === 'punkt' && o.name ? `p${r(o.p)}|${o.name}` : null;
+      if (key && gesehen.has(key)) continue;
+      if (key) gesehen.add(key);
+      const name = o.name && String(o.name).replace(/\s+/g, '');
+      liste.push(name && namen.has(name) ? { ...o, name: '' } : o);
+      if (name) namen.add(name);
+    }
+    for (const o of liste) {
       const f = o.farbe || '#1f4fb8';
       if (o.art === 'punkt') {
         this.kugel(o.p, f, e * (o.klein ? 0.011 : 0.017), this.inhalt);
