@@ -232,7 +232,13 @@ export class Raum {
         this.pfeil(o.von, o.v, f, this.inhalt, e * (o.dick ? 0.009 : 0.006), o.gestrichelt);
         if (o.name) this.etikett(o.name, add(o.von, mul(0.5, o.v)), f, 'inhalt', 'vektor', o.v);
       } else if (o.art === 'gerade') {
-        const enden = this.ausschnitt(o.s, o.u);
+        let enden = this.ausschnitt(o.s, o.u);
+        if (o.bis) { // Gerade über den Würfel hinaus bis zu diesen Punkten verlängern
+          const uu = dot(o.u, o.u), tt = o.bis.map((p) => dot(sub(p, o.s), o.u) / uu);
+          const [a0, b0] = enden ? enden.map((p) => dot(sub(p, o.s), o.u) / uu) : [0, 0];
+          const lo = Math.min(a0, b0, ...tt), hi = Math.max(a0, b0, ...tt);
+          enden = [add(o.s, mul(lo, o.u)), add(o.s, mul(hi, o.u))];
+        }
         if (!enden) continue;
         this.stab(enden[0], enden[1], f, e * (o.dick ? 0.0065 : 0.004), this.inhalt, o.gestrichelt);
         if (o.name) this.etikett(o.name, add(enden[0], mul(0.88, sub(enden[1], enden[0]))), f, 'inhalt', 'gerade', o.u);
