@@ -24,5 +24,5 @@ export const TABLEAUS = [
   { id: 'ea-s8-b4a', titel: 'Serie 8 · Beispiel 4a: Lagebeziehung', zeilen: ['g: x = (1|2|3) + r·(2|4|1)', 'h: x = (3|6|4) + t·(4|8|2)'], auswahl: ['g', 'h'] },
   { id: 'ea-s8-b4b', titel: 'Serie 8 · Beispiel 4b: Lagebeziehung', zeilen: ['g: x = (7|-2|2) + r·(2|3|1)', 'h: x = (4|-6|-1) + t·(1|1|2)'], auswahl: ['g', 'h'] },
   { id: 'ea-s8-b4c', titel: 'Serie 8 · Beispiel 4c: Lagebeziehung', zeilen: ['g: x = (3|6|4) + r·(4|8|2)', 'h: x = (1|0|3) + t·(-4|-6|2)'], auswahl: ['g', 'h'] },
-  { id: 'ea-s8-a4', titel: 'Serie 8 · Aufgabe 4: Geradenschar (Regler a statt t)', zeilen: ['a = 1', 'g: x = (-a|1|-2) + r·(-1|4|2)', 'h: x = (2|6|4a) + s·(1|-1|-2)'], auswahl: ['g', 'h'], hinweis: 'Bewege den Regler für a und untersuche jeweils die Lage. Für welches a schneiden sich die Geraden?' },
+  { id: 'ea-s8-a4', titel: 'Serie 8 · Aufgabe 4: Geradenschar (Regler a statt t)', zeilen: ['a = 1', 'g: x = (-a|1|-2) + r·(-1|4|2)', 'h: x = (2|6|4a) + s·(1|-1|-2)'], auswahl: ['g', 'h'], hinweis: 'Bewege den Regler für a und untersuche jeweils die Lage. Für welches a schneiden sich die Geraden? Die vollständige Fallunterscheidung zeigt das Register „Lagebeziehung“ (Aufgabe 4).' },
 ];

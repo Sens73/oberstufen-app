@@ -57,11 +57,14 @@ export default {
   untertitel: 'Frei arbeiten: Punkte, Vektoren und Geraden anlegen und untersuchen',
 
   montiere(panel, raum) {
-    const ausAdresse = new URLSearchParams(location.hash.split('?')[1] || '').get('s');
+    const adresse = new URLSearchParams(location.hash.split('?')[1] || '');
+    const ausAdresse = adresse.get('s');
+    const tabAdresse = TABLEAUS.find((t) => t.id === adresse.get('tableau'));
     let zeilen;
     try { zeilen = ausAdresse ? JSON.parse(decodeURIComponent(escape(atob(ausAdresse)))) : JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch { zeilen = null; }
+    if (tabAdresse) zeilen = [...tabAdresse.zeilen];
     if (!Array.isArray(zeilen)) zeilen = [...TABLEAUS[0].zeilen];
-    let auswahl = [], versteckt = new Set(), verlauf = [], bearbeite = null, pfeilklasse = false;
+    let auswahl = tabAdresse?.auswahl ? [...tabAdresse.auswahl] : [], versteckt = new Set(), verlauf = [], bearbeite = null, pfeilklasse = false;
 
     panel.innerHTML = `
       <label class="feldzeile">Aufgabe laden
@@ -215,6 +218,10 @@ export default {
     });
 
     alles();
+    if (tabAdresse) {
+      $('[data-tableau]').value = String(TABLEAUS.indexOf(tabAdresse));
+      if (tabAdresse.hinweis) $('[data-rechenweg]').innerHTML = `<p class="lehrtext">${esc(tabAdresse.hinweis)}</p>`;
+    }
     return () => {};
   },
 };
