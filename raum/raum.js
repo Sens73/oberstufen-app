@@ -226,7 +226,7 @@ export class Raum {
     for (const o of this.objekte) {
       const f = o.farbe || '#1f4fb8';
       if (o.art === 'punkt') {
-        this.kugel(o.p, f, e * (o.klein ? 0.008 : 0.017), this.inhalt);
+        this.kugel(o.p, f, e * (o.klein ? 0.011 : 0.017), this.inhalt);
         if (o.name) this.etikett(o.name, o.p, f, 'inhalt', 'punkt');
       } else if (o.art === 'vektor') {
         this.pfeil(o.von, o.v, f, this.inhalt, e * (o.dick ? 0.009 : 0.006), o.gestrichelt);
