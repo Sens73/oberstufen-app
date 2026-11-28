@@ -4,6 +4,9 @@ import { zeigeRechenweg } from '../../kern/darstellung.js';
 import { zahlen } from '../../kern/vektor.js';
 import { lagebeziehung, LAGEN } from './rechenweg.js';
 import { BEISPIELE } from './beispiele.js';
+import { lagebeziehungSchar } from './schar.js';
+import { liesPolynom } from '../../kern/polynom.js';
+import { Bruch, lies } from '../../kern/bruch.js';
 
 const FARBE = { g: '#1f4fb8', h: '#c0392b', S: '#151915', luecke: '#8a948f' };
 
@@ -32,7 +35,10 @@ export default {
       </label>
       ${geradeZeile('g', b0.g)}
       ${geradeZeile('h', b0.h)}
-      <p class="hinweis-klein">Zahlen wie 3, −2,5 oder 1/3. Der Parameter ist frei wählbar.</p>
+      <p class="hinweis-klein">Zahlen wie 3, −2,5 oder 1/3; für eine Geradenschar Terme mit a wie 4a oder −a. Der Parameter ist frei wählbar.</p>
+      <div class="schar" data-schar hidden>
+        <label class="regler"><span><i>a</i> = <output data-awert>1</output> <span data-alage class="hinweis-klein"></span></span><input type="range" min="-5" max="5" step="0.5" value="1" data-a aria-label="Scharparameter a"></label>
+      </div>
       <div class="umschalter" role="radiogroup" aria-label="Lösungsweg">
         <label><input type="radio" name="weg" value="1" checked> Weg 1: Richtungsvektoren zuerst</label>
         <label><input type="radio" name="weg" value="2"> Weg 2: Gleichungssystem zuerst</label>
@@ -62,11 +68,41 @@ export default {
       return { name, parameter, stuetz: liesSpalte(box, k + 's', `Stützvektor von ${name}`), richtung: liesSpalte(box, k + 'u', `Richtungsvektor von ${name}`) };
     }
 
+    let schar = null; // { gP, hP, bloecke } bei Termen mit a
+    const istSchar = () => [...panel.querySelectorAll('.komponente')].some((f) => /a/.test(f.value));
+    function liesGeradeSchar(k) {
+      const box = panel.querySelector(`[data-gerade="${k}"]`);
+      const name = box.querySelector('[data-name]').value.trim() || k;
+      const parameter = box.querySelector('[data-param]').value.trim() || (k === 'g' ? 'r' : 't');
+      if (parameter === 'a') throw new Error('Der Buchstabe a ist für die Schar reserviert; nimm einen anderen Geradenparameter.');
+      const lese = (sch, was) => [0, 1, 2].map((i) => {
+        const f = box.querySelector(`[data-feld="${k + sch}"][data-i="${i}"]`);
+        try { const p = liesPolynom(f.value); f.classList.remove('falsch'); return p; } catch (e) { f.classList.add('falsch'); throw new Error(`${was} von ${name}: ${e.message}`); }
+      });
+      return { name, parameter, stuetz: lese('s', 'Stützvektor'), richtung: lese('u', 'Richtungsvektor') };
+    }
+    const einsetzen = (g, a) => ({ name: g.name, parameter: g.parameter, stuetz: g.stuetz.map((p) => p.an(a)), richtung: g.richtung.map((p) => p.an(a)) });
+    function scharWert() {
+      const a = lies($('[data-a]').value);
+      const r = lagebeziehung(einsetzen(schar.gP, a), einsetzen(schar.hP, a), 1);
+      $('[data-awert]').textContent = a.zahl().toLocaleString('de-DE');
+      $('[data-alage]').textContent = `→ ${LAGEN[r.lage]}`;
+      return { ...r, bloecke: schar.bloecke, lage: r.lage };
+    }
+
     function rechne() {
       fehler.hidden = true;
       try {
         const weg = Number(panel.querySelector('[name=weg]:checked').value);
-        ergebnis = lagebeziehung(liesGerade('g'), liesGerade('h'), weg);
+        if (istSchar()) {
+          const gP = liesGeradeSchar('g'), hP = liesGeradeSchar('h');
+          schar = { gP, hP, bloecke: lagebeziehungSchar(gP, hP).bloecke };
+          ergebnis = scharWert();
+        } else {
+          schar = null;
+          ergebnis = lagebeziehung(liesGerade('g'), liesGerade('h'), weg);
+        }
+        $('[data-schar]').hidden = !schar;
       } catch (e) {
         ergebnis = null; rw.innerHTML = '';
         fehler.textContent = e.message; fehler.hidden = false;
@@ -132,6 +168,7 @@ export default {
       if (e.target.matches('.komponente, [data-name], [data-param]')) { $('[data-beispiel]').value = 'eigen'; neu(); }
     });
     panel.querySelectorAll('[name=weg]').forEach((x) => x.addEventListener('change', neu));
+    $('[data-a]').addEventListener('input', () => { if (!schar) return; ergebnis = scharWert(); $('[data-aufs]').hidden = !ergebnis.schnittpunkt; bild(); });
     $('[data-schritt]').addEventListener('click', () => zeige(gezeigt + 1));
     $('[data-alles]').addEventListener('click', () => zeige(null));
     for (const k of ['r', 't']) $(`[data-${k}]`).addEventListener('input', (e) => { $(`[data-${k}wert]`).textContent = Number(e.target.value).toLocaleString('de-DE'); bild(); });
