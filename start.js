@@ -15,14 +15,16 @@ document.querySelectorAll('[data-ansicht]').forEach((b) => b.addEventListener('c
 document.querySelector('[data-gitter]').addEventListener('change', (e) => { raum.gitter = e.target.checked; raum.zeige(raum.objekte); });
 
 async function oeffne() {
-  const id = location.hash.slice(1).split('?')[0] || 'werkstatt';
+  const id = location.hash.slice(1).split('?')[0] || 'kurs';
   const eintrag = WERKZEUGE.find((w) => w.id === id) || WERKZEUGE[0];
   nav.querySelectorAll('a').forEach((a) => a.setAttribute('aria-current', a.dataset.id === eintrag.id ? 'page' : 'false'));
   const modul = (await eintrag.laden()).default;
   abbauen?.();
+  document.body.classList.toggle('ohne-raum', !!modul.ohneRaum);
   titel.textContent = modul.titel;
   untertitel.textContent = modul.untertitel;
   document.title = `${modul.titel} · Vektorraum`;
+  if (!modul.ohneRaum) requestAnimationFrame(() => raum.groesse());
   // frisches Element, damit keine Ereignisse des vorigen Werkzeugs übrig bleiben
   const frisch = panel.cloneNode(false);
   panel.replaceWith(frisch);

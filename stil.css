@@ -121,3 +121,41 @@ math { font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", math; 
 .knopfzeile.umbruch { flex-wrap: wrap; }
 .knopfzeile.umbruch button { padding: .45rem .8rem; border-radius: 8px; border: 1px solid var(--blau); color: var(--blau); background: #fff; cursor: pointer; }
 .feldzeile select { max-width: 100%; min-width: 0; flex: 1; }
+
+/* Kurs */
+body.ohne-raum .arbeitsflaeche { grid-template-columns: minmax(0, 860px); justify-content: center; }
+body.ohne-raum .raum-bereich { display: none; }
+.filter { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; align-items: center; }
+.filter button { padding: .4rem .9rem; border-radius: 999px; border: 1px solid var(--linie); background: #fff; cursor: pointer; }
+.filter button[aria-pressed="true"] { background: var(--tinte); color: #fff; border-color: var(--tinte); }
+.filter .trenner { width: 1px; height: 1.4rem; background: var(--linie); margin: 0 .4rem; }
+.kurskarte { display: block; padding: 1.1rem 1.2rem; border: 1px solid var(--linie); border-radius: 12px; text-decoration: none; color: inherit; background: #fff; }
+.kurskarte:hover { border-color: var(--blau); }
+.kurskarte h2 { margin: .3rem 0; font-size: 1.25rem; }
+.balken { height: .55rem; background: var(--flaeche); border-radius: 999px; overflow: hidden; margin: .6rem 0 .2rem; }
+.balken span { display: block; height: 100%; background: var(--gruen); border-radius: 999px; transition: width .4s; }
+.balken-text { font-size: .82rem; color: var(--grau); }
+.zurueck { color: var(--grau); text-decoration: none; font-size: .9rem; }
+.kurstitel { margin: .4rem 0 0; font-size: 1.3rem; }
+.weiter { display: inline-block; margin-top: .4rem; padding: .5rem 1rem; border-radius: 8px; background: var(--tinte); color: #fff; text-decoration: none; }
+.geschafft { color: var(--gruen); font-weight: 600; }
+.serie { margin-top: 1.6rem; }
+.serie h3 { margin: 0 0 .2rem; display: flex; justify-content: space-between; align-items: baseline; }
+.serie h3 small { color: var(--grau); font-weight: 400; }
+.verlauf { list-style: none; padding: 0; margin: .5rem 0 0; border-left: 2px solid var(--linie); }
+.verlauf li { position: relative; padding: .45rem 0 .45rem 2.4rem; }
+.verlauf .haekchen { position: absolute; left: -.85rem; top: .45rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid var(--linie); background: #fff; color: #fff; font-weight: 700; cursor: pointer; }
+.verlauf li.fertig .haekchen { background: var(--gruen); border-color: var(--gruen); }
+.verlauf .haekchen.pling { animation: pling .4s; }
+@keyframes pling { 50% { transform: scale(1.35); } }
+.schritt-titel { color: var(--tinte); text-decoration: none; }
+.verlauf li.fertig .schritt-titel { color: var(--grau); }
+.schritt-titel .art { display: inline-block; min-width: 6.5rem; font-size: .8rem; color: var(--grau); }
+.detail { margin: .6rem 0 .4rem; padding: .8rem 1rem; background: var(--flaeche); border-radius: 10px; }
+.detail .knopf { display: inline-block; padding: .4rem .9rem; border-radius: 8px; border: 1px solid var(--blau); color: var(--blau); text-decoration: none; background: #fff; }
+.detail button { padding: .4rem .9rem; border-radius: 8px; border: 1px solid var(--linie); background: #fff; cursor: pointer; }
+.detail .primaer { background: var(--gruen); color: #fff; border-color: var(--gruen); }
+.hilfe { color: var(--orange); }
+.platzhalter { color: var(--grau); font-style: italic; }
+.video { position: relative; padding-top: 56.25%; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; }
