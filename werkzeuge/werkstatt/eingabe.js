@@ -14,7 +14,12 @@ import { ebeneParameter, ebeneKoordinaten } from './geometrie.js';
 
 const NAME_P = "[A-Z][0-9]?'?";           // Punkt, Ebene
 const NAME_K = '[a-z][0-9]?';             // Vektor, Zahl, Gerade
-const norm = (s) => String(s).replace(/−/g, '-').replace(/[·⋅×*]/g, '*').replace(/⃗/g, '').replace(/[₁₂₃]/g, (c) => '123'['₁₂₃'.indexOf(c)])
+const norm = (s) => String(s)
+  .replace(/\\vec\s*\{?\s*([A-Za-z]{1,2})\s*\}?/g, '$1')            // \vec{x}
+  .replace(/\b(?:vektor|vec)\s+(?=[A-Za-z])/gi, '')                      // „Vektor AB“, „vec x“
+  .replace(/→/g, '')                                                       // x→
+  .replace(/^([A-Za-z][0-9]?)\s*\([^)]*\)\s*:/, '$1:')                // g(A,B): …
+  .replace(/−/g, '-').replace(/[·⋅×*]/g, '*').replace(/⃗/g, '').replace(/[₁₂₃]/g, (c) => '123'['₁₂₃'.indexOf(c)])
   .replace(/x_([123])/g, 'x$1').replace(/\s+/g, ' ').trim();
 
 class Fehlt extends Error { constructor(n) { super(`„${n}“ ist noch nicht festgelegt.`); this.name_ = n; } }
@@ -32,7 +37,12 @@ function tokens(s) {
       while (j < s.length && tiefe) { if (s[j] === '(') tiefe++; if (s[j] === ')') tiefe--; j++; }
       if (tiefe) throw new Error('Eine Klammer wird nicht geschlossen.');
       const innen = s.slice(i + 1, j - 1);
-      out.push(innen.includes('|') || /^[^()]*;[^()]*;[^()]*$/.test(innen) ? { t: 'spalte', werte: innen.split(/[|;]/).map((x) => x.trim()) } : { t: 'gruppe', text: innen });
+      let trenner = null;
+      if (innen.includes('|')) trenner = '|';
+      else if (/^[^()]*;[^()]*;[^()]*$/.test(innen)) trenner = ';';
+      else if (/^[^(),]*,[^(),]*,[^(),]*$/.test(innen)) trenner = ',';                 // (1,2,3)
+      else if (/^[^()/]*\/[^()/]*\/[^()/]*$/.test(innen) && !/[a-z]/i.test(innen)) trenner = '/'; // (2/3/1)
+      out.push(trenner ? { t: 'spalte', werte: innen.split(trenner).map((x) => x.trim()) } : { t: 'gruppe', text: innen });
       i = j; continue;
     }
     const zahl = /^\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?/.exec(s.slice(i));

@@ -69,10 +69,24 @@ export default {
     panel.innerHTML = `
       <form class="eingabezeile" data-form autocomplete="off">
         <input data-eingabe spellcheck="false" placeholder="Eingabe, z. B. A(2|1|3), AB, k·AB, g: x = OA + t·AB" aria-label="Eingabe">
-        <button class="primaer">↵</button>
+        <button class="primaer">Hinzufügen</button>
       </form>
       <p class="verstehe" data-verstehe aria-live="polite"></p>
       <div class="chips" data-vorschlaege></div>
+      <details class="hilfe-eingabe"><summary>So gibst du etwas ein</summary>
+        <table>
+          <tr><td>Punkt</td><td><code>A(2|1|3)</code></td></tr>
+          <tr><td>Ortsvektor, Verbindungsvektor</td><td><code>OA</code> · <code>AB</code> · <code>Vektor AB</code></td></tr>
+          <tr><td>Vektor mit Namen</td><td><code>u = (1|2|3)</code> · <code>v = AB</code></td></tr>
+          <tr><td>Rechnen mit Vektoren</td><td><code>u + v</code> · <code>3u − 2v</code> · <code>OA + 2·AB</code></td></tr>
+          <tr><td>Vielfaches mit Schieberegler</td><td><code>k·AB</code> (k entsteht von selbst)</td></tr>
+          <tr><td>Länge</td><td><code>|AB|</code></td></tr>
+          <tr><td>Gerade</td><td><code>g: x = OA + t·AB</code> · <code>g(A,B): x = …</code> · <code>g durch A und B</code></td></tr>
+          <tr><td>Ebene</td><td><code>E: x = OA + r·AB + s·AC</code> · <code>E: 2x1 + x2 − x3 = 4</code> · <code>E durch A, B und C</code></td></tr>
+          <tr><td>Punktprobe</td><td><code>OP = g</code> · <code>P auf g</code> · <code>P in E</code></td></tr>
+        </table>
+        <p class="hinweis-klein">„·“ kannst du als * tippen, Vektoren auch mit Kommas: (1,2,3). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile antippen, um sie zu ändern.</p>
+      </details>
       <ol class="objektliste" data-liste></ol>
       <div data-schnitte></div>
       <div class="knopfzeile klein">
@@ -179,11 +193,12 @@ export default {
     function schnittePrüfen() { return schnitteZeigen ? 'checked' : ''; }
 
     // ---------- Bild ----------
+    let vorschau = null; // erkannte, noch nicht übernommene Eingabe (grau gestrichelt)
     function bild() {
       const obj = [];
-      for (const o of objekte) {
+      for (const o of [...objekte, ...(vorschau ? [{ ...vorschau, istVorschau: true }] : [])]) {
         if (o.fehler || o.leer || versteckt.has(o.name)) continue;
-        const f = farbe(o);
+        const f = o.istVorschau ? '#9aa3a0' : farbe(o);
         if (o.art === 'punkt') obj.push({ art: 'punkt', p: zahlen(o.p), name: o.name, farbe: f });
         if (o.art === 'vektor') {
           // Pfeil beginnt in A bei „AB“ (auch „u = AB“), sonst im Ursprung
@@ -192,7 +207,7 @@ export default {
           const name = o.ohneName ? o.text.replace(/\s+/g, ' ').replace(/(O|[A-Z]\d?'?)([A-Z]\d?'?)/g, '$1$2⃗').replace(/\b([a-z]\d?)\b(?!\s*[·*])/g, (x, n) => (objekt(n)?.art === 'vektor' ? n + '⃗' : n)).replace(/\*/g, '·') : `${o.name}⃗`;
           obj.push({ art: 'vektor', von: start ? zahlen(start.p) : [0, 0, 0], v: zahlen(o.v), name, farbe: f });
         }
-        if (o.art === 'gerade') obj.push({ art: 'gerade', s: zahlen(o.stuetz), u: zahlen(o.richtung), name: o.name, farbe: f });
+        if (o.art === 'gerade') obj.push({ art: 'gerade', s: zahlen(o.stuetz), u: zahlen(o.richtung), name: o.name, farbe: f, gestrichelt: !!o.istVorschau });
         if (o.art === 'ebene') obj.push({ art: 'ebene', n: zahlen(o.n), d: o.d.zahl(), name: o.name, farbe: f });
       }
       if (schnitteZeigen) for (const { r, name } of schnittListe) {
@@ -220,8 +235,9 @@ export default {
       const v = $('[data-verstehe]');
       if (t) {
         const r = ergaenze(zeilen, t);
-        v.innerHTML = r.fehler ? `<span class="nein">${esc(r.fehler)}</span>` : `Ich verstehe: ${beschreibe(r.objekt)}${r.zeilen.length > 1 ? ` · neuer Regler ${r.zeilen.slice(0, -1).map((z) => z.split(' ')[0]).join(', ')}` : ''}`;
-      } else v.innerHTML = '';
+        vorschau = r.fehler ? null : r.objekt; bild();
+        v.innerHTML = r.fehler ? `<span class="nein">${esc(r.fehler)}</span>` : `Ich verstehe: ${beschreibe(r.objekt)}${r.zeilen.length > 1 ? ` · neuer Regler ${r.zeilen.slice(0, -1).map((z) => z.split(' ')[0]).join(', ')}` : ''} <span class="tipp-enter">↵ Enter oder „Hinzufügen“</span>`;
+      } else { v.innerHTML = ''; if (vorschau) { vorschau = null; bild(); } }
       const tl = t.toLowerCase();
       const passend = (t ? VORLAGEN.filter(([p, d]) => p.toLowerCase().startsWith(tl) || d.toLowerCase().includes(tl)) : VORLAGEN).slice(0, t ? 6 : 4);
       $('[data-vorschlaege]').innerHTML = passend.map(([p, d]) => `<button type="button" data-vorlage="${esc(p)}" title="${esc(d)}"><code>${esc(p)}</code> <span>${esc(d)}</span></button>`).join('');
