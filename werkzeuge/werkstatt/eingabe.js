@@ -61,7 +61,7 @@ function paare(toks, U) {
 
 // Wert: { zahl } | { vektor } | linear in Parametern { vektor, par: { t: Vektor } }
 // params: erlaubte Parameter (nur in „x = …“), sonst null
-export function wert(text, U, params = null) {
+export function wert(text, U, params = null, skalar = false) {
   const toks = paare(tokens(norm(text)), U);
   if (!toks.length) throw new Error('Hier fehlt ein Ausdruck.');
   let i = 0, summe = null;
@@ -81,7 +81,7 @@ export function wert(text, U, params = null) {
       if (t.t === 'spalte') {
         if (t.werte.length !== 3) throw new Error('Ein Vektor im Raum hat drei Koordinaten, z. B. (1|2|3).');
         if (vektor) throw new Error('Zwei Vektoren kann man so nicht multiplizieren.');
-        vektor = t.werte.map((w) => { const r = wert(w, U); if (!r.zahl) throw new Error(`„${w}“ ist keine Zahl.`); ref.push(...r.ref); return r.zahl; });
+        vektor = t.werte.map((w) => { const r = wert(w, U, null, true); if (!r.zahl) throw new Error(`„${w}“ ist keine Zahl.`); ref.push(...r.ref); return r.zahl; });
         continue;
       }
       if (t.t === 'gruppe') {
@@ -96,9 +96,9 @@ export function wert(text, U, params = null) {
       if (o?.art === 'zahl') { faktor = faktor.mal(o.wert); ref.push(n); continue; }
       if (o?.art === 'vektor') { if (vektor) throw new Error('Zwei Vektoren kann man so nicht multiplizieren.'); vektor = o.v; ref.push(n); continue; }
       if (o?.art === 'punkt') throw new Error(`${n} ist ein Punkt. Seinen Ortsvektor schreibst du O${n}.`);
-      if (o) throw new Error(`${n} kann hier nicht stehen.`);
+      if (o) throw new Error(`${n} ist schon der Name ${o.art === 'gerade' ? 'einer Geraden' : o.art === 'ebene' ? 'einer Ebene' : 'eines Objekts'}. Nimm hier einen anderen Buchstaben.`);
       if (params && params.includes(n)) { if (par) throw new Error('Pro Summand nur ein Parameter.'); par = n; continue; }
-      if (/^[a-zα-ω]$/.test(n) && (istFaktor(toks[i]) || (i >= 2 && toks[i - 2]?.t === 'zahl'))) throw new Fehlt(n);
+      if (/^[a-zα-ω]$/.test(n) && (skalar || istFaktor(toks[i]) || (i >= 2 && toks[i - 2]?.t === 'zahl'))) throw new Fehlt(n);
       throw new Error(`„${n}“ ist noch nicht festgelegt.`);
     }
     if (leer) throw new Error('Nach einem Rechenzeichen fehlt etwas.');
@@ -120,8 +120,9 @@ export function wert(text, U, params = null) {
 
 // ---------- Zeilen ----------
 const punktKoord = (teile, U) => {
+  if (teile.length === 1 && (teile[0].match(/,/g) || []).length === 2) teile = teile[0].split(',');
   if (teile.length !== 3) throw new Error('Ein Punkt im Raum hat drei Koordinaten, z. B. A(1|2|3).');
-  return teile.map((t) => { const r = wert(t, U); if (!r.zahl) throw new Error(`„${t}“ ist keine Zahl.`); return r.zahl; });
+  return teile.map((t) => { const r = wert(t, U, null, true); if (!r.zahl) throw new Error(`„${t}“ ist keine Zahl.`); return r.zahl; });
 };
 const naechsterName = (U, vorschlag) => { for (const n of vorschlag) if (!U.has(n)) return n; return vorschlag[0] + '1'; };
 
@@ -156,13 +157,14 @@ export function zeileLesen(zeile, U) {
     const name = m[1] || naechsterName(U, ['E', 'F', 'G', 'H']);
     return { art: 'ebene', name, ...E, parameter: ['r', 's'], stuetzText: `O${m[2]}`, uText: `${m[2]}${m[3]}`, vText: `${m[2]}${m[4]}`, form: 'parameter' };
   }
-  // Parameterform x = …
-  if ((m = new RegExp(`^(${NAME_K}|${NAME_P})\\s*:\\s*x\\s*=\\s*(.+)$`).exec(z))) {
-    const [, name, rest] = m;
+  // Parameterform x = … (auch ohne Namen: „x = OA + t·AB“)
+  if ((m = new RegExp(`^(${NAME_K}|${NAME_P})\\s*:\\s*x\\s*=\\s*(.+)$`).exec(z)) || (m = /^()x\s*=\s*(.+)$/.exec(z))) {
+    let [, name, rest] = m;
     const kandidaten = [...new Set((norm(rest).match(/[a-zα-ω](?![0-9a-zA-Z])/g) || []).filter((n) => !U.has(n)))];
     const r = wert(rest, U, kandidaten);
     if (!r.vektor) throw new Error('Rechts muss ein Vektorausdruck stehen.');
     const ps = Object.keys(r.par);
+    if (!name) name = naechsterName(U, ps.length === 2 ? ['E', 'F', 'G', 'H'] : ['g', 'h', 'k', 'l']);
     if (ps.length === 1) {
       const u = r.par[ps[0]];
       if (V.nullvektor(u)) throw new Error('Der Richtungsvektor darf nicht der Nullvektor sein.');
@@ -215,7 +217,7 @@ export function auswerten(zeilen) {
     try {
       const o = zeileLesen(zeile, U);
       if (o.name === 'O') throw new Error('O ist der Koordinatenursprung.');
-      if (U.has(o.name)) throw new Error(`${o.name} gibt es schon.`);
+      if (U.has(o.name)) throw new Error(o.art === 'probe' ? 'Diese Punktprobe steht schon in der Liste.' : `Den Namen ${o.name} gibt es schon.`);
       U.set(o.name, o);
       return { zeile, ...o, index: i };
     } catch (e) {

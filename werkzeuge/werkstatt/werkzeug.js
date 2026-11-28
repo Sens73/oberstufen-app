@@ -62,6 +62,7 @@ export default {
     function wegZeigen(feld, bloecke, key) {
       const n = schritte[key] ?? 1;
       const { gezeigt, gesamt } = zeigeRechenweg(feld, bloecke, n);
+      feld.querySelectorAll('.rw-gruppe').forEach((g, i) => { if (i < gezeigt - 1) g.classList.add('alt'); });
       if (gezeigt < gesamt) feld.insertAdjacentHTML('beforeend', `<div class="knopfzeile"><button data-mehr-schritt="${key}">Nächster Schritt (${gezeigt} von ${gesamt})</button><button data-alle-schritte="${key}">Ganzen Weg zeigen</button></div>`);
     }
 
@@ -195,7 +196,7 @@ export default {
         if (o.art === 'ebene') obj.push({ art: 'ebene', n: zahlen(o.n), d: o.d.zahl(), name: o.name, farbe: f });
       }
       if (schnitteZeigen) for (const { r, name } of schnittListe) {
-        if (r.art === 'punkt') obj.push({ art: 'punkt', p: zahlen(r.p), name, farbe: '#151915', frei: true });
+        if (r.art === 'punkt') obj.push({ art: 'punkt', p: zahlen(r.p), name, farbe: '#151915' });
         if (r.art === 'gerade') obj.push({ art: 'gerade', s: zahlen(r.stuetz), u: zahlen(r.richtung), farbe: '#151915', gestrichelt: true, dick: true, frei: true });
       }
       raum.zeige(obj);
