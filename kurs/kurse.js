@@ -10,11 +10,11 @@
 export const KURSE = [
   {
     id: 'ea-rk1', phase: 'Q', niveau: 'EA', jahrgang: 'Abitur 2028',
-    titel: 'Raumanschauung und Koordinatisierung I',
+    titel: 'Raumanschauung und Koordinatisierung I', motiv: 'geraden',
     beschreibung: 'Vektoren, Punkte im Raum, Rechnen mit Vektoren, Geraden und ihre Lagebeziehungen.',
     serien: [
       {
-        nr: 6, titel: 'Vektoren und Punkte im Raum',
+        nr: 6, titel: 'Vektoren und Punkte im Raum', motiv: 'vektoren',
         ziele: ['Vektoren und Gegenvektoren erkennen', 'Punkte im räumlichen Koordinatensystem darstellen', 'Lage von Punkten untersuchen'],
         schritte: [
           { id: 's6-video', art: 'video', titel: 'Vorlesung 06: Vektoren und Punkte im Raum', youtube: null },
@@ -28,7 +28,7 @@ export const KURSE = [
         ],
       },
       {
-        nr: 7, titel: 'Vektoren: Rechenoperationen',
+        nr: 7, titel: 'Vektoren: Rechenoperationen', motiv: 'rechnen',
         ziele: ['Vektoren addieren, subtrahieren und vervielfachen', 'Orts- und Verbindungsvektoren nutzen', 'kollinear, komplanar, Linearkombination'],
         schritte: [
           { id: 's7-video-a', art: 'video', titel: 'Vorlesung 07: Vektoren im Koordinatensystem', youtube: null },
@@ -49,20 +49,20 @@ export const KURSE = [
         ],
       },
       {
-        nr: 8, titel: 'Geraden und Lagebeziehungen',
+        nr: 8, titel: 'Geraden und Lagebeziehungen', motiv: 'geraden',
         ziele: ['Geraden in Parameterform angeben, Punktprobe', 'Lage zweier Geraden bestimmen, Schnittpunkt', 'Spurpunkte'],
         schritte: [
-          { id: 's8-wissen1', art: 'wissen', titel: 'Wissen 1: Parametergleichung einer Geraden', text: 'g: x⃗ = OA⃗ + t·AB⃗. Für jeden Wert des Parameters t erhält man den Ortsvektor eines Punktes P der Geraden.', werkzeug: 'gerade' },
+          { id: 's8-wissen1', art: 'wissen', titel: 'Wissen 1: Parametergleichung einer Geraden', text: 'g: x⃗ = OA⃗ + t·AB⃗. Für jeden Wert des Parameters t erhält man den Ortsvektor eines Punktes P der Geraden.', tableau: 'ea-s8-b3' },
           { id: 's8-b1', art: 'beispiel', titel: 'Beispiel 1: Gerade zeichnen', text: 'Zeichne g: x⃗ = (2 | 3)ᵀ + t·(1 | 2)ᵀ und bestimme drei Geradenpunkte.', tableau: 'ea-s8-b1',
             hilfen: ['Setze für t einfache Werte ein, z. B. 0, 1, −2.', 'Die Punkte liegen alle auf einer Linie durch (2 | 3).'] },
           { id: 's8-b2', art: 'beispiel', titel: 'Beispiel 2: Punktprobe', text: 'Liegen A(−7 | −5 | 8) und B(3 | −2 | 5) auf g?', tableau: 'ea-s8-b2',
             hilfen: ['Setze OA⃗ für x⃗ ein und löse jede Koordinate nach t auf.', 'Bei A liefern die Koordinaten verschiedene Werte für t.', 'Weder A noch B liegt auf g.'] },
           { id: 's8-b3', art: 'beispiel', titel: 'Beispiel 3: Parametergleichung bestimmen', text: 'Gerade durch A(1 | −2 | 5) und B(4 | 6 | −2).', tableau: 'ea-s8-b3',
             hilfen: ['Stützvektor OA⃗, Richtungsvektor AB⃗.', 'AB⃗ = (3 | 8 | −7)ᵀ.'] },
-          { id: 's8-wissen2', art: 'wissen', titel: 'Wissen 2: Lagebeziehungen zweier Geraden', text: 'Zwei Fragen entscheiden: (1) Sind die Richtungsvektoren kollinear? (2) Gibt es gemeinsame Punkte?', werkzeug: 'lagebeziehung' },
+          { id: 's8-wissen2', art: 'wissen', titel: 'Wissen 2: Lagebeziehungen zweier Geraden', text: 'Zwei Fragen entscheiden: (1) Sind die Richtungsvektoren kollinear? (2) Gibt es gemeinsame Punkte?', tableau: 'ea-s8-b4b' },
           { id: 's8-b4', art: 'beispiel', titel: 'Beispiel 4: Lagebeziehungen', text: 'Untersuche die Lage von g und h in a), b), c).', tableau: 'ea-s8-b4b',
             hilfen: ['Prüfe zuerst, ob die Richtungsvektoren kollinear sind.', 'Nicht kollinear: gleichsetzen und das Gleichungssystem lösen.', 'a) identisch, b) schneiden sich in S(5 | −5 | 1), c) windschief.'] },
-          { id: 's8-a4', art: 'beispiel', titel: 'Vertiefung: Geradenschar (Aufgabe 4)', text: 'Für welche Werte schneiden sich die Geraden, für welche sind sie windschief?', werkzeug: 'lagebeziehung',
+          { id: 's8-a4', art: 'beispiel', titel: 'Vertiefung: Geradenschar (Aufgabe 4)', text: 'Für welche Werte schneiden sich die Geraden, für welche sind sie windschief?', tableau: 'ea-s8-a4',
             hilfen: ['Die Richtungsvektoren hängen nicht vom Parameter ab: Prüfe zuerst Kollinearität.', 'Beim Gleichsetzen bleibt eine Bedingung an den Parameter übrig.', 'Nur für den Wert −1 schneiden sich die Geraden; sonst sind sie windschief.'] },
           { id: 's8-ueb', art: 'aufgabe', titel: 'Vertiefende Übungsaufgaben und Abituraufgaben', text: 'Bearbeite die vertiefenden Aufgaben und die Abituraufgaben (Prüfungsteil A) der Serie 8.' },
           { id: 's8-test', art: 'test', titel: 'Selbsttest Serie 8', text: 'Kurzer Test mit sofortiger Rückmeldung (folgt).' },
