@@ -15,7 +15,7 @@ document.querySelectorAll('[data-ansicht]').forEach((b) => b.addEventListener('c
 document.querySelector('[data-gitter]').addEventListener('change', (e) => { raum.gitter = e.target.checked; raum.zeige(raum.objekte); });
 
 async function oeffne() {
-  const id = location.hash.slice(1) || 'lagebeziehung';
+  const id = location.hash.slice(1).split('?')[0] || 'werkstatt';
   const eintrag = WERKZEUGE.find((w) => w.id === id) || WERKZEUGE[0];
   nav.querySelectorAll('a').forEach((a) => a.setAttribute('aria-current', a.dataset.id === eintrag.id ? 'page' : 'false'));
   const modul = (await eintrag.laden()).default;

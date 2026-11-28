@@ -96,3 +96,28 @@ math { font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", math; 
 .abschnitt { font-size: 1.1rem; margin: 1.8rem 0 .3rem; padding-top: 1rem; border-top: 1px solid var(--linie); }
 .vektor-eingabe .name { width: 2.1em; text-align: center; font-style: italic; border: 1px dashed var(--linie); border-radius: 6px; padding: .15rem; font-family: inherit; color: var(--h); }
 .regler .komponente { width: 4em; }
+
+/* Werkstatt */
+.eingabezeile { display: flex; gap: .5rem; }
+.eingabezeile input { flex: 1; font: 1.05rem ui-monospace, Menlo, monospace; padding: .5rem .7rem; border: 1px solid var(--linie); border-radius: 8px; }
+.eingabezeile button, .knopfzeile.klein button, [data-uebernehmen] button { padding: .45rem .9rem; border-radius: 8px; border: 1px solid var(--linie); background: #fff; cursor: pointer; }
+.eingabezeile .primaer { background: var(--tinte); color: #fff; border-color: var(--tinte); }
+.chips { display: flex; flex-wrap: wrap; gap: .3rem; margin: .5rem 0 .8rem; }
+.chips button { font: .8rem ui-monospace, Menlo, monospace; padding: .2rem .5rem; border: 1px dashed var(--linie); border-radius: 999px; background: var(--flaeche); cursor: pointer; }
+.objektliste { list-style: none; padding: 0; margin: 0; }
+.obj { display: flex; align-items: center; gap: .6rem; padding: .35rem .4rem; border-bottom: 1px solid var(--linie); }
+.obj.gewaehlt { background: #eef3ff; }
+.obj.fehlerhaft { background: #fdecea; color: var(--h); }
+.obj .inhalt { flex: 1; cursor: text; min-width: 0; overflow-x: auto; }
+.obj .inhalt math { font-size: 1.05rem; }
+.obj input[type=range] { width: 8rem; }
+.obj.bearbeiten form { display: flex; gap: .4rem; width: 100%; }
+.obj.bearbeiten input { flex: 1; font: 1rem ui-monospace, Menlo, monospace; padding: .3rem .5rem; }
+.waehlen { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid var(--f); background: #fff; color: #fff; font-size: .8rem; font-weight: 700; cursor: pointer; flex: none; }
+.waehlen[aria-pressed="true"] { background: var(--f); }
+.punktfarbe { width: 1.6rem; height: 1.6rem; border-radius: 50%; flex: none; }
+.mini { border: none; background: none; cursor: pointer; color: var(--grau); font-size: 1rem; padding: 0 .2rem; }
+.knopfzeile.klein { margin-top: .6rem; flex-wrap: wrap; align-items: center; font-size: .9rem; }
+.knopfzeile.umbruch { flex-wrap: wrap; }
+.knopfzeile.umbruch button { padding: .45rem .8rem; border-radius: 8px; border: 1px solid var(--blau); color: var(--blau); background: #fff; cursor: pointer; }
+.feldzeile select { max-width: 100%; min-width: 0; flex: 1; }
