@@ -1,189 +1,259 @@
-// Werkzeug „Werkstatt“ (freier Modus): Objekte zeilenweise anlegen, auswählen, untersuchen.
+// Werkstatt: frei veranschaulichen und rechnen. Eine Eingabezeile mit Vorschlägen, eine Objektliste
+// (farbiger Kreis = ein-/ausblenden), Schnitte automatisch, Lösungswege nur auf Knopfdruck.
 import { zeigeRechenweg } from '../../kern/darstellung.js';
-import { lies } from '../../kern/bruch.js';
 import { zahlen } from '../../kern/vektor.js';
-import { math, row, mi, mo, mn, zahl, spalte, vielfaches, pfeil, punkt } from '../../kern/mathml.js';
-import { auswerten } from './szene.js';
-import { verfuegbar, untersuche } from './untersuchungen.js';
+import { math, row, mi, mo, mn, zahl, spalte, pfeil, punkt, linear, mitDezimal } from '../../kern/mathml.js';
+import { wurzel, wurzelML, ungefaehr } from '../../kern/wurzel.js';
+import { auswerten, ergaenze } from './eingabe.js';
+import { schnittGeradeGerade, schnittGeradeEbene, schnittEbeneEbene, skalar } from './geometrie.js';
+import { lagebeziehung } from './rechenwege/lage.js';
+import { probeWeg, schnittGEWeg } from './rechenwege/probe.js';
 import { TABLEAUS } from './tableaus.js';
 
 const FARBEN = ['#1f4fb8', '#c0392b', '#23653d', '#7b2fa8', '#b8860b', '#0e7c86', '#d36f0a', '#5d6d7e'];
-const SPEICHER = 'vektorraum-werkstatt';
-const BEISPIELE = ['A(2|1|3)', 'u = AB', 'w = 2u − v', 'g: x = OA + t·AB', 'g durch A und B', 'a = 2'];
+const SPEICHER = 'vektorraum-werkstatt-2';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const m = (x) => math(x);
 
-// Definitionstext (z. B. „2u − 3v + AB“) in Schulschreibweise mit Pfeilen
+// Vorschläge beim Tippen: Muster, Beschreibung
+const VORLAGEN = [
+  ['A(2|1|3)', 'Punkt'], ['OA', 'Ortsvektor von A'], ['AB', 'Verbindungsvektor von A nach B'], ['u = (1|2|3)', 'Vektor mit Namen'],
+  ['k·AB', 'Vielfaches, k wird zum Regler'], ['OA + k·AB', 'Linearkombination'], ['g: x = OA + t·AB', 'Gerade in Parameterform'],
+  ['g durch A und B', 'Gerade durch zwei Punkte'], ['E: x = OA + r·AB + s·AC', 'Ebene in Parameterform'], ['E durch A, B und C', 'Ebene durch drei Punkte'],
+  ['E: 2x1 + x2 - x3 = 4', 'Ebene in Koordinatenform'], ['OP = g', 'Punktprobe: liegt P auf g?'], ['P auf E', 'Punktprobe in einer Ebene'],
+  ['|AB|', 'Länge (Betrag)'], ['a = 2', 'Zahl als Regler'],
+];
+
+// Definitionstext in Schulschreibweise: Kleinbuchstaben und Großbuchstabenpaare als Vektoren
 function ausdruckML(text) {
   const teile = [];
   const s = text.replace(/-/g, '−').replace(/\*/g, '·');
-  const re = /([A-Z]\d?'?)([A-Z]\d?'?)|([a-z]\d?)|(\d+(?:[.,]\d+)?(?:\/\d+)?)|(\([^)]*\|[^)]*\))|([+−·()])/g;
-  let m;
-  while ((m = re.exec(s))) {
-    if (m[1]) teile.push(pfeil(m[1] + m[2], null, true));
-    else if (m[3]) teile.push(pfeil(m[3]));
-    else if (m[4]) teile.push(mn(m[4].replace('.', ',')));
-    else if (m[5]) teile.push(spalte(m[5].slice(1, -1).split('|').map((x) => mn(x.trim().replace('-', '−')))));
-    else teile.push(mo(m[6]));
+  const re = /(O|[A-Z]\d?'?)([A-Z]\d?'?)|([a-z]\d?)|(\d+(?:[.,]\d+)?(?:\/\d+)?)|(\([^)]*[|;][^)]*\))|([+−·()|])/g;
+  let r;
+  while ((r = re.exec(s))) {
+    if (r[1]) teile.push(pfeil(r[1] + r[2], null, true));
+    else if (r[3]) teile.push(r[3].length === 1 && /[k-t]/.test(r[3]) && !/[uvw]/.test(r[3]) ? mi(r[3]) : pfeil(r[3]));
+    else if (r[4]) teile.push(mn(r[4].replace('.', ',')));
+    else if (r[5]) teile.push(spalte(r[5].slice(1, -1).split(/[|;]/).map((x) => mn(x.trim().replace('-', '−')))));
+    else teile.push(mo(r[6]));
   }
   return row(...teile);
 }
 
-function objektML(o) {
-  if (o.art === 'punkt') return punkt(o.name, o.p);
-  if (o.art === 'zahl') return row(mi(o.name), mo('='), zahl(o.wert));
-  if (o.art === 'vektor') {
-    const roh = /^\(.*\)$/.test(o.text);
-    return row(pfeil(o.name), mo('='), roh ? '' : row(ausdruckML(o.text), mo('=')), spalte(o.v));
-  }
-  if (o.art === 'gerade') return row(mi(o.name), mo(':'), pfeil('x'), mo('='), spalte(o.stuetz), mo('+'), vielfaches(mi(o.parameter), o.richtung));
-  return '';
-}
-
-// Aufgaben nach Serien gruppiert (Serien-Modus)
-function gruppen() {
-  const g = new Map();
-  TABLEAUS.forEach((t, i) => {
-    const s = /Serie (\d+)/.exec(t.titel)?.[1];
-    const k = s ? `Serie ${s}` : 'Allgemein';
-    if (!g.has(k)) g.set(k, []);
-    g.get(k).push(`<option value="${i}">${esc(t.titel.replace(/^Serie \d+ · /, ''))}</option>`);
-  });
-  return [...g].map(([k, o]) => `<optgroup label="${k}">${o.join('')}</optgroup>`).join('');
-}
+function koordML(E) { return row(linear(E.n.map((k, i) => [k, `x${'₁₂₃'[i]}`])), mo('='), zahl(E.d)); }
 
 export default {
   id: 'werkstatt',
   titel: 'Werkstatt',
-  untertitel: 'Frei arbeiten: Punkte, Vektoren und Geraden anlegen und untersuchen',
+  untertitel: 'Punkte, Vektoren, Geraden und Ebenen eingeben, rechnen und veranschaulichen',
 
   montiere(panel, raum) {
     const adresse = new URLSearchParams(location.hash.split('?')[1] || '');
-    const ausAdresse = adresse.get('s');
-    const tabAdresse = TABLEAUS.find((t) => t.id === adresse.get('tableau'));
+    const tab = TABLEAUS.find((t) => t.id === adresse.get('tableau'));
     let zeilen;
-    try { zeilen = ausAdresse ? JSON.parse(decodeURIComponent(escape(atob(ausAdresse)))) : JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch { zeilen = null; }
-    if (tabAdresse) zeilen = [...tabAdresse.zeilen];
-    if (!Array.isArray(zeilen)) zeilen = [...TABLEAUS[0].zeilen];
-    let auswahl = tabAdresse?.auswahl ? [...tabAdresse.auswahl] : [], versteckt = new Set(), verlauf = [], bearbeite = null, pfeilklasse = false;
+    try { zeilen = adresse.get('s') ? JSON.parse(decodeURIComponent(escape(atob(adresse.get('s'))))) : JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch { zeilen = null; }
+    if (tab) zeilen = [...tab.zeilen];
+    if (!Array.isArray(zeilen)) zeilen = ['A(2|1|3)', 'B(-1|4|2)', 'OA', 'AB'];
+    let versteckt = new Set(), verlauf = [], bearbeite = null, offenerWeg = null, schnitteZeigen = true;
+    let objekte = [], farben = new Map();
+    const schritte = {}; // Lösungsweg-Schlüssel → Anzahl aufgedeckter Schritte
+
+    // Lösungsweg schrittweise: erst ausprobieren, dann den nächsten Schritt aufdecken
+    function wegZeigen(feld, bloecke, key) {
+      const n = schritte[key] ?? 1;
+      const { gezeigt, gesamt } = zeigeRechenweg(feld, bloecke, n);
+      if (gezeigt < gesamt) feld.insertAdjacentHTML('beforeend', `<div class="knopfzeile"><button data-mehr-schritt="${key}">Nächster Schritt (${gezeigt} von ${gesamt})</button><button data-alle-schritte="${key}">Ganzen Weg zeigen</button></div>`);
+    }
 
     panel.innerHTML = `
-      <label class="feldzeile">Aufgabe laden
-        <select data-tableau><option value="">– frei arbeiten –</option>${gruppen()}</select>
-      </label>
-      <form class="eingabezeile" data-form>
-        <input data-eingabe autocomplete="off" spellcheck="false" placeholder="z. B. A(2|1|3) oder u = AB" aria-label="Neue Zeile">
-        <button class="primaer">Hinzufügen</button>
+      <form class="eingabezeile" data-form autocomplete="off">
+        <input data-eingabe spellcheck="false" placeholder="Eingabe, z. B. A(2|1|3), AB, k·AB, g: x = OA + t·AB" aria-label="Eingabe">
+        <button class="primaer">↵</button>
       </form>
-      <div class="chips">${BEISPIELE.map((b) => `<button type="button" data-chip="${esc(b)}">${esc(b)}</button>`).join('')}</div>
+      <p class="verstehe" data-verstehe aria-live="polite"></p>
+      <div class="chips" data-vorschlaege></div>
       <ol class="objektliste" data-liste></ol>
+      <div data-schnitte></div>
       <div class="knopfzeile klein">
         <button data-rueck>↶ Rückgängig</button>
         <button data-teilen>🔗 Link kopieren</button>
         <button data-leeren>Alles löschen</button>
-        <label class="haken"><input type="checkbox" data-klasse> Vektor als Pfeilklasse</label>
       </div>
-      <p class="hinweis-klein" data-meldung role="status"></p>
-      <h2 class="abschnitt">Untersuchen</h2>
-      <p class="hinweis-klein" data-auswahltext>Hake Objekte in der Liste an. Bei der Linearkombination ist der zuletzt angehakte Vektor das Ziel.</p>
-      <div class="knopfzeile umbruch" data-aktionen></div>
-      <div class="rechenweg" data-rechenweg></div>
-      <div data-uebernehmen></div>`;
+      <p class="hinweis-klein" data-meldung role="status"></p>`;
     const $ = (s) => panel.querySelector(s);
-    let objekte = [];
 
-    function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(zeilen)); } catch { /* privat */ } }
-    function aendern(neu) { verlauf.push([...zeilen]); if (verlauf.length > 50) verlauf.shift(); zeilen = neu; speichern(); alles(); }
+    const speichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(zeilen)); } catch { /* privat */ } };
+    function aendern(neu) { verlauf.push([...zeilen]); if (verlauf.length > 60) verlauf.shift(); zeilen = neu; speichern(); alles(); }
+    function farbe(o) { if (!farben.has(o.name)) farben.set(o.name, FARBEN[farben.size % FARBEN.length]); return farben.get(o.name); }
+    const objekt = (n) => objekte.find((o) => o.name === n && !o.fehler);
 
-    function alles() {
-      objekte = auswerten(zeilen);
-      const namen = new Set(objekte.filter((o) => o.name && !o.fehler).map((o) => o.name));
-      auswahl = auswahl.filter((n) => namen.has(n));
-      liste(); aktionen(); bild();
+    function alles() { objekte = auswerten(zeilen); liste(); schnitte(); bild(); }
+
+    // ---------- Liste ----------
+    function inhaltML(o) { return mitDezimal(() => inhaltML0(o)); }
+    function inhaltML0(o) {
+      switch (o.art) {
+        case 'punkt': return m(punkt(o.name, o.p));
+        case 'zahl': return mitDezimal(() => m(row(mi(o.name), mo('='), zahl(o.wert))));
+        case 'vektor': {
+          const roh = /^\(.*\)$/.test(o.text.trim());
+          const links = o.ohneName ? ausdruckML(o.text) : row(pfeil(o.name), roh ? '' : row(mo('='), ausdruckML(o.text)));
+          return m(row(links, mo('='), spalte(o.v)));
+        }
+        case 'betrag': {
+          const q = o.v.reduce((s, x) => s.plus(x.mal(x)), o.v[0].mal(0)), w = wurzel(q);
+          return m(row(mo('|'), ausdruckML(o.text), mo('|'), mo('='), wurzelML(w), w.rational ? '' : row(mo('≈'), mn(ungefaehr(w.zahl)))));
+        }
+        case 'gerade': return m(row(mi(o.name), mo(':'), pfeil('x'), mo('='), spalte(o.stuetz), mo('+'), mi(o.parameter), mo('·'), spalte(o.richtung)));
+        case 'ebene': return o.form === 'koordinaten'
+          ? m(row(mi(o.name), mo(':'), koordML(o)))
+          : m(row(mi(o.name), mo(':'), pfeil('x'), mo('='), spalte(o.stuetz), mo('+'), mi(o.parameter[0]), mo('·'), spalte(o.u), mo('+'), mi(o.parameter[1]), mo('·'), spalte(o.v)));
+        case 'probe': {
+          const P = objekt(o.punkt), Z = objekt(o.ziel);
+          if (!P || !Z) return esc(o.name);
+          const r = probeWeg(P.name, P.p, Z);
+          return `${m(row(mi(P.name), mo(r.liegt ? '∈' : '∉'), mi(Z.name)))} <span class="${r.liegt ? 'ja' : 'nein'}">${r.liegt ? `${P.name} liegt ${Z.art === 'ebene' ? 'in' : 'auf'} ${Z.name}` : `${P.name} liegt nicht ${Z.art === 'ebene' ? 'in' : 'auf'} ${Z.name}`}</span>`;
+        }
+        default: return esc(o.zeile);
+      }
     }
 
     function liste() {
       $('[data-liste]').innerHTML = objekte.map((o, i) => {
         if (o.leer) return '';
-        const farbe = FARBEN[i % FARBEN.length];
-        if (bearbeite === i) return `<li class="obj bearbeiten"><form data-edit="${i}"><input value="${esc(o.zeile)}" data-editfeld spellcheck="false"><button>OK</button></form></li>`;
-        const nr = auswahl.indexOf(o.name);
-        const regler = o.art === 'zahl' ? `<input type="range" min="-10" max="10" step="0.5" value="${o.wert.zahl()}" data-regler="${i}" aria-label="Wert von ${esc(o.name)}">` : '';
-        return `<li class="obj ${o.fehler ? 'fehlerhaft' : ''} ${nr >= 0 ? 'gewaehlt' : ''}">
-          ${o.fehler ? '<span class="punktfarbe" style="background:#c0392b"></span>' : `<button class="waehlen" data-waehlen="${esc(o.name)}" aria-pressed="${nr >= 0}" title="auswählen" style="--f:${farbe}">${nr >= 0 ? nr + 1 : ''}</button>`}
-          <span class="inhalt" data-bearbeite="${i}" title="Zum Bearbeiten klicken">${o.fehler ? `<code>${esc(o.zeile)}</code><br><small>${esc(o.fehler)}</small>` : math(objektML(o))}</span>
-          ${regler}
-          ${o.fehler || o.art === 'zahl' ? '' : `<button class="mini" data-auge="${esc(o.name)}" title="ein-/ausblenden">${versteckt.has(o.name) ? '◌' : '●'}</button>`}
-          <button class="mini" data-weg="${i}" title="löschen">×</button></li>`;
+        if (bearbeite === i) return `<li class="obj bearbeiten"><form data-edit="${i}"><input value="${esc(o.zeile)}" spellcheck="false"><button>OK</button></form></li>`;
+        if (o.fehler) return `<li class="obj fehlerhaft"><span class="kreis aus"></span><span class="inhalt" data-bearbeite="${i}"><code>${esc(o.zeile)}</code><br><small>${esc(o.fehler)}</small></span><button class="mini" data-weg="${i}" aria-label="löschen">×</button></li>`;
+        const f = farbe(o), an = !versteckt.has(o.name), zeichenbar = !['zahl', 'probe', 'betrag'].includes(o.art);
+        const regler = o.art === 'zahl' ? `<input type="range" min="${Math.min(-5, Math.floor(o.wert.zahl()))}" max="${Math.max(5, Math.ceil(o.wert.zahl()))}" step="0.1" value="${o.wert.zahl()}" data-regler="${i}" aria-label="Regler ${esc(o.name)}">` : '';
+        const weg = o.art === 'probe' ? `<button class="mini weg" data-weg-zeigen="p${i}">${offenerWeg === 'p' + i ? 'Lösungsweg ausblenden' : 'Lösungsweg'}</button>` : '';
+        const wegHTML = offenerWeg === 'p' + i ? '<div class="rechenweg eingebettet" data-wegfeld></div>' : '';
+        return `<li class="obj">
+          ${zeichenbar ? `<button class="kreis ${an ? '' : 'aus'}" style="--f:${f}" data-auge="${esc(o.name)}" aria-pressed="${an}" title="${an ? 'ausblenden' : 'einblenden'}"></button>` : '<span class="kreis leer"></span>'}
+          <span class="inhalt" data-bearbeite="${i}" title="Zum Bearbeiten antippen">${inhaltML(o)}</span>${regler}${weg}
+          <button class="mini" data-weg="${i}" aria-label="löschen">×</button>${wegHTML}</li>`;
       }).join('');
-      $('[data-editfeld]')?.focus();
+      const feld = $('[data-wegfeld]');
+      if (feld) {
+        const i = Number(offenerWeg.slice(1)), o = objekte[i];
+        wegZeigen(feld, probeWeg(o.punkt, objekt(o.punkt).p, objekt(o.ziel)).bloecke, offenerWeg);
+      }
+      $('[data-liste] form input')?.focus();
     }
 
-    function aktionen() {
-      const gew = auswahl.map((n) => objekte.find((o) => o.name === n));
-      const liste = verfuegbar(gew);
-      $('[data-auswahltext]').textContent = gew.length ? `Ausgewählt: ${auswahl.join(', ')}` : 'Hake Objekte in der Liste an (Kreis links). Bei der Linearkombination ist der zuletzt gewählte Vektor das Ziel.';
-      $('[data-aktionen]').innerHTML = liste.length ? liste.map((a) => `<button data-aktion="${a.id}">${a.titel}</button>`).join('') : (gew.length ? '<span class="hinweis-klein">Für diese Auswahl gibt es keine Untersuchung.</span>' : '');
+    // ---------- Schnitte ----------
+    let schnittListe = [];
+    function schnitte() {
+      const sichtbar = objekte.filter((o) => !o.fehler && !versteckt.has(o.name) && (o.art === 'gerade' || o.art === 'ebene'));
+      schnittListe = [];
+      for (let i = 0; i < sichtbar.length; i++) for (let j = i + 1; j < sichtbar.length; j++) {
+        let a = sichtbar[i], b = sichtbar[j];
+        if (a.art === 'ebene' && b.art === 'gerade') [a, b] = [b, a];
+        let r;
+        if (a.art === 'gerade' && b.art === 'gerade') r = schnittGeradeGerade(a, b);
+        else if (a.art === 'gerade') r = schnittGeradeEbene(a, b);
+        else r = schnittEbeneEbene(a, b);
+        schnittListe.push({ a, b, r });
+      }
+      const punkte = schnittListe.filter((x) => x.r.art === 'punkt');
+      punkte.forEach((x, k) => { x.name = punkte.length > 1 ? `S${'₁₂₃₄₅₆₇₈₉'[k] || k + 1}` : 'S'; });
+      if (!schnittListe.length) { $('[data-schnitte]').innerHTML = ''; return; }
+      const text = ({ a, b, r, name }) => {
+        const n = `${a.name}, ${b.name}`;
+        if (r.art === 'punkt') return `${m(row(mi(a.name), mo('∩'), mi(b.name)))}: ${m(punkt(name, r.p))}`;
+        if (r.art === 'gerade') return `${m(row(mi(a.name), mo('∩'), mi(b.name)))}: Schnittgerade ${m(row(pfeil('x'), mo('='), spalte(r.stuetz), mo('+'), mi('t'), mo('·'), spalte(r.richtung)))}`;
+        return `${n}: ${{ identisch: 'identisch', parallel: 'echt parallel', windschief: 'windschief', enthalten: `${a.name} liegt in ${b.name}` }[r.art]}`;
+      };
+      $('[data-schnitte]').innerHTML = mitDezimal(() => `<details class="schnitte" open><summary>Schnitte <label class="haken" onclick="event.stopPropagation()"><input type="checkbox" data-schnitte-zeigen ${schnittePrüfen()}> einzeichnen</label></summary>
+        <ul>${schnittListe.map((s, k) => {
+          const wegMoeglich = (s.a.art === 'gerade' && s.b.art === 'gerade') || (s.a.art === 'gerade' && s.b.art === 'ebene');
+          return `<li>${text(s)} ${wegMoeglich ? `<button class="mini weg" data-weg-zeigen="s${k}">${offenerWeg === 's' + k ? 'ausblenden' : 'Lösungsweg'}</button>` : ''}
+            ${offenerWeg === 's' + k ? '<div class="rechenweg eingebettet" data-schnittweg></div>' : ''}</li>`;
+        }).join('')}</ul></details>`);
+      const feld = $('[data-schnittweg]');
+      if (feld) {
+        const s = schnittListe[Number(offenerWeg.slice(1))];
+        wegZeigen(feld, s.b.art === 'gerade' ? lagebeziehung(s.a, s.b, 1).bloecke : schnittGEWeg(s.a, s.b), offenerWeg);
+      }
     }
+    function schnittePrüfen() { return schnitteZeigen ? 'checked' : ''; }
 
+    // ---------- Bild ----------
     function bild() {
       const obj = [];
-      objekte.forEach((o, i) => {
-        if (o.fehler || o.leer || versteckt.has(o.name)) return;
-        const f = FARBEN[i % FARBEN.length], fett = auswahl.includes(o.name);
+      for (const o of objekte) {
+        if (o.fehler || o.leer || versteckt.has(o.name)) continue;
+        const f = farbe(o);
         if (o.art === 'punkt') obj.push({ art: 'punkt', p: zahlen(o.p), name: o.name, farbe: f });
         if (o.art === 'vektor') {
-          const paar = /^([A-Z]\d?'?|O)([A-Z]\d?'?)$/.exec(o.text.replace(/\s/g, ''));
-          const start = paar && paar[1] !== 'O' ? objekte.find((p) => p.name === paar[1] && p.art === 'punkt') : null;
-          const von = start ? zahlen(start.p) : [0, 0, 0], v = zahlen(o.v);
-          obj.push({ art: 'vektor', von, v, name: o.name + '⃗', farbe: f });
-          if (pfeilklasse && fett) {
-            for (const d of [[2, -3, 0], [-3, 2, 1], [1, 3, -2], [-2, -2, 2]]) obj.push({ art: 'vektor', von: von.map((x, k) => x + d[k]), v, farbe: f, gestrichelt: true });
-          }
+          // Pfeil beginnt in A bei „AB“ (auch „u = AB“), sonst im Ursprung
+          const paar = /^(O|[A-Z]\d?'?)([A-Z]\d?'?)$/.exec(o.text.replace(/\s/g, ''));
+          const start = paar && paar[1] !== 'O' ? objekt(paar[1]) : null;
+          const name = o.ohneName ? o.text.replace(/\s+/g, ' ').replace(/(O|[A-Z]\d?'?)([A-Z]\d?'?)/g, '$1$2⃗').replace(/\b([a-z]\d?)\b(?!\s*[·*])/g, (x, n) => (objekt(n)?.art === 'vektor' ? n + '⃗' : n)).replace(/\*/g, '·') : `${o.name}⃗`;
+          obj.push({ art: 'vektor', von: start ? zahlen(start.p) : [0, 0, 0], v: zahlen(o.v), name, farbe: f });
         }
-        if (o.art === 'gerade') {
-          obj.push({ art: 'gerade', s: zahlen(o.stuetz), u: zahlen(o.richtung), name: o.name, farbe: f, dick: fett });
-          obj.push({ art: 'punkt', p: zahlen(o.stuetz), farbe: f, klein: true });
-        }
-      });
+        if (o.art === 'gerade') obj.push({ art: 'gerade', s: zahlen(o.stuetz), u: zahlen(o.richtung), name: o.name, farbe: f });
+        if (o.art === 'ebene') obj.push({ art: 'ebene', n: zahlen(o.n), d: o.d.zahl(), name: o.name, farbe: f });
+      }
+      if (schnitteZeigen) for (const { r, name } of schnittListe) {
+        if (r.art === 'punkt') obj.push({ art: 'punkt', p: zahlen(r.p), name, farbe: '#151915', frei: true });
+        if (r.art === 'gerade') obj.push({ art: 'gerade', s: zahlen(r.stuetz), u: zahlen(r.richtung), farbe: '#151915', gestrichelt: true, dick: true, frei: true });
+      }
       raum.zeige(obj);
     }
 
+    // ---------- Eingabe mit Vorschlägen ----------
+    function beschreibe(o) {
+      switch (o.art) {
+        case 'punkt': return `Punkt ${m(punkt(o.name, o.p))}`;
+        case 'vektor': return o.ohneName && /^(O|[A-Z])([A-Z])$/.test(o.text.replace(/\s/g, '')) ? `${o.text.startsWith('O') ? 'Ortsvektor' : 'Verbindungsvektor'} ${m(row(ausdruckML(o.text), mo('='), spalte(o.v)))}` : `Vektor ${m(row(o.ohneName ? ausdruckML(o.text) : pfeil(o.name), mo('='), spalte(o.v)))}`;
+        case 'zahl': return `Zahl ${o.name} als Regler`;
+        case 'gerade': return `Gerade ${o.name} mit Parameter ${o.parameter}`;
+        case 'ebene': return `Ebene ${o.name} (${o.form === 'koordinaten' ? 'Koordinatenform' : 'Parameterform'})`;
+        case 'probe': return `Punktprobe: liegt ${o.punkt} ${objekt(o.ziel)?.art === 'ebene' ? 'in' : 'auf'} ${o.ziel}?`;
+        case 'betrag': return 'Länge des Vektors';
+        default: return '';
+      }
+    }
+    function vorschlaege() {
+      const t = $('[data-eingabe]').value.trim();
+      const v = $('[data-verstehe]');
+      if (t) {
+        const r = ergaenze(zeilen, t);
+        v.innerHTML = r.fehler ? `<span class="nein">${esc(r.fehler)}</span>` : `Ich verstehe: ${beschreibe(r.objekt)}${r.zeilen.length > 1 ? ` · neuer Regler ${r.zeilen.slice(0, -1).map((z) => z.split(' ')[0]).join(', ')}` : ''}`;
+      } else v.innerHTML = '';
+      const tl = t.toLowerCase();
+      const passend = (t ? VORLAGEN.filter(([p, d]) => p.toLowerCase().startsWith(tl) || d.toLowerCase().includes(tl)) : VORLAGEN).slice(0, t ? 6 : 4);
+      $('[data-vorschlaege]').innerHTML = passend.map(([p, d]) => `<button type="button" data-vorlage="${esc(p)}" title="${esc(d)}"><code>${esc(p)}</code> <span>${esc(d)}</span></button>`).join('');
+    }
     function meldung(t) { $('[data-meldung]').textContent = t; if (t) setTimeout(() => { if ($('[data-meldung]').textContent === t) $('[data-meldung]').textContent = ''; }, 4000); }
 
     $('[data-form]').addEventListener('submit', (e) => {
       e.preventDefault();
-      const z = $('[data-eingabe]').value.trim();
-      if (!z) return;
-      const probe = auswerten([...zeilen, z]).at(-1);
-      if (probe.fehler) { meldung(probe.fehler); return; }
-      aendern([...zeilen, z]);
+      const t = $('[data-eingabe]').value.trim();
+      if (!t) return;
+      const r = ergaenze(zeilen, t);
+      if (r.fehler) { meldung(r.fehler); return; }
+      aendern([...zeilen, ...r.zeilen]);
       $('[data-eingabe]').value = '';
+      vorschlaege();
     });
+    $('[data-eingabe]').addEventListener('input', vorschlaege);
     panel.addEventListener('click', (e) => {
       const t = e.target.closest('button, [data-bearbeite]');
       if (!t) return;
-      if (t.dataset.chip) { $('[data-eingabe]').value = t.dataset.chip; $('[data-eingabe]').focus(); }
-      else if (t.dataset.waehlen) { const n = t.dataset.waehlen; auswahl = auswahl.includes(n) ? auswahl.filter((x) => x !== n) : [...auswahl, n]; liste(); aktionen(); bild(); }
-      else if (t.dataset.auge) { const n = t.dataset.auge; versteckt.has(n) ? versteckt.delete(n) : versteckt.add(n); liste(); bild(); }
-      else if (t.dataset.weg) { aendern(zeilen.filter((_, i) => i !== Number(t.dataset.weg))); }
-      else if (t.dataset.bearbeite != null && !e.target.closest('input')) { bearbeite = Number(t.dataset.bearbeite); liste(); }
-      else if (t.dataset.aktion) {
-        const gew = auswahl.map((n) => objekte.find((o) => o.name === n));
-        const r = untersuche(t.dataset.aktion, gew);
-        zeigeRechenweg($('[data-rechenweg]'), r.bloecke);
-        const frei = r.neu.map((z) => {
-          let name = z[0], k = 1;
-          while (objekte.some((o) => o.name === name)) name = z[0] + (k++);
-          return name + z.slice(1);
-        });
-        $('[data-uebernehmen]').innerHTML = frei.map((z) => `<button data-neu="${esc(z)}">${esc(z)} in die Liste übernehmen</button>`).join('');
-      } else if (t.dataset.neu) { aendern([...zeilen, t.dataset.neu]); $('[data-uebernehmen]').innerHTML = ''; }
+      if (t.dataset.vorlage) { $('[data-eingabe]').value = t.dataset.vorlage; $('[data-eingabe]').focus(); vorschlaege(); }
+      else if (t.dataset.auge) { const n = t.dataset.auge; versteckt.has(n) ? versteckt.delete(n) : versteckt.add(n); liste(); schnitte(); bild(); }
+      else if (t.dataset.weg) { offenerWeg = null; aendern(zeilen.filter((_, i) => i !== Number(t.dataset.weg))); }
+      else if (t.dataset.mehrSchritt) { schritte[t.dataset.mehrSchritt] = (schritte[t.dataset.mehrSchritt] ?? 1) + 1; liste(); schnitte(); }
+      else if (t.dataset.alleSchritte) { schritte[t.dataset.alleSchritte] = 99; liste(); schnitte(); }
+      else if (t.dataset.wegZeigen) { offenerWeg = offenerWeg === t.dataset.wegZeigen ? null : t.dataset.wegZeigen; liste(); schnitte(); }
+      else if (t.dataset.bearbeite != null && !e.target.closest('input, button')) { bearbeite = Number(t.dataset.bearbeite); liste(); }
       else if (t.matches('[data-rueck]')) { if (verlauf.length) { zeilen = verlauf.pop(); speichern(); alles(); } }
-      else if (t.matches('[data-leeren]')) { aendern([]); $('[data-rechenweg]').innerHTML = ''; }
+      else if (t.matches('[data-leeren]')) { offenerWeg = null; aendern([]); }
       else if (t.matches('[data-teilen]')) {
         const s = btoa(unescape(encodeURIComponent(JSON.stringify(zeilen))));
         const url = `${location.origin}${location.pathname}#werkstatt?s=${s}`;
-        navigator.clipboard?.writeText(url).then(() => meldung('Link kopiert. Wer ihn öffnet, sieht genau diese Objekte.'), () => meldung(url));
+        navigator.clipboard?.writeText(url).then(() => meldung('Link kopiert: Wer ihn öffnet, sieht genau diese Objekte.'), () => meldung(url));
       }
     });
     panel.addEventListener('submit', (e) => {
@@ -195,35 +265,26 @@ export default {
       bearbeite = null;
       aendern(neu);
     });
+    panel.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bearbeite !== null) { bearbeite = null; liste(); } });
     panel.addEventListener('input', (e) => {
       const r = e.target.closest('[data-regler]');
       if (!r) return;
       const i = Number(r.dataset.regler), o = objekte[i];
-      zeilen[i] = `${o.name} = ${String(r.value).replace('.', ',')}`;
+      zeilen[i] = `${o.name} = ${String(Math.round(r.value * 10) / 10).replace('.', ',')}`;
       speichern();
       objekte = auswerten(zeilen);
-      bild();
-      // nur den Wert in der Zeile aktualisieren, den Regler nicht neu aufbauen
-      r.parentElement.querySelector('.inhalt').innerHTML = math(objektML(objekte[i]));
+      r.parentElement.querySelector('.inhalt').innerHTML = inhaltML(objekte[i]);
+      // abhängige Einträge aktualisieren, ohne den Regler neu aufzubauen
+      panel.querySelectorAll('[data-liste] .inhalt').forEach((el) => { const k = Number(el.dataset.bearbeite); if (k !== i && objekte[k] && !objekte[k].fehler) el.innerHTML = inhaltML(objekte[k]); });
+      schnitte(); bild();
     });
-    panel.addEventListener('change', (e) => { if (e.target.closest('[data-regler]')) liste(); });
-    $('[data-klasse]').addEventListener('change', (e) => { pfeilklasse = e.target.checked; bild(); });
-    $('[data-tableau]').addEventListener('change', (e) => {
-      const t = TABLEAUS[e.target.value];
-      if (!t) return;
-      auswahl = [];
-      aendern([...t.zeilen]);
-      if (t.auswahl) { auswahl = [...t.auswahl]; liste(); aktionen(); bild(); }
-      $('[data-rechenweg]').innerHTML = t.hinweis ? `<p class="lehrtext">${esc(t.hinweis)}</p>` : '';
+    panel.addEventListener('change', (e) => {
+      if (e.target.closest('[data-regler]')) liste();
+      if (e.target.matches('[data-schnitte-zeigen]')) { schnitteZeigen = e.target.checked; bild(); }
     });
 
     alles();
-    if (tabAdresse) {
-      $('[data-tableau]').value = String(TABLEAUS.indexOf(tabAdresse));
-      if (tabAdresse.hinweis) $('[data-rechenweg]').innerHTML = `<p class="lehrtext">${esc(tabAdresse.hinweis)}</p>`;
-    }
+    vorschlaege();
     return () => {};
   },
 };
-
-export { lies };
