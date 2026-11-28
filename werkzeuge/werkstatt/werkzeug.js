@@ -40,6 +40,7 @@ function ausdruckML(text) {
   return row(...teile);
 }
 
+const pfeileText = (t) => t.replace(/x⃗/g, () => math(pfeil('x')));
 function koordML(E) { return row(linear(E.n.map((k, i) => [k, `x${'₁₂₃'[i]}`])), mo('='), zahl(E.d)); }
 
 export default {
@@ -57,6 +58,15 @@ export default {
     let versteckt = new Set(), verlauf = [], bearbeite = null, offenerWeg = null, schnitteZeigen = true;
     let objekte = [], farben = new Map();
     const schritte = {};
+    // Präsentation: Baukasten von Veranschaulichungen je Objektart (für Vorlesungen). Neue Bausteine hier eintragen.
+    const PRAES = {
+      gerade: [['punkt', 'Punkt X mit Regler', true], ['stuetz', 'Stützvektor', true], ['richtung', 'Vielfaches des Richtungsvektors (angehängt)', true], ['x', 'Ortsvektor x⃗ zu X', true], ['spur', 'Spur von X', false]],
+      ebene: [['punkt', 'Punkt X mit Reglern', true], ['stuetz', 'Stützvektor', true], ['richtung', 'Vielfache der Spannvektoren (angehängt)', true], ['x', 'Ortsvektor x⃗ zu X', true], ['spur', 'Spur von X', false]],
+    };
+    let ortslinie = null; // Objekt in der Präsentation (immer nur eines)
+    let praes = {};       // gewählte Bausteine
+    let spur = [];
+    const praesAn = (k) => !!praes[k];
     const laufpunkt = {}; // Gerade/Ebene → { t: Wert } für den Punkt, der mit dem Parameter wandert // Lösungsweg-Schlüssel → Anzahl aufgedeckter Schritte
 
     // Lösungsweg schrittweise: erst ausprobieren, dann den nächsten Schritt aufdecken
@@ -140,9 +150,17 @@ export default {
         if (bearbeite === i) return `<li class="obj bearbeiten"><form data-edit="${i}"><input value="${esc(o.zeile)}" spellcheck="false"><button>OK</button></form></li>`;
         if (o.fehler) return `<li class="obj fehlerhaft"><span class="kreis aus"></span><span class="inhalt" data-bearbeite="${i}"><code>${esc(o.zeile)}</code><br><small>${esc(o.fehler)}</small></span><button class="mini" data-weg="${i}" aria-label="löschen">×</button></li>`;
         const f = farbe(o), an = !versteckt.has(o.name), zeichenbar = !['zahl', 'probe', 'betrag'].includes(o.art);
-        const pars = o.art === 'gerade' ? [o.parameter] : (o.art === 'ebene' && o.form !== 'koordinaten' ? o.parameter : []);
-        const parRegler = pars.map((p) => { const w = laufpunkt[o.name]?.[p] ?? 0; return `<label class="parregler"><i>${esc(p)}</i> = <output>${String(w).replace('.', ',')}</output><input type="range" min="-5" max="5" step="0.1" value="${w}" data-param="${esc(o.name)}|${esc(p)}" aria-label="Parameter ${esc(p)} von ${esc(o.name)}"></label>`; }).join('');
-        const regler = parRegler ? `<div class="parzeile">${parRegler}</div>` : (o.art === 'zahl' ? `<input type="range" min="${Math.min(-5, Math.floor(o.wert.zahl()))}" max="${Math.max(5, Math.ceil(o.wert.zahl()))}" step="0.1" value="${o.wert.zahl()}" data-regler="${i}" aria-label="Regler ${esc(o.name)}">` : '');
+        const pars = ortslinie !== o.name || !praesAn('punkt') ? [] : o.art === 'gerade' ? [o.parameter] : (o.art === 'ebene' ? (o.parameter || ['r', 's']) : []);
+        const parRegler = pars.map((p, k) => {
+          // Bereich so, dass X im sichtbaren Würfel bleibt
+          const r0 = o.art === 'gerade' ? zahlen(o.richtung) : zahlen(k ? o.v : o.u);
+          const [lo, hi] = raum.bereich ? raum.bereich(zahlen(o.stuetz), r0) : [-5, 5];
+          const mn = Math.max(-10, Math.ceil(lo * 10) / 10), mx = Math.min(10, Math.floor(hi * 10) / 10);
+          const w = Math.min(mx, Math.max(mn, laufpunkt[o.name]?.[p] ?? 0));
+          return `<label class="parregler"><i>${esc(p)}</i> = <output>${String(w).replace('.', ',')}</output><input type="range" min="${mn}" max="${mx}" step="0.1" value="${w}" data-param="${esc(o.name)}|${esc(p)}" aria-label="Parameter ${esc(p)} von ${esc(o.name)}"></label>`; }).join('');
+        const olKnopf = PRAES[o.art] ? `<button class="mini weg" data-ortslinie="${esc(o.name)}" aria-pressed="${ortslinie === o.name}">${ortslinie === o.name ? 'Präsentation aus' : 'Präsentation'}</button>` : '';
+        const auswahl = ortslinie === o.name ? `<div class="parzeile praes">${PRAES[o.art].map(([k, t]) => `<label class="haken"><input type="checkbox" data-praes="${k}" ${praesAn(k) ? 'checked' : ''}> ${pfeileText(t)}</label>`).join('')}</div>` : '';
+        const regler = PRAES[o.art] ? `${olKnopf}${auswahl}${parRegler ? `<div class="parzeile">${parRegler}</div>` : ''}` : (o.art === 'zahl' ? `<input type="range" min="${Math.min(-5, Math.floor(o.wert.zahl()))}" max="${Math.max(5, Math.ceil(o.wert.zahl()))}" step="0.1" value="${o.wert.zahl()}" data-regler="${i}" aria-label="Regler ${esc(o.name)}">` : '');
         const weg = o.art === 'probe' ? `<button class="mini weg" data-weg-zeigen="p${i}">${offenerWeg === 'p' + i ? 'Lösungsweg ausblenden' : 'Lösungsweg'}</button>` : '';
         const wegHTML = offenerWeg === 'p' + i ? '<div class="rechenweg eingebettet" data-wegfeld></div>' : '';
         return `<li class="obj">
@@ -212,13 +230,35 @@ export default {
         }
         if (o.art === 'gerade') obj.push({ art: 'gerade', s: zahlen(o.stuetz), u: zahlen(o.richtung), name: o.name, farbe: f, gestrichelt: !!o.istVorschau });
         if (o.art === 'ebene') obj.push({ art: 'ebene', n: zahlen(o.n), d: o.d.zahl(), name: o.name, farbe: f });
-        const lp = !o.istVorschau && laufpunkt[o.name];
-        if (lp && (o.art === 'gerade' || o.art === 'ebene')) {
-          const s0 = zahlen(o.stuetz);
-          const X = o.art === 'gerade' ? s0.map((x, k) => x + (lp[o.parameter] ?? 0) * zahlen(o.richtung)[k])
-            : s0.map((x, k) => x + (lp[o.parameter[0]] ?? 0) * zahlen(o.u)[k] + (lp[o.parameter[1]] ?? 0) * zahlen(o.v)[k]);
-          obj.push({ art: 'vektor', von: [0, 0, 0], v: X, name: 'x⃗', farbe: f, gestrichelt: true, frei: true });
-          obj.push({ art: 'punkt', p: X, name: 'X', farbe: f, frei: true });
+        if (!o.istVorschau && ortslinie === o.name && PRAES[o.art]) {
+          const lp = laufpunkt[o.name] || {};
+          const S = zahlen(o.stuetz), O = [0, 0, 0];
+          const einfach = (t) => t && /^((O|[A-Z]\d?'?)[A-Z]\d?'?|[a-z]\d?)$/.test(t.replace(/\s/g, ''));
+          const vn = (t, f) => (einfach(t) ? t.replace(/\s/g, '') + '⃗' : f);
+          const fmt = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
+          let X;
+          const zeig = []; // erst sammeln, dann nach Auswahl filtern
+          zeig.push(['stuetz', { art: 'vektor', von: O, v: S, name: vn(o.stuetzText, 's⃗'), farbe: '#23653d', frei: true }]);
+          if (o.art === 'gerade') {
+            const t = lp[o.parameter] ?? 0, u = zahlen(o.richtung), tu = u.map((x) => t * x);
+            X = S.map((x, k) => x + tu[k]);
+            zeig.push(['richtung', { art: 'vektor', von: S, v: tu, name: `${fmt(t)}·${vn(o.richtungText, 'u⃗')}`, farbe: '#1f4fb8', frei: true }]);
+          } else {
+            const [pr, ps] = o.parameter || ['r', 's'];
+            const r = lp[pr] ?? 0, s2 = lp[ps] ?? 0, ru = zahlen(o.u).map((x) => r * x), sv = zahlen(o.v).map((x) => s2 * x);
+            const M = S.map((x, k) => x + ru[k]);
+            X = M.map((x, k) => x + sv[k]);
+            zeig.push(['richtung', { art: 'vektor', von: S, v: ru, name: `${fmt(r)}·${vn(o.uText, 'u⃗')}`, farbe: '#1f4fb8', frei: true }]);
+            zeig.push(['richtung', { art: 'vektor', von: M, v: sv, name: `${fmt(s2)}·${vn(o.vText, 'v⃗')}`, farbe: '#b8860b', frei: true }]);
+          }
+          zeig.push(['x', { art: 'vektor', von: O, v: X, name: 'x⃗', farbe: '#7b2fa8', dick: true, frei: true }]);
+          zeig.push(['punkt', { art: 'punkt', p: X, name: 'X', farbe: '#7b2fa8', frei: true }]);
+          for (const q of spur) zeig.push(['spur', { art: 'punkt', p: q, farbe: '#7b2fa8', klein: true, frei: true }]);
+          for (const [k, x] of zeig) if (praesAn(k)) obj.push(x);
+          // Gerade bis X verlängern
+          const g = obj.find((x) => x.art === 'gerade' && x.name === o.name);
+          if (g) g.bis = [X];
+          bild.letztesX = X;
         }
       }
       if (schnitteZeigen) for (const { r, name } of schnittListe) {
@@ -272,6 +312,12 @@ export default {
       if (t.dataset.vorlage) { $('[data-eingabe]').value = t.dataset.vorlage; $('[data-eingabe]').focus(); vorschlaege(); }
       else if (t.dataset.auge) { const n = t.dataset.auge; versteckt.has(n) ? versteckt.delete(n) : versteckt.add(n); liste(); schnitte(); bild(); }
       else if (t.dataset.weg) { offenerWeg = null; aendern(zeilen.filter((_, i) => i !== Number(t.dataset.weg))); }
+      else if (t.dataset.ortslinie) {
+        const n = t.dataset.ortslinie;
+        ortslinie = ortslinie === n ? null : n; spur = [];
+        if (ortslinie) { const o = objekt(n); praes = Object.fromEntries(PRAES[o.art].map(([k, , v]) => [k, v])); }
+        liste(); bild();
+      }
       else if (t.dataset.mehrSchritt) { schritte[t.dataset.mehrSchritt] = (schritte[t.dataset.mehrSchritt] ?? 1) + 1; liste(); schnitte(); }
       else if (t.dataset.alleSchritte) { schritte[t.dataset.alleSchritte] = 99; liste(); schnitte(); }
       else if (t.dataset.wegZeigen) { offenerWeg = offenerWeg === t.dataset.wegZeigen ? null : t.dataset.wegZeigen; liste(); schnitte(); }
@@ -301,6 +347,7 @@ export default {
         laufpunkt[n] = { ...(laufpunkt[n] || {}), [p]: Number(pr.value) };
         pr.parentElement.querySelector('output').textContent = String(Number(pr.value)).replace('.', ',');
         bild();
+        if (praesAn('spur') && bild.letztesX) spur.push(bild.letztesX);
         return;
       }
       const r = e.target.closest('[data-regler]');
@@ -317,6 +364,7 @@ export default {
     panel.addEventListener('change', (e) => {
       if (e.target.closest('[data-regler]')) liste();
       if (e.target.matches('[data-schnitte-zeigen]')) { schnitteZeigen = e.target.checked; bild(); }
+      if (e.target.matches('[data-praes]')) { praes[e.target.dataset.praes] = e.target.checked; if (e.target.dataset.praes === 'spur') spur = []; liste(); bild(); }
     });
 
     alles();

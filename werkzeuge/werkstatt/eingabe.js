@@ -187,7 +187,8 @@ export function zeileLesen(zeile, U) {
     if (ps.length === 1) {
       const u = r.par[ps[0]];
       if (V.nullvektor(u)) throw new Error('Der Richtungsvektor darf nicht der Nullvektor sein.');
-      return { art: 'gerade', name, stuetz: r.vektor, richtung: u, parameter: ps[0], ref: r.ref };
+      const tx = new RegExp(`^(.+?)\\+\\s*${ps[0]}\\s*\\*?\\s*(.+)$`).exec(norm(rest));
+      return { art: 'gerade', name, stuetz: r.vektor, richtung: u, parameter: ps[0], ref: r.ref, stuetzText: tx?.[1].trim(), richtungText: tx?.[2].trim() };
     }
     if (ps.length === 2) {
       const E = ebeneParameter(r.vektor, r.par[ps[0]], r.par[ps[1]]);
