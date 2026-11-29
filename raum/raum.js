@@ -8,7 +8,7 @@
 //   { art: 'gerade', s, u, name, farbe, dick, gestrichelt }
 //   { art: 'strecke', a, b, name, farbe, gestrichelt }
 //   { art: 'ebene', n, d, name, farbe }            (n·x = d)
-import * as THREE from 'three';
+import * as THREE from './vendor/three.module.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { pfeile } from '../kern/mathml.js';
 
