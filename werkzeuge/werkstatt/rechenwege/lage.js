@@ -165,7 +165,7 @@ function lgsLoesen(w, g, h) {
     w.text(`${p} eliminieren (Additionsverfahren mit ${pivot.marke}):`);
     w.gleichungen(neue.map(({ neu, rand }) => ({ marke: neu.marke, ...zeileMathML(neu, p, q), rand })));
   }
-  const gezeigt = new Map((w.bloecke.at(-1).zeilen || []).map((z) => [z.marke, z]));
+  const gezeigt = new Map((w.bloecke[w.bloecke.length - 1].zeilen || []).map((z) => [z.marke, z]));
   // Jetzt enthalten alle Reste nur noch q
   const qWerte = [];
   let widerspruch = null;
