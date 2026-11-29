@@ -32,7 +32,7 @@ export const KURSE = [
       },
       {
         nr: 7, titel: 'Vektoren: Rechenoperationen', motiv: 'rechnen',
-        bild: '1688880733698-47eb42a96f88', frage: 'Die Fähre steuert genau auf das andere Ufer zu. Wo kommt sie an?',
+        bild: '1688880733698-47eb42a96f88', frage: 'Motor und Strömung schieben die Fähre. Wohin fährt sie wirklich?',
         ziele: ['Vektoren addieren, subtrahieren und vervielfachen', 'Orts- und Verbindungsvektoren nutzen', 'kollinear, komplanar, Linearkombination'],
         schritte: [
           { id: 's7-video-a', art: 'video', titel: 'Vorlesung 07: Vektoren im Koordinatensystem', youtube: null },
@@ -50,7 +50,7 @@ export const KURSE = [
           { id: 's7-b7', art: 'beispiel', titel: 'Beispiel 7: Linearkombination', text: 'Stelle a⃗ = (4 | 2 | 1)ᵀ als Linearkombination der drei Vektoren dar.', tableau: 'ea-s7-b7d',
             hilfen: ['Ansatz a⃗ = r·u⃗ + s·v⃗ + t·w⃗, komponentenweise ein Gleichungssystem.', 'Eliminiere zuerst r.', 'a⃗ = −8·u⃗ + 12·v⃗ + 3·w⃗.'] },
           { id: 's7-ueb', art: 'aufgabe', titel: 'Übungsaufgaben aus dem Lehrbuch (Serie 7)', text: 'Bearbeite die Lehrbuchaufgaben auf dem Arbeitsblatt der Serie 7.' },
-          { id: 's7-frage', art: 'frage', titel: 'Zurück zur Einstiegsfrage', text: 'Die Fähre steuert genau auf das andere Ufer zu. Wo kommt sie an?', hilfen: ['Die Fähre bewegt sich durch ihren Motor (ein Vektor) und wird zugleich von der Strömung versetzt (ein zweiter Vektor).', 'Die tatsächliche Fahrt ist die Summe beider Vektoren, als Hintereinanderausführung: Sie kommt flussabwärts versetzt an. Will sie genau gegenüber ankommen, muss sie schräg gegen die Strömung steuern.'] },
+          { id: 's7-frage', art: 'frage', titel: 'Zurück zur Einstiegsfrage', text: 'Motor und Strömung schieben die Fähre. Wohin fährt sie wirklich?', hilfen: ['Die Fähre bewegt sich durch ihren Motor (ein Vektor) und wird zugleich von der Strömung versetzt (ein zweiter Vektor).', 'Die tatsächliche Fahrt ist die Summe beider Vektoren: Pfeile hintereinander gesetzt. Steuert sie quer zum Fluss, kommt sie flussabwärts versetzt an. Will sie genau gegenüber ankommen, muss sie schräg gegen die Strömung steuern.'] },
         ],
       },
       {
@@ -85,10 +85,10 @@ export const NIVEAUS = { GA: 'grundlegendes Anforderungsniveau', EA: 'erhöhtes 
 
 // Themen, die noch kommen (nur Ankündigung): Frage, die das Thema später wirklich beantwortet
 export const BALD = [
-  { phase: 'Q', titel: 'Raumanschauung II', unter: 'Ebenen', bild: '1549310786-a634d453e653', frage: 'Wie stellt man ein Glasdach so auf, dass es dicht ist?' },
-  { phase: 'Q', titel: 'Analysis', unter: 'Funktionen und Änderungen', bild: '1628835788312-41d61f5ddce8', frage: 'Wie steil darf eine Achterbahn werden?' },
-  { phase: 'Q', titel: 'Stochastik', unter: 'Wahrscheinlichkeiten', bild: '1599493758596-fe2b083e3f0f', frage: 'Wie sicher ist ein positiver Schnelltest?' },
-  { phase: 'EP', titel: 'Funktionen', unter: 'Einführungsphase', bild: '1627035983655-0ceec61bb733', frage: 'Welche Kurve fährt eine Achterbahn?' },
+  { phase: 'Q', titel: 'Raumanschauung II', unter: 'Ebenen, Abstände, Winkel', bild: '1549310786-a634d453e653', frage: 'Wie steil ist das Glasdach?' },
+  { phase: 'Q', titel: 'Von der Änderung zum Bestand', unter: 'Integralrechnung', bild: '1628835788312-41d61f5ddce8', frage: 'Der Tacho zeigt nur das Tempo. Wie weit ist der Wagen gefahren?' },
+  { phase: 'Q', titel: 'Daten und Zufall I', unter: 'Bedingte Wahrscheinlichkeiten', bild: '1599493758596-fe2b083e3f0f', frage: 'Wie sicher ist ein positiver Schnelltest?' },
+  { phase: 'EP', titel: 'Funktionen', unter: 'Ableitung und Kurvenuntersuchung', bild: '1627035983655-0ceec61bb733', frage: 'Wo ist die Achterbahn am steilsten – und wie steil?' },
 ];
 
 // Fotos von Unsplash (Unsplash-Lizenz), lokal abgelegt, damit beim Öffnen keine Anfragen an fremde Server gehen
