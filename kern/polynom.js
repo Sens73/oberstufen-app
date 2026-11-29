@@ -6,7 +6,7 @@ import { row, mi, mo, mn, zahl } from './mathml.js';
 export class Polynom {
   constructor(k, v = 'a') {
     const kk = k.map(Bruch.von);
-    while (kk.length > 1 && kk.at(-1).null) kk.pop();
+    while (kk.length > 1 && kk[kk.length - 1].null) kk.pop();
     this.k = kk.length ? kk : [NULL];
     this.v = v;
     Object.freeze(this);
@@ -41,7 +41,7 @@ export class Polynom {
     while (c[0] === 0n) { if (!werte.some((w) => w.null)) werte.push(NULL); c = c.slice(1); }
     const teiler = (z) => { z = z < 0n ? -z : z; const t = []; for (let i = 1n; i * i <= z; i++) if (z % i === 0n) { t.push(i); if (i * i !== z) t.push(z / i); } return t; };
     if (c.length > 1) {
-      for (const p of teiler(c[0])) for (const q of teiler(c.at(-1))) for (const s of [1n, -1n]) {
+      for (const p of teiler(c[0])) for (const q of teiler(c[c.length - 1])) for (const s of [1n, -1n]) {
         const x = new Bruch(s * p, q);
         if (!werte.some((w) => w.gleich(x)) && this.an(x).null) werte.push(x);
       }
@@ -72,7 +72,7 @@ export function polynomML(p) {
 // zusammengesetzter Ausdruck braucht Klammern, wenn er mehr als ein Glied hat oder negativ beginnt
 export function polynomMLgeklammert(p) {
   const glieder = p.k.filter((x) => !x.null).length;
-  const neg = p.k.at(-1).negativ;
+  const neg = p.k[p.k.length - 1].negativ;
   return glieder > 1 || neg ? row(mo('('), polynomML(p), mo(')')) : polynomML(p);
 }
 

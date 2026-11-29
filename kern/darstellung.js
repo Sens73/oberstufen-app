@@ -31,7 +31,7 @@ export function gruppiere(bloecke) {
   const gruppen = [];
   for (const b of bloecke) {
     if (b.art === 'schritt' || b.art === 'ergebnis' || gruppen.length === 0) gruppen.push([]);
-    gruppen.at(-1).push(b);
+    gruppen[gruppen.length - 1].push(b);
   }
   return gruppen;
 }
