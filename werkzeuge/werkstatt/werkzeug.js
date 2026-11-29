@@ -1,5 +1,7 @@
 // Werkstatt: frei veranschaulichen und rechnen. Eine Eingabezeile mit Vorschlägen, eine Objektliste
 // (farbiger Kreis = ein-/ausblenden), Schnitte automatisch, Lösungswege nur auf Knopfdruck.
+import { muster } from './muster.js';
+import { hilfeFiltern, REGELN } from './hilfe.js';
 import { zeigeRechenweg } from '../../kern/darstellung.js';
 import { zahlen } from '../../kern/vektor.js';
 import { math, row, mi, mo, mn, zahl, spalte, pfeil, punkt, linear, mitDezimal } from '../../kern/mathml.js';
@@ -81,23 +83,15 @@ export default {
       <form class="eingabezeile" data-form autocomplete="off">
         <input data-eingabe spellcheck="false" placeholder="Eingabe, z. B. A(2|1|3), AB, k·AB, g: x = OA + t·AB" aria-label="Eingabe">
         <button class="primaer">Hinzufügen</button>
+        <button type="button" class="hilfe-knopf" data-hilfe-knopf aria-label="Hilfe zur Eingabe" aria-expanded="false">?</button>
       </form>
       <p class="verstehe" data-verstehe aria-live="polite"></p>
       <div class="chips" data-vorschlaege></div>
-      <details class="hilfe-eingabe"><summary>So gibst du etwas ein</summary>
-        <table>
-          <tr><td>Punkt</td><td><code>A(2|1|3)</code></td></tr>
-          <tr><td>Ortsvektor, Verbindungsvektor</td><td><code>OA</code> · <code>AB</code> · <code>Vektor AB</code></td></tr>
-          <tr><td>Vektor mit Namen</td><td><code>u = (1|2|3)</code> · <code>v = AB</code></td></tr>
-          <tr><td>Rechnen mit Vektoren</td><td><code>u + v</code> · <code>3u − 2v</code> · <code>OA + 2·AB</code></td></tr>
-          <tr><td>Vielfaches mit Schieberegler</td><td><code>k·AB</code> (k entsteht von selbst)</td></tr>
-          <tr><td>Länge</td><td><code>|AB|</code></td></tr>
-          <tr><td>Gerade</td><td><code>g: x = OA + t·AB</code> · <code>g(A,B): x = …</code> · <code>g(A,B)</code> · <code>g durch A und B</code></td></tr>
-          <tr><td>Ebene</td><td><code>E: x = OA + r·AB + s·AC</code> · <code>E: 2x1 + x2 − x3 = 4</code> · <code>E(A,B,C)</code> · <code>E durch A, B und C</code></td></tr>
-          <tr><td>Punktprobe</td><td><code>OP = g</code> · <code>P auf g</code> · <code>P in E</code></td></tr>
-        </table>
-        <p class="hinweis-klein">„·“ kannst du als * tippen, Koordinaten trennst du mit | oder Komma: (1|2|3) oder (1,2,3); Dezimalzahlen immer mit Punkt: 1.5. Eine Gerade durch A und B: g(A,B), eine Ebene durch A, B und C: E(A,B,C). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile antippen, um sie zu ändern.</p>
-      </details>
+      <div class="hilfe-feld" data-hilfe hidden>
+        <input data-hilfe-suche type="search" placeholder="Suchen, z. B. Ebene, Länge, Punktprobe" aria-label="Hilfe durchsuchen">
+        <div data-hilfe-liste></div>
+        <p class="hinweis-klein">${REGELN}</p>
+      </div>
       <ol class="objektliste" data-liste></ol>
       <div data-schnitte></div>
       <div class="knopfzeile klein">
@@ -287,11 +281,23 @@ export default {
       if (t) {
         const r = ergaenze(zeilen, t);
         vorschau = r.fehler ? null : r.objekt; bild();
-        v.innerHTML = r.fehler ? `<span class="nein">${esc(r.fehler)}</span>` : `Ich verstehe: ${beschreibe(r.objekt)}${r.zeilen.length > 1 ? ` · neuer Regler ${r.zeilen.slice(0, -1).map((z) => z.split(' ')[0]).join(', ')}` : ''} <span class="tipp-enter">↵ Enter oder „Hinzufügen“</span>`;
+        v.innerHTML = r.fehler ? hinweis(t, r.fehler) : `Ich verstehe: ${beschreibe(r.objekt)}${r.zeilen.length > 1 ? ` · neuer Regler ${r.zeilen.slice(0, -1).map((z) => z.split(' ')[0]).join(', ')}` : ''} <span class="tipp-enter">↵ Enter oder „Hinzufügen“</span>`;
       } else { v.innerHTML = ''; if (vorschau) { vorschau = null; bild(); } }
       const tl = t.toLowerCase();
       const passend = (t ? VORLAGEN.filter(([p, d]) => p.toLowerCase().startsWith(tl) || d.toLowerCase().includes(tl)) : VORLAGEN).slice(0, t ? 6 : 4);
       $('[data-vorschlaege]').innerHTML = passend.map(([p, d]) => `<button type="button" data-vorlage="${esc(p)}" title="${esc(d)}"><code>${esc(p)}</code> <span>${esc(d)}</span></button>`).join('');
+    }
+    // Beim Tippen nicht rügen: in Grau die vollständige Schreibweise (mit Platzhaltern …) zum Antippen;
+    // passt kein Muster oder sieht die Eingabe fertig aus, kommt der Fehler erst nach einer Tipp-Pause, ebenfalls grau.
+    let pause = null;
+    function hinweis(t, fehler) {
+      clearTimeout(pause);
+      const gleich = (a) => a.replace(/[\s·*]/g, '');
+      if (t.includes('…')) return '<span class="muster">Ersetze noch jedes „…“ durch eine Zahl oder einen Namen.</span>';
+      const mu = (muster(t) || []).filter((x) => gleich(x) !== gleich(t));
+      if (mu.length) return `<span class="muster">So geht es weiter: ${mu.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}" title="antippen, um zu übernehmen">${esc(x)}</button>`).join(' oder ')}</span>`;
+      pause = setTimeout(() => { const v = $('[data-verstehe]'); if ($('[data-eingabe]').value.trim() === t) v.innerHTML = `<span class="nein">${esc(fehler)}</span>`; }, 1200);
+      return '';
     }
     function meldung(t) { $('[data-meldung]').textContent = t; if (t) setTimeout(() => { if ($('[data-meldung]').textContent === t) $('[data-meldung]').textContent = ''; }, 4000); }
 
@@ -300,13 +306,31 @@ export default {
       const t = $('[data-eingabe]').value.trim();
       if (!t) return;
       const r = ergaenze(zeilen, t);
-      if (r.fehler) { meldung(r.fehler); return; }
+      if (r.fehler && t.includes('…')) { $('[data-verstehe]').innerHTML = '<span class="nein deutlich">Ersetze noch jedes „…“ durch eine Zahl oder einen Namen.</span>'; return; }
+      if (r.fehler) { clearTimeout(pause); const mu = muster(t); $('[data-verstehe]').innerHTML = `<span class="nein deutlich">${esc(r.fehler)}</span>${mu ? ` <span class="muster">Zum Beispiel: ${mu.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}">${esc(x)}</button>`).join(' oder ')}</span>` : ''}`; return; }
       aendern([...zeilen, ...r.zeilen]);
       $('[data-eingabe]').value = '';
       vorschlaege();
     });
     $('[data-eingabe]').addEventListener('input', vorschlaege);
+    function hilfeZeigen() {
+      const liste = hilfeFiltern($('[data-hilfe-suche]').value);
+      let gruppe = '';
+      $('[data-hilfe-liste]').innerHTML = liste.length ? liste.map((h) => `${h.gruppe !== gruppe ? `<h4>${esc(gruppe = h.gruppe)}</h4>` : ''}<div class="hilfe-zeile"><b>${esc(h.was)}</b> ${h.beispiele.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}">${esc(x)}</button>`).join(' ')}<small>${esc(h.wie)}</small></div>`).join('') : '<p class="hinweis-klein">Dazu gibt es noch keine Eingabe. Schreib Andreas, was dir fehlt.</p>';
+    }
+    $('[data-hilfe-knopf]').addEventListener('click', () => {
+      const h = $('[data-hilfe]'), auf = h.hidden;
+      h.hidden = !auf; $('[data-hilfe-knopf]').setAttribute('aria-expanded', String(auf));
+      if (auf) { hilfeZeigen(); $('[data-hilfe-suche]').focus(); }
+    });
+    $('[data-hilfe-suche]').addEventListener('input', hilfeZeigen);
     panel.addEventListener('click', (e) => {
+      const mk = e.target.closest('[data-muster]');
+      if (mk) {
+        const f = $('[data-eingabe]'); f.value = mk.dataset.muster; f.focus();
+        const i = f.value.indexOf('…'); if (i >= 0) f.setSelectionRange(i, i + 1); else f.setSelectionRange(f.value.length, f.value.length);
+        vorschlaege(); return;
+      }
       const t = e.target.closest('button, [data-bearbeite]');
       if (!t) return;
       if (t.dataset.vorlage) { $('[data-eingabe]').value = t.dataset.vorlage; $('[data-eingabe]').focus(); vorschlaege(); }

@@ -150,7 +150,7 @@ export function zeileLesen(zeile, U) {
   if ((m = /^([A-Za-z][0-9]?)\s*\(([^)]*)\)$/.exec(z)) || (m = /^(gerade|ebene)\s+([A-Z0-9\s,;]+)$/i.exec(z))) {
     const n = punkte(m[2].trim()), wort = /^(gerade|ebene)$/i.test(m[1]);
     const fehlend = (m[2].match(/[A-Z][0-9]?/g) || []).filter((p) => U.get(p)?.art !== 'punkt');
-    if (/^[a-z]/.test(m[1]) && !/^(gerade|ebene)$/i.test(m[1]) && /^[A-Z0-9\s,;]+$/.test(m[2]) && fehlend.length) throw new Error(`Den Punkt ${fehlend[0]} gibt es noch nicht. Lege ihn zuerst an, z. B. ${fehlend[0]}(1|2|3).`);
+    if (!/^(gerade|ebene)$/i.test(m[1]) && /^[A-Z0-9\s,;]+$/.test(m[2]) && (/^[a-z]/.test(m[1]) || /[A-Z][0-9]?\s*[,;]?\s*[A-Z]/.test(m[2])) && fehlend.length) throw new Error(`Den Punkt ${fehlend[0]} gibt es noch nicht. Lege ihn zuerst an, z. B. ${fehlend[0]}(1|2|3).`);
     const eben = wort ? /^ebene$/i.test(m[1]) : /^[A-Z]/.test(m[1]);
     if (n?.length === 2 && (!eben || !wort)) z = `${wort ? 'gerade' : m[1].toLowerCase()} durch ${n[0]} und ${n[1]}`;
     else if (n?.length === 3 && eben) z = `${wort ? 'ebene' : m[1]} durch ${n[0]}, ${n[1]} und ${n[2]}`;
