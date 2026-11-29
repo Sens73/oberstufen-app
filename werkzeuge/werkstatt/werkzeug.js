@@ -281,7 +281,7 @@ export default {
       if (t) {
         const r = ergaenze(zeilen, t);
         vorschau = r.fehler ? null : r.objekt; bild();
-        v.innerHTML = r.fehler ? hinweis(t, r.fehler) : `Ich verstehe: ${beschreibe(r.objekt)}${r.zeilen.length > 1 ? ` · neuer Regler ${r.zeilen.slice(0, -1).map((z) => z.split(' ')[0]).join(', ')}` : ''}${r.umgedeutet ? `<br><span class="muster">Richtig geschrieben: <code>${esc(r.umgedeutet.zeile.trim())}</code>. ${esc(r.umgedeutet.grund)}</span>` : ''} <span class="tipp-enter">↵ Enter oder „Hinzufügen“</span>`;
+        v.innerHTML = r.fehler ? hinweis(t, r.fehler) : `Ich verstehe: ${beschreibe(r.objekt)}${r.zeilen.length > 1 ? ` · neuer Regler ${r.zeilen.slice(0, -1).map((z) => z.split(' ')[0]).join(', ')}` : ''}${r.umgedeutet ? `<br><span class="muster">Wird übernommen als <code>${esc(r.umgedeutet.zeile.trim())}</code> ${esc(r.umgedeutet.grund)}</span>` : ''} <span class="tipp-enter">↵ Enter oder „Hinzufügen“</span>`;
       } else { v.innerHTML = ''; if (vorschau) { vorschau = null; bild(); } }
       const tl = t.toLowerCase();
       const passend = (t ? VORLAGEN.filter(([p, d]) => p.toLowerCase().startsWith(tl) || d.toLowerCase().includes(tl)) : VORLAGEN).slice(0, t ? 6 : 4);
@@ -311,7 +311,7 @@ export default {
       aendern([...zeilen, ...r.zeilen]);
       $('[data-eingabe]').value = '';
       vorschlaege();
-      if (r.umgedeutet) $('[data-verstehe]').innerHTML = `<span class="muster">Übernommen als <code>${esc(r.umgedeutet.zeile.trim())}</code>. ${esc(r.umgedeutet.grund)}</span>`;
+      if (r.umgedeutet) $('[data-verstehe]').innerHTML = `<span class="muster">Übernommen als <code>${esc(r.umgedeutet.zeile.trim())}</code> ${esc(r.umgedeutet.grund)}</span>`;
     });
     $('[data-eingabe]').addEventListener('input', vorschlaege);
     function hilfeZeigen() {

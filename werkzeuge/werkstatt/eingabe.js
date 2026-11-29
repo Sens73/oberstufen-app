@@ -291,7 +291,7 @@ export function ergaenze(bestehend, zeile) {
 function korrigieren(r, zeile, vorher) {
   if (r.art === 'punkt' && r.text && !r.ortsvektor) {
     const z = `O${r.name} = ${r.text}`;
-    return { zeile: z, grund: `Ein Punkt ist kein Vektor: Links steht der Ortsvektor O${r.name}.` };
+    return { zeile: z, grund: '' };
   }
   const andere = vorher.filter((o) => !o.fehler && (o.art === 'gerade' || o.art === 'ebene'));
   const belegt = new Set(andere.flatMap((x) => [].concat(x.parameter || [])));
@@ -303,5 +303,5 @@ function korrigieren(r, zeile, vorher) {
   let rechts = zeile.slice(i + 1);
   const ersetzt = doppelt.map((p, j) => { rechts = rechts.replace(new RegExp(`(^|[^A-Za-z])${p}(?![A-Za-z0-9])`, 'g'), `$1${frei[j]}`); return [p, frei[j]]; });
   const wer = (p) => andere.find((x) => [].concat(x.parameter || []).includes(p)).name;
-  return { zeile: zeile.slice(0, i + 1) + rechts, grund: ersetzt.map(([p, n]) => `${p} ist schon bei ${wer(p)} vergeben, darum ${n}`).join('; ') + ': Verschiedene Geraden und Ebenen brauchen verschiedene Parameter.' };
+  return { zeile: zeile.slice(0, i + 1) + rechts, grund: `(${ersetzt.map(([p]) => `${p} gehört schon zu ${wer(p)}`).join(', ')})` };
 }
