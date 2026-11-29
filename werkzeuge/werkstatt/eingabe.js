@@ -189,7 +189,7 @@ export function zeileLesen(zeile, U) {
   // Parameterform x = … (auch ohne Namen: „x = OA + t·AB“)
   if ((m = new RegExp(`^(${NAME_K}|${NAME_P})\\s*:\\s*x\\s*=\\s*(.+)$`).exec(z)) || (m = /^()x\s*=\s*(.+)$/.exec(z))) {
     let [, name, rest] = m;
-    const alle = [...new Set(norm(rest).match(/(?<![A-Za-z])[a-zα-ω](?![0-9a-z])/g) || [])];
+    const alle = [...new Set([...norm(rest).matchAll(/(?:^|[^A-Za-z])([a-zα-ω])(?![0-9a-z])/g)].map((x) => x[1]))];
     let kandidaten = alle.filter((n) => !U.has(n));
     let r = wert(rest, U, kandidaten);
     // Kein freier Buchstabe: ein Regler, der direkt vor einem Vektor steht (z. B. k·AB), ist hier der Parameter
@@ -270,15 +270,16 @@ export function auswerten(zeilen) {
 
 // Eine neue Zeile prüfen; fehlende Regler werden als „k = 1“ davor ergänzt.
 // Liefert { zeilen: [neue Zeilen], objekt } oder { fehler }.
+const letztes = (a) => a[a.length - 1]; // statt .at(-1): läuft auch auf älteren iPads
 export function ergaenze(bestehend, zeile) {
   const neu = [];
   for (let runde = 0; runde < 4; runde++) {
-    const r = auswerten([...bestehend, ...neu, zeile]).at(-1);
+    const r = letztes(auswerten([...bestehend, ...neu, zeile]));
     if (r.fehlt) { neu.push(`${r.fehlt[0]} = 1`); continue; }
     if (r.fehler) return { fehler: r.fehler };
     const k = korrigieren(r, zeile, auswerten([...bestehend, ...neu]));
     if (k) {
-      const r2 = auswerten([...bestehend, ...neu, k.zeile]).at(-1);
+      const r2 = letztes(auswerten([...bestehend, ...neu, k.zeile]));
       if (!r2.fehler) return { zeilen: [...neu, k.zeile], objekt: r2, umgedeutet: k };
     }
     return { zeilen: [...neu, zeile], objekt: r };
