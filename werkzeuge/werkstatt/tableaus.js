@@ -6,6 +6,7 @@ export const TABLEAUS = [
 
   { id: 'ea-s6-gegenvektor', titel: 'Serie 6 · Vektor und Gegenvektor', zeilen: ['A(1|1|0)', 'B(3|2|2)', 'u = AB', 'n = BA'], auswahl: ['u'], hinweis: 'Vergleiche u⃗ und n⃗. Wähle u⃗ und untersuche den Gegenvektor; „Vektor als Pfeilklasse“ zeigt weitere Pfeile desselben Vektors.' },
   { id: 'ea-s6-b2', titel: 'Serie 6 · Beispiel 2: Viereck aus v⃗ und w⃗', zeilen: ['A(1|1|1)', 'v = (3|1|0)', 'w = (0|2|2)', 'A1 = OA + v', 'A3 = OA - v', 'A2 = OA + w', 'A4 = OA - w', 'p = A1A2', 'q = A4A3'], auswahl: ['p', 'q'], hinweis: 'Ändere v⃗ und w⃗: Was für ein Viereck ist A1A2A3A4 immer?' },
+  { id: 'ea-s6-b5', titel: 'Serie 6 · Beispiel 5: Quadratische Pyramide', zeilen: ['A(0|0|0)', 'B(5|0|0)', 'C(5|5|0)', 'D(0|5|0)', 'S(2.5|2.5|4)'], hinweis: 'Drehe die Pyramide und lies die Koordinaten der Ecken ab.' },
   { id: 'ea-s6-b4', titel: 'Serie 6 · Beispiel 4: Dreieck im Raum', zeilen: ['A(3|2|4)', 'B(-2|-3|3)', 'C(-4|1|5)', 'c = AB', 'a = BC', 'b = CA'], hinweis: 'Drehe das Bild: Erst aus mehreren Richtungen wird die Lage der Punkte eindeutig.' },
 
   { id: 'ea-s7-b1', titel: 'Serie 7 · Beispiel 1: Addition, Ortsvektor', zeilen: ['P(1|2|3)', 'u = (4|-2|7)', 'Q = OP + u'] },
