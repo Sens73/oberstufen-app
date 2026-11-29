@@ -1,5 +1,5 @@
 // Eingabehilfe der Werkstatt: nur die Grundbausteine in Schulschreibweise, als Klappmenüs nach Gebieten.
-// Kombinationen der Bausteine werden nicht eigens erklärt. Die Eingabe bleibt toleranter als die Hilfe.
+// Kombinationen der Bausteine werden nicht eigens erklärt. Die Hilfe belehrt nie, sie zeigt nur korrekte Schreibweisen. Die Eingabe bleibt toleranter als die Hilfe.
 // Ein Gebiet erscheint erst, wenn es Inhalte hat (Analysis und Stochastik folgen).
 
 export const HILFE = [
@@ -9,22 +9,22 @@ export const HILFE = [
       {
         titel: 'Punkte und Vektoren',
         eintraege: [
-          { was: 'Punkt', beispiele: ['A(2|1|3)', 'A(2,1,3)'], wie: 'Großbuchstabe, dann die drei Koordinaten in Klammern.' },
-          { was: 'Vektor zwischen zwei Punkten', beispiele: ['AB'], wie: 'Zwei Großbuchstaben: Pfeil von A nach B. Mit O vorn ist es der Ortsvektor, z. B. OA.' },
-          { was: 'Vektor mit Namen', beispiele: ['u = (1|2|3)'], wie: 'Kleinbuchstabe, Gleichheitszeichen, Vektor.' },
-          { was: 'Punkt über seinen Ortsvektor', beispiele: ['OC = OA + AB'], wie: 'Ein Punkt ist kein Vektor: Links steht der Ortsvektor OC, nicht C.' },
-          { was: 'Vielfaches mit Schieberegler', beispiele: ['k·AB'], wie: 'Ein neuer Buchstabe wird zum Regler. „·“ darfst du als * tippen.' },
-          { was: 'Länge (Betrag)', beispiele: ['|AB|'], wie: 'Vektor zwischen Betragsstrichen.' },
+          { was: 'Punkt', beispiele: ['A(2|1|3)', 'A(2,1,3)'], wie: 'Name und drei Koordinaten.' },
+          { was: 'Vektor zwischen zwei Punkten', beispiele: ['AB'], wie: 'Pfeil von A nach B; OA ist der Ortsvektor von A.' },
+          { was: 'Vektor mit Namen', beispiele: ['u = (1|2|3)'], wie: 'Kleinbuchstabe als Name.' },
+          { was: 'Punkt über seinen Ortsvektor', beispiele: ['OC = OA + AB'], wie: 'Der Ortsvektor des neuen Punktes als Summe von Vektoren.' },
+          { was: 'Vielfaches mit Schieberegler', beispiele: ['k·AB'], wie: 'Ein neuer Buchstabe wird zum Schieberegler.' },
+          { was: 'Länge (Betrag)', beispiele: ['|AB|'], wie: 'Betrag eines Vektors.' },
         ],
       },
       {
         titel: 'Geraden und Ebenen',
         eintraege: [
-          { was: 'Gerade durch zwei Punkte', beispiele: ['g(A,B)'], wie: 'Stellt die Parametergleichung selbst auf, mit einem noch freien Parameter.' },
-          { was: 'Gerade in Parameterform', beispiele: ['g: x = OA + t·AB'], wie: 'Jede Gerade bekommt ihren eigenen Parameter (t, s, …).' },
-          { was: 'Ebene durch drei Punkte', beispiele: ['E(A,B,C)'], wie: 'Stellt die Parametergleichung selbst auf.' },
-          { was: 'Ebene in Parameterform', beispiele: ['E: x = OA + r·AB + s·AC'], wie: 'Großbuchstabe als Name, zwei eigene Parameter.' },
-          { was: 'Ebene in Koordinatenform', beispiele: ['E: 2x1 + x2 - x3 = 4'], wie: 'x1, x2, x3 mit Zahlen davor, rechts eine Zahl.' },
+          { was: 'Gerade durch zwei Punkte', beispiele: ['g(A,B)'], wie: 'Die Parametergleichung entsteht von selbst.' },
+          { was: 'Gerade in Parameterform', beispiele: ['g: x = OA + t·AB'], wie: 'Stützvektor plus Vielfaches des Richtungsvektors.' },
+          { was: 'Ebene durch drei Punkte', beispiele: ['E(A,B,C)'], wie: 'Die Parametergleichung entsteht von selbst.' },
+          { was: 'Ebene in Parameterform', beispiele: ['E: x = OA + r·AB + s·AC'], wie: 'Stützvektor plus Vielfache zweier Spannvektoren.' },
+          { was: 'Ebene in Koordinatenform', beispiele: ['E: 2x1 + x2 - x3 = 4'], wie: 'Normalenvektor als Koeffizienten von x1, x2, x3.' },
         ],
       },
       {

@@ -189,7 +189,7 @@ export function zeileLesen(zeile, U) {
   // Parameterform x = … (auch ohne Namen: „x = OA + t·AB“)
   if ((m = new RegExp(`^(${NAME_K}|${NAME_P})\\s*:\\s*x\\s*=\\s*(.+)$`).exec(z)) || (m = /^()x\s*=\s*(.+)$/.exec(z))) {
     let [, name, rest] = m;
-    const alle = [...new Set(norm(rest).match(/[a-zα-ω](?![0-9a-zA-Z])/g) || [])];
+    const alle = [...new Set(norm(rest).match(/(?<![A-Za-z])[a-zα-ω](?![0-9a-z])/g) || [])];
     let kandidaten = alle.filter((n) => !U.has(n));
     let r = wert(rest, U, kandidaten);
     // Kein freier Buchstabe: ein Regler, der direkt vor einem Vektor steht (z. B. k·AB), ist hier der Parameter
