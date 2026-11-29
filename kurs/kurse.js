@@ -10,11 +10,13 @@
 export const KURSE = [
   {
     id: 'ea-rk1', phase: 'Q', niveau: 'EA', jahrgang: 'Abitur 2028',
-    titel: 'Raumanschauung und Koordinatisierung I', motiv: 'geraden',
+    titel: 'Raumanschauung und Koordinatisierung I', kurz: 'Raumanschauung I', motiv: 'geraden',
+    bild: '1690395782424-81ae275080aa', frage: 'Wie sagt man einer Drohne ganz genau, wohin sie fliegen soll?',
     beschreibung: 'Vektoren, Punkte im Raum, Rechnen mit Vektoren, Geraden und ihre Lagebeziehungen.',
     serien: [
       {
         nr: 6, titel: 'Vektoren und Punkte im Raum', motiv: 'vektoren',
+        bild: '1604285861770-54cb117a3f5a', frage: 'Wo genau ist das Flugzeug – und wohin fliegt es?',
         ziele: ['Vektoren und Gegenvektoren erkennen', 'Punkte im räumlichen Koordinatensystem darstellen', 'Lage von Punkten untersuchen'],
         schritte: [
           { id: 's6-video', art: 'video', titel: 'Vorlesung 06: Vektoren und Punkte im Raum', youtube: null },
@@ -25,10 +27,12 @@ export const KURSE = [
           { id: 's6-b4', art: 'beispiel', titel: 'Beispiel 4: Dreieck im Raum', text: 'Zeichne das Dreieck mit A(3 | 2 | 4), B(−2 | −3 | 3) und C(−4 | 1 | 5).', tableau: 'ea-s6-b4',
             hilfen: ['Gehe vom Ursprung zuerst in x₁-, dann in x₂-, dann in x₃-Richtung (Koordinatenzug).', 'Drehe das Bild im Vektorraum: Aus einer Richtung allein lässt sich ein Punkt im Schrägbild nicht eindeutig ablesen.'] },
           { id: 's6-ueb', art: 'aufgabe', titel: 'Übungsaufgaben der Serie 6', text: 'Bearbeite die Übungsaufgaben auf dem Arbeitsblatt der Serie 6.' },
+          { id: 's6-frage', art: 'frage', titel: 'Zurück zur Einstiegsfrage', text: 'Wo genau ist das Flugzeug – und wohin fliegt es?', hilfen: ['Die Lage beschreiben drei Koordinaten: ein Punkt P(x₁ | x₂ | x₃) im Raum.', 'Die Flugrichtung und die Strecke, die es in einer bestimmten Zeit zurücklegt, beschreibt ein Vektor: Er sagt, wie weit es in jede Achsenrichtung fliegt.'] },
         ],
       },
       {
         nr: 7, titel: 'Vektoren: Rechenoperationen', motiv: 'rechnen',
+        bild: '1688880733698-47eb42a96f88', frage: 'Die Fähre steuert genau auf das andere Ufer zu. Wo kommt sie an?',
         ziele: ['Vektoren addieren, subtrahieren und vervielfachen', 'Orts- und Verbindungsvektoren nutzen', 'kollinear, komplanar, Linearkombination'],
         schritte: [
           { id: 's7-video-a', art: 'video', titel: 'Vorlesung 07: Vektoren im Koordinatensystem', youtube: null },
@@ -46,10 +50,12 @@ export const KURSE = [
           { id: 's7-b7', art: 'beispiel', titel: 'Beispiel 7: Linearkombination', text: 'Stelle a⃗ = (4 | 2 | 1)ᵀ als Linearkombination der drei Vektoren dar.', tableau: 'ea-s7-b7d',
             hilfen: ['Ansatz a⃗ = r·u⃗ + s·v⃗ + t·w⃗, komponentenweise ein Gleichungssystem.', 'Eliminiere zuerst r.', 'a⃗ = −8·u⃗ + 12·v⃗ + 3·w⃗.'] },
           { id: 's7-ueb', art: 'aufgabe', titel: 'Übungsaufgaben aus dem Lehrbuch (Serie 7)', text: 'Bearbeite die Lehrbuchaufgaben auf dem Arbeitsblatt der Serie 7.' },
+          { id: 's7-frage', art: 'frage', titel: 'Zurück zur Einstiegsfrage', text: 'Die Fähre steuert genau auf das andere Ufer zu. Wo kommt sie an?', hilfen: ['Die Fähre bewegt sich durch ihren Motor (ein Vektor) und wird zugleich von der Strömung versetzt (ein zweiter Vektor).', 'Die tatsächliche Fahrt ist die Summe beider Vektoren, als Hintereinanderausführung: Sie kommt flussabwärts versetzt an. Will sie genau gegenüber ankommen, muss sie schräg gegen die Strömung steuern.'] },
         ],
       },
       {
         nr: 8, titel: 'Geraden und Lagebeziehungen', motiv: 'geraden',
+        bild: '1777872642124-537c3795db62', frage: 'Die Kondensstreifen kreuzen sich. Wären die Flugzeuge zusammengestoßen?',
         ziele: ['Geraden in Parameterform angeben, Punktprobe', 'Lage zweier Geraden bestimmen, Schnittpunkt', 'Spurpunkte'],
         schritte: [
           { id: 's8-wissen1', art: 'wissen', titel: 'Wissen 1: Parametergleichung einer Geraden', text: 'g: x⃗ = OA⃗ + t·AB⃗. Für jeden Wert des Parameters t erhält man den Ortsvektor eines Punktes P der Geraden.', tableau: 'ea-s8-b3' },
@@ -66,6 +72,8 @@ export const KURSE = [
             hilfen: ['Die Richtungsvektoren hängen nicht vom Parameter ab: Prüfe zuerst Kollinearität.', 'Beim Gleichsetzen bleibt eine Bedingung an den Parameter übrig.', 'Nur für den Wert −1 schneiden sich die Geraden; sonst sind sie windschief.'] },
           { id: 's8-ueb', art: 'aufgabe', titel: 'Vertiefende Übungsaufgaben und Abituraufgaben', text: 'Bearbeite die vertiefenden Aufgaben und die Abituraufgaben (Prüfungsteil A) der Serie 8.' },
           { id: 's8-test', art: 'test', titel: 'Selbsttest Serie 8', text: 'Kurzer Test mit sofortiger Rückmeldung (folgt).' },
+          { id: 's8-frage', art: 'frage', titel: 'Zurück zur Einstiegsfrage', text: 'Die Kondensstreifen kreuzen sich. Wären die Flugzeuge zusammengestoßen?', tableau: 'ea-s8-b4c', hilfen: ['Jede Flugbahn ist eine Gerade im Raum. Im Foto sehen wir nur ein Bild davon, so wie im Schrägbild.', 'Dass sich die Streifen im Bild kreuzen, heißt nicht, dass sich die Geraden schneiden: Sie können windschief sein, also in verschiedenen Höhen aneinander vorbeilaufen.', 'Erst die Rechnung (Lagebeziehung) entscheidet. Und selbst bei einem Schnittpunkt müssten beide Flugzeuge zur selben Zeit dort sein.'] },
+          { id: 'kurs-frage', art: 'frage', titel: 'Zurück zur Frage des Themas', text: 'Wie sagt man einer Drohne ganz genau, wohin sie fliegen soll?', hilfen: ['Startpunkt als Punkt im Raum, Flugrichtung als Vektor.', 'Die ganze Flugbahn ist eine Gerade: x⃗ = OA⃗ + t·AB⃗, der Parameter t ist dabei wie die Flugzeit.'] },
         ],
       },
     ],
@@ -74,3 +82,15 @@ export const KURSE = [
 
 export const PHASEN = { EP: 'Einführungsphase', Q: 'Qualifikationsphase' };
 export const NIVEAUS = { GA: 'grundlegendes Anforderungsniveau', EA: 'erhöhtes Anforderungsniveau' };
+
+// Themen, die noch kommen (nur Ankündigung): Frage, die das Thema später wirklich beantwortet
+export const BALD = [
+  { phase: 'Q', titel: 'Raumanschauung II', unter: 'Ebenen', bild: '1549310786-a634d453e653', frage: 'Wie stellt man ein Glasdach so auf, dass es dicht ist?' },
+  { phase: 'Q', titel: 'Analysis', unter: 'Funktionen und Änderungen', bild: '1628835788312-41d61f5ddce8', frage: 'Wie steil darf eine Achterbahn werden?' },
+  { phase: 'Q', titel: 'Stochastik', unter: 'Wahrscheinlichkeiten', bild: '1599493758596-fe2b083e3f0f', frage: 'Wie sicher ist ein positiver Schnelltest?' },
+  { phase: 'EP', titel: 'Funktionen', unter: 'Einführungsphase', bild: '1627035983655-0ceec61bb733', frage: 'Welche Kurve fährt eine Achterbahn?' },
+];
+
+// Fotos von Unsplash (Unsplash-Lizenz), lokal abgelegt, damit beim Öffnen keine Anfragen an fremde Server gehen
+export const FOTO = (id) => `kurs/fotos/${id}.jpg`;
+export const PHASENBILD = { EP: '1627035983655-0ceec61bb733', Q: '1525119488448-d549af0dc221' };

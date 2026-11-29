@@ -1,30 +1,26 @@
-// Kurs-Ansicht: Start „Heute“ (weiter, wo du aufgehört hast; Themen mit Titelbild und Fortschritt),
-// Kursseite mit Serien als Kapitel, Schritten als Karten, gestuften Hilfen, Häkchen und Fortschritt.
-// Bindet den Vektorraum über Tableau-Kennungen ein.
-import { KURSE, PHASEN, NIVEAUS } from './kurse.js';
+// Kurs-Ansicht im Branding der MO-Ni-App: erst Phase, dann Kurs (GA/EA), dann Themen als quadratische
+// Fotokarten mit Neugierfrage; im Thema die Serien als Karten und der lineare Verlauf mit Häkchen.
+import { KURSE, PHASEN, BALD, FOTO, PHASENBILD } from './kurse.js';
 import * as F from './fortschritt.js';
-import { titelbild, ring } from './titelbild.js';
 import { pfeile, math, spalte, mn } from '../kern/mathml.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Klartext → HTML: Vektorpfeile und „(1 | 2 | 3)ᵀ“ als Spaltenvektor (Schreibweise wie im Unterricht)
 const txt = (s) => pfeile(esc(s)).replace(/\(([^()]+)\)ᵀ/g, (_, innen) => math(spalte(innen.split('|').map((x) => mn(x.trim())))));
-const ART = { video: 'Video', wissen: 'Wissen', beispiel: 'Beispiel', aufgabe: 'Aufgaben', test: 'Test' };
+const ART = { video: 'Video', wissen: 'Wissen', beispiel: 'Beispiel', aufgabe: 'Aufgaben', test: 'Test', frage: 'Einstiegsfrage' };
 const ICON = {
-  video: '<path d="M8 6v12l10-6z"/>',
+  video: '<path d="M8 6v12l10-6z" fill="currentColor"/>',
   wissen: '<path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 19h5M10.5 21.5h3"/>',
   beispiel: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
   aufgabe: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h6M9.5 16h6"/>',
   test: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  frage: '<path d="M9 9a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1.3-1.5 2.4M12 18h.01"/><circle cx="12" cy="12" r="9.5"/>',
 };
-const icon = (art) => `<svg viewBox="0 0 24 24" class="ico" aria-hidden="true">${ICON[art]}</svg>`;
-
+const icon = (art) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[art]}</svg>`;
 const schritteVon = (k) => k.serien.flatMap((s) => s.schritte);
-const anteil = (k, alle) => { const s = schritteVon(k); return s.length ? s.filter((x) => alle[x.id]).length / s.length : 0; };
-function dieseWoche() {
-  const grenze = Date.now() - 7 * 864e5;
-  return KURSE.reduce((n, k) => n + Object.values(F.alle(k.id)).filter((e) => Date.parse(e.zeit) > grenze).length, 0);
-}
+const anteil = (k) => { const a = F.alle(k.id), s = schritteVon(k); return s.length ? s.filter((x) => a[x.id]).length / s.length : 0; };
+const balken = (a) => `<div class="m-balken"><i style="width:${Math.round(a * 100)}%"></i></div>`;
+const NIVEAU = { GA: ['Grundkurs', 'grundlegendes Niveau'], EA: ['Leistungskurs', 'erhöhtes Niveau'] };
 
 export default {
   id: 'kurs',
@@ -35,103 +31,108 @@ export default {
 
   montiere(panel) {
     const params = new URLSearchParams(location.hash.split('?')[1] || '');
-    let phase = params.get('phase') || localStorage.getItem('vektorraum-phase') || 'Q';
-    let niveau = params.get('niveau') || localStorage.getItem('vektorraum-niveau') || 'EA';
+    let phase = localStorage.getItem('vektorraum-phase');
+    let niveau = localStorage.getItem('vektorraum-niveau');
+    let waehlen = !phase || (phase === 'Q' && !niveau);
     const kursId = params.get('k');
     let offen = params.get('s');
     const hilfenGezeigt = {};
     let gefeiert = null;
 
-    function start() {
-      const liste = KURSE.filter((k) => k.phase === phase && k.niveau === niveau);
-      // „Weiter“: erster offener Schritt im zuletzt bearbeiteten Kurs
-      const kurs = liste.find((k) => anteil(k, F.alle(k.id)) > 0 && anteil(k, F.alle(k.id)) < 1) || liste[0];
-      const alle = kurs ? F.alle(kurs.id) : {};
-      const naechster = kurs && schritteVon(kurs).find((s) => !alle[s.id]);
-      const serie = naechster && kurs.serien.find((s) => s.schritte.includes(naechster));
-      const woche = dieseWoche();
+    function auswahl() {
       panel.innerHTML = `
-        <header class="k-kopf">
-          <div><p class="k-gruss">${gruss()}</p><h1>Dein Mathe-Kurs</h1></div>
-          ${woche ? `<span class="k-woche">🔥 ${woche} ${woche === 1 ? 'Schritt' : 'Schritte'} diese Woche</span>` : ''}
-        </header>
-        <div class="k-segment" role="tablist" aria-label="Phase">
-          ${Object.entries(PHASEN).map(([k, t]) => `<button data-phase="${k}" aria-pressed="${k === phase}">${t}</button>`).join('')}
-        </div>
-        <div class="k-segment klein" role="tablist" aria-label="Niveau">
-          ${Object.keys(NIVEAUS).map((k) => `<button data-niveau="${k}" aria-pressed="${k === niveau}">${k === 'GA' ? 'Grundkurs (GA)' : 'Leistungskurs (EA)'}</button>`).join('')}
-        </div>
-        ${naechster ? `
-        <a class="k-weiter" href="#kurs?k=${kurs.id}&s=${naechster.id}">
-          <div class="k-weiter-bild">${titelbild(serie.motiv, 'w')}</div>
-          <div class="k-weiter-text">
-            <span class="k-label">${anteil(kurs, alle) > 0 ? 'Weiter, wo du aufgehört hast' : 'Los geht’s'}</span>
-            <strong>${txt(naechster.titel)}</strong>
-            <span class="k-unter">Serie ${serie.nr} · ${esc(serie.titel)}</span>
+        <section class="m-start">
+          <p class="m-gruss">Hallo! Wo stehst du gerade?</p>
+          <h2 class="m-h2">Deine Phase</h2>
+          <div class="m-raster">
+            ${Object.entries(PHASEN).map(([k, t]) => `
+              <button class="m-karte foto ${phase === k ? 'gewaehlt' : ''}" data-phase="${k}" aria-pressed="${phase === k}">
+                <img src="${FOTO(PHASENBILD[k], 500)}" alt="" loading="lazy">${phase === k ? '<span class="m-haken">✓</span>' : ''}
+                <span class="m-unten"><b>${t.replace('phase', '­phase')}</b><span>${k === 'EP' ? 'Klasse 11' : 'Klasse 12 und 13'}</span></span>
+              </button>`).join('')}
           </div>
-          <span class="k-weiter-ring">${ring(anteil(kurs, alle), 58)}</span>
-        </a>` : ''}
-        <h2 class="k-zwischen">Themen</h2>
-        <div class="k-themen">
-          ${liste.map((k) => {
-            const a = anteil(k, F.alle(k.id));
-            return `<a class="k-thema" href="#kurs?k=${k.id}">
-              <div class="k-thema-bild">${titelbild(k.motiv, k.id)}<span class="k-thema-ring">${ring(a, 48)}</span></div>
-              <div class="k-thema-text"><span class="k-label">${PHASEN[k.phase]} · ${k.niveau}</span><h3>${esc(k.titel)}</h3>
-              <p>${esc(k.beschreibung)}</p><span class="k-unter">${k.serien.length} Serien · ${schritteVon(k).length} Schritte</span></div></a>`;
-          }).join('') || '<div class="k-leer">Für diese Auswahl gibt es noch keinen Kurs. Er ist in Vorbereitung.</div>'}
-          ${liste.length ? '<div class="k-thema bald"><div class="k-thema-text"><span class="k-label">Demnächst</span><h3>Weitere Themen</h3><p>Analysis, Stochastik und Raumanschauung II folgen.</p></div></div>' : ''}
-        </div>`;
+          ${phase === 'Q' ? `
+          <h2 class="m-h2">Dein Kurs</h2>
+          <div class="m-raster">
+            ${Object.entries(NIVEAU).map(([k, [t, u]]) => `
+              <button class="m-karte niveau ${niveau === k ? 'gewaehlt' : ''}" data-niveau="${k}" aria-pressed="${niveau === k}">
+                <span class="m-gross">${k}</span><span class="m-text"><b>${t}</b><span>${u}</span></span>
+              </button>`).join('')}
+          </div>` : ''}
+        </section>`;
     }
 
-    function gruss() {
-      const h = new Date().getHours();
-      return h < 11 ? 'Guten Morgen' : h < 18 ? 'Hallo' : 'Guten Abend';
+    function themen() {
+      const liste = KURSE.filter((k) => k.phase === phase && (phase !== 'Q' || k.niveau === niveau));
+      const bald = BALD.filter((b) => b.phase === phase);
+      const aktiv = liste.find((k) => anteil(k) > 0 && anteil(k) < 1) || liste[0];
+      const a = aktiv ? F.alle(aktiv.id) : {};
+      const naechster = aktiv && schritteVon(aktiv).find((x) => !a[x.id]);
+      const serie = naechster && aktiv.serien.find((s) => s.schritte.includes(naechster));
+      panel.innerHTML = `
+        <div class="m-zeile"><span>${PHASEN[phase]}${phase === 'Q' ? ` · ${NIVEAU[niveau][0]}` : ''}</span><button data-aendern>ändern</button></div>
+        ${naechster ? `
+        <a class="m-weiter" href="#kurs?k=${aktiv.id}&s=${naechster.id}">
+          <img src="${FOTO(serie.bild, 200)}" alt="" loading="lazy">
+          <span class="m-weiter-text"><small>${anteil(aktiv) > 0 ? 'Weiter, wo du aufgehört hast' : 'Los geht’s'}</small><b>${txt(naechster.titel)}</b>${balken(anteil(aktiv))}</span>
+          <span class="m-los" aria-hidden="true">›</span>
+        </a>` : ''}
+        <h2 class="m-h2">Themen</h2>
+        <div class="m-raster">
+          ${liste.map((k) => `
+            <a class="m-karte foto thema" href="#kurs?k=${k.id}">
+              <img src="${FOTO(k.bild, 500)}" alt="" loading="lazy"><span class="m-frage">${esc(k.frage)}</span>
+              <span class="m-unten"><b>${esc(k.kurz || k.titel)}</b><span>${k.serien.length} Serien · ${schritteVon(k).length} Schritte</span>${balken(anteil(k))}</span>
+            </a>`).join('')}
+          ${bald.map((b) => `
+            <div class="m-karte foto thema bald" aria-label="${esc(b.titel)}, demnächst">
+              <img src="${FOTO(b.bild, 500)}" alt="" loading="lazy"><span class="m-frage">${esc(b.frage)}</span>
+              <span class="m-unten"><b>${esc(b.titel)}</b><span>${esc(b.unter)} · demnächst</span></span>
+            </div>`).join('')}
+        </div>
+        ${!liste.length ? '<p class="m-leer">Für diese Auswahl gibt es noch keinen Kurs. Er ist in Vorbereitung.</p>' : ''}
+        <p class="m-quelle">Fotos: Unsplash (Unsplash-Lizenz)</p>`;
     }
 
     function kurs() {
       const k = KURSE.find((x) => x.id === kursId);
-      if (!k) return start();
+      if (!k) return themen();
       const alle = F.alle(k.id);
       const schritte = schritteVon(k);
       const naechster = schritte.find((s) => !alle[s.id]);
-      const aktSerie = naechster ? k.serien.find((s) => s.schritte.includes(naechster)) : null;
-      const offeneSerie = offen ? k.serien.find((s) => s.schritte.some((x) => x.id === offen)) : aktSerie;
+      const zeigeSerie = (offen && k.serien.find((s) => s.schritte.some((x) => x.id === offen))) || (naechster && k.serien.find((s) => s.schritte.includes(naechster))) || k.serien[0];
       panel.innerHTML = `
-        <a class="k-zurueck" href="#kurs">‹ Alle Themen</a>
-        <section class="k-hero">
-          ${titelbild(k.motiv, 'h')}
-          <div class="k-hero-text">
-            <span class="k-label">${PHASEN[k.phase]} · ${k.niveau} · ${esc(k.jahrgang)}</span>
-            <h1>${esc(k.titel)}</h1>
-            <p>${schritte.filter((s) => alle[s.id]).length} von ${schritte.length} Schritten erledigt</p>
-            ${naechster ? `<a class="k-knopf hell" href="#kurs?k=${k.id}&s=${naechster.id}">Weiter: ${txt(naechster.titel)} →</a>` : '<span class="k-geschafft">Alles erledigt – stark!</span>'}
-          </div>
-          <span class="k-hero-ring">${ring(anteil(k, alle), 84)}</span>
+        <a class="m-zurueck" href="#kurs">‹ Alle Themen</a>
+        <section class="m-held">
+          <img src="${FOTO(k.bild, 900)}" alt="">
+          <span class="m-frage gross">${esc(k.frage)}</span>
+          <span class="m-held-text"><small>${PHASEN[k.phase]} · ${k.niveau} · ${schritte.filter((s) => alle[s.id]).length} von ${schritte.length} erledigt</small>
+            <b>${esc(k.titel)}</b>${balken(anteil(k))}</span>
         </section>
-        ${k.serien.map((s) => {
-          const fertig = s.schritte.filter((x) => alle[x.id]).length, voll = fertig === s.schritte.length;
-          return `<details class="k-serie ${voll ? 'voll' : ''} ${gefeiert === s.nr ? 'feier' : ''}" ${s === offeneSerie ? 'open' : ''}>
-            <summary>
-              <div class="k-serie-bild">${titelbild(s.motiv, 's' + s.nr)}</div>
-              <div class="k-serie-text"><span class="k-label">Serie ${s.nr}${voll ? ' · geschafft 🏅' : ''}</span><h2>${esc(s.titel)}</h2>
-                <div class="k-mini"><span style="width:${(100 * fertig) / s.schritte.length}%"></span></div>
-                <span class="k-unter">${fertig} von ${s.schritte.length}</span></div>
-            </summary>
-            <p class="k-ziele"><b>Du lernst:</b> ${s.ziele.map(esc).join(' · ')}</p>
-            <ol class="k-schritte">${s.schritte.map((x) => `
-              <li class="k-schritt art-${x.art} ${alle[x.id] ? 'fertig' : ''} ${offen === x.id ? 'offen' : ''} ${x === naechster ? 'naechster' : ''}">
-                <a class="k-schritt-kopf" href="#kurs?k=${k.id}&s=${offen === x.id ? '' : x.id}">
-                  <span class="k-kachel">${icon(x.art)}</span>
-                  <span class="k-schritt-titel"><span class="k-label">${ART[x.art]}${x === naechster ? ' · als Nächstes' : ''}</span>${txt(x.titel)}</span>
-                </a>
-                <button class="k-haken" data-haken="${x.id}" aria-pressed="${!!alle[x.id]}" aria-label="${alle[x.id] ? 'Häkchen entfernen' : 'als erledigt markieren'}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-                ${offen === x.id ? detail(k, x) : ''}
-              </li>`).join('')}
-            </ol>
-          </details>`;
-        }).join('')}`;
-      panel.querySelector('.k-schritt.offen')?.scrollIntoView({ block: 'center' });
+        <div class="m-serien">
+          ${k.serien.map((s) => {
+            const fertig = s.schritte.filter((x) => alle[x.id]).length, voll = fertig === s.schritte.length;
+            return `<a class="m-karte foto serie ${s === zeigeSerie ? 'gewaehlt' : ''} ${gefeiert === s.nr ? 'feier' : ''}" href="#kurs?k=${k.id}&s=${s.schritte[0].id === offen ? '' : s.schritte.find((x) => !alle[x.id])?.id || s.schritte[0].id}">
+              <img src="${FOTO(s.bild, 300)}" alt="" loading="lazy">${voll ? '<span class="m-haken klein">✓</span>' : ''}
+              <span class="m-unten"><b>Serie ${s.nr}</b><span>${fertig}/${s.schritte.length}</span></span></a>`;
+          }).join('')}
+        </div>
+        <section class="m-serie-kopf">
+          <h2 class="m-h2">Serie ${zeigeSerie.nr}: ${esc(zeigeSerie.titel)}</h2>
+          <p class="m-frage-zeile">„${esc(zeigeSerie.frage)}“</p>
+          <p class="m-ziele"><b>Du lernst:</b> ${zeigeSerie.ziele.map(esc).join(' · ')}</p>
+        </section>
+        <ol class="m-schritte">${zeigeSerie.schritte.map((x) => `
+          <li class="m-schritt art-${x.art} ${alle[x.id] ? 'fertig' : ''} ${offen === x.id ? 'offen' : ''} ${x === naechster ? 'naechster' : ''}">
+            <a class="m-schritt-kopf" href="#kurs?k=${k.id}&s=${offen === x.id ? '' : x.id}">
+              <span class="m-kachel">${icon(x.art)}</span>
+              <span class="m-schritt-titel"><small>${ART[x.art]}${x === naechster ? ' · als Nächstes' : ''}</small>${txt(x.titel)}</span>
+            </a>
+            <button class="m-ok" data-haken="${x.id}" aria-pressed="${!!alle[x.id]}" aria-label="${alle[x.id] ? 'Häkchen entfernen' : 'als erledigt markieren'}">✓</button>
+            ${offen === x.id ? detail(k, x) : ''}
+          </li>`).join('')}
+        </ol>`;
+      panel.querySelector('.m-schritt.offen')?.scrollIntoView({ block: 'center' });
       gefeiert = null;
     }
 
@@ -139,30 +140,35 @@ export default {
       let inhalt = '';
       if (x.art === 'video') {
         inhalt = x.youtube
-          ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x.youtube)}" title="${esc(x.titel)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
-          : '<div class="k-video-platz">▶<span>Das Video erscheint hier, sobald es auf YouTube liegt.</span></div>';
+          ? `<div class="m-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x.youtube)}" title="${esc(x.titel)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+          : '<div class="m-video-platz">▶<span>Das Video erscheint hier, sobald es auf YouTube liegt.</span></div>';
       }
-      if (x.text) inhalt += `<p class="k-auftrag">${txt(x.text)}</p>`;
+      if (x.text) inhalt += `<p class="m-auftrag">${txt(x.text)}</p>`;
       const knoepfe = [];
-      if (x.tableau) knoepfe.push(`<a class="k-knopf" href="#werkstatt?tableau=${x.tableau}">Im Vektorraum öffnen</a>`);
+      if (x.tableau) knoepfe.push(`<a class="m-knopf" href="#werkstatt?tableau=${x.tableau}">In der Werkstatt ansehen</a>`);
       if (x.hilfen?.length) {
-        const n = hilfenGezeigt[x.id] || 0, letzte = x.hilfen.length - 1;
-        inhalt += `<div class="k-hilfen">${x.hilfen.slice(0, n).map((h, i) => `<p class="k-hilfe ${i === letzte ? 'loesung' : ''}"><b>${i === letzte ? 'Lösung' : `Hilfe ${i + 1}`}</b>${txt(h)}</p>`).join('')}</div>`;
-        if (n <= letzte) knoepfe.push(`<button class="k-knopf leise" data-mehr="${x.id}">${n === letzte ? 'Lösung zeigen' : `Hilfe ${n + 1} von ${letzte} zeigen`}</button>`);
+        const n = hilfenGezeigt[x.id] || 0, letzte = x.hilfen.length - 1, frage = x.art === 'frage';
+        inhalt += `<div class="m-hilfen">${x.hilfen.slice(0, n).map((h, i) => `<p class="m-hilfe ${i === letzte ? 'loesung' : ''}"><b>${i === letzte ? (frage ? 'Antwort' : 'Lösung') : (frage ? `Gedanke ${i + 1}` : `Hilfe ${i + 1}`)}</b>${txt(h)}</p>`).join('')}</div>`;
+        if (n <= letzte) knoepfe.push(`<button class="m-knopf hell" data-mehr="${x.id}">${n === letzte ? (frage ? 'Antwort zeigen' : 'Lösung zeigen') : (frage ? 'Nächster Gedanke' : `Hilfe ${n + 1} zeigen`)}</button>`);
       }
       const erl = F.erledigt(k.id, x.id);
-      knoepfe.push(`<button class="k-knopf ${erl ? 'erledigt' : 'gruen'}" data-fertig="${x.id}">${erl ? 'Erledigt ✓' : 'Erledigt – weiter'}</button>`);
-      return `<div class="k-detail">${inhalt}<div class="k-knoepfe">${knoepfe.join('')}</div></div>`;
+      knoepfe.push(`<button class="m-knopf ${erl ? 'erledigt' : 'gruen'}" data-fertig="${x.id}">${erl ? 'Erledigt ✓' : 'Erledigt – weiter'}</button>`);
+      return `<div class="m-detail">${inhalt}<div class="m-knoepfe">${knoepfe.join('')}</div></div>`;
     }
 
-    function zeichne() { (kursId ? kurs : start)(); }
+    function zeichne() { if (kursId) kurs(); else if (waehlen) auswahl(); else themen(); }
 
     panel.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
-      if (b.dataset.phase) { phase = b.dataset.phase; localStorage.setItem('vektorraum-phase', phase); start(); }
-      if (b.dataset.niveau) { niveau = b.dataset.niveau; localStorage.setItem('vektorraum-niveau', niveau); start(); }
-      if (b.dataset.mehr) { hilfenGezeigt[b.dataset.mehr] = (hilfenGezeigt[b.dataset.mehr] || 0) + 1; zeichne(); }
+      if (b.dataset.phase) {
+        phase = b.dataset.phase; localStorage.setItem('vektorraum-phase', phase);
+        waehlen = phase === 'Q'; // in der Q-Phase noch den Kurs wählen
+        zeichne(); return;
+      }
+      if (b.dataset.niveau) { niveau = b.dataset.niveau; localStorage.setItem('vektorraum-niveau', niveau); waehlen = false; zeichne(); return; }
+      if (b.matches('[data-aendern]')) { waehlen = true; zeichne(); return; }
+      if (b.dataset.mehr) { hilfenGezeigt[b.dataset.mehr] = (hilfenGezeigt[b.dataset.mehr] || 0) + 1; zeichne(); return; }
       const id = b.dataset.haken || b.dataset.fertig;
       if (!id) return;
       const k = KURSE.find((x) => x.id === kursId);
@@ -171,7 +177,6 @@ export default {
       F.setze(k.id, id, b.dataset.fertig ? true : !F.erledigt(k.id, id));
       if (!vorher && serie.schritte.every((x) => F.erledigt(k.id, x.id))) gefeiert = serie.nr;
       if (b.dataset.fertig) {
-        // gleich zum nächsten offenen Schritt
         const n = schritteVon(k).find((s) => !F.erledigt(k.id, s.id));
         offen = n ? n.id : null;
         history.replaceState(null, '', `#kurs?k=${k.id}${n ? '&s=' + n.id : ''}`);
