@@ -1,3 +1,4 @@
+/* Schriftstärken: Überschriften halbfett (600), nie extrafett; Rangordnung über Größe und Farbe (Andreas, 29.11.2026). */
 /* Branding wie die MO-Ni-App (Andreas' Branding): heller Mintgrund, Grün, runde Karten,
    weiche Schatten, quadratische Karten, Leiste unten auf dem Handy. */
 :root {
@@ -19,15 +20,15 @@ body { background: var(--canvas); }
 .marke .logo svg { width: 36px; height: 36px; }
 .marke .formel { width: 62px; height: 16px; margin-top: 3px; color: var(--muted); }
 .marke > span:last-child { display: flex; flex-direction: column; line-height: 1.02; }
-.marke .eyebrow { font-size: 1.15rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--green-dark); }
-.marke strong { font-size: 1.15rem; font-weight: 800; color: var(--orange); }
-nav a { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--muted); border-radius: 16px; padding: .5rem .9rem; }
+.marke .eyebrow { font-size: 1.15rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--green-dark); }
+.marke strong { font-size: 1.15rem; font-weight: 600; color: var(--orange); }
+nav a { display: inline-flex; align-items: center; gap: .4rem; font-weight: 500; color: var(--muted); border-radius: 16px; padding: .5rem .9rem; }
 nav a svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 nav a[aria-current="page"] { background: var(--green-soft); color: var(--green-dark); }
 
 /* Werkstatt-Flächen im Branding */
 .seite, .raum { border-radius: var(--r-lg); border: 1px solid var(--line2); box-shadow: var(--shadow-s); }
-.seite h1 { color: var(--green-dark); font-weight: 800; }
+.seite h1 { color: var(--green-dark); font-weight: 600; }
 .eingabezeile input { border-radius: 14px; border-color: var(--line2); }
 .eingabezeile .primaer, .knopfzeile .primaer { background: var(--green); border-color: var(--green); border-radius: 14px; }
 .chips button { border-color: #c8e2d5; background: var(--green-pale); }
@@ -42,34 +43,34 @@ body.eigene-seite .seite > h1, body.eigene-seite .seite > .untertitel { display:
 body.ohne-raum .arbeitsflaeche { grid-template-columns: minmax(0, 760px); justify-content: center; }
 
 .m-gruss { margin: .4rem 0 0; color: var(--muted); font-weight: 600; }
-.m-h2 { font-size: 1.3rem; font-weight: 800; margin: 1.3rem 0 .7rem; color: var(--green-dark); }
+.m-h2 { font-size: 1.3rem; font-weight: 600; margin: 1.3rem 0 .7rem; color: var(--green-dark); }
 .m-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
 .m-karte { position: relative; display: block; aspect-ratio: 1; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: var(--shadow-s); border: 0; padding: 0; text-align: left; color: inherit; text-decoration: none; cursor: pointer; font: inherit; transition: transform .15s, box-shadow .15s; }
 a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .m-karte.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .m-karte .m-unten { position: absolute; left: 0; right: 0; bottom: 0; padding: 38px 14px 12px; background: linear-gradient(transparent, rgba(255, 255, 255, .96) 46%); }
-.m-karte .m-unten b { display: block; font-size: 1.05rem; font-weight: 800; color: var(--green-dark); line-height: 1.2; }
+.m-karte .m-unten b { display: block; font-size: 1.05rem; font-weight: 600; color: var(--green-dark); line-height: 1.2; }
 .m-karte .m-unten > span { font-size: .8rem; color: var(--muted); }
 .m-karte.gewaehlt { outline: 3px solid var(--green); outline-offset: -3px; }
-.m-haken { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.m-haken { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 600; }
 .m-haken.klein { width: 24px; height: 24px; font-size: .8rem; top: 7px; right: 7px; }
 .m-karte.niveau { display: flex; flex-direction: column; justify-content: space-between; padding: 18px; box-sizing: border-box; }
 .m-karte.niveau.gewaehlt { background: var(--green-soft); }
-.m-gross { font-size: 3rem; font-weight: 800; color: var(--green); line-height: 1; }
+.m-gross { font-size: 3rem; font-weight: 600; color: var(--green); line-height: 1; }
 .m-text b { display: block; font-size: 1.05rem; color: var(--green-dark); }
 .m-text span { font-size: .85rem; color: var(--muted); }
-.m-frage { position: absolute; top: 10px; left: 10px; right: 10px; background: rgba(255, 255, 255, .93); border-radius: 14px; padding: 7px 10px; font-size: .82rem; font-weight: 700; color: var(--green-dark); line-height: 1.3; }
+.m-frage { position: absolute; top: 10px; left: 10px; right: 10px; background: rgba(255, 255, 255, .93); border-radius: 14px; padding: 7px 10px; font-size: .82rem; font-weight: 600; color: var(--green-dark); line-height: 1.3; }
 .m-frage.gross { right: 70px; font-size: 1rem; top: 14px; left: 14px; padding: 9px 12px; border-radius: 16px; }
 .m-karte.bald { cursor: default; }
 .m-karte.bald img { filter: saturate(.55); opacity: .8; }
 .m-balken { height: 7px; border-radius: 9px; background: var(--green-soft); overflow: hidden; margin-top: 6px; }
 .m-balken i { display: block; height: 100%; background: var(--teal); border-radius: 9px; transition: width .4s; }
 .m-zeile { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-weight: 600; margin: .6rem 0 .2rem; }
-.m-zeile button { border: 0; background: none; color: var(--green); font-weight: 800; cursor: pointer; font: inherit; font-weight: 800; }
+.m-zeile button { border: 0; background: none; color: var(--green); font-weight: 600; cursor: pointer; font: inherit; font-weight: 600; }
 .m-weiter { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 24px; padding: 10px; box-shadow: var(--shadow); margin-top: 10px; text-decoration: none; color: inherit; }
 .m-weiter img { width: 84px; height: 84px; border-radius: 18px; object-fit: cover; flex: none; }
 .m-weiter-text { flex: 1; min-width: 0; }
-.m-weiter small { font-size: .72rem; font-weight: 800; letter-spacing: .06em; color: var(--green); text-transform: uppercase; }
+.m-weiter small { font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: var(--green); text-transform: uppercase; }
 .m-weiter b { display: block; font-size: 1.05rem; margin: 2px 0 2px; color: var(--green-dark); }
 .m-los { width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 1.5rem; flex: none; }
 .m-leer { color: var(--muted); }
@@ -77,19 +78,19 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-quelle a { color: var(--muted); }
 
 /* Thema */
-.m-zurueck { display: inline-block; margin: .5rem 0 .7rem; color: var(--muted); font-weight: 700; text-decoration: none; }
+.m-zurueck { display: inline-block; margin: .5rem 0 .7rem; color: var(--muted); font-weight: 600; text-decoration: none; }
 .m-held { position: relative; border-radius: var(--r-xl); overflow: hidden; height: 300px; box-shadow: var(--shadow); }
 .m-held > img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .m-held-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 18px 16px; background: linear-gradient(transparent, rgba(255, 255, 255, .97) 42%); }
-.m-held-text small { font-size: .72rem; font-weight: 800; letter-spacing: .06em; color: var(--green); text-transform: uppercase; }
-.m-held-text b { display: block; font-size: 1.45rem; font-weight: 800; color: var(--green-dark); line-height: 1.15; }
+.m-held-text small { font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: var(--green); text-transform: uppercase; }
+.m-held-text b { display: block; font-size: 1.45rem; font-weight: 600; color: var(--green-dark); line-height: 1.15; }
 .m-serien { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
 .m-karte.serie .m-unten { padding: 26px 10px 9px; }
 .m-karte.serie .m-unten b { font-size: .95rem; }
 .m-karte.feier { animation: feier 1.2s ease-out; }
 @keyframes feier { 0% { box-shadow: 0 0 0 0 rgba(244, 185, 66, .9); } 100% { box-shadow: 0 0 0 24px rgba(244, 185, 66, 0); } }
 .m-serie-kopf .m-h2 { margin-bottom: .3rem; }
-.m-frage-zeile { margin: 0 0 .3rem; font-weight: 700; color: var(--green); }
+.m-frage-zeile { margin: 0 0 .3rem; font-weight: 600; color: var(--green); }
 .m-ziele { margin: 0 0 .7rem; color: var(--muted); font-size: .92rem; }
 .m-schritte { list-style: none; margin: 0; padding: 6px 12px; background: #fff; border-radius: 24px; box-shadow: var(--shadow-s); }
 .m-schritt { display: grid; grid-template-columns: 1fr auto; align-items: center; border-bottom: 1px solid var(--line2); }
@@ -105,9 +106,9 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .art-test .m-kachel { background: #efeafa; color: #6a5acd; }
 .art-frage .m-kachel { background: var(--gold-soft); color: #a8740b; }
 .m-schritt-titel { font-weight: 600; min-width: 0; }
-.m-schritt-titel small { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
+.m-schritt-titel small { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
 .m-schritt.fertig .m-schritt-titel { color: var(--muted); }
-.m-ok { width: 34px; height: 34px; margin-right: 6px; border-radius: 50%; border: 2px solid var(--line2); background: #fff; color: transparent; font-weight: 800; cursor: pointer; transition: transform .2s; }
+.m-ok { width: 34px; height: 34px; margin-right: 6px; border-radius: 50%; border: 2px solid var(--line2); background: #fff; color: transparent; font-weight: 600; cursor: pointer; transition: transform .2s; }
 .m-ok[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; animation: plopp .35s; }
 @keyframes plopp { 50% { transform: scale(1.25); } }
 @media (prefers-reduced-motion: reduce) { .m-ok, .m-karte.feier { animation: none; } }
