@@ -51,6 +51,8 @@ export const KURSE = [
             hilfen: ['ABCD ist ein Parallelogramm, wenn AB⃗ = DC⃗ gilt.', 'Vergleiche AB⃗ und DC⃗ im Tableau.'] },
           { id: 's7-b5', art: 'beispiel', titel: 'Beispiel 5: Abstand zweier Punkte', text: 'Bestimme den Abstand von P(−6 | −2 | 3) und Q(9 | −2 | 11).', tableau: 'ea-s7-b5',
             hilfen: ['Der Abstand ist die Länge des Verbindungsvektors.', 'PQ⃗ = (15 | 0 | 8)ᵀ.', '|PQ⃗| = √(225 + 0 + 64) = 17.'] },
+          { id: 's7-b6', art: 'beispiel', titel: 'Beispiel 6: Rechengesetze', text: 'Vereinfache: a) 5·(0,2 | 1,6 | 3/5)ᵀ  b) 2/3·[3/2·(0,2 | 1,6 | 3/5)ᵀ]  c) 3·(2,7 | −8,2 | 0,4)ᵀ + 3·(1,3 | −1,8 | 0,6)ᵀ', tableau: 'ea-s7-b6',
+            hilfen: ['Ein Vielfaches multipliziert jede Koordinate: a) 5·(0,2 | 1,6 | 3/5)ᵀ = (1 | 8 | 3)ᵀ.', 'b) Assoziativgesetz: 2/3·(3/2·u⃗) = (2/3·3/2)·u⃗ = 1·u⃗, also bleibt (0,2 | 1,6 | 3/5)ᵀ.', 'c) Distributivgesetz: 3·a⃗ + 3·b⃗ = 3·(a⃗ + b⃗) = 3·(4 | −10 | 1)ᵀ = (12 | −30 | 3)ᵀ. Im Tableau kannst du alle drei Ergebnisse ansehen.'] },
           { id: 's7-b7', art: 'beispiel', titel: 'Beispiel 7: Linearkombination', text: 'Stelle a⃗ = (4 | 2 | 1)ᵀ als Linearkombination der drei Vektoren dar.', tableau: 'ea-s7-b7d',
             hilfen: ['Ansatz a⃗ = r·u⃗ + s·v⃗ + t·w⃗, komponentenweise ein Gleichungssystem.', 'Eliminiere zuerst r.', 'a⃗ = −8·u⃗ + 12·v⃗ + 3·w⃗.'] },
           { id: 's7-ueb', art: 'aufgabe', titel: 'Übungsaufgaben aus dem Lehrbuch (Serie 7)', text: 'Bearbeite die Lehrbuchaufgaben auf dem Arbeitsblatt der Serie 7.' },
