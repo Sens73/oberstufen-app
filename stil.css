@@ -165,7 +165,12 @@ body.ohne-raum .raum-bereich { display: none; }
 .raum-etikett { font-size: 16px; }
 .raum-etikett math { font-size: 1.05em; }
 .verstehe { min-height: 1.4em; margin: .4rem 0 .2rem; color: var(--muted2, #5d7680); font-size: .95rem; }
-.verstehe .nein, .obj .nein { color: var(--h); }
+.verstehe .nein { color: var(--muted2, #5d7680); }
+.obj .nein { color: var(--h); }
+.verstehe .muster { color: var(--muted2, #5d7680); }
+.verstehe .muster-knopf { font: inherit; font-family: ui-monospace, Menlo, monospace; font-size: .9em; color: #6b817a; background: #f2f6f4; border: 1px dashed #c4d4cc; border-radius: 8px; padding: .05rem .4rem; cursor: pointer; }
+.verstehe .muster-knopf:hover { border-color: var(--green, #176b4d); color: var(--green, #176b4d); }
+.verstehe .nein.deutlich { color: #c4610f; font-weight: 600; }
 .obj .ja { color: var(--gruen); font-weight: 600; margin-left: .4rem; }
 .obj .nein { font-weight: 600; margin-left: .4rem; }
 .chips button { display: inline-flex; gap: .35rem; align-items: baseline; }
@@ -196,3 +201,14 @@ body.ohne-raum .raum-bereich { display: none; }
 .obj .inhalt { flex: 1 1 60%; }
 .parzeile.praes { background: var(--flaeche); border-radius: 8px; padding: .4rem .6rem .4rem 2rem; font-size: .88rem; }
 .mini.weg[aria-pressed="true"] { background: var(--blau); color: #fff; }
+
+/* Eingabehilfe */
+.eingabezeile .hilfe-knopf { padding: 0; width: 2.4rem; min-width: 2.4rem; border-radius: 999px; border: 1px solid var(--linie); background: #fff; color: var(--green, #176b4d); font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+.eingabezeile .hilfe-knopf[aria-expanded="true"] { background: var(--green, #176b4d); color: #fff; }
+.hilfe-feld { margin: .4rem 0 .8rem; padding: .7rem .8rem; border: 1px solid var(--linie); border-radius: 14px; background: #fbfdfc; font-size: .9rem; }
+.hilfe-feld input[type=search] { width: 100%; box-sizing: border-box; padding: .45rem .6rem; border: 1px solid var(--linie); border-radius: 10px; font: inherit; }
+.hilfe-feld h4 { margin: .7rem 0 .2rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); }
+.hilfe-zeile { padding: .3rem 0; border-bottom: 1px solid var(--linie); display: flex; flex-wrap: wrap; gap: .3rem .4rem; align-items: baseline; }
+.hilfe-zeile small { flex-basis: 100%; color: var(--grau); }
+.hilfe-feld .muster-knopf { font: .85rem ui-monospace, Menlo, monospace; color: var(--green, #176b4d); background: #f2f6f4; border: 1px dashed #c4d4cc; border-radius: 8px; padding: .05rem .4rem; cursor: pointer; }
+@media (max-width: 520px) { .eingabezeile { flex-wrap: wrap; } .eingabezeile input { flex-basis: 100%; } .eingabezeile .primaer { flex: 1; } }
