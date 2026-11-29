@@ -2,7 +2,7 @@
    weiche Schatten, quadratische Karten, Leiste unten auf dem Handy. */
 :root {
   --green: #176b4d; --green-dark: #2f7055; --green-soft: #e7f4ed; --green-pale: #f2f9f5;
-  --teal: #67b99a; --gold: #f4b942; --gold-soft: #fff4d8; --rot: #d44845; --rot-soft: #fcebea;
+  --teal: #67b99a; --gold: #f4b942; --gold-soft: #fff4d8; --rot: #d44845; --rot-soft: #fcebea; --orange: #e07020; --orange-soft: #fdeee2;
   --ink: #2f5d4c; --muted: #597367; --line2: #dfe9e3; --canvas: #f3f8f5;
   --shadow: 0 14px 34px rgba(18, 79, 57, .10); --shadow-s: 0 8px 20px rgba(18, 79, 57, .08);
   --r-xl: 28px; --r-lg: 22px; --r-md: 16px;
@@ -15,11 +15,12 @@ body { background: var(--canvas); }
 /* Kopf */
 .kopf { background: rgba(243, 248, 245, .92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line2); }
 .marke { flex-direction: row; align-items: center; gap: .7rem; text-decoration: none; }
-.marke .logo { width: 46px; height: 46px; border-radius: 15px; background: #fff; box-shadow: var(--shadow-s); display: grid; place-items: center; color: var(--green); }
-.marke .logo svg { width: 28px; height: 28px; }
+.marke .logo { width: 46px; height: 46px; border-radius: 15px; background: var(--green); box-shadow: var(--shadow-s); display: grid; place-items: center; color: var(--green); }
+.marke .logo svg { width: 36px; height: 36px; }
+.marke .formel { width: 62px; height: 16px; margin-top: 3px; color: var(--muted); }
 .marke > span:last-child { display: flex; flex-direction: column; line-height: 1.02; }
 .marke .eyebrow { font-size: 1.15rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--green-dark); }
-.marke strong { font-size: 1.15rem; font-weight: 800; color: var(--rot); }
+.marke strong { font-size: 1.15rem; font-weight: 800; color: var(--orange); }
 nav a { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--muted); border-radius: 16px; padding: .5rem .9rem; }
 nav a svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 nav a[aria-current="page"] { background: var(--green-soft); color: var(--green-dark); }
@@ -98,7 +99,7 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-schritt-kopf { display: flex; align-items: center; gap: 12px; padding: 10px 6px; text-decoration: none; color: inherit; min-width: 0; }
 .m-kachel { flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--green-soft); color: var(--green); }
 .m-kachel svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.art-video .m-kachel { background: var(--rot-soft); color: var(--rot); }
+.art-video .m-kachel { background: var(--orange-soft); color: var(--orange); }
 .art-wissen .m-kachel { background: var(--gold-soft); color: #a8740b; }
 .art-aufgabe .m-kachel { background: #e3f0f8; color: #2a6f97; }
 .art-test .m-kachel { background: #efeafa; color: #6a5acd; }
