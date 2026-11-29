@@ -203,10 +203,14 @@ body.ohne-raum .raum-bereich { display: none; }
 .mini.weg[aria-pressed="true"] { background: var(--blau); color: #fff; }
 
 /* Eingabehilfe */
-.eingabezeile .hilfe-knopf { padding: 0; width: 2.4rem; min-width: 2.4rem; border-radius: 999px; border: 1px solid var(--linie); background: #fff; color: var(--green, #176b4d); font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+.eingabezeile .hilfe-knopf { padding: 0; width: 2.4rem; min-width: 2.4rem; border-radius: 999px; border: 1px solid var(--linie); background: #fff; color: var(--green, #176b4d); font-weight: 400; font-size: 1.05rem; cursor: pointer; }
 .eingabezeile .hilfe-knopf[aria-expanded="true"] { background: var(--green, #176b4d); color: #fff; }
 .hilfe-feld { margin: .4rem 0 .8rem; padding: .7rem .8rem; border: 1px solid var(--linie); border-radius: 14px; background: #fbfdfc; font-size: .9rem; }
 .hilfe-feld input[type=search] { width: 100%; box-sizing: border-box; padding: .45rem .6rem; border: 1px solid var(--linie); border-radius: 10px; font: inherit; }
+.hilfe-gebiet > summary { cursor: pointer; font-weight: 700; color: var(--green, #176b4d); margin-top: .6rem; }
+.hilfe-gruppe { margin-left: .9rem; }
+.hilfe-gruppe > summary { cursor: pointer; font-weight: 600; padding: .35rem 0; border-bottom: 1px solid var(--linie); }
+.hilfe-gruppe .hilfe-zeile { padding-left: .2rem; }
 .hilfe-feld h4 { margin: .7rem 0 .2rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); }
 .hilfe-zeile { padding: .3rem 0; border-bottom: 1px solid var(--linie); display: flex; flex-wrap: wrap; gap: .3rem .4rem; align-items: baseline; }
 .hilfe-zeile small { flex-basis: 100%; color: var(--grau); }
