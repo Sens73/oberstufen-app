@@ -19,7 +19,7 @@ const m = (x) => math(x);
 const VORLAGEN = [
   ['A(2|1|3)', 'Punkt'], ['OA', 'Ortsvektor von A'], ['AB', 'Verbindungsvektor von A nach B'], ['u = (1|2|3)', 'Vektor mit Namen'],
   ['k·AB', 'Vielfaches, k wird zum Regler'], ['OA + k·AB', 'Linearkombination'], ['g: x = OA + t·AB', 'Gerade in Parameterform'],
-  ['g durch A und B', 'Gerade durch zwei Punkte'], ['E: x = OA + r·AB + s·AC', 'Ebene in Parameterform'], ['E durch A, B und C', 'Ebene durch drei Punkte'],
+  ['g(A,B)', 'Gerade durch zwei Punkte'], ['E: x = OA + r·AB + s·AC', 'Ebene in Parameterform'], ['E(A,B,C)', 'Ebene durch drei Punkte'],
   ['E: 2x1 + x2 - x3 = 4', 'Ebene in Koordinatenform'], ['OP = g', 'Punktprobe: liegt P auf g?'], ['P auf E', 'Punktprobe in einer Ebene'],
   ['|AB|', 'Länge (Betrag)'], ['a = 2', 'Zahl als Regler'],
 ];
@@ -92,11 +92,11 @@ export default {
           <tr><td>Rechnen mit Vektoren</td><td><code>u + v</code> · <code>3u − 2v</code> · <code>OA + 2·AB</code></td></tr>
           <tr><td>Vielfaches mit Schieberegler</td><td><code>k·AB</code> (k entsteht von selbst)</td></tr>
           <tr><td>Länge</td><td><code>|AB|</code></td></tr>
-          <tr><td>Gerade</td><td><code>g: x = OA + t·AB</code> · <code>g(A,B): x = …</code> · <code>g durch A und B</code></td></tr>
-          <tr><td>Ebene</td><td><code>E: x = OA + r·AB + s·AC</code> · <code>E: 2x1 + x2 − x3 = 4</code> · <code>E durch A, B und C</code></td></tr>
+          <tr><td>Gerade</td><td><code>g: x = OA + t·AB</code> · <code>g(A,B): x = …</code> · <code>g(A,B)</code> · <code>g durch A und B</code></td></tr>
+          <tr><td>Ebene</td><td><code>E: x = OA + r·AB + s·AC</code> · <code>E: 2x1 + x2 − x3 = 4</code> · <code>E(A,B,C)</code> · <code>E durch A, B und C</code></td></tr>
           <tr><td>Punktprobe</td><td><code>OP = g</code> · <code>P auf g</code> · <code>P in E</code></td></tr>
         </table>
-        <p class="hinweis-klein">„·“ kannst du als * tippen, Vektoren auch mit Kommas: (1,2,3). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile antippen, um sie zu ändern.</p>
+        <p class="hinweis-klein">„·“ kannst du als * tippen, Koordinaten trennst du mit | oder Komma: (1|2|3) oder (1,2,3); Dezimalzahlen immer mit Punkt: 1.5. Eine Gerade durch A und B: g(A,B), eine Ebene durch A, B und C: E(A,B,C). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile antippen, um sie zu ändern.</p>
       </details>
       <ol class="objektliste" data-liste></ol>
       <div data-schnitte></div>

@@ -14,6 +14,7 @@ import { ebeneParameter, ebeneKoordinaten } from './geometrie.js';
 
 const NAME_P = "[A-Z][0-9]?'?";           // Punkt, Ebene
 const NAME_K = '[a-z][0-9]?';             // Vektor, Zahl, Gerade
+const KOMMA = 'Dezimalzahlen bitte mit Punkt schreiben, z. B. 1.5. Das Komma trennt die Koordinaten.';
 const norm = (s) => String(s)
   .replace(/\\vec\s*\{?\s*([A-Za-z]{1,2})\s*\}?/g, '$1')            // \vec{x}
   .replace(/\b(?:vektor|vec)\s+(?=[A-Za-z])/gi, '')                      // „Vektor AB“, „vec x“
@@ -38,6 +39,7 @@ function tokens(s) {
       if (tiefe) throw new Error('Eine Klammer wird nicht geschlossen.');
       const innen = s.slice(i + 1, j - 1);
       let trenner = null;
+      if (/[|;]/.test(innen) && /\d,\d/.test(innen)) throw new Error(KOMMA);
       if (innen.includes('|')) trenner = '|';
       else if (/^[^()]*;[^()]*;[^()]*$/.test(innen)) trenner = ';';
       else if (/^[^(),]*,[^(),]*,[^(),]*$/.test(innen)) trenner = ',';                 // (1,2,3)
@@ -45,7 +47,7 @@ function tokens(s) {
       out.push(trenner ? { t: 'spalte', werte: innen.split(trenner).map((x) => x.trim()) } : { t: 'gruppe', text: innen });
       i = j; continue;
     }
-    const zahl = /^\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?/.exec(s.slice(i));
+    const zahl = /^\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?/.exec(s.slice(i));
     if (zahl) { out.push({ t: 'zahl', wert: liesZahl(zahl[0]) }); i += zahl[0].length; continue; }
     const name = /^[A-Za-zα-ω][0-9]?'?/.exec(s.slice(i));
     if (name) { out.push({ t: 'name', text: name[0] }); i += name[0].length; continue; }
@@ -72,6 +74,7 @@ function paare(toks, U) {
 // Wert: { zahl } | { vektor } | linear in Parametern { vektor, par: { t: Vektor } }
 // params: erlaubte Parameter (nur in „x = …“), sonst null
 export function wert(text, U, params = null, skalar = false) {
+  if (/\d,\d/.test(String(text).replace(/\([^()]*\)/g, '')) && !/^[^()]*,[^()]*,[^()]*$/.test(String(text))) throw new Error(KOMMA);
   const toks = paare(tokens(norm(text)), U);
   if (!toks.length) throw new Error('Hier fehlt ein Ausdruck.');
   let i = 0, summe = null;
@@ -132,6 +135,7 @@ export function wert(text, U, params = null, skalar = false) {
 
 // ---------- Zeilen ----------
 const punktKoord = (teile, U) => {
+  if (teile.length > 1 && teile.some((t) => /\d,\d/.test(t))) throw new Error(KOMMA);
   if (teile.length === 1 && (teile[0].match(/,/g) || []).length === 2) teile = teile[0].split(',');
   if (teile.length !== 3) throw new Error('Ein Punkt im Raum hat drei Koordinaten, z. B. A(1|2|3).');
   return teile.map((t) => { const r = wert(t, U, null, true); if (!r.zahl) throw new Error(`„${t}“ ist keine Zahl.`); return r.zahl; });
@@ -139,8 +143,18 @@ const punktKoord = (teile, U) => {
 const naechsterName = (U, vorschlag) => { for (const n of vorschlag) if (!U.has(n)) return n; return vorschlag[0] + '1'; };
 
 export function zeileLesen(zeile, U) {
-  const z = norm(zeile);
+  let z = norm(zeile);
   let m;
+  // Kurzformen: „g(A,B)“, „g(AB)“, „Gerade AB“, „E(A,B,C)“, „Ebene ABC“ → „… durch …“
+  const punkte = (s) => { const n = s.match(/[A-Z][0-9]?/g) || []; return n.join('') === s.replace(/[\s,;|]/g, '') && n.every((p) => U.get(p)?.art === 'punkt') ? n : null; };
+  if ((m = /^([A-Za-z][0-9]?)\s*\(([^)]*)\)$/.exec(z)) || (m = /^(gerade|ebene)\s+([A-Z0-9\s,;]+)$/i.exec(z))) {
+    const n = punkte(m[2].trim()), wort = /^(gerade|ebene)$/i.test(m[1]);
+    const fehlend = (m[2].match(/[A-Z][0-9]?/g) || []).filter((p) => U.get(p)?.art !== 'punkt');
+    if (/^[a-z]/.test(m[1]) && !/^(gerade|ebene)$/i.test(m[1]) && /^[A-Z0-9\s,;]+$/.test(m[2]) && fehlend.length) throw new Error(`Den Punkt ${fehlend[0]} gibt es noch nicht. Lege ihn zuerst an, z. B. ${fehlend[0]}(1|2|3).`);
+    const eben = wort ? /^ebene$/i.test(m[1]) : /^[A-Z]/.test(m[1]);
+    if (n?.length === 2 && (!eben || !wort)) z = `${wort ? 'gerade' : m[1].toLowerCase()} durch ${n[0]} und ${n[1]}`;
+    else if (n?.length === 3 && eben) z = `${wort ? 'ebene' : m[1]} durch ${n[0]}, ${n[1]} und ${n[2]}`;
+  }
   // Punktprobe
   if ((m = new RegExp(`^(?:liegt\\s+)?(${NAME_P})\\s+(?:auf|in)\\s+(${NAME_K}|${NAME_P})\\s*\\??$`, 'i').exec(z))
     || (m = new RegExp(`^(${NAME_P})\\s*∈\\s*(\\S+)$`).exec(z))
@@ -200,7 +214,7 @@ export function zeileLesen(zeile, U) {
   if ((m = new RegExp(`^(${NAME_P})\\s*:\\s*(.*x[123].*)=(.+)$`).exec(z))) {
     const [, name, links, rechts] = m;
     const n = [NULL, NULL, NULL];
-    const rest = links.replace(/([+-]?)\s*([\d.,/]*)\s*\*?\s*x([123])/g, (_, vz, k, i) => {
+    const rest = links.replace(/([+-]?)\s*([\d./]*)\s*\*?\s*x([123])/g, (_, vz, k, i) => {
       let c = k ? liesZahl(k) : Bruch.von(1); if (vz === '-') c = c.neg();
       n[i - 1] = n[i - 1].plus(c); return '';
     }).trim();
