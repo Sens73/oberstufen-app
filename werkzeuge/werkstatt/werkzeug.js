@@ -281,7 +281,7 @@ export default {
       if (t) {
         const r = ergaenze(zeilen, t);
         vorschau = r.fehler ? null : r.objekt; bild();
-        v.innerHTML = r.fehler ? hinweis(t, r.fehler) : `Ich verstehe: ${beschreibe(r.objekt)}${r.zeilen.length > 1 ? ` · neuer Regler ${r.zeilen.slice(0, -1).map((z) => z.split(' ')[0]).join(', ')}` : ''} <span class="tipp-enter">↵ Enter oder „Hinzufügen“</span>`;
+        v.innerHTML = r.fehler ? hinweis(t, r.fehler) : `Ich verstehe: ${beschreibe(r.objekt)}${r.zeilen.length > 1 ? ` · neuer Regler ${r.zeilen.slice(0, -1).map((z) => z.split(' ')[0]).join(', ')}` : ''}${r.umgedeutet ? `<br><span class="muster">Richtig geschrieben: <code>${esc(r.umgedeutet.zeile.trim())}</code>. ${esc(r.umgedeutet.grund)}</span>` : ''} <span class="tipp-enter">↵ Enter oder „Hinzufügen“</span>`;
       } else { v.innerHTML = ''; if (vorschau) { vorschau = null; bild(); } }
       const tl = t.toLowerCase();
       const passend = (t ? VORLAGEN.filter(([p, d]) => p.toLowerCase().startsWith(tl) || d.toLowerCase().includes(tl)) : VORLAGEN).slice(0, t ? 6 : 4);
@@ -311,12 +311,13 @@ export default {
       aendern([...zeilen, ...r.zeilen]);
       $('[data-eingabe]').value = '';
       vorschlaege();
+      if (r.umgedeutet) $('[data-verstehe]').innerHTML = `<span class="muster">Übernommen als <code>${esc(r.umgedeutet.zeile.trim())}</code>. ${esc(r.umgedeutet.grund)}</span>`;
     });
     $('[data-eingabe]').addEventListener('input', vorschlaege);
     function hilfeZeigen() {
-      const liste = hilfeFiltern($('[data-hilfe-suche]').value);
-      let gruppe = '';
-      $('[data-hilfe-liste]').innerHTML = liste.length ? liste.map((h) => `${h.gruppe !== gruppe ? `<h4>${esc(gruppe = h.gruppe)}</h4>` : ''}<div class="hilfe-zeile"><b>${esc(h.was)}</b> ${h.beispiele.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}">${esc(x)}</button>`).join(' ')}<small>${esc(h.wie)}</small></div>`).join('') : '<p class="hinweis-klein">Dazu gibt es noch keine Eingabe. Schreib Andreas, was dir fehlt.</p>';
+      const suche = $('[data-hilfe-suche]').value.trim(), baum = hilfeFiltern(suche);
+      const zeile = (e) => `<div class="hilfe-zeile"><b>${esc(e.was)}</b> ${e.beispiele.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}">${esc(x)}</button>`).join(' ')}<small>${esc(e.wie)}</small></div>`;
+      $('[data-hilfe-liste]').innerHTML = baum.length ? baum.map((b) => `<details class="hilfe-gebiet" open><summary>${esc(b.gebiet)}</summary>${b.gruppen.map((g) => `<details class="hilfe-gruppe"${suche ? ' open' : ''}><summary>${esc(g.titel)}</summary>${g.eintraege.map(zeile).join('')}</details>`).join('')}</details>`).join('') : '<p class="hinweis-klein">Dazu gibt es noch keine Eingabe.</p>';
     }
     $('[data-hilfe-knopf]').addEventListener('click', () => {
       const h = $('[data-hilfe]'), auf = h.hidden;

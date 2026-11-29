@@ -140,6 +140,8 @@ const punktKoord = (teile, U) => {
   if (teile.length !== 3) throw new Error('Ein Punkt im Raum hat drei Koordinaten, z. B. A(1|2|3).');
   return teile.map((t) => { const r = wert(t, U, null, true); if (!r.zahl) throw new Error(`„${t}“ ist keine Zahl.`); return r.zahl; });
 };
+const vergeben = (U) => new Set([...U.values()].flatMap((o) => (o.art === 'gerade' ? [o.parameter] : o.art === 'ebene' && o.parameter ? [].concat(o.parameter) : [])));
+const freierParameter = (U) => { const v = vergeben(U); return ['t', 's', 'r', 'p', 'q', 'λ', 'μ'].find((p) => !v.has(p) && !U.has(p)) || 't'; };
 const naechsterName = (U, vorschlag) => { for (const n of vorschlag) if (!U.has(n)) return n; return vorschlag[0] + '1'; };
 
 export function zeileLesen(zeile, U) {
@@ -175,13 +177,14 @@ export function zeileLesen(zeile, U) {
     const [A, B] = [m[2], m[3]].map((n) => { if (U.get(n)?.art !== 'punkt') throw new Error(`${n} ist kein Punkt.`); return U.get(n).p; });
     if (V.gleich(A, B)) throw new Error(`${m[2]} und ${m[3]} fallen zusammen; die Gerade ist nicht eindeutig.`);
     const name = m[1] || naechsterName(U, ['g', 'h', 'k', 'l']);
-    return { art: 'gerade', name, stuetz: A, richtung: V.minus(B, A), parameter: 't', stuetzText: `O${m[2]}`, richtungText: `${m[2]}${m[3]}` };
+    return { art: 'gerade', name, stuetz: A, richtung: V.minus(B, A), parameter: freierParameter(U), stuetzText: `O${m[2]}`, richtungText: `${m[2]}${m[3]}` };
   }
   if ((m = new RegExp(`^(?:(${NAME_P})|ebene)\\s+durch\\s+(${NAME_P})\\s*,\\s*(${NAME_P})\\s*(?:,|und)\\s*(${NAME_P})$`, 'i').exec(z))) {
     const [A, B, C] = [m[2], m[3], m[4]].map((n) => { if (U.get(n)?.art !== 'punkt') throw new Error(`${n} ist kein Punkt.`); return U.get(n).p; });
     const E = ebeneParameter(A, V.minus(B, A), V.minus(C, A));
     const name = m[1] || naechsterName(U, ['E', 'F', 'G', 'H']);
-    return { art: 'ebene', name, ...E, parameter: ['r', 's'], stuetzText: `O${m[2]}`, uText: `${m[2]}${m[3]}`, vText: `${m[2]}${m[4]}`, form: 'parameter' };
+    const v = vergeben(U), ps = ['r', 's', 'p', 'q', 'λ', 'μ'].filter((x) => !v.has(x) && !U.has(x));
+    return { art: 'ebene', name, ...E, parameter: [ps[0] || 'r', ps[1] || 's'], stuetzText: `O${m[2]}`, uText: `${m[2]}${m[3]}`, vText: `${m[2]}${m[4]}`, form: 'parameter' };
   }
   // Parameterform x = … (auch ohne Namen: „x = OA + t·AB“)
   if ((m = new RegExp(`^(${NAME_K}|${NAME_P})\\s*:\\s*x\\s*=\\s*(.+)$`).exec(z)) || (m = /^()x\s*=\s*(.+)$/.exec(z))) {
@@ -226,6 +229,11 @@ export function zeileLesen(zeile, U) {
   // Punkte
   if ((m = new RegExp(`^(?:punkt\\s+)?(${NAME_P})\\s*\\(([^)]*)\\)$`, 'i').exec(z))) return { art: 'punkt', name: m[1], p: punktKoord(m[2].split(/[|;]/), U) };
   if ((m = new RegExp(`^punkt\\s+(${NAME_P})\\s+(\\S+)\\s+(\\S+)\\s+(\\S+)$`, 'i').exec(z))) return { art: 'punkt', name: m[1], p: punktKoord(m.slice(2), U) };
+  if ((m = new RegExp(`^O(${NAME_P})\\s*=\\s*(.+)$`).exec(z)) && !['gerade', 'ebene'].includes(U.get(m[2].trim())?.art)) {
+    const r = wert(m[2], U);
+    if (!r.vektor || Object.keys(r.par || {}).length) throw new Error(`Rechts muss ein Vektor stehen, z. B. O${m[1]} = OA + AB.`);
+    return { art: 'punkt', name: m[1], p: r.vektor, text: m[2].trim(), ortsvektor: true };
+  }
   if ((m = new RegExp(`^(${NAME_P})\\s*=\\s*(.+)$`).exec(z))) {
     const r = wert(m[2], U);
     if (!r.vektor || Object.keys(r.par || {}).length) throw new Error(`Rechts muss der Ortsvektor von ${m[1]} stehen, z. B. ${m[1]} = OP + u.`);
@@ -268,7 +276,32 @@ export function ergaenze(bestehend, zeile) {
     const r = auswerten([...bestehend, ...neu, zeile]).at(-1);
     if (r.fehlt) { neu.push(`${r.fehlt[0]} = 1`); continue; }
     if (r.fehler) return { fehler: r.fehler };
+    const k = korrigieren(r, zeile, auswerten([...bestehend, ...neu]));
+    if (k) {
+      const r2 = auswerten([...bestehend, ...neu, k.zeile]).at(-1);
+      if (!r2.fehler) return { zeilen: [...neu, k.zeile], objekt: r2, umgedeutet: k };
+    }
     return { zeilen: [...neu, zeile], objekt: r };
   }
   return { fehler: 'Zu viele unbekannte Namen.' };
+}
+
+// Nur für neue Eingaben: Die Werkstatt verzeiht fachlich ungenaue Schreibweisen, übernimmt sie aber
+// in korrekter Form und sagt, was sie geändert hat (alte Zeilen bleiben, wie sie sind).
+function korrigieren(r, zeile, vorher) {
+  if (r.art === 'punkt' && r.text && !r.ortsvektor) {
+    const z = `O${r.name} = ${r.text}`;
+    return { zeile: z, grund: `Ein Punkt ist kein Vektor: Links steht der Ortsvektor O${r.name}.` };
+  }
+  const andere = vorher.filter((o) => !o.fehler && (o.art === 'gerade' || o.art === 'ebene'));
+  const belegt = new Set(andere.flatMap((x) => [].concat(x.parameter || [])));
+  const meine = r.art === 'gerade' ? [r.parameter] : r.art === 'ebene' && r.parameter ? [].concat(r.parameter) : [];
+  const doppelt = meine.filter((p) => belegt.has(p));
+  if (!doppelt.length || !/=/.test(zeile)) return null;
+  const frei = ['t', 's', 'r', 'p', 'q', 'λ', 'μ'].filter((x) => !belegt.has(x) && !meine.includes(x));
+  const i = zeile.indexOf('=');
+  let rechts = zeile.slice(i + 1);
+  const ersetzt = doppelt.map((p, j) => { rechts = rechts.replace(new RegExp(`(^|[^A-Za-z])${p}(?![A-Za-z0-9])`, 'g'), `$1${frei[j]}`); return [p, frei[j]]; });
+  const wer = (p) => andere.find((x) => [].concat(x.parameter || []).includes(p)).name;
+  return { zeile: zeile.slice(0, i + 1) + rechts, grund: ersetzt.map(([p, n]) => `${p} ist schon bei ${wer(p)} vergeben, darum ${n}`).join('; ') + ': Verschiedene Geraden und Ebenen brauchen verschiedene Parameter.' };
 }

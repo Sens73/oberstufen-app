@@ -1,31 +1,57 @@
-// Eingabehilfe der Werkstatt: eine durchsuchbare Übersicht, jedes Beispiel antippbar.
-// Neue Eingabearten hier ergänzen (eine Zeile je Eingabeart), dann erscheinen sie automatisch in der Hilfe.
+// Eingabehilfe der Werkstatt: nur die Grundbausteine in Schulschreibweise, als Klappmenüs nach Gebieten.
+// Kombinationen der Bausteine werden nicht eigens erklärt. Die Eingabe bleibt toleranter als die Hilfe.
+// Ein Gebiet erscheint erst, wenn es Inhalte hat (Analysis und Stochastik folgen).
 
 export const HILFE = [
-  { gruppe: 'Punkte und Vektoren', was: 'Punkt', beispiele: ['A(2|1|3)', 'A(2,1,3)', 'Punkt A 2 1 3'], wie: 'Großbuchstabe, dann drei Koordinaten in Klammern.' },
-  { gruppe: 'Punkte und Vektoren', was: 'Ortsvektor', beispiele: ['OA'], wie: 'O und der Punktname; braucht den Punkt A.' },
-  { gruppe: 'Punkte und Vektoren', was: 'Verbindungsvektor', beispiele: ['AB', 'Vektor AB'], wie: 'Zwei Punktnamen: Pfeil von A nach B.' },
-  { gruppe: 'Punkte und Vektoren', was: 'Vektor mit Namen', beispiele: ['u = (1|2|3)', 'v = AB'], wie: 'Kleinbuchstabe, Gleichheitszeichen, Vektor.' },
-  { gruppe: 'Punkte und Vektoren', was: 'Punkt aus Vektoren', beispiele: ['C = OA + AB'], wie: 'Großbuchstabe = Ortsvektor des neuen Punktes.' },
-  { gruppe: 'Rechnen', was: 'Summe, Differenz, Vielfaches', beispiele: ['u + v', '3u - 2v', 'OA + 2·AB'], wie: '„·“ darfst du als * tippen oder weglassen: 3u.' },
-  { gruppe: 'Rechnen', was: 'Vielfaches mit Schieberegler', beispiele: ['k·AB', 'OA + k·AB'], wie: 'Ein neuer Buchstabe wird zum Regler.' },
-  { gruppe: 'Rechnen', was: 'Zahl als Regler', beispiele: ['a = 2'], wie: 'Kleinbuchstabe = Zahl; mit dem Regler veränderbar.' },
-  { gruppe: 'Rechnen', was: 'Länge (Betrag)', beispiele: ['|AB|', '|u|'], wie: 'Vektor zwischen Betragsstrichen.' },
-  { gruppe: 'Geraden', was: 'Gerade durch zwei Punkte', beispiele: ['g(A,B)', 'g durch A und B', 'Gerade AB'], wie: 'Stellt die Parametergleichung selbst auf.' },
-  { gruppe: 'Geraden', was: 'Gerade in Parameterform', beispiele: ['g: x = OA + t·AB', 'g: x = (1|2|3) + t·(2|0|1)', 'g(A,B): x = OA + t·AB'], wie: 'Name, Doppelpunkt, x = Stützvektor + Parameter · Richtungsvektor.' },
-  { gruppe: 'Ebenen', was: 'Ebene durch drei Punkte', beispiele: ['E(A,B,C)', 'E durch A, B und C', 'Ebene ABC'], wie: 'Stellt die Parametergleichung selbst auf.' },
-  { gruppe: 'Ebenen', was: 'Ebene in Parameterform', beispiele: ['E: x = OA + r·AB + s·AC'], wie: 'Großbuchstabe, zwei Parameter r und s.' },
-  { gruppe: 'Ebenen', was: 'Ebene in Koordinatenform', beispiele: ['E: 2x1 + x2 - x3 = 4'], wie: 'x1, x2, x3 mit Zahlen davor, rechts eine Zahl.' },
-  { gruppe: 'Untersuchen', was: 'Punktprobe', beispiele: ['OP = g', 'P auf g', 'P in E'], wie: 'Liegt der Punkt auf der Geraden oder in der Ebene? Mit Lösungsweg.' },
-  { gruppe: 'Untersuchen', was: 'Lagebeziehung und Schnittpunkte', beispiele: [], wie: 'Erscheinen von selbst unter der Liste, sobald zwei Geraden oder Ebenen da sind; „Lösungsweg“ zeigt die Rechnung Schritt für Schritt.' },
+  {
+    gebiet: 'Analytische Geometrie',
+    gruppen: [
+      {
+        titel: 'Punkte und Vektoren',
+        eintraege: [
+          { was: 'Punkt', beispiele: ['A(2|1|3)', 'A(2,1,3)'], wie: 'Großbuchstabe, dann die drei Koordinaten in Klammern.' },
+          { was: 'Vektor zwischen zwei Punkten', beispiele: ['AB'], wie: 'Zwei Großbuchstaben: Pfeil von A nach B. Mit O vorn ist es der Ortsvektor, z. B. OA.' },
+          { was: 'Vektor mit Namen', beispiele: ['u = (1|2|3)'], wie: 'Kleinbuchstabe, Gleichheitszeichen, Vektor.' },
+          { was: 'Punkt über seinen Ortsvektor', beispiele: ['OC = OA + AB'], wie: 'Ein Punkt ist kein Vektor: Links steht der Ortsvektor OC, nicht C.' },
+          { was: 'Vielfaches mit Schieberegler', beispiele: ['k·AB'], wie: 'Ein neuer Buchstabe wird zum Regler. „·“ darfst du als * tippen.' },
+          { was: 'Länge (Betrag)', beispiele: ['|AB|'], wie: 'Vektor zwischen Betragsstrichen.' },
+        ],
+      },
+      {
+        titel: 'Geraden und Ebenen',
+        eintraege: [
+          { was: 'Gerade durch zwei Punkte', beispiele: ['g(A,B)'], wie: 'Stellt die Parametergleichung selbst auf, mit einem noch freien Parameter.' },
+          { was: 'Gerade in Parameterform', beispiele: ['g: x = OA + t·AB'], wie: 'Jede Gerade bekommt ihren eigenen Parameter (t, s, …).' },
+          { was: 'Ebene durch drei Punkte', beispiele: ['E(A,B,C)'], wie: 'Stellt die Parametergleichung selbst auf.' },
+          { was: 'Ebene in Parameterform', beispiele: ['E: x = OA + r·AB + s·AC'], wie: 'Großbuchstabe als Name, zwei eigene Parameter.' },
+          { was: 'Ebene in Koordinatenform', beispiele: ['E: 2x1 + x2 - x3 = 4'], wie: 'x1, x2, x3 mit Zahlen davor, rechts eine Zahl.' },
+        ],
+      },
+      {
+        titel: 'Untersuchen',
+        eintraege: [
+          { was: 'Punktprobe', beispiele: ['P auf g', 'P in E'], wie: 'Liegt der Punkt auf der Geraden oder in der Ebene? Mit Lösungsweg.' },
+          { was: 'Lagebeziehung und Schnittpunkte', beispiele: [], wie: 'Erscheinen von selbst unter der Liste, sobald zwei Geraden oder Ebenen da sind; „Lösungsweg“ zeigt die Rechnung Schritt für Schritt.' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const REGELN = 'Koordinaten trennst du mit | oder Komma, Dezimalzahlen schreibst du mit Punkt (1.5). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile in der Liste antippen, um sie zu ändern.';
 
+export const alleEintraege = () => HILFE.flatMap((b) => b.gruppen.flatMap((g) => g.eintraege));
+
 const klein = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
+// Gefilterter Baum: leere Gruppen und Gebiete fallen weg
 export function hilfeFiltern(suche) {
   const q = klein(suche.trim());
   if (!q) return HILFE;
-  return HILFE.filter((h) => klein([h.gruppe, h.was, h.wie, ...h.beispiele].join(' ')).includes(q));
+  return HILFE.map((b) => ({
+    ...b,
+    gruppen: b.gruppen
+      .map((g) => ({ ...g, eintraege: g.eintraege.filter((e) => klein([b.gebiet, g.titel, e.was, e.wie, ...e.beispiele].join(' ')).includes(q)) }))
+      .filter((g) => g.eintraege.length),
+  })).filter((b) => b.gruppen.length);
 }

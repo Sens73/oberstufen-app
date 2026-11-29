@@ -67,6 +67,8 @@ function roh(eingabe) {
   // Punktprobe
   if ((m = /^O([A-Z][0-9]?)\s*=\s*$/.exec(t))) return `O${m[1]} = g`;
   if ((m = /^([A-Z][0-9]?)\s+(a|au|auf|i|in)$/.exec(t))) return `${m[1]} auf g`;
+  // Punkt über Ortsvektor: „D = …“ → „OD = …“
+  if ((m = /^([A-Z][0-9]?)\s*=\s*(.*)$/.exec(t))) return `O${m[1]} = ${m[2] || '…'}`;
   // Zuweisung
   if ((m = /^([a-z][0-9]?)\s*=\s*(.*)$/.exec(t))) return fertig(m[2]) ? null : [`${m[1]} = (…|…|…)`, `${m[1]} = AB`, `${m[1]} = …`];
   return null;

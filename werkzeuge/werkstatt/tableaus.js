@@ -5,13 +5,13 @@ export const TABLEAUS = [
   { id: 'start', titel: 'Einstieg: Punkte und Vektoren', zeilen: ['A(2|1|3)', 'B(-1|4|2)', 'u = AB', 'v = OA', 'w = u + v'], hinweis: 'Lege eigene Objekte an oder ändere die Zeilen durch Anklicken.' },
 
   { id: 'ea-s6-gegenvektor', titel: 'Serie 6 · Vektor und Gegenvektor', zeilen: ['A(1|1|0)', 'B(3|2|2)', 'u = AB', 'n = BA'], auswahl: ['u'], hinweis: 'Vergleiche u⃗ und n⃗. Wähle u⃗ und untersuche den Gegenvektor; „Vektor als Pfeilklasse“ zeigt weitere Pfeile desselben Vektors.' },
-  { id: 'ea-s6-b2', titel: 'Serie 6 · Beispiel 2: Viereck aus v⃗ und w⃗', zeilen: ['A(1|1|1)', 'v = (3|1|0)', 'w = (0|2|2)', 'A1 = OA + v', 'A3 = OA - v', 'A2 = OA + w', 'A4 = OA - w', 'p = A1A2', 'q = A4A3'], auswahl: ['p', 'q'], hinweis: 'Ändere v⃗ und w⃗: Was für ein Viereck ist A1A2A3A4 immer?' },
+  { id: 'ea-s6-b2', titel: 'Serie 6 · Beispiel 2: Viereck aus v⃗ und w⃗', zeilen: ['A(1|1|1)', 'v = (3|1|0)', 'w = (0|2|2)', 'OA1 = OA + v', 'OA3 = OA - v', 'OA2 = OA + w', 'OA4 = OA - w', 'p = A1A2', 'q = A4A3'], auswahl: ['p', 'q'], hinweis: 'Ändere v⃗ und w⃗: Was für ein Viereck ist A1A2A3A4 immer?' },
   { id: 'ea-s6-b5', titel: 'Serie 6 · Beispiel 5: Quadratische Pyramide', zeilen: ['A(0|0|0)', 'B(5|0|0)', 'C(5|5|0)', 'D(0|5|0)', 'S(2.5|2.5|4)'], hinweis: 'Drehe die Pyramide und lies die Koordinaten der Ecken ab.' },
   { id: 'ea-s6-b4', titel: 'Serie 6 · Beispiel 4: Dreieck im Raum', zeilen: ['A(3|2|4)', 'B(-2|-3|3)', 'C(-4|1|5)', 'c = AB', 'a = BC', 'b = CA'], hinweis: 'Drehe das Bild: Erst aus mehreren Richtungen wird die Lage der Punkte eindeutig.' },
 
-  { id: 'ea-s7-b1', titel: 'Serie 7 · Beispiel 1: Addition, Ortsvektor', zeilen: ['P(1|2|3)', 'u = (4|-2|7)', 'Q = OP + u'] },
+  { id: 'ea-s7-b1', titel: 'Serie 7 · Beispiel 1: Addition, Ortsvektor', zeilen: ['P(1|2|3)', 'u = (4|-2|7)', 'OQ = OP + u'] },
   { id: 'ea-s7-b2', titel: 'Serie 7 · Beispiel 2: Ortsvektor', zeilen: ['P(1|2|3)', 'Q(3|4|-1)', 'R(-2|6|-5)', 'S(7|-1|1)', 't = PQ + RS', 'T = t'] },
-  { id: 'ea-s7-b3', titel: 'Serie 7 · Beispiel 3: Dreieck und Parallelogramm', zeilen: ['A(6|2|1)', 'B(4|8|-2)', 'C(0|5|3)', 'D = OA + BC'], auswahl: ['A', 'B'], hinweis: 'Bestimme die drei Seitenlängen mit „Abstand der Punkte“ (A, B; dann B, C; dann A, C).' },
+  { id: 'ea-s7-b3', titel: 'Serie 7 · Beispiel 3: Dreieck und Parallelogramm', zeilen: ['A(6|2|1)', 'B(4|8|-2)', 'C(0|5|3)', 'OD = OA + BC'], auswahl: ['A', 'B'], hinweis: 'Bestimme die drei Seitenlängen mit „Abstand der Punkte“ (A, B; dann B, C; dann A, C).' },
   { id: 'ea-s7-b4', titel: 'Serie 7 · Beispiel 4: Parallelogramm?', zeilen: ['A(1|2|3)', 'B(3|-2|1)', 'C(0.25|2.7|9)', 'D(2.25|-1.3|7)', 'u = AB', 'v = DC'], auswahl: ['u', 'v'], hinweis: 'ABCD ist ein Parallelogramm, wenn AB⃗ = DC⃗ ist.' },
   { id: 'ea-s7-b5', titel: 'Serie 7 · Beispiel 5: Abstand zweier Punkte', zeilen: ['P(-6|-2|3)', 'Q(9|-2|11)'], auswahl: ['P', 'Q'] },
   { id: 'ea-s7-b6', titel: 'Serie 7 · Beispiel 6: Rechengesetze', zeilen: ['u = (0.2|1.6|3/5)', 'a = 5u', 'b = 2/3·(3/2·u)', 'c = 3·(2.7|-8.2|0.4) + 3·(1.3|-1.8|0.6)'] },
