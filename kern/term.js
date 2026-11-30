@@ -204,6 +204,9 @@ function basisAbleitung(b, v) {
       case 'tan': return fn('cos', u).hoch(-2).mal(du);
       case 'exp': return fn('exp', u).mal(du);
       case 'ln': return du.durch(u);
+      case 'arctan': return du.durch(u.mal(u).plus(1));
+      case 'arcsin': return du.mal(Summe.zahl(1).minus(u.mal(u)).hoch(Summe.zahl(new Bruch(-1n, 2n))));
+      case 'arccos': return du.neg().mal(Summe.zahl(1).minus(u.mal(u)).hoch(Summe.zahl(new Bruch(-1n, 2n))));
       case 'abs': return u.mal(fn('abs', u).hoch(-1)).mal(du);
       default: throw new Error(`${b.f} kann ich noch nicht ableiten.`);
     }
@@ -257,7 +260,7 @@ function basisZahl(b, werte) {
   if (b.art === 'zahl') return b.w.zahl();
   if (b.art === 'klammer') return wertZahl(b.s, werte);
   const u = wertZahl(b.arg, werte);
-  return { sin: Math.sin, cos: Math.cos, tan: Math.tan, exp: Math.exp, ln: Math.log, abs: Math.abs }[b.f](u);
+  return { sin: Math.sin, cos: Math.cos, tan: Math.tan, exp: Math.exp, ln: Math.log, abs: Math.abs, arctan: Math.atan, arcsin: Math.asin, arccos: Math.acos }[b.f](u);
 }
 
 // ---------------------------------------------------------------- Polynome und lineare Ausdrücke
@@ -379,7 +382,7 @@ export function numerischeNullstellen(a) {
 // Ergebnis: Baum { t: 'zahl', w, text } | { t: 'name', n } | { t: 'plus', a: [{ vz: 1|-1, x }] } | { t: 'mal', a: [...] }
 //   | { t: 'bruch', a, b } | { t: 'hoch', a, b } | { t: 'fn', f, a } | { t: 'aufruf', f, index, striche, a } | { t: 'betrag', a }
 // kontext.funktion(name) → { index } | null: bekannte Funktionen (f(x), f_t(x)); sonst ist f(…) ein Produkt.
-const WOERTER = { sin: 'sin', cos: 'cos', tan: 'tan', sqrt: 'sqrt', wurzel: 'sqrt', ln: 'ln', exp: 'exp', abs: 'abs', betrag: 'abs', pi: 'π' };
+const WOERTER = { arctan: 'arctan', arcsin: 'arcsin', arccos: 'arccos', atan: 'arctan', asin: 'arcsin', acos: 'arccos', sin: 'sin', cos: 'cos', tan: 'tan', sqrt: 'sqrt', wurzel: 'sqrt', ln: 'ln', exp: 'exp', abs: 'abs', betrag: 'abs', pi: 'π' };
 const HOCH = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
 
 export function normTerm(text) {
@@ -704,6 +707,7 @@ function faktorML(x, v, e) { // Basis mit positivem Exponenten e
   else if (b.art === 'klammer') basis = null;
   else if (b.f === 'abs') basis = row(mo('|'), summeML(b.arg, v), mo('|'));
   else if (b.f === 'exp') return e.eins ? SUP(mi('e'), summeML(b.arg, v)) : SUP(row(mo('('), SUP(mi('e'), summeML(b.arg, v)), mo(')')), zahlML(e));
+  else if (b.f === 'ln' && b.arg.glieder.length === 1 && b.arg.glieder[0].c.eins && b.arg.glieder[0].f.length === 1 && b.arg.glieder[0].f[0].b.art === 'fn' && b.arg.glieder[0].f[0].b.f === 'abs' && b.arg.glieder[0].f[0].e.eins) basis = row(mi('ln'), mo('|'), summeML(b.arg.glieder[0].f[0].b.arg, v), mo('|'));
   else basis = row(mi(b.f), mo('('), summeML(b.arg, v), mo(')'));
   const innen = basis || summeML(b.s, v);
   if (istGanz(e)) {
@@ -778,3 +782,30 @@ export function einfacherBruch(x, tol = 1e-9) {
   }
   return null;
 }
+
+// ---------------------------------------------------------------- Übergabe an Giac
+// Summe → Giac-Befehlstext. namen: Map Name → Giac-Name (sichere Namen, z. B. weil i in Giac die imaginäre Einheit ist)
+const GIACFN = { exp: 'exp', ln: 'ln', abs: 'abs', sin: 'sin', cos: 'cos', tan: 'tan', arctan: 'atan', arcsin: 'asin', arccos: 'acos' };
+export function summeGiac(s, namen) {
+  s = S(s);
+  if (s.null) return '0';
+  const b2g = (b) => {
+    if (b.art === 'var') return b.n === 'π' ? 'pi' : b.n === 'e' ? 'e' : (namen.get(b.n) || b.n);
+    if (b.art === 'zahl') return `(${b.w.z}/${b.w.n})`;
+    if (b.art === 'klammer') return `(${summeGiac(b.s, namen)})`;
+    return `${GIACFN[b.f] || b.f}(${summeGiac(b.arg, namen)})`;
+  };
+  return s.glieder.map((g) => `(${g.c.z}/${g.c.n})${g.f.map((x) => `*${b2g(x.b)}^(${x.e.z}/${x.e.n})`).join('')}`).join('+');
+}
+// Giac-Ausgabe → Liste von Summen (oder eine Summe). Giac-Namen werden zurückübersetzt.
+export function giacLesen(text, zurueck) {
+  let t = String(text).trim().replace(/^list\s*/, '').replace(/\blist\[/g, '[');
+  // „exakt=Näherung“ → nur exakt
+  const gl = oberstesGleich(t); if (gl > 0) t = t.slice(0, gl);
+  for (const [g, n] of zurueck) t = t.replace(new RegExp(`\\b${g}\\b`, 'g'), n);
+  t = t.replace(/\bpi\b/g, 'π').replace(/%e/g, 'e');
+  const liste = (u) => { u = u.trim(); if (!u.startsWith('[')) return rechne(lies(u)); return teile(u.slice(1, -1)).map(liste); };
+  return liste(t);
+}
+function oberstesGleich(t) { let tiefe = 0; for (let i = 0; i < t.length; i++) { const c = t[i]; if ('([{'.includes(c)) tiefe++; else if (')]}'.includes(c)) tiefe--; else if (c === '=' && tiefe === 0) return i; } return -1; }
+function teile(t) { const r = []; let tiefe = 0, st = 0; for (let i = 0; i < t.length; i++) { const c = t[i]; if ('([{'.includes(c)) tiefe++; else if (')]}'.includes(c)) tiefe--; else if (c === ',' && tiefe === 0) { r.push(t.slice(st, i)); st = i + 1; } } if (t.slice(st).trim()) r.push(t.slice(st)); return r; }
