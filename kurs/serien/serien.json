@@ -28,7 +28,7 @@
     "abschnitt": "",
     "bilder": [
      {
-      "datei": "serien/s01/teil-01.png",
+      "datei": "serien/s01/teil-01.svg",
       "b": 1450,
       "h": 1063
      }
@@ -41,7 +41,7 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s01/teil-02.png",
+      "datei": "serien/s01/teil-02.svg",
       "b": 1450,
       "h": 405
      }
@@ -54,7 +54,7 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s01/teil-03.png",
+      "datei": "serien/s01/teil-03.svg",
       "b": 1450,
       "h": 394
      }
@@ -67,7 +67,7 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s01/teil-04.png",
+      "datei": "serien/s01/teil-04.svg",
       "b": 1450,
       "h": 411
      }
@@ -80,9 +80,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s01/teil-05.png",
+      "datei": "serien/s01/teil-05.svg",
       "b": 1450,
-      "h": 440
+      "h": 439
      }
     ],
     "id": "s1-05"
@@ -93,22 +93,22 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s01/teil-06.png",
+      "datei": "serien/s01/teil-06.svg",
       "b": 1450,
-      "h": 516
+      "h": 515
      }
     ],
     "id": "s1-06"
    },
    {
     "art": "aufgabe",
-    "titel": "Fehlerdetektiv",
+    "titel": "Lehrbuch",
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s01/teil-07.png",
+      "datei": "serien/s01/teil-07.svg",
       "b": 1450,
-      "h": 421
+      "h": 3427
      }
     ],
     "id": "s1-07"
@@ -119,7 +119,7 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s01/teil-08.png",
+      "datei": "serien/s01/teil-08.svg",
       "b": 1450,
       "h": 1464
      }
@@ -132,7 +132,7 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s01/teil-09.png",
+      "datei": "serien/s01/teil-09.svg",
       "b": 1450,
       "h": 686
      }
@@ -146,9 +146,9 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s01/teil-10.png",
+      "datei": "serien/s01/teil-10.svg",
       "b": 1450,
-      "h": 2403
+      "h": 2402
      }
     ],
     "id": "s1-10"
@@ -159,7 +159,7 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s01/teil-12.png",
+      "datei": "serien/s01/teil-12.svg",
       "b": 1450,
       "h": 648
      }
@@ -197,12 +197,12 @@
     "abschnitt": "",
     "bilder": [
      {
-      "datei": "serien/s02/teil-01.png",
+      "datei": "serien/s02/teil-01.svg",
       "b": 1450,
       "h": 873
      },
      {
-      "datei": "serien/s02/teil-02.png",
+      "datei": "serien/s02/teil-02.svg",
       "b": 1450,
       "h": 1601
      }
@@ -215,9 +215,9 @@
     "abschnitt": "Wiederholung: Ableitungsregeln",
     "bilder": [
      {
-      "datei": "serien/s02/teil-03.png",
+      "datei": "serien/s02/teil-03.svg",
       "b": 1450,
-      "h": 1569
+      "h": 1568
      }
     ],
     "id": "s2-02"
@@ -228,9 +228,9 @@
     "abschnitt": "Wiederholung: Kurvenuntersuchung",
     "bilder": [
      {
-      "datei": "serien/s02/teil-04.png",
+      "datei": "serien/s02/teil-04.svg",
       "b": 1450,
-      "h": 2125
+      "h": 2124
      }
     ],
     "id": "s2-03"
@@ -241,7 +241,7 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s02/teil-05.png",
+      "datei": "serien/s02/teil-05.svg",
       "b": 1450,
       "h": 593
      }
@@ -254,7 +254,7 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s02/teil-06.png",
+      "datei": "serien/s02/teil-06.svg",
       "b": 1450,
       "h": 420
      }
@@ -267,22 +267,22 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s02/teil-07.png",
+      "datei": "serien/s02/teil-07.svg",
       "b": 1450,
-      "h": 288
+      "h": 287
      }
     ],
     "id": "s2-06"
    },
    {
     "art": "aufgabe",
-    "titel": "Fehlerdetektiv",
+    "titel": "Lehrbuch",
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s02/teil-08.png",
+      "datei": "serien/s02/teil-08.svg",
       "b": 1450,
-      "h": 417
+      "h": 2955
      }
     ],
     "id": "s2-07"
@@ -293,26 +293,65 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s02/teil-09.png",
+      "datei": "serien/s02/teil-09.svg",
       "b": 1450,
-      "h": 307
+      "h": 915
      }
     ],
     "zusatz": "Lehrbuch, Aufgabe 20",
     "id": "s2-08"
    },
    {
-    "art": "verweis",
-    "titel": "Abituraufgaben",
+    "art": "aufgabe",
+    "titel": "Zentralabitur 2026 – Prüfungsteil A (hilfsmittelfrei)",
     "abschnitt": "Abituraufgaben",
-    "themen": [
-     "Zentralabitur 2026 – Prüfungsteil A (hilfsmittelfrei)",
-     "Zentralabitur 2022 – Pflichtteil (hilfsmittelfrei)",
-     "Zentralabitur 2021 – Pflichtteil (hilfsmittelfrei)",
-     "Zentralabitur 2018 – Pflichtteil (hilfsmittelfrei)"
+    "bilder": [
+     {
+      "datei": "serien/s02/teil-10.svg",
+      "b": 1450,
+      "h": 453
+     }
     ],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
     "id": "s2-09"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Zentralabitur 2022 – Pflichtteil (hilfsmittelfrei)",
+    "abschnitt": "Abituraufgaben",
+    "bilder": [
+     {
+      "datei": "serien/s02/teil-11.svg",
+      "b": 1450,
+      "h": 472
+     }
+    ],
+    "id": "s2-10"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Zentralabitur 2021 – Pflichtteil (hilfsmittelfrei)",
+    "abschnitt": "Abituraufgaben",
+    "bilder": [
+     {
+      "datei": "serien/s02/teil-12.svg",
+      "b": 1450,
+      "h": 1132
+     }
+    ],
+    "id": "s2-11"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Zentralabitur 2018 – Pflichtteil (hilfsmittelfrei)",
+    "abschnitt": "Abituraufgaben",
+    "bilder": [
+     {
+      "datei": "serien/s02/teil-13.svg",
+      "b": 1450,
+      "h": 551
+     }
+    ],
+    "id": "s2-12"
    },
    {
     "art": "test",
@@ -320,12 +359,12 @@
     "abschnitt": "Abituraufgaben",
     "bilder": [
      {
-      "datei": "serien/s02/teil-10.png",
+      "datei": "serien/s02/teil-14.svg",
       "b": 1450,
-      "h": 737
+      "h": 736
      }
     ],
-    "id": "s2-10"
+    "id": "s2-13"
    }
   ]
  },
@@ -356,7 +395,7 @@
     "abschnitt": "",
     "bilder": [
      {
-      "datei": "serien/s03/teil-01.png",
+      "datei": "serien/s03/teil-01.svg",
       "b": 1450,
       "h": 543
      }
@@ -369,7 +408,7 @@
     "abschnitt": "Arbeitsauftrag",
     "bilder": [
      {
-      "datei": "serien/s03/teil-02.png",
+      "datei": "serien/s03/teil-02.svg",
       "b": 1450,
       "h": 257
      }
@@ -377,11 +416,16 @@
     "id": "s3-02"
    },
    {
-    "art": "verweis",
+    "art": "aufgabe",
     "titel": "Selbststudium der Lehrbuchseiten",
     "abschnitt": "Selbststudium der Lehrbuchseiten",
-    "themen": [],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
+    "bilder": [
+     {
+      "datei": "serien/s03/teil-03.svg",
+      "b": 1450,
+      "h": 4968
+     }
+    ],
     "id": "s3-03"
    },
    {
@@ -390,9 +434,9 @@
     "abschnitt": "Beispiel",
     "bilder": [
      {
-      "datei": "serien/s03/teil-03.png",
+      "datei": "serien/s03/teil-04.svg",
       "b": 1450,
-      "h": 456
+      "h": 455
      }
     ],
     "id": "s3-04"
@@ -403,7 +447,7 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s03/teil-04.png",
+      "datei": "serien/s03/teil-05.svg",
       "b": 1450,
       "h": 474
      }
@@ -417,19 +461,24 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s03/teil-05.png",
+      "datei": "serien/s03/teil-06.svg",
       "b": 1450,
-      "h": 296
+      "h": 1062
      }
     ],
     "id": "s3-06"
    },
    {
-    "art": "verweis",
+    "art": "aufgabe",
     "titel": "Abituraufgabe: Zentralabitur 2015 – Aufgabe 1A",
     "abschnitt": "Abituraufgabe: Zentralabitur 2015 – Aufgabe 1A",
-    "themen": [],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
+    "bilder": [
+     {
+      "datei": "serien/s03/teil-07.svg",
+      "b": 1450,
+      "h": 3795
+     }
+    ],
     "id": "s3-07"
    },
    {
@@ -438,7 +487,7 @@
     "abschnitt": "Abituraufgabe: Zentralabitur 2015 – Aufgabe 1A",
     "bilder": [
      {
-      "datei": "serien/s03/teil-06.png",
+      "datei": "serien/s03/teil-08.svg",
       "b": 1450,
       "h": 719
      }
@@ -475,9 +524,9 @@
     "abschnitt": "",
     "bilder": [
      {
-      "datei": "serien/s04/teil-01.png",
+      "datei": "serien/s04/teil-01.svg",
       "b": 1450,
-      "h": 761
+      "h": 760
      }
     ],
     "id": "s4-01"
@@ -488,9 +537,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s04/teil-02.png",
+      "datei": "serien/s04/teil-02.svg",
       "b": 1450,
-      "h": 465
+      "h": 464
      }
     ],
     "id": "s4-02"
@@ -501,9 +550,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s04/teil-03.png",
+      "datei": "serien/s04/teil-03.svg",
       "b": 1450,
-      "h": 465
+      "h": 464
      }
     ],
     "id": "s4-03"
@@ -514,9 +563,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s04/teil-04.png",
+      "datei": "serien/s04/teil-04.svg",
       "b": 1450,
-      "h": 384
+      "h": 383
      }
     ],
     "id": "s4-04"
@@ -527,9 +576,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s04/teil-05.png",
+      "datei": "serien/s04/teil-05.svg",
       "b": 1450,
-      "h": 471
+      "h": 470
      }
     ],
     "id": "s4-05"
@@ -540,9 +589,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s04/teil-06.png",
+      "datei": "serien/s04/teil-06.svg",
       "b": 1450,
-      "h": 465
+      "h": 464
      }
     ],
     "id": "s4-06"
@@ -553,19 +602,24 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s04/teil-07.png",
+      "datei": "serien/s04/teil-07.svg",
       "b": 1450,
-      "h": 352
+      "h": 351
      }
     ],
     "id": "s4-07"
    },
    {
-    "art": "verweis",
+    "art": "aufgabe",
     "titel": "Lehrbuch",
     "abschnitt": "Übungsaufgaben",
-    "themen": [],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
+    "bilder": [
+     {
+      "datei": "serien/s04/teil-08.svg",
+      "b": 1450,
+      "h": 1219
+     }
+    ],
     "id": "s4-08"
    },
    {
@@ -574,9 +628,9 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s04/teil-08.png",
+      "datei": "serien/s04/teil-09.svg",
       "b": 1450,
-      "h": 307
+      "h": 376
      }
     ],
     "zusatz": "Lehrbuch, Aufgabe 9",
@@ -584,13 +638,13 @@
    },
    {
     "art": "aufgabe",
-    "titel": "Fehlerdetektiv",
+    "titel": "Lehrbuch",
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s04/teil-09.png",
+      "datei": "serien/s04/teil-10.svg",
       "b": 1450,
-      "h": 630
+      "h": 832
      }
     ],
     "id": "s4-10"
@@ -601,7 +655,7 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s04/teil-10.png",
+      "datei": "serien/s04/teil-11.svg",
       "b": 1450,
       "h": 718
      }
@@ -637,7 +691,7 @@
     "abschnitt": "",
     "bilder": [
      {
-      "datei": "serien/s05/teil-01.png",
+      "datei": "serien/s05/teil-01.svg",
       "b": 1450,
       "h": 310
      }
@@ -650,9 +704,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s05/teil-02.png",
+      "datei": "serien/s05/teil-02.svg",
       "b": 1450,
-      "h": 336
+      "h": 335
      }
     ],
     "id": "s5-02"
@@ -663,9 +717,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s05/teil-03.png",
+      "datei": "serien/s05/teil-03.svg",
       "b": 1450,
-      "h": 380
+      "h": 379
      }
     ],
     "id": "s5-03"
@@ -676,9 +730,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s05/teil-04.png",
+      "datei": "serien/s05/teil-04.svg",
       "b": 1450,
-      "h": 292
+      "h": 291
      }
     ],
     "id": "s5-04"
@@ -689,7 +743,7 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s05/teil-05.png",
+      "datei": "serien/s05/teil-05.svg",
       "b": 1450,
       "h": 420
      }
@@ -697,11 +751,16 @@
     "id": "s5-05"
    },
    {
-    "art": "verweis",
+    "art": "aufgabe",
     "titel": "Lehrbuch",
     "abschnitt": "Übungsaufgaben",
-    "themen": [],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
+    "bilder": [
+     {
+      "datei": "serien/s05/teil-06.svg",
+      "b": 1450,
+      "h": 1544
+     }
+    ],
     "id": "s5-06"
    },
    {
@@ -710,9 +769,9 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s05/teil-06.png",
+      "datei": "serien/s05/teil-07.svg",
       "b": 1450,
-      "h": 1136
+      "h": 1135
      }
     ],
     "zusatz": "Lehrbuch, Aufgabe 6",
@@ -720,11 +779,11 @@
    },
    {
     "art": "aufgabe",
-    "titel": "Fehlerdetektiv",
+    "titel": "Lehrbuch",
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s05/teil-07.png",
+      "datei": "serien/s05/teil-08.svg",
       "b": 1450,
       "h": 905
      }
@@ -732,11 +791,16 @@
     "id": "s5-08"
    },
    {
-    "art": "verweis",
+    "art": "aufgabe",
     "titel": "Abituraufgaben",
     "abschnitt": "Abituraufgaben",
-    "themen": [],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
+    "bilder": [
+     {
+      "datei": "serien/s05/teil-09.svg",
+      "b": 1450,
+      "h": 1973
+     }
+    ],
     "id": "s5-09"
    },
    {
@@ -745,7 +809,7 @@
     "abschnitt": "Abituraufgaben",
     "bilder": [
      {
-      "datei": "serien/s05/teil-08.png",
+      "datei": "serien/s05/teil-10.svg",
       "b": 1450,
       "h": 692
      }
@@ -782,9 +846,9 @@
     "abschnitt": "",
     "bilder": [
      {
-      "datei": "serien/s06/teil-01.png",
+      "datei": "serien/s06/teil-01.svg",
       "b": 1450,
-      "h": 383
+      "h": 382
      }
     ],
     "id": "s6-01"
@@ -795,9 +859,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s06/teil-02.png",
+      "datei": "serien/s06/teil-02.svg",
       "b": 1450,
-      "h": 568
+      "h": 567
      }
     ],
     "tableau": "ea-s6-gegenvektor",
@@ -809,7 +873,7 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s06/teil-03.png",
+      "datei": "serien/s06/teil-03.svg",
       "b": 1450,
       "h": 421
      }
@@ -823,9 +887,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s06/teil-04.png",
+      "datei": "serien/s06/teil-04.svg",
       "b": 1450,
-      "h": 519
+      "h": 518
      }
     ],
     "id": "s6-04"
@@ -836,7 +900,7 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s06/teil-05.png",
+      "datei": "serien/s06/teil-05.svg",
       "b": 1450,
       "h": 665
      }
@@ -850,9 +914,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s06/teil-06.png",
+      "datei": "serien/s06/teil-06.svg",
       "b": 1450,
-      "h": 332
+      "h": 331
      }
     ],
     "tableau": "ea-s6-b5",
@@ -864,9 +928,9 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s06/teil-07.png",
+      "datei": "serien/s06/teil-07.svg",
       "b": 1450,
-      "h": 1970
+      "h": 1969
      }
     ],
     "id": "s6-07"
@@ -877,9 +941,9 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s06/teil-08.png",
+      "datei": "serien/s06/teil-08.svg",
       "b": 1450,
-      "h": 386
+      "h": 385
      }
     ],
     "zusatz": "Aufgabe 7 · AB II",
@@ -891,7 +955,7 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s06/teil-09.png",
+      "datei": "serien/s06/teil-09.svg",
       "b": 1450,
       "h": 593
      }
@@ -900,13 +964,13 @@
    },
    {
     "art": "aufgabe",
-    "titel": "Fehlerdetektiv",
+    "titel": "Aufgaben aus dem Lehrbuch",
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s06/teil-10.png",
+      "datei": "serien/s06/teil-10.svg",
       "b": 1450,
-      "h": 2284
+      "h": 2591
      }
     ],
     "id": "s6-10"
@@ -917,7 +981,7 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s06/teil-11.png",
+      "datei": "serien/s06/teil-11.svg",
       "b": 1450,
       "h": 1201
      }
@@ -930,9 +994,9 @@
     "abschnitt": "Übungsaufgaben",
     "bilder": [
      {
-      "datei": "serien/s06/teil-12.png",
+      "datei": "serien/s06/teil-12.svg",
       "b": 1450,
-      "h": 781
+      "h": 780
      }
     ],
     "id": "s6-12"
@@ -967,9 +1031,9 @@
     "abschnitt": "",
     "bilder": [
      {
-      "datei": "serien/s07/teil-01.png",
+      "datei": "serien/s07/teil-01.svg",
       "b": 1450,
-      "h": 1117
+      "h": 1116
      }
     ],
     "id": "s7-01"
@@ -980,7 +1044,7 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s07/teil-02.png",
+      "datei": "serien/s07/teil-02.svg",
       "b": 1450,
       "h": 394
      }
@@ -994,7 +1058,7 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s07/teil-03.png",
+      "datei": "serien/s07/teil-03.svg",
       "b": 1450,
       "h": 298
      }
@@ -1008,9 +1072,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s07/teil-04.png",
+      "datei": "serien/s07/teil-04.svg",
       "b": 1450,
-      "h": 473
+      "h": 472
      }
     ],
     "tableau": "ea-s7-b3",
@@ -1022,9 +1086,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s07/teil-05.png",
+      "datei": "serien/s07/teil-05.svg",
       "b": 1450,
-      "h": 292
+      "h": 291
      }
     ],
     "tableau": "ea-s7-b4",
@@ -1036,9 +1100,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s07/teil-06.png",
+      "datei": "serien/s07/teil-06.svg",
       "b": 1450,
-      "h": 248
+      "h": 247
      }
     ],
     "tableau": "ea-s7-b5",
@@ -1050,9 +1114,9 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s07/teil-07.png",
+      "datei": "serien/s07/teil-07.svg",
       "b": 1450,
-      "h": 374
+      "h": 373
      }
     ],
     "tableau": "ea-s7-b6",
@@ -1064,45 +1128,51 @@
     "abschnitt": "Beispiele",
     "bilder": [
      {
-      "datei": "serien/s07/teil-08.png",
+      "datei": "serien/s07/teil-08.svg",
       "b": 1450,
-      "h": 922
+      "h": 921
      }
     ],
     "tableau": "ea-s7-b7d",
     "id": "s7-08"
    },
    {
-    "art": "verweis",
-    "titel": "Übungsaufgaben aus dem Lehrbuch",
+    "art": "aufgabe",
+    "titel": "Lehrbuch: Summen und Differenzen von Vektoren berechnen und zeichnen",
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
-    "themen": [
-     "Summen und Differenzen von Vektoren berechnen und zeichnen"
+    "bilder": [
+     {
+      "datei": "serien/s07/teil-09.svg",
+      "b": 1450,
+      "h": 1320
+     }
     ],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
     "id": "s7-09"
    },
    {
     "art": "aufgabe",
-    "titel": "Fehlerdetektiv",
+    "titel": "Lehrbuch: Dreiecksregel anwenden – Abstände zwischen zwei Punkten bestimmen",
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
     "bilder": [
      {
-      "datei": "serien/s07/teil-09.png",
+      "datei": "serien/s07/teil-10.svg",
       "b": 1450,
-      "h": 1049
+      "h": 1140
      }
     ],
     "id": "s7-10"
    },
    {
-    "art": "verweis",
-    "titel": "Übungsaufgaben aus dem Lehrbuch",
+    "art": "aufgabe",
+    "titel": "Lehrbuch: Bewegungen mit Vektoren beschreiben",
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
-    "themen": [
-     "Bewegungen mit Vektoren beschreiben"
+    "bilder": [
+     {
+      "datei": "serien/s07/teil-11.svg",
+      "b": 1450,
+      "h": 545
+     }
     ],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
     "id": "s7-11"
    },
    {
@@ -1111,9 +1181,9 @@
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
     "bilder": [
      {
-      "datei": "serien/s07/teil-10.png",
+      "datei": "serien/s07/teil-12.svg",
       "b": 1450,
-      "h": 538
+      "h": 537
      }
     ],
     "zusatz": "Fähre",
@@ -1121,11 +1191,11 @@
    },
    {
     "art": "aufgabe",
-    "titel": "Fehlerdetektiv",
+    "titel": "Lehrbuch: Parallelogramme mit Vektoren beschreiben",
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
     "bilder": [
      {
-      "datei": "serien/s07/teil-11.png",
+      "datei": "serien/s07/teil-13.svg",
       "b": 1450,
       "h": 911
      }
@@ -1133,17 +1203,56 @@
     "id": "s7-13"
    },
    {
-    "art": "verweis",
-    "titel": "Übungsaufgaben aus dem Lehrbuch",
+    "art": "aufgabe",
+    "titel": "Lehrbuch: Eigenschaften von Dreiecken untersuchen",
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
-    "themen": [
-     "Eigenschaften von Dreiecken untersuchen",
-     "Mit Vektoren rechnen",
-     "Vektoren in Figuren bestimmen",
-     "Mittelpunkt einer Strecke berechnen"
+    "bilder": [
+     {
+      "datei": "serien/s07/teil-14.svg",
+      "b": 1450,
+      "h": 516
+     }
     ],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
     "id": "s7-14"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Lehrbuch: Mit Vektoren rechnen",
+    "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
+    "bilder": [
+     {
+      "datei": "serien/s07/teil-15.svg",
+      "b": 1450,
+      "h": 1412
+     }
+    ],
+    "id": "s7-15"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Lehrbuch: Vektoren in Figuren bestimmen",
+    "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
+    "bilder": [
+     {
+      "datei": "serien/s07/teil-16.svg",
+      "b": 1450,
+      "h": 1599
+     }
+    ],
+    "id": "s7-16"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Lehrbuch: Mittelpunkt einer Strecke berechnen",
+    "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
+    "bilder": [
+     {
+      "datei": "serien/s07/teil-17.svg",
+      "b": 1450,
+      "h": 582
+     }
+    ],
+    "id": "s7-17"
    },
    {
     "art": "test",
@@ -1151,12 +1260,12 @@
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
     "bilder": [
      {
-      "datei": "serien/s07/teil-12.png",
+      "datei": "serien/s07/teil-18.svg",
       "b": 1450,
-      "h": 753
+      "h": 752
      }
     ],
-    "id": "s7-15"
+    "id": "s7-18"
    }
   ]
  },
@@ -1188,9 +1297,9 @@
     "abschnitt": "",
     "bilder": [
      {
-      "datei": "serien/s08/teil-01.png",
+      "datei": "serien/s08/teil-01.svg",
       "b": 1450,
-      "h": 772
+      "h": 771
      }
     ],
     "id": "s8-01"
@@ -1201,7 +1310,7 @@
     "abschnitt": "Wissen und Beispiele",
     "bilder": [
      {
-      "datei": "serien/s08/teil-02.png",
+      "datei": "serien/s08/teil-02.svg",
       "b": 1450,
       "h": 740
      }
@@ -1214,7 +1323,7 @@
     "abschnitt": "Wissen und Beispiele",
     "bilder": [
      {
-      "datei": "serien/s08/teil-03.png",
+      "datei": "serien/s08/teil-03.svg",
       "b": 1450,
       "h": 377
      }
@@ -1228,7 +1337,7 @@
     "abschnitt": "Wissen und Beispiele",
     "bilder": [
      {
-      "datei": "serien/s08/teil-04.png",
+      "datei": "serien/s08/teil-04.svg",
       "b": 1450,
       "h": 376
      }
@@ -1242,9 +1351,9 @@
     "abschnitt": "Wissen und Beispiele",
     "bilder": [
      {
-      "datei": "serien/s08/teil-05.png",
+      "datei": "serien/s08/teil-05.svg",
       "b": 1450,
-      "h": 292
+      "h": 291
      }
     ],
     "tableau": "ea-s8-b3",
@@ -1256,9 +1365,9 @@
     "abschnitt": "Wissen und Beispiele",
     "bilder": [
      {
-      "datei": "serien/s08/teil-06.png",
+      "datei": "serien/s08/teil-06.svg",
       "b": 1450,
-      "h": 2190
+      "h": 2189
      }
     ],
     "id": "s8-06"
@@ -1269,7 +1378,7 @@
     "abschnitt": "Wissen und Beispiele",
     "bilder": [
      {
-      "datei": "serien/s08/teil-07.png",
+      "datei": "serien/s08/teil-07.svg",
       "b": 1450,
       "h": 757
      }
@@ -1279,34 +1388,37 @@
    },
    {
     "art": "aufgabe",
-    "titel": "Fehlerdetektiv",
+    "titel": "Lehrbuch: Parameterdarstellungen einer Geraden bestimmen",
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
     "bilder": [
      {
-      "datei": "serien/s08/teil-08.png",
+      "datei": "serien/s08/teil-08.svg",
       "b": 1450,
-      "h": 1655
+      "h": 1787
      }
     ],
     "id": "s8-08"
    },
    {
-    "art": "verweis",
-    "titel": "Übungsaufgaben aus dem Lehrbuch",
+    "art": "aufgabe",
+    "titel": "Lehrbuch: Beschreibung von Strecken – Punktprobe",
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
-    "themen": [
-     "Beschreibung von Strecken – Punktprobe"
+    "bilder": [
+     {
+      "datei": "serien/s08/teil-09.svg",
+      "b": 1450,
+      "h": 1421
+     }
     ],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
     "id": "s8-09"
    },
    {
     "art": "aufgabe",
-    "titel": "Fehlerdetektiv",
+    "titel": "Lehrbuch: Lagebeziehungen von Geraden zueinander untersuchen",
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
     "bilder": [
      {
-      "datei": "serien/s08/teil-09.png",
+      "datei": "serien/s08/teil-10.svg",
       "b": 1450,
       "h": 3039
      }
@@ -1314,16 +1426,43 @@
     "id": "s8-10"
    },
    {
-    "art": "verweis",
-    "titel": "Übungsaufgaben aus dem Lehrbuch",
+    "art": "aufgabe",
+    "titel": "Lehrbuch: Geraden mit vorgegebenen Lagen zueinander bestimmen",
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
-    "themen": [
-     "Geraden mit vorgegebenen Lagen zueinander bestimmen",
-     "Geraden in Anwendungen",
-     "Spurpunkte einer Geraden (selbst lernen)"
+    "bilder": [
+     {
+      "datei": "serien/s08/teil-11.svg",
+      "b": 1450,
+      "h": 641
+     }
     ],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
     "id": "s8-11"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Lehrbuch: Geraden in Anwendungen",
+    "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
+    "bilder": [
+     {
+      "datei": "serien/s08/teil-12.svg",
+      "b": 1450,
+      "h": 1545
+     }
+    ],
+    "id": "s8-12"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Lehrbuch: Spurpunkte einer Geraden (selbst lernen)",
+    "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
+    "bilder": [
+     {
+      "datei": "serien/s08/teil-13.svg",
+      "b": 1450,
+      "h": 2307
+     }
+    ],
+    "id": "s8-13"
    },
    {
     "art": "leitfrage",
@@ -1331,13 +1470,13 @@
     "abschnitt": "Übungsaufgaben aus dem Lehrbuch",
     "bilder": [
      {
-      "datei": "serien/s08/teil-10.png",
+      "datei": "serien/s08/teil-14.svg",
       "b": 1450,
-      "h": 943
+      "h": 942
      }
     ],
     "zusatz": "Wie nah kommen sich zwei Flugzeuge?",
-    "id": "s8-12"
+    "id": "s8-14"
    },
    {
     "art": "entdecker",
@@ -1345,20 +1484,25 @@
     "abschnitt": "Entdecken",
     "bilder": [
      {
-      "datei": "serien/s08/teil-11.png",
+      "datei": "serien/s08/teil-15.svg",
       "b": 1450,
-      "h": 1591
+      "h": 1590
      }
     ],
-    "id": "s8-13"
+    "id": "s8-15"
    },
    {
-    "art": "verweis",
+    "art": "aufgabe",
     "titel": "Abituraufgaben (Prüfungsteil A)",
     "abschnitt": "Abituraufgaben (Prüfungsteil A)",
-    "themen": [],
-    "text": "Diese Aufgaben stammen aus dem Lehrbuch bzw. aus den Abiturunterlagen und stehen deshalb nur in Ihrer Serie aus dem Unterricht.",
-    "id": "s8-14"
+    "bilder": [
+     {
+      "datei": "serien/s08/teil-16.svg",
+      "b": 1450,
+      "h": 2278
+     }
+    ],
+    "id": "s8-16"
    },
    {
     "art": "test",
@@ -1366,12 +1510,12 @@
     "abschnitt": "Abituraufgaben (Prüfungsteil A)",
     "bilder": [
      {
-      "datei": "serien/s08/teil-12.png",
+      "datei": "serien/s08/teil-17.svg",
       "b": 1450,
-      "h": 822
+      "h": 821
      }
     ],
-    "id": "s8-15"
+    "id": "s8-17"
    }
   ]
  }
