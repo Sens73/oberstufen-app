@@ -86,3 +86,43 @@ export function loeseLGS(w, zeilen0, vars) {
 }
 
 export { NULL };
+
+// Lineares Gleichungssystem ohne Rechenweg, exakt (reduzierte Stufenform).
+// zeilen: [{ k: { name: Bruch }, c: Bruch }] für Σ k·name + c = 0; unbekannte: Namen in fester Reihenfolge.
+// Ergebnis: { art: 'eindeutig', werte: { name: Bruch } } | { art: 'keine' }
+//         | { art: 'unendlich', frei: [Namen], werte: { name: { c: Bruch, k: { freierName: Bruch } } } }
+export function loeseLinear(zeilen, unbekannte) {
+  const n = unbekannte.length;
+  const M = zeilen.map((z) => [...unbekannte.map((u) => z.k[u] || NULL), (z.c || NULL).neg()]);
+  const piv = [];
+  let r = 0;
+  for (let s = 0; s < n && r < M.length; s++) {
+    let p = -1;
+    for (let i = r; i < M.length; i++) if (!M[i][s].null) { p = i; break; }
+    if (p < 0) continue;
+    [M[r], M[p]] = [M[p], M[r]];
+    const f = M[r][s];
+    M[r] = M[r].map((x) => x.durch(f));
+    for (let i = 0; i < M.length; i++) {
+      if (i === r || M[i][s].null) continue;
+      const g = M[i][s];
+      M[i] = M[i].map((x, j) => x.minus(g.mal(M[r][j])));
+    }
+    piv.push(s); r++;
+  }
+  for (let i = r; i < M.length; i++) if (!M[i][n].null) return { art: 'keine' };
+  const frei = unbekannte.filter((_, s) => !piv.includes(s));
+  if (!frei.length) {
+    const werte = {};
+    piv.forEach((s, i) => { werte[unbekannte[s]] = M[i][n]; });
+    return { art: 'eindeutig', werte };
+  }
+  const werte = {};
+  piv.forEach((s, i) => {
+    const k = {};
+    unbekannte.forEach((u, j) => { if (!piv.includes(j) && !M[i][j].null) k[u] = M[i][j].neg(); });
+    werte[unbekannte[s]] = { c: M[i][n], k };
+  });
+  for (const u of frei) werte[u] = { c: NULL, k: { [u]: Bruch.von(1) } };
+  return { art: 'unendlich', frei, werte };
+}
