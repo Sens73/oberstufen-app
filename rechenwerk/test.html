@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machbarkeitstest Giac</title>
+<style>body{font:16px -apple-system,system-ui,sans-serif;max-width:46rem;margin:1.5rem auto;padding:0 1rem;color:#1d2a24}
+h1{font-weight:600;font-size:1.4rem}table{border-collapse:collapse;width:100%}td{border-top:1px solid #dde5e1;padding:.45rem .3rem;vertical-align:top}
+td:first-child{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;width:40%}.ms{color:#6b817a;white-space:nowrap;text-align:right}
+#stand{padding:.6rem .8rem;background:#eef5f1;border-radius:8px}.gut{color:#176b4d;font-weight:600}.schlecht{color:#b23b1e;font-weight:600}</style></head>
+<body><h1>Machbarkeitstest Giac</h1>
+<p id="stand">Giac wird geladen …</p>
+<table id="tab"></table>
+<p id="geraet" style="color:#6b817a;font-size:.85rem"></p>
+<script>
+var BEFEHLE = [
+  ['Integral (Partialbrüche)', 'integrate(1/(x^4-1),x)'],
+  ['Integral (Substitution)', 'integrate(x*exp(x^2),x)'],
+  ['bestimmtes Integral', 'integrate(x^2,x,0,3)'],
+  ['Partialbruchzerlegung', 'partfrac((x+3)/(x^2-1))'],
+  ['nichtlineares System', 'solve([a*b=-1,a+b=0],[a,b])'],
+  ['Kreis und Gerade', 'solve([x^2+y^2=25,y=x+1],[x,y])'],
+  ['Differentialgleichung', "desolve(y'=2*y,y)"],
+  ['Anfangswertproblem', "desolve([y''+y=0,y(0)=1,y'(0)=0],y)"],
+  ['Ortskurve (Hochpunkte von f_v)', 'eliminate([y=-10/v^2*x^2+x, -20/v^2*x+1=0],v)'],
+  ['Kurvenintegral', 'integrate(sqrt(1+(2*x)^2),x,0,1)'],
+];
+var t0 = Date.now(), w = new Worker('giac-worker.js'), tab = document.getElementById('tab'), id = 0, start = {};
+document.getElementById('geraet').textContent = navigator.userAgent;
+w.postMessage({ laden: 'vendor/giacwasm.js' });
+w.onerror = function (e) { document.getElementById('stand').innerHTML = '<span class="schlecht">Giac konnte nicht starten: ' + (e.message || 'unbekannter Fehler') + '</span>'; };
+w.onmessage = function (e) {
+  var d = e.data;
+  if (d.fehler) { document.getElementById('stand').innerHTML = '<span class="schlecht">Giac konnte nicht starten: ' + d.fehler + '</span>'; return; }
+  if (d.bereit) {
+    var s = ((Date.now() - t0) / 1000).toFixed(1);
+    document.getElementById('stand').innerHTML = '<span class="gut">Giac ist bereit</span> nach ' + s + ' s (Laden und Starten). Die Seite blieb dabei bedienbar.';
+    BEFEHLE.forEach(function (b, i) { tab.insertAdjacentHTML('beforeend', '<tr><td>' + b[0] + '<br>' + b[1] + '</td><td id="e' + i + '">…</td><td class="ms" id="m' + i + '"></td></tr>'); w.postMessage({ id: i, befehl: b[1] }); });
+    return;
+  }
+  document.getElementById('e' + d.id).textContent = d.ergebnis;
+  document.getElementById('m' + d.id).textContent = d.ms + ' ms';
+};
+</script></body></html>
