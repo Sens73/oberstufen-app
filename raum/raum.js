@@ -92,6 +92,7 @@ export class Raum {
       if (o.art === 'vektor') punkte.push(o.von, add(o.von, o.v));
       if (o.art === 'gerade') punkte.push(o.s, add(o.s, o.u));
       if (o.art === 'strecke') punkte.push(o.a, o.b);
+      if (o.art === 'vieleck') punkte.push(...o.punkte);
     }
     const max = Math.max(4, ...punkte.flat().map((x) => Math.abs(x) * 1.2));
     const neu = max <= 10 ? Math.ceil(max) : Math.ceil(max / 5) * 5;
@@ -258,6 +259,17 @@ export class Raum {
       } else if (o.art === 'strecke') {
         this.stab(o.a, o.b, f, e * 0.004, this.inhalt, o.gestrichelt);
         if (o.name) this.etikett(o.name, mul(0.5, add(o.a, o.b)), f, 'inhalt', 'gerade', sub(o.b, o.a));
+      } else if (o.art === 'vieleck') {
+        const P = o.punkte;
+        if (P.length < 3) continue;
+        const pos = [];
+        for (let i = 1; i < P.length - 1; i++) pos.push(...P[0], ...P[i], ...P[i + 1]);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: f, transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false }));
+        mesh.renderOrder = -1;
+        this.inhalt.add(mesh);
+        P.forEach((p, i) => this.stab(p, P[(i + 1) % P.length], f, e * 0.004, this.inhalt));
       } else if (o.art === 'ebene') {
         const poly = this.vieleck(o.n, o.d);
         if (poly.length < 3) continue;
