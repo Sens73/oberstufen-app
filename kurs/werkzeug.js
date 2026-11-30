@@ -73,6 +73,7 @@ export default {
     let waehlen = !phase || (phase === 'Q' && !niveau);
     const kursId = params.get('k');
     let offen = params.get('s');
+    const serieNr = params.get('n'); // zuletzt gezeigte Serie, damit Zuklappen nicht in eine andere Serie springt
     const hilfenGezeigt = {};
     let gefeiert = null;
 
@@ -137,7 +138,7 @@ export default {
       const alle = F.alle(k.id);
       const schritte = schritteVon(k);
       const naechster = schritte.find((s) => !alle[s.id]);
-      const zeigeSerie = (offen && k.serien.find((s) => s.schritte.some((x) => x.id === offen))) || (naechster && k.serien.find((s) => s.schritte.includes(naechster))) || k.serien[0];
+      const zeigeSerie = (offen && k.serien.find((s) => s.schritte.some((x) => x.id === offen))) || (serieNr && k.serien.find((s) => String(s.nr) === serieNr)) || (naechster && k.serien.find((s) => s.schritte.includes(naechster))) || k.serien[0];
       panel.innerHTML = `
         <a class="m-zurueck" href="#kurs">‹ Alle Themen</a>
         <section class="m-held">
@@ -158,7 +159,7 @@ export default {
         <div class="m-serien">
           ${k.serien.map((s) => {
             const fertig = s.schritte.filter((x) => alle[x.id]).length, voll = fertig === s.schritte.length;
-            return `<a class="m-karte foto serie ${s === zeigeSerie ? 'gewaehlt' : ''} ${gefeiert === s.nr ? 'feier' : ''}" href="#kurs?k=${k.id}&s=${s.schritte[0].id === offen ? '' : s.schritte.find((x) => !alle[x.id])?.id || s.schritte[0].id}">
+            return `<a class="m-karte foto serie ${s === zeigeSerie ? 'gewaehlt' : ''} ${gefeiert === s.nr ? 'feier' : ''}" href="#kurs?k=${k.id}&n=${s.nr}">
               ${bild(s.bild, 300, s.nr, s.frage)}${voll ? '<span class="m-haken klein">✓</span>' : ''}
               <span class="m-unten"><b>Serie ${s.nr}</b><span>${esc(s.titel)} · ${fertig}/${s.schritte.length}</span></span></a>`;
           }).join('')}
@@ -169,8 +170,8 @@ export default {
           ${einstiegHtml(zeigeSerie)}
         </section>
         <ol class="m-schritte">${zeigeSerie.schritte.map((x) => `
-          <li class="m-schritt art-${x.art} ${alle[x.id] ? 'fertig' : ''} ${offen === x.id ? 'offen' : ''} ${x === naechster ? 'naechster' : ''}">
-            <a class="m-schritt-kopf" href="#kurs?k=${k.id}&s=${offen === x.id ? '' : x.id}">
+          <li data-schritt="${x.id}" class="m-schritt art-${x.art} ${alle[x.id] ? 'fertig' : ''} ${offen === x.id ? 'offen' : ''} ${x === naechster ? 'naechster' : ''}">
+            <a class="m-schritt-kopf" href="#kurs?k=${k.id}&n=${zeigeSerie.nr}${offen === x.id ? `&z=${x.id}` : `&s=${x.id}`}">
               <span class="m-kachel">${icon(x.art)}</span>
               <span class="m-schritt-titel"><small>${ART[x.art]}${x === naechster ? ' · als Nächstes' : ''}</small>${txt(x.titel)}</span>
             </a>
@@ -179,7 +180,8 @@ export default {
           </li>`).join('')}
         </ol>`;
       einstiegAnpassen(panel);
-      panel.querySelector('.m-schritt.offen')?.scrollIntoView({ block: 'start' });
+      const ziel = panel.querySelector('.m-schritt.offen') || (params.get('z') && panel.querySelector(`[data-schritt="${params.get('z')}"]`));
+      if (ziel) setTimeout(() => ziel.scrollIntoView({ block: 'start' }), 60);
       gefeiert = null;
     }
 
