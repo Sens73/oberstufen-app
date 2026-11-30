@@ -3,11 +3,13 @@
 import { KURSE, PHASEN, BALD, FOTO, PHASENBILD } from './kurse.js';
 import * as F from './fortschritt.js';
 import { pfeile, math, spalte, mn } from '../kern/mathml.js';
+import { TABLEAUS } from '../werkzeuge/werkstatt/tableaus.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Klartext → HTML: Vektorpfeile und „(1 | 2 | 3)ᵀ“ als Spaltenvektor (Schreibweise wie im Unterricht)
 const txt = (s) => pfeile(esc(s)).replace(/\(([^()]+)\)ᵀ/g, (_, innen) => math(spalte(innen.split('|').map((x) => mn(x.trim())))));
-const ART = { video: 'Video', wissen: 'Wissen', beispiel: 'Beispiel', aufgabe: 'Aufgaben', test: 'Test', frage: 'Einstiegsfrage' };
+const ART = { video: 'Video', ziele: 'Lernziele', kopfnuss: 'Kopfnuss', wissen: 'Wissen', startfrage: 'Startfrage', beispiel: 'Beispiel', aufgabe: 'Aufgaben', verweis: 'Aufgaben', test: 'Selbsttest', frage: 'Einstiegsfrage' };
+const TABLEAU_IDS = new Set(TABLEAUS.map((t) => t.id));
 const ICON = {
   video: '<path d="M8 6v12l10-6z" fill="currentColor"/>',
   wissen: '<path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 19h5M10.5 21.5h3"/>',
@@ -15,7 +17,15 @@ const ICON = {
   aufgabe: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h6M9.5 16h6"/>',
   test: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   frage: '<path d="M9 9a3 3 0 1 1 4.5 2.6c-.9.5-1.5 1.3-1.5 2.4M12 18h.01"/><circle cx="12" cy="12" r="9.5"/>',
+  ziele: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
+  kopfnuss: '<path d="M9.5 18.5h5M10 21h4M12 3a6 6 0 0 0-3.4 10.9c.6.5.9 1.1.9 1.8v.8h5v-.8c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3z"/><path d="M12 7v3l2 1"/>',
+  verweis: '<path d="M5 4.5h5.5a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H5zM19 4.5h-5.5a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H19z"/>',
 };
+ICON.startfrage = ICON.frage;
+// Foto oder, solange keins da ist, eine ruhige Fläche mit der Startfrage bzw. Seriennummer
+const bild = (id, groesse, nr, frage) => id
+  ? `<img src="${FOTO(id, groesse)}" alt="" loading="lazy">`
+  : `<span class="m-platzhalter${frage ? ' mit-frage' : ''}" aria-hidden="true">${frage ? `<i>„${esc(frage)}“</i>` : nr != null ? `<b>${nr}</b>` : ''}</span>`;
 const icon = (art) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[art]}</svg>`;
 const schritteVon = (k) => k.serien.flatMap((s) => s.schritte);
 const anteil = (k) => { const a = F.alle(k.id), s = schritteVon(k); return s.length ? s.filter((x) => a[x.id]).length / s.length : 0; };
@@ -73,15 +83,15 @@ export default {
         <div class="m-zeile"><span>${PHASEN[phase]}${phase === 'Q' ? ` · ${NIVEAU[niveau][0]}` : ''}</span><button data-aendern>ändern</button></div>
         ${naechster ? `
         <a class="m-weiter" href="#kurs?k=${aktiv.id}&s=${naechster.id}">
-          <img src="${FOTO(serie.bild, 200)}" alt="" loading="lazy">
-          <span class="m-weiter-text"><small>${anteil(aktiv) > 0 ? 'Weiter, wo du aufgehört hast' : 'Los geht’s'}</small><b>${txt(naechster.titel)}</b>${balken(anteil(aktiv))}</span>
+          ${bild(serie.bild, 200, serie.nr)}
+          <span class="m-weiter-text"><small>${anteil(aktiv) > 0 ? 'Weiter, wo du aufgehört hast' : 'Los geht’s'}</small><b>Serie ${serie.nr} · ${txt(naechster.titel)}</b>${balken(anteil(aktiv))}</span>
           <span class="m-los" aria-hidden="true">›</span>
         </a>` : ''}
         <h2 class="m-h2">Themen</h2>
         <div class="m-raster">
           ${liste.map((k) => `
             <a class="m-karte foto thema" href="#kurs?k=${k.id}">
-              <img src="${FOTO(k.bild, 500)}" alt="" loading="lazy"><span class="m-frage">${esc(k.frage)}</span>
+              ${bild(k.bild, 500)}<span class="m-frage">${esc(k.frage)}</span>
               <span class="m-unten"><b>${esc(k.kurz || k.titel)}</b><span>${k.serien.length} Serien · ${schritteVon(k).length} Schritte</span>${balken(anteil(k))}</span>
             </a>`).join('')}
           ${bald.map((b) => `
@@ -104,7 +114,7 @@ export default {
       panel.innerHTML = `
         <a class="m-zurueck" href="#kurs">‹ Alle Themen</a>
         <section class="m-held">
-          <img src="${FOTO(k.bild, 900)}" alt="">
+          ${bild(k.bild, 900)}
           <span class="m-frage gross">${esc(k.frage)}</span>
           <span class="m-held-text"><small>${PHASEN[k.phase]} · ${k.niveau} · ${schritte.filter((s) => alle[s.id]).length} von ${schritte.length} erledigt</small>
             <b>${esc(k.titel)}</b>${balken(anteil(k))}</span>
@@ -113,14 +123,13 @@ export default {
           ${k.serien.map((s) => {
             const fertig = s.schritte.filter((x) => alle[x.id]).length, voll = fertig === s.schritte.length;
             return `<a class="m-karte foto serie ${s === zeigeSerie ? 'gewaehlt' : ''} ${gefeiert === s.nr ? 'feier' : ''}" href="#kurs?k=${k.id}&s=${s.schritte[0].id === offen ? '' : s.schritte.find((x) => !alle[x.id])?.id || s.schritte[0].id}">
-              <img src="${FOTO(s.bild, 300)}" alt="" loading="lazy">${voll ? '<span class="m-haken klein">✓</span>' : ''}
-              <span class="m-unten"><b>Serie ${s.nr}</b><span>${fertig}/${s.schritte.length}</span></span></a>`;
+              ${bild(s.bild, 300, s.nr, s.frage)}${voll ? '<span class="m-haken klein">✓</span>' : ''}
+              <span class="m-unten"><b>Serie ${s.nr}</b><span>${esc(s.titel)} · ${fertig}/${s.schritte.length}</span></span></a>`;
           }).join('')}
         </div>
         <section class="m-serie-kopf">
           <h2 class="m-h2">Serie ${zeigeSerie.nr}: ${esc(zeigeSerie.titel)}</h2>
-          <p class="m-frage-zeile">„${esc(zeigeSerie.frage)}“</p>
-          <p class="m-ziele"><b>Du lernst:</b> ${zeigeSerie.ziele.map(esc).join(' · ')}</p>
+          ${zeigeSerie.frage ? `<p class="m-frage-zeile">„${esc(zeigeSerie.frage)}“</p>${zeigeSerie.ort ? `<p class="m-ziele">Auflösung in ${esc(zeigeSerie.ort)}</p>` : ''}` : ''}
         </section>
         <ol class="m-schritte">${zeigeSerie.schritte.map((x) => `
           <li class="m-schritt art-${x.art} ${alle[x.id] ? 'fertig' : ''} ${offen === x.id ? 'offen' : ''} ${x === naechster ? 'naechster' : ''}">
@@ -132,7 +141,7 @@ export default {
             ${offen === x.id ? detail(k, x) : ''}
           </li>`).join('')}
         </ol>`;
-      panel.querySelector('.m-schritt.offen')?.scrollIntoView({ block: 'center' });
+      panel.querySelector('.m-schritt.offen')?.scrollIntoView({ block: 'start' });
       gefeiert = null;
     }
 
@@ -143,9 +152,11 @@ export default {
           ? `<div class="m-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x.youtube)}" title="${esc(x.titel)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
           : '<div class="m-video-platz">▶<span>Das Video erscheint hier, sobald es auf YouTube liegt.</span></div>';
       }
-      if (x.text) inhalt += `<p class="m-auftrag">${txt(x.text)}</p>`;
+      if (x.bilder) inhalt += x.bilder.map((b) => `<a class="m-blatt-link" href="kurs/${b.datei}" target="_blank" rel="noopener" title="Groß ansehen"><img class="m-blatt" src="kurs/${b.datei}" width="${b.b}" height="${b.h}" alt="${esc(x.titel)}" loading="lazy"></a>`).join('');
+      if (x.art === 'verweis') inhalt += `<p class="m-auftrag">${esc(x.text)}</p>${x.themen?.length ? `<ul class="m-themen">${x.themen.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
+      else if (x.text) inhalt += `<p class="m-auftrag">${txt(x.text)}</p>`;
       const knoepfe = [];
-      if (x.tableau) knoepfe.push(`<a class="m-knopf" href="#werkstatt?tableau=${x.tableau}">In der Werkstatt ansehen</a>`);
+      if (x.tableau && TABLEAU_IDS.has(x.tableau)) knoepfe.push(`<a class="m-knopf" href="#werkstatt?tableau=${x.tableau}">In der Werkstatt ansehen</a>`);
       if (x.hilfen?.length) {
         const n = hilfenGezeigt[x.id] || 0, letzte = x.hilfen.length - 1, frage = x.art === 'frage';
         inhalt += `<div class="m-hilfen">${x.hilfen.slice(0, n).map((h, i) => `<p class="m-hilfe ${i === letzte ? 'loesung' : ''}"><b>${i === letzte ? (frage ? 'Antwort' : 'Lösung') : (frage ? `Gedanke ${i + 1}` : `Hilfe ${i + 1}`)}</b>${txt(h)}</p>`).join('')}</div>`;
