@@ -11,6 +11,9 @@ import { schnittGeradeGerade, schnittGeradeEbene, schnittEbeneEbene, skalar } fr
 import { lagebeziehung } from './rechenwege/lage.js';
 import { probeWeg, schnittGEWeg } from './rechenwege/probe.js';
 import { TABLEAUS } from './tableaus.js';
+import { Ebene } from '../../ebene/ebene.js';
+import { Summe } from '../../kern/term.js';
+import { funktionML, gleichungML, loesungHTML, systemeHTML, wertHTML, grenzwertHTML, streckeHTML, vieleckHTML, graphObjekt } from './anzeige.js';
 
 const FARBEN = ['#1f4fb8', '#c0392b', '#23653d', '#7b2fa8', '#b8860b', '#0e7c86', '#d36f0a', '#5d6d7e'];
 const SPEICHER = 'vektorraum-werkstatt-2';
@@ -24,6 +27,10 @@ const VORLAGEN = [
   ['g(A,B)', 'Gerade durch zwei Punkte'], ['E: x = OA + r·AB + s·AC', 'Ebene in Parameterform'], ['E(A,B,C)', 'Ebene durch drei Punkte'],
   ['E: 2x1 + x2 - x3 = 4', 'Ebene in Koordinatenform'], ['OP = g', 'Punktprobe: liegt P auf g?'], ['P auf E', 'Punktprobe in einer Ebene'],
   ['|AB|', 'Länge (Betrag)'], ['a = 2', 'Zahl als Regler'],
+  ['a = r·u + s·v', 'Gleichung: r und s werden bestimmt'], ['AB = DC', 'Vektoren vergleichen'], ['Strecke AB', 'Strecke'], ['ABCD', 'Vieleck (Dreieck, Viereck …)'],
+  ['x1 + x2 - x3 = 2', 'Gleichung, mehrere bilden ein LGS'], ['f(x) = x^2 - 4', 'Funktion'], ['f_t(x) = x^3 - 3t·x^2', 'Funktionenschar mit Regler t'],
+  ["f'(x)", 'Ableitung zeichnen'], ["f'(x) = 0", 'Gleichung lösen'], ['f(1) = 2', 'Bedingung (Ansatz mit a, b, c …)'], ['f(2)', 'Funktionswert'],
+  ['f(x) = x^2 für x < 1; 2x - 1 für x ≥ 1', 'abschnittsweise definiert'], ['lim x→1- f(x)', 'Grenzwert von links'],
 ];
 
 // Definitionstext in Schulschreibweise: Kleinbuchstaben und Großbuchstabenpaare als Vektoren
@@ -48,17 +55,35 @@ function koordML(E) { return row(linear(E.n.map((k, i) => [k, `x${'₁₂₃'[i]
 export default {
   id: 'werkstatt',
   titel: 'Werkstatt',
-  untertitel: 'Punkte, Vektoren, Geraden und Ebenen eingeben, rechnen und veranschaulichen',
+  untertitel: 'Punkte, Vektoren, Geraden, Ebenen, Gleichungen und Funktionen eingeben, rechnen und veranschaulichen',
 
   montiere(panel, raum) {
+    if (!document.getElementById('werkstatt-zusatz-stil')) {
+      const st = document.createElement('style');
+      st.id = 'werkstatt-zusatz-stil';
+      st.textContent = `.obj .grau, .lgs .grau { color: var(--grau); font-size: .85em; font-weight: 400; }
+        .oder { color: var(--grau); }
+        .lgs { list-style: none; padding: 0; margin: .3rem 0; }
+        .lgs .ja { color: var(--gruen); font-weight: 600; } .lgs .nein { color: var(--h); font-weight: 600; }
+        .lgs-loesung { margin: .35rem 0 .2rem; }
+        .mini-haken { font-size: .82rem; color: var(--grau); margin-left: .3rem; }
+        .ansicht-wahl:empty { display: none; }
+        .ansicht-wahl button[aria-pressed="true"] { border-color: var(--gruen); color: var(--gruen); }`;
+      document.head.append(st);
+    }
     const adresse = new URLSearchParams(location.hash.split('?')[1] || '');
     const tab = TABLEAUS.find((t) => t.id === adresse.get('tableau'));
     let zeilen;
-    try { zeilen = adresse.get('s') ? JSON.parse(decodeURIComponent(escape(atob(adresse.get('s'))))) : JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch { zeilen = null; }
+    try { zeilen = adresse.get('s') ? JSON.parse(decodeURIComponent(escape(atob(adresse.get('s').replace(/ /g, '+'))))) : JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch { zeilen = null; }
     if (tab) zeilen = [...tab.zeilen];
     if (!Array.isArray(zeilen)) zeilen = ['A(2|1|3)', 'B(-1|4|2)', 'OA', 'AB'];
     let versteckt = new Set(), verlauf = [], bearbeite = null, offenerWeg = null, schnitteZeigen = true;
     let objekte = [], farben = new Map();
+    const ebene = raum.ebene2d || (raum.ebene2d = new Ebene(raum.huelle));
+    let ansichtWahl = null; // 'raum' | 'ebene', nur wichtig, wenn beides da ist
+    const spuren = new Map(); // Gleichung → Punkte der Spur (Ortskurve)
+    const lgsEbenen = new Set(); // LGS mit x1, x2, x3, die als Ebenen gezeigt werden
+    let werteJetzt = new Map();
     const schritte = {};
     // Präsentation: Baukasten von Veranschaulichungen je Objektart (für Vorlesungen). Neue Bausteine hier eintragen.
     const PRAES = {
@@ -94,6 +119,7 @@ export default {
       </div>
       <ol class="objektliste" data-liste></ol>
       <div data-schnitte></div>
+      <div class="knopfzeile klein ansicht-wahl" data-ansicht-wahl></div>
       <div class="knopfzeile klein">
         <button data-rueck>↶ Rückgängig</button>
         <button data-teilen>🔗 Link kopieren</button>
@@ -107,7 +133,13 @@ export default {
     function farbe(o) { if (!farben.has(o.name)) farben.set(o.name, FARBEN[farben.size % FARBEN.length]); return farben.get(o.name); }
     const objekt = (n) => objekte.find((o) => o.name === n && !o.fehler);
 
-    function alles() { objekte = auswerten(zeilen); liste(); schnitte(); bild(); }
+    function alles() { objekte = auswerten(zeilen); werteBerechnen(); liste(); schnitte(); bild(); }
+    // Regler und bestimmte Buchstaben (für Graphen)
+    function werteBerechnen() {
+      werteJetzt = new Map();
+      for (const o of objekte) if (o.art === 'zahl' && !o.fehler && !o.ohneName) werteJetzt.set(o.name, Summe.zahl(o.wert));
+      for (const o of objekte) if (o.art === 'gleichung' && o.loesung && o.loesung.art === 'eindeutig' && !o.loesung.regler && !(o.variablen && o.variablen.length)) for (const [k, v] of Object.entries(o.loesung.werte)) if (!werteJetzt.has(k)) werteJetzt.set(k, Summe.zahl(v));
+    }
 
     // ---------- Liste ----------
     function inhaltML(o) { return mitDezimal(() => inhaltML0(o)); }
@@ -134,6 +166,12 @@ export default {
           const r = probeWeg(P.name, P.p, Z);
           return `${m(row(mi(P.name), mo(r.liegt ? '∈' : '∉'), mi(Z.name)))} <span class="${r.liegt ? 'ja' : 'nein'}">${r.liegt ? `${P.name} liegt ${Z.art === 'ebene' ? 'in' : 'auf'} ${Z.name}` : `${P.name} liegt nicht ${Z.art === 'ebene' ? 'in' : 'auf'} ${Z.name}`}</span>`;
         }
+        case 'funktion': return funktionML(o);
+        case 'gleichung': return `${gleichungML(o, ausdruckML)}${o.loesung && !(o.loesung.gruppe && o.loesung.gruppe.length > 1) ? ` ${loesungHTML(o)}` : ''}`;
+        case 'wert': return wertHTML(o);
+        case 'grenzwert': return grenzwertHTML(o);
+        case 'strecke': return streckeHTML(o);
+        case 'vieleck': return vieleckHTML(o);
         default: return esc(o.zeile);
       }
     }
@@ -143,7 +181,7 @@ export default {
         if (o.leer) return '';
         if (bearbeite === i) return `<li class="obj bearbeiten"><form data-edit="${i}"><input value="${esc(o.zeile)}" spellcheck="false"><button>OK</button></form></li>`;
         if (o.fehler) return `<li class="obj fehlerhaft"><span class="kreis aus"></span><span class="inhalt" data-bearbeite="${i}"><code>${esc(o.zeile)}</code><br><small>${esc(o.fehler)}</small></span><button class="mini" data-weg="${i}" aria-label="löschen">×</button></li>`;
-        const f = farbe(o), an = !versteckt.has(o.name), zeichenbar = !['zahl', 'probe', 'betrag'].includes(o.art);
+        const f = farbe(o), an = !versteckt.has(o.name), zeichenbar = !['zahl', 'probe', 'betrag', 'wert', 'grenzwert'].includes(o.art) && !(o.art === 'gleichung' && !(o.marken && o.marken.length)) && !(o.art === 'funktion' && o.offen && o.offen.length);
         const pars = ortslinie !== o.name || !praesAn('punkt') ? [] : o.art === 'gerade' ? [o.parameter] : (o.art === 'ebene' ? (o.parameter || ['r', 's']) : []);
         const parRegler = pars.map((p, k) => {
           // Bereich so, dass X im sichtbaren Würfel bleibt
@@ -154,8 +192,9 @@ export default {
           return `<label class="parregler"><i>${esc(p)}</i> = <output>${String(w).replace('.', ',')}</output><input type="range" min="${mn}" max="${mx}" step="0.1" value="${w}" data-param="${esc(o.name)}|${esc(p)}" aria-label="Parameter ${esc(p)} von ${esc(o.name)}"></label>`; }).join('');
         const olKnopf = PRAES[o.art] ? `<button class="mini weg" data-ortslinie="${esc(o.name)}" aria-pressed="${ortslinie === o.name}">${ortslinie === o.name ? 'Präsentation aus' : 'Präsentation'}</button>` : '';
         const auswahl = ortslinie === o.name ? `<div class="parzeile praes">${PRAES[o.art].map(([k, t]) => `<label class="haken"><input type="checkbox" data-praes="${k}" ${praesAn(k) ? 'checked' : ''}> ${pfeileText(t)}</label>`).join('')}</div>` : '';
-        const regler = PRAES[o.art] ? `${olKnopf}${auswahl}${parRegler ? `<div class="parzeile">${parRegler}</div>` : ''}` : (o.art === 'zahl' ? `<input type="range" min="${Math.min(-5, Math.floor(o.wert.zahl()))}" max="${Math.max(5, Math.ceil(o.wert.zahl()))}" step="0.1" value="${o.wert.zahl()}" data-regler="${i}" aria-label="Regler ${esc(o.name)}">` : '');
-        const weg = o.art === 'probe' ? `<button class="mini weg" data-weg-zeigen="p${i}">${offenerWeg === 'p' + i ? 'Lösungsweg ausblenden' : 'Lösungsweg'}</button>` : '';
+        const regler = PRAES[o.art] ? `${olKnopf}${auswahl}${parRegler ? `<div class="parzeile">${parRegler}</div>` : ''}` : (o.art === 'zahl' ? `<input type="range" min="${Math.min(-5, Math.floor(o.wert.zahl()) - (o.wert.zahl() < -5 ? 5 : 0))}" max="${Math.max(5, Math.ceil(o.wert.zahl()) + (o.wert.zahl() > 5 ? 5 : 0))}" step="0.1" value="${o.wert.zahl()}" data-regler="${i}" aria-label="Regler ${esc(o.name)}">` : '');
+        const spurKnopf = o.art === 'gleichung' && o.marken && o.marken.length && objekte.some((z) => z.art === 'zahl' && !z.ohneName) ? `<label class="haken mini-haken"><input type="checkbox" data-spur="${esc(o.name)}" ${spuren.has(o.name) ? 'checked' : ''}> Spur</label>` : '';
+        const weg = spurKnopf + (o.art === 'probe' ? `<button class="mini weg" data-weg-zeigen="p${i}">${offenerWeg === 'p' + i ? 'Lösungsweg ausblenden' : 'Lösungsweg'}</button>` : '');
         const wegHTML = offenerWeg === 'p' + i ? '<div class="rechenweg eingebettet" data-wegfeld></div>' : '';
         return `<li class="obj">
           ${zeichenbar ? `<button class="kreis ${an ? '' : 'aus'}" style="--f:${f}" data-auge="${esc(o.name)}" aria-pressed="${an}" title="${an ? 'ausblenden' : 'einblenden'}"></button>` : '<span class="kreis leer"></span>'}
@@ -173,7 +212,7 @@ export default {
     // ---------- Schnitte ----------
     let schnittListe = [];
     function schnitte() {
-      const sichtbar = objekte.filter((o) => !o.fehler && !versteckt.has(o.name) && (o.art === 'gerade' || o.art === 'ebene'));
+      const sichtbar = objekte.filter((o) => !o.fehler && !versteckt.has(o.name) && (o.art === 'gerade' || o.art === 'ebene') && (o.art === 'ebene' || o.stuetz.length === 3));
       schnittListe = [];
       for (let i = 0; i < sichtbar.length; i++) for (let j = i + 1; j < sichtbar.length; j++) {
         let a = sichtbar[i], b = sichtbar[j];
@@ -186,7 +225,8 @@ export default {
       }
       const punkte = schnittListe.filter((x) => x.r.art === 'punkt');
       punkte.forEach((x, k) => { x.name = punkte.length > 1 ? `S${'₁₂₃₄₅₆₇₈₉'[k] || k + 1}` : 'S'; });
-      if (!schnittListe.length) { $('[data-schnitte]').innerHTML = ''; return; }
+      const lgs = systemeHTML(objekte, ausdruckML, { ebenen: lgsEbenen });
+      if (!schnittListe.length) { $('[data-schnitte]').innerHTML = lgs; return; }
       const text = ({ a, b, r, name }) => {
         const n = `${a.name}, ${b.name}`;
         if (r.art === 'punkt') return `${m(row(mi(a.name), mo('∩'), mi(b.name)))}: ${m(punkt(name, r.p))}`;
@@ -198,7 +238,7 @@ export default {
           const wegMoeglich = (s.a.art === 'gerade' && s.b.art === 'gerade') || (s.a.art === 'gerade' && s.b.art === 'ebene');
           return `<li>${text(s)} ${wegMoeglich ? `<button class="mini weg" data-weg-zeigen="s${k}">${offenerWeg === 's' + k ? 'ausblenden' : 'Lösungsweg'}</button>` : ''}
             ${offenerWeg === 's' + k ? '<div class="rechenweg eingebettet" data-schnittweg></div>' : ''}</li>`;
-        }).join('')}</ul></details>`);
+        }).join('')}</ul></details>`) + lgs;
       const feld = $('[data-schnittweg]');
       if (feld) {
         const s = schnittListe[Number(offenerWeg.slice(1))];
@@ -209,21 +249,46 @@ export default {
 
     // ---------- Bild ----------
     let vorschau = null; // erkannte, noch nicht übernommene Eingabe (grau gestrichelt)
+    const vektorName = (o) => (o.ohneName ? o.text.replace(/\s+/g, ' ').replace(/(O|[A-Z]\d?'?)([A-Z]\d?'?)/g, '$1$2⃗').replace(/\b([a-z]\d?)\b(?!\s*[·*])/g, (x, n) => (objekt(n)?.art === 'vektor' ? n + '⃗' : n)).replace(/\*/g, '·') : `${o.name}⃗`);
     function bild() {
-      const obj = [];
+      const obj = [], eben = [];
+      const dim = (o) => (o.art === 'punkt' ? o.p.length : o.art === 'vektor' ? o.v.length : o.art === 'gerade' ? o.stuetz.length : o.art === 'ebene' ? 3 : (o.art === 'strecke' || o.art === 'vieleck') ? objekt(o.punkte[0])?.p.length : 0);
+      for (const o of objekte) {
+        if (o.fehler || o.leer || versteckt.has(o.name)) continue;
+        const f = farbe(o);
+        if (o.art === 'funktion' && !(o.offen && o.offen.length)) { try { eben.push(graphObjekt(o, werteJetzt, f)); } catch (e) { /* nicht zeichenbar */ } }
+        if (o.art === 'gleichung' && o.marken) for (const p of o.marken) eben.push({ art: 'punkt', p: [p.x, p.y], farbe: f, name: '' });
+        if (spuren.has(o.name)) for (const p of spuren.get(o.name)) eben.push({ art: 'punkt', p, farbe: f, klein: true, frei: true });
+        if (dim(o) === 2) {
+          const z = (v) => zahlen(v);
+          if (o.art === 'punkt') eben.push({ art: 'punkt', p: z(o.p), name: o.name, farbe: f });
+          if (o.art === 'vektor') {
+            const paar = /^(O|[A-Z]\d?'?)([A-Z]\d?'?)$/.exec(o.text.replace(/\s/g, ''));
+            const start = paar && paar[1] !== 'O' ? objekt(paar[1]) : null;
+            eben.push({ art: 'vektor', von: start ? z(start.p) : [0, 0], v: z(o.v), name: vektorName(o), farbe: f });
+          }
+          if (o.art === 'gerade') eben.push({ art: 'gerade', s: z(o.stuetz), u: z(o.richtung), name: o.name, farbe: f });
+          if (o.art === 'strecke') eben.push({ art: 'strecke', a: z(objekt(o.punkte[0]).p), b: z(objekt(o.punkte[1]).p), farbe: f });
+          if (o.art === 'vieleck') eben.push({ art: 'vieleck', punkte: o.punkte.map((n) => z(objekt(n).p)), farbe: f });
+        }
+      }
       for (const o of [...objekte, ...(vorschau ? [{ ...vorschau, istVorschau: true }] : [])]) {
         if (o.fehler || o.leer || versteckt.has(o.name)) continue;
+        if (o.istVorschau && o.art === 'funktion' && !(o.offen && o.offen.length)) { try { eben.push({ ...graphObjekt(o, werteJetzt, '#9aa3a0'), name: '', gestrichelt: true }); } catch (e) { /* */ } }
+        if (dim(o) !== 3) continue;
         const f = o.istVorschau ? '#9aa3a0' : farbe(o);
         if (o.art === 'punkt') obj.push({ art: 'punkt', p: zahlen(o.p), name: o.name, farbe: f });
         if (o.art === 'vektor') {
           // Pfeil beginnt in A bei „AB“ (auch „u = AB“), sonst im Ursprung
           const paar = /^(O|[A-Z]\d?'?)([A-Z]\d?'?)$/.exec(o.text.replace(/\s/g, ''));
           const start = paar && paar[1] !== 'O' ? objekt(paar[1]) : null;
-          const name = o.ohneName ? o.text.replace(/\s+/g, ' ').replace(/(O|[A-Z]\d?'?)([A-Z]\d?'?)/g, '$1$2⃗').replace(/\b([a-z]\d?)\b(?!\s*[·*])/g, (x, n) => (objekt(n)?.art === 'vektor' ? n + '⃗' : n)).replace(/\*/g, '·') : `${o.name}⃗`;
+          const name = vektorName(o);
           obj.push({ art: 'vektor', von: start ? zahlen(start.p) : [0, 0, 0], v: zahlen(o.v), name, farbe: f });
         }
         if (o.art === 'gerade') obj.push({ art: 'gerade', s: zahlen(o.stuetz), u: zahlen(o.richtung), name: o.name, farbe: f, gestrichelt: !!o.istVorschau });
         if (o.art === 'ebene') obj.push({ art: 'ebene', n: zahlen(o.n), d: o.d.zahl(), name: o.name, farbe: f });
+        if (o.art === 'strecke') obj.push({ art: 'strecke', a: zahlen(objekt(o.punkte[0]).p), b: zahlen(objekt(o.punkte[1]).p), farbe: f });
+        if (o.art === 'vieleck') obj.push({ art: 'vieleck', punkte: o.punkte.map((n) => zahlen(objekt(n).p)), farbe: f });
         if (!o.istVorschau && ortslinie === o.name && PRAES[o.art]) {
           const lp = laufpunkt[o.name] || {};
           const S = zahlen(o.stuetz), O = [0, 0, 0];
@@ -259,7 +324,26 @@ export default {
         if (r.art === 'punkt') obj.push({ art: 'punkt', p: zahlen(r.p), name, farbe: '#151915' });
         if (r.art === 'gerade') obj.push({ art: 'gerade', s: zahlen(r.stuetz), u: zahlen(r.richtung), farbe: '#151915', gestrichelt: true, dick: true, frei: true });
       }
+      // LGS in x1, x2, x3 als Ebenen
+      const EF = ['#1f4fb8', '#c0392b', '#23653d', '#7b2fa8', '#b8860b'];
+      for (const o of objekte) {
+        if (!lgsEbenen.has(o.name) || o.fehler || !o.loesung || !o.loesung.zeilen) continue;
+        o.loesung.zeilen.forEach((z, k) => {
+          const n = ['x1', 'x2', 'x3'].map((u) => z.k[u].zahl());
+          if (n.some((x) => x !== 0)) obj.push({ art: 'ebene', n, d: -z.c.zahl(), name: ['I', 'II', 'III', 'IV', 'V'][k] || '', farbe: EF[k % EF.length] });
+        });
+        const l = o.loesung;
+        if (l.art === 'eindeutig') obj.push({ art: 'punkt', p: ['x1', 'x2', 'x3'].map((u) => l.werte[u].zahl()), name: 'L', farbe: '#151915' });
+      }
       raum.zeige(obj);
+      // Ebene oder Raum? Beides da: Umschalter
+      const hatRaum = obj.some((x) => !x.frei), hatEbene = eben.length > 0;
+      const zweiD = hatEbene && (!hatRaum || ansichtWahl !== 'raum');
+      const funktionen = objekte.some((o) => o.art === 'funktion' && !o.fehler);
+      ebene.zeige(eben, funktionen ? ['x', 'y'] : ['x₁', 'x₂']);
+      ebene.sichtbar(zweiD);
+      const um = $('[data-ansicht-wahl]');
+      if (um) um.innerHTML = hatRaum && hatEbene ? `<button data-ansicht-setzen="raum" aria-pressed="${!zweiD}">Raum</button><button data-ansicht-setzen="ebene" aria-pressed="${zweiD}">Ebene</button>` : '';
     }
 
     // ---------- Eingabe mit Vorschlägen ----------
@@ -272,6 +356,12 @@ export default {
         case 'ebene': return `Ebene ${o.name} (${o.form === 'koordinaten' ? 'Koordinatenform' : 'Parameterform'})`;
         case 'probe': return `Punktprobe: liegt ${o.punkt} ${objekt(o.ziel)?.art === 'ebene' ? 'in' : 'auf'} ${o.ziel}?`;
         case 'betrag': return 'Länge des Vektors';
+        case 'funktion': return o.abgeleitet ? 'Ableitung' : o.stuecke.length > 1 ? `abschnittsweise definierte Funktion ${o.name}` : o.schar ? `Funktionenschar ${o.name}<sub>${o.schar}</sub> mit Regler ${o.schar}` : o.offen && o.offen.length ? `Funktion ${o.name} mit ${o.offen.join(', ')} (noch offen)` : `Funktion ${o.name}`;
+        case 'gleichung': return o.typ === 'vektor' ? (o.unbekannte.length ? `Gleichung, gesucht ${o.unbekannte.join(', ')}` : 'Vergleich zweier Vektoren') : o.variablen.length ? `Gleichung, gesucht ${o.variablen.join(', ')}` : 'Gleichung (Bedingung)';
+        case 'wert': return 'Funktionswert';
+        case 'grenzwert': return o.seite ? `Grenzwert von ${o.seite < 0 ? 'links' : 'rechts'}` : 'Grenzwert';
+        case 'strecke': return 'Strecke';
+        case 'vieleck': return `${({ 3: 'Dreieck', 4: 'Viereck' })[o.punkte.length] || 'Vieleck'} ${o.name}`;
         default: return '';
       }
     }
@@ -335,6 +425,14 @@ export default {
       const t = e.target.closest('button, [data-bearbeite]');
       if (!t) return;
       if (t.dataset.vorlage) { $('[data-eingabe]').value = t.dataset.vorlage; $('[data-eingabe]').focus(); vorschlaege(); }
+      else if (t.dataset.ansichtSetzen) { ansichtWahl = t.dataset.ansichtSetzen; bild(); }
+      else if (t.dataset.uebernehmen) {
+        const [n, w] = t.dataset.uebernehmen.split('=');
+        const i = zeilen.findIndex((z, k) => objekte[k] && objekte[k].art === 'zahl' && objekte[k].name === n);
+        const [zz, nn] = w.split('/').map(Number);
+        if (i >= 0) { const neu = [...zeilen]; neu[i] = `${n} = ${nn === 1 ? zz : `${zz}/${nn}`}`; aendern(neu); }
+      }
+      else if (t.dataset.reglerNeu) { aendern([...zeilen, `${t.dataset.reglerNeu} = 1`]); }
       else if (t.dataset.auge) { const n = t.dataset.auge; versteckt.has(n) ? versteckt.delete(n) : versteckt.add(n); liste(); schnitte(); bild(); }
       else if (t.dataset.weg) { offenerWeg = null; aendern(zeilen.filter((_, i) => i !== Number(t.dataset.weg))); }
       else if (t.dataset.ortslinie) {
@@ -378,9 +476,11 @@ export default {
       const r = e.target.closest('[data-regler]');
       if (!r) return;
       const i = Number(r.dataset.regler), o = objekte[i];
-      zeilen[i] = `${o.name} = ${String(Math.round(r.value * 10) / 10).replace('.', ',')}`;
+      zeilen[i] = `${o.name} = ${String(Math.round(r.value * 10) / 10)}`;
       speichern();
       objekte = auswerten(zeilen);
+      werteBerechnen();
+      for (const [n, pts] of spuren) { const g = objekte.find((x) => x.name === n); if (g && g.marken) for (const p of g.marken) pts.push([p.x, p.y]); }
       r.parentElement.querySelector('.inhalt').innerHTML = inhaltML(objekte[i]);
       // abhängige Einträge aktualisieren, ohne den Regler neu aufzubauen
       panel.querySelectorAll('[data-liste] .inhalt').forEach((el) => { const k = Number(el.dataset.bearbeite); if (k !== i && objekte[k] && !objekte[k].fehler) el.innerHTML = inhaltML(objekte[k]); });
@@ -388,12 +488,14 @@ export default {
     });
     panel.addEventListener('change', (e) => {
       if (e.target.closest('[data-regler]')) liste();
+      if (e.target.matches('[data-lgs-ebenen]')) { const n = e.target.dataset.lgsEbenen; if (e.target.checked) lgsEbenen.add(n); else lgsEbenen.delete(n); ansichtWahl = e.target.checked ? 'raum' : ansichtWahl; bild(); }
+      if (e.target.matches('[data-spur]')) { const n = e.target.dataset.spur; if (e.target.checked) spuren.set(n, []); else spuren.delete(n); bild(); }
       if (e.target.matches('[data-schnitte-zeigen]')) { schnitteZeigen = e.target.checked; bild(); }
       if (e.target.matches('[data-praes]')) { praes[e.target.dataset.praes] = e.target.checked; if (e.target.dataset.praes === 'spur') spur = []; liste(); bild(); }
     });
 
     alles();
     vorschlaege();
-    return () => {};
+    return () => { ebene.sichtbar(false); };
   },
 };

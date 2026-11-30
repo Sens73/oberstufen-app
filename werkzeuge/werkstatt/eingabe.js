@@ -11,6 +11,7 @@
 import { Bruch, NULL, lies as liesZahl } from '../../kern/bruch.js';
 import * as V from '../../kern/vektor.js';
 import { ebeneParameter, ebeneKoordinaten } from './geometrie.js';
+import { istFunktionszeile, liesFunktion, liesGleichung, liesWert, istGrenzwert, liesGrenzwert, loesen, VARIABLE } from './analysis.js';
 
 const NAME_P = "[A-Z][0-9]?'?";           // Punkt, Ebene
 const NAME_K = '[a-z][0-9]?';             // Vektor, Zahl, Gerade
@@ -43,6 +44,7 @@ function tokens(s) {
       if (innen.includes('|')) trenner = '|';
       else if (/^[^()]*;[^()]*;[^()]*$/.test(innen)) trenner = ';';
       else if (/^[^(),]*,[^(),]*,[^(),]*$/.test(innen)) trenner = ',';                 // (1,2,3)
+      else if (/^\s*-?[\d./]+\s*,\s*-?[\d./]+\s*$/.test(innen)) trenner = ',';          // (3,4) in der Ebene
       else if (/^[^()/]*\/[^()/]*\/[^()/]*$/.test(innen) && !/[a-z]/i.test(innen)) trenner = '/'; // (2/3/1)
       out.push(trenner ? { t: 'spalte', werte: innen.split(trenner).map((x) => x.trim()) } : { t: 'gruppe', text: innen });
       i = j; continue;
@@ -63,8 +65,10 @@ function paare(toks, U) {
   for (let i = 0; i < toks.length; i++) {
     const a = toks[i], b = toks[i + 1];
     if (istPunkt(a) && istPunkt(b) && b.text !== 'O') {
-      const A = a.text === 'O' ? [NULL, NULL, NULL] : U.get(a.text).p;
-      out.push({ t: 'vek', v: V.minus(U.get(b.text).p, A), ref: [a.text, b.text] });
+      const P = U.get(b.text).p;
+      const A = a.text === 'O' ? P.map(() => NULL) : U.get(a.text).p;
+      if (A.length !== P.length) throw new Error(`${a.text} und ${b.text} liegen nicht beide in der Ebene oder beide im Raum.`);
+      out.push({ t: 'vek', v: V.minus(P, A), ref: [a.text, b.text] });
       i++;
     } else out.push(a);
   }
@@ -92,7 +96,7 @@ export function wert(text, U, params = null, skalar = false) {
       if (t.t === 'zahl') { faktor = faktor.mal(t.wert); continue; }
       if (t.t === 'vek') { if (vektor) throw new Error('Zwei Vektoren kann man so nicht multiplizieren.'); vektor = t.v; ref.push(...t.ref); continue; }
       if (t.t === 'spalte') {
-        if (t.werte.length !== 3) throw new Error('Ein Vektor im Raum hat drei Koordinaten, z. B. (1|2|3).');
+        if (t.werte.length !== 3 && t.werte.length !== 2) throw new Error('Ein Vektor hat zwei Koordinaten (in der Ebene) oder drei (im Raum), z. B. (1|2|3).');
         if (vektor) throw new Error('Zwei Vektoren kann man so nicht multiplizieren.');
         vektor = t.werte.map((w) => { const r = wert(w, U, null, true); if (!r.zahl) throw new Error(`„${w}“ ist keine Zahl.`); ref.push(...r.ref); return r.zahl; });
         continue;
@@ -110,7 +114,7 @@ export function wert(text, U, params = null, skalar = false) {
       const o = U.get(n);
       if (o?.art === 'zahl') { faktor = faktor.mal(o.wert); ref.push(n); continue; }
       if (o?.art === 'vektor') { if (vektor) throw new Error('Zwei Vektoren kann man so nicht multiplizieren.'); vektor = o.v; ref.push(n); continue; }
-      if (o?.art === 'punkt') throw new Error(`${n} ist ein Punkt. Seinen Ortsvektor schreibst du O${n}.`);
+      if (o?.art === 'punkt') throw new Error(`${n} ist ein Punkt. Seinen Ortsvektor schreiben Sie O${n}.`);
       if (o) throw new Error(`${n} ist schon der Name ${o.art === 'gerade' ? 'einer Geraden' : o.art === 'ebene' ? 'einer Ebene' : 'eines Objekts'}. Nimm hier einen anderen Buchstaben.`);
       if (params && params.includes(n)) { if (par) throw new Error('Pro Summand nur ein Parameter.'); par = n; continue; }
       if (/^[a-zα-ω]$/.test(n) && (skalar || istFaktor(toks[i]) || (i >= 2 && toks[i - 2]?.t === 'zahl'))) throw new Fehlt(n);
@@ -120,11 +124,12 @@ export function wert(text, U, params = null, skalar = false) {
     let term;
     if (par) {
       if (!vektor) throw new Error(`Der Parameter ${par} braucht einen Vektor, z. B. ${par}·AB.`);
-      term = { vektor: [NULL, NULL, NULL], par: { [par]: V.mal(faktor, vektor) } };
+      term = { vektor: vektor.map(() => NULL), par: { [par]: V.mal(faktor, vektor) } };
     } else term = vektor ? { vektor: V.mal(faktor, vektor), par: {} } : { zahl: faktor };
     if (!summe) summe = term;
     else if (summe.zahl && term.zahl) summe = { zahl: summe.zahl.plus(term.zahl) };
     else if (summe.vektor && term.vektor) {
+      if (summe.vektor.length !== term.vektor.length) throw new Error('Ein Vektor der Ebene und ein Vektor des Raums passen nicht zusammen.');
       const p = { ...summe.par };
       for (const [k, v] of Object.entries(term.par)) p[k] = p[k] ? V.plus(p[k], v) : v;
       summe = { vektor: V.plus(summe.vektor, term.vektor), par: p };
@@ -136,15 +141,112 @@ export function wert(text, U, params = null, skalar = false) {
 // ---------- Zeilen ----------
 const punktKoord = (teile, U) => {
   if (teile.length > 1 && teile.some((t) => /\d,\d/.test(t))) throw new Error(KOMMA);
-  if (teile.length === 1 && (teile[0].match(/,/g) || []).length === 2) teile = teile[0].split(',');
-  if (teile.length !== 3) throw new Error('Ein Punkt im Raum hat drei Koordinaten, z. B. A(1|2|3).');
+  if (teile.length === 1 && [1, 2].includes((teile[0].match(/,/g) || []).length)) teile = teile[0].split(',');
+  if (teile.length !== 3 && teile.length !== 2) throw new Error('Ein Punkt hat zwei Koordinaten (in der Ebene) oder drei (im Raum), z. B. A(1|2|3).');
   return teile.map((t) => { const r = wert(t, U, null, true); if (!r.zahl) throw new Error(`„${t}“ ist keine Zahl.`); return r.zahl; });
 };
 const vergeben = (U) => new Set([...U.values()].flatMap((o) => (o.art === 'gerade' ? [o.parameter] : o.art === 'ebene' && o.parameter ? [].concat(o.parameter) : [])));
 const freierParameter = (U) => { const v = vergeben(U); return ['t', 's', 'r', 'p', 'q', 'λ', 'μ'].find((p) => !v.has(p) && !U.has(p)) || 't'; };
 const naechsterName = (U, vorschlag) => { for (const n of vorschlag) if (!U.has(n)) return n; return vorschlag[0] + '1'; };
 
+const vektorisch = (t, U) => /[A-Z]/.test(t.replace(/\b(?:für|wenn|sonst)\b/g, '')) || /\([^()]*\|[^()]*\)/.test(t)
+  || [...t.matchAll(/(^|[^A-Za-z0-9])([a-z][0-9]?)(?![a-z0-9])/g)].some((x) => U.get(x[2])?.art === 'vektor');
+const kleineNamen = (t) => [...new Set([...norm(t).matchAll(/(^|[^A-Za-z0-9])([a-zα-ω][0-9]?)(?![a-zA-Z0-9])/g)].map((x) => x[2]))];
+const fehlt = (e) => { if (e.fehlt) throw new Fehlt(e.fehlt); throw e; };
+
+// Gleichung mit Vektoren: a = r·u + s·v, AB = k·CD, OP = OA + t·AB, AB = DC
+function vektorGleichung(links, rechts, U, zeile) {
+  const namen = kleineNamen(`${links} ${rechts}`).filter((n) => !/^[O]$/.test(n));
+  let unbekannte = namen.filter((n) => !U.has(n));
+  let regler = false;
+  if (!unbekannte.length) { unbekannte = namen.filter((n) => U.get(n)?.art === 'zahl'); regler = unbekannte.length > 0; }
+  const L = wert(links, U, unbekannte), R = wert(rechts, U, unbekannte);
+  if (!L.vektor || !R.vektor) throw new Error('Auf beiden Seiten der Gleichung muss ein Vektor stehen.');
+  if (L.vektor.length !== R.vektor.length) throw new Error('Ein Vektor der Ebene und ein Vektor des Raums passen nicht zusammen.');
+  const zeilen = L.vektor.map((_, i) => {
+    const k = {};
+    for (const u of unbekannte) k[u] = ((L.par[u] && L.par[u][i]) || NULL).minus((R.par[u] && R.par[u][i]) || NULL);
+    return { k, c: L.vektor[i].minus(R.vektor[i]) };
+  });
+  return { art: 'gleichung', typ: 'vektor', links: links.trim(), rechts: rechts.trim(), unbekannte, zeilen, regler, variablen: [] };
+}
+
+function gleichung(zeile, U) {
+  const i = zeile.indexOf('=');
+  const links = zeile.slice(0, i), rechts = zeile.slice(i + 1);
+  if (!links.trim() || !rechts.trim()) throw new Error('Auf beiden Seiten des Gleichheitszeichens muss etwas stehen.');
+  if (vektorisch(zeile, U)) return vektorGleichung(norm(links), norm(rechts), U, zeile);
+  try { return { ...liesGleichung(links, rechts, U), text: zeile.trim() }; } catch (e) { return fehlt(e); }
+}
+
+// Alltagssprache in Grundbausteine übersetzen (wird grau als „Übernommen als …“ gezeigt)
+const FN = '([a-z](?:_[a-z0-9.]+)?)';
+const ALLTAG = [
+  [new RegExp(`^(?:die\\s+)?(?:(\\d+)\\.\\s*|erste\\s+|zweite\\s+|dritte\\s+)?ableitung\\s+(?:von\\s+)?${FN}$`, 'i'), (m, t) => `${m[2]}${"'".repeat(m[1] ? Number(m[1]) : /zweite/i.test(t) ? 2 : /dritte/i.test(t) ? 3 : 1)}(x)`],
+  [new RegExp(`^(?:die\\s+)?nullstellen?\\s+(?:von\\s+)?${FN}$`, 'i'), (m) => `${m[1]}(x) = 0`],
+  [new RegExp(`^(?:die\\s+)?extrem(?:stellen?|punkte?)\\s+(?:von\\s+)?${FN}$`, 'i'), (m) => `${m[1]}'(x) = 0`],
+  [new RegExp(`^(?:die\\s+)?wende(?:stellen?|punkte?)\\s+(?:von\\s+)?${FN}$`, 'i'), (m) => `${m[1]}''(x) = 0`],
+  [new RegExp(`^(?:die\\s+)?schnitt(?:stellen?|punkte?)\\s+(?:von\\s+)?${FN}\\s+und\\s+${FN}$`, 'i'), (m) => `${m[1]}(x) = ${m[2]}(x)`],
+  [new RegExp(`^(?:die\\s+)?steigung\\s+(?:von\\s+)?${FN}\\s+(?:bei|an der stelle|in)\\s+(?:x\\s*=\\s*)?(-?[\\d./]+)$`, 'i'), (m) => `${m[1]}'(${m[2]})`],
+  [new RegExp(`^${FN}\\s+(?:an der stelle|bei)\\s+(?:x\\s*=\\s*)?(-?[\\d./]+)$`, 'i'), (m) => `${m[1]}(${m[2]})`],
+];
+function alltag(roh, U) {
+  for (const [re, f] of ALLTAG) {
+    const m = re.exec(roh);
+    if (m) { const name = m[2] && /ableitung/i.test(roh) ? m[2] : m[1]; if (U.get(name.replace(/_.*/, ''))?.art === 'funktion') return f(m, roh); }
+  }
+  return null;
+}
+
 export function zeileLesen(zeile, U) {
+  const roh = String(zeile).trim();
+  const ueber = alltag(roh, U);
+  if (ueber) return { ...zeileLesen(ueber, U), umdeutung: ueber };
+  // Bausteine der Analysis und Gleichungen (vor den Vektoren, weil sie anders gelesen werden)
+  if (istGrenzwert(roh)) return liesGrenzwert(roh, U);
+  const kopf = /^\s*([a-z])/.exec(roh);
+  const bekannt = kopf && U.get(kopf[1])?.art === 'funktion';
+  if (istFunktionszeile(roh) && !vektorisch(roh, U) && !bekannt) { try { return liesFunktion(roh, U); } catch (e) { return fehlt(e); } }
+  const sm = /^(?:[Ss]trecke\s+|\[\s*)([A-Z][0-9]?'?)\s*,?\s*([A-Z][0-9]?'?)\s*\]?$/.exec(roh);
+  if (sm) {
+    const [A, B] = [sm[1], sm[2]].map((n) => { if (U.get(n)?.art !== 'punkt') throw new Error(`Den Punkt ${n} gibt es noch nicht.`); return U.get(n); });
+    if (A.p.length !== B.p.length) throw new Error(`${A.name} und ${B.name} liegen nicht beide in der Ebene oder beide im Raum.`);
+    return { art: 'strecke', name: `[${A.name}${B.name}]`, punkte: [A.name, B.name] };
+  }
+  const vm = /^(?:([Dd]reieck|[Vv]iereck|[Ff]ünfeck|[Ff]uenfeck|[Ss]echseck|[Vv]ieleck|[Pp]olygon|[Ff]läche|[Ff]laeche)\s+)?((?:[A-Z][0-9]?'?\s*){3,})$/.exec(roh);
+  if (vm) {
+    const namen = vm[2].match(/[A-Z][0-9]?'?/g);
+    if (namen.every((n) => U.get(n)?.art === 'punkt')) {
+      const dim = U.get(namen[0]).p.length;
+      if (namen.some((n) => U.get(n).p.length !== dim)) throw new Error('Die Punkte liegen nicht alle in der Ebene oder alle im Raum.');
+      const soll = { dreieck: 3, viereck: 4, fünfeck: 5, fuenfeck: 5, sechseck: 6 }[(vm[1] || '').toLowerCase()];
+      if (soll && soll !== namen.length) throw new Error(`Ein ${vm[1]} hat ${soll} Ecken.`);
+      return { art: 'vieleck', name: namen.join(''), punkte: namen };
+    }
+  }
+  if (/=/.test(roh) && !/^\s*[A-Za-z][0-9]?'?\s*(\([^)]*\))?\s*:/.test(roh)) {
+    // Gleichung statt Zuweisung, wenn links schon etwas Bekanntes oder ein Term steht
+    const links = roh.slice(0, roh.indexOf('=')).trim();
+    const nk = new RegExp(`^(${NAME_K})$`).exec(links), op = new RegExp(`^O(${NAME_P})$`).exec(links.replace(/\s|vektor/gi, '')), np = new RegExp(`^(${NAME_P})$`).exec(links);
+    const rechts = roh.slice(roh.indexOf('=') + 1);
+    const neuerName = (nk && !U.has(nk[1]) && !VARIABLE.test(nk[1])) || (op && !U.has(op[1])) || (np && !U.has(np[1]));
+    const xGerade = links === 'x' && vektorisch(rechts, U);
+    if (!neuerName && !xGerade && !(op && ['gerade', 'ebene'].includes(U.get(rechts.trim())?.art))) return gleichung(roh, U);
+  } else if (!/[=:]/.test(roh) && !vektorisch(roh, U) && !/^(punkt|gerade|ebene)\b/i.test(roh) && !/^\|.*\|$/.test(roh)) {
+    // Term ohne Gleichheitszeichen: mit x eine Funktion, ohne x ein Funktionswert (f(2), f′(1))
+    try {
+      const w = liesWert(roh, U);
+      if (w) return { ...w, name: roh, text: roh };
+      if (/x/.test(roh.replace(/exp/g, ''))) {
+        const abl = /^([a-z])(?:_\s*\{?\s*([a-z0-9.\-]+)\s*\}?)?\s*('+|′+|’+)?\s*\(\s*x\s*\)$/.exec(roh);
+        if (abl && U.get(abl[1])?.art === 'funktion') {
+          const f = liesFunktion(`q(x) = ${roh}`, U);
+          return { ...f, name: roh.replace(/\s+/g, '').replace(/['’]/g, '′'), abgeleitet: true, umdeutung: null };
+        }
+        return liesFunktion(roh, U);
+      }
+    } catch (e) { if (e.fehlt) throw new Fehlt(e.fehlt); if (!/x/.test(roh)) { /* weiter als Vektor */ } else throw e; }
+  }
   let z = norm(zeile);
   let m;
   // Kurzformen: „g(A,B)“, „g(AB)“, „Gerade AB“, „E(A,B,C)“, „Ebene ABC“ → „… durch …“
@@ -208,6 +310,7 @@ export function zeileLesen(zeile, U) {
       return { art: 'gerade', name, stuetz: r.vektor, richtung: u, parameter: ps[0], ref: r.ref, stuetzText: tx?.[1].trim(), richtungText: tx?.[2].trim() };
     }
     if (ps.length === 2) {
+      if (r.vektor.length !== 3) throw new Error('Eine Ebene gibt es nur im Raum.');
       const E = ebeneParameter(r.vektor, r.par[ps[0]], r.par[ps[1]]);
       return { art: 'ebene', name, ...E, parameter: ps, form: 'parameter', ref: r.ref };
     }
@@ -254,10 +357,11 @@ export function zeileLesen(zeile, U) {
 // Alle Zeilen auswerten. Fehlerhafte Zeilen blockieren die anderen nicht.
 export function auswerten(zeilen) {
   const U = new Map();
-  return zeilen.map((zeile, i) => {
+  const objekte = zeilen.map((zeile, i) => {
     if (!zeile.trim()) return { zeile, leer: true, index: i };
     try {
       const o = zeileLesen(zeile, U);
+      if (['gleichung', 'wert', 'grenzwert'].includes(o.art)) o.name = `#${i}`;
       if (o.name === 'O') throw new Error('O ist der Koordinatenursprung.');
       if (U.has(o.name)) throw new Error(o.art === 'probe' ? 'Diese Punktprobe steht schon in der Liste.' : `Den Namen ${o.name} gibt es schon.`);
       U.set(o.name, o);
@@ -266,6 +370,8 @@ export function auswerten(zeilen) {
       return e instanceof Fehlt ? { zeile, fehlt: [e.name_], fehler: e.message, index: i } : { zeile, fehler: e.message, index: i };
     }
   });
+  try { loesen(objekte, U); } catch (e) { /* Ergebnisse fehlen dann einzeln */ }
+  return objekte;
 }
 
 // Eine neue Zeile prüfen; fehlende Regler werden als „k = 1“ davor ergänzt.
@@ -273,16 +379,19 @@ export function auswerten(zeilen) {
 const letztes = (a) => a[a.length - 1]; // statt .at(-1): läuft auch auf älteren iPads
 export function ergaenze(bestehend, zeile) {
   const neu = [];
-  for (let runde = 0; runde < 4; runde++) {
-    const r = letztes(auswerten([...bestehend, ...neu, zeile]));
+  let z = zeile, umgedeutet = null;
+  for (let runde = 0; runde < 8; runde++) {
+    const r = letztes(auswerten([...bestehend, ...neu, z]));
     if (r.fehlt) { neu.push(`${r.fehlt[0]} = 1`); continue; }
     if (r.fehler) return { fehler: r.fehler };
-    const k = korrigieren(r, zeile, auswerten([...bestehend, ...neu]));
-    if (k) {
-      const r2 = letztes(auswerten([...bestehend, ...neu, k.zeile]));
-      if (!r2.fehler) return { zeilen: [...neu, k.zeile], objekt: r2, umgedeutet: k };
+    if (!umgedeutet) {
+      const k = korrigieren(r, z, auswerten([...bestehend, ...neu]));
+      if (k) {
+        const r2 = letztes(auswerten([...bestehend, ...neu, k.zeile]));
+        if (!r2.fehler || r2.fehlt) { umgedeutet = k; z = k.zeile; continue; }
+      }
     }
-    return { zeilen: [...neu, zeile], objekt: r };
+    return { zeilen: [...neu, z], objekt: r, umgedeutet };
   }
   return { fehler: 'Zu viele unbekannte Namen.' };
 }
@@ -290,6 +399,7 @@ export function ergaenze(bestehend, zeile) {
 // Nur für neue Eingaben: Die Werkstatt verzeiht fachlich ungenaue Schreibweisen, übernimmt sie aber
 // in korrekter Form und sagt, was sie geändert hat (alte Zeilen bleiben, wie sie sind).
 function korrigieren(r, zeile, vorher) {
+  if (r.umdeutung) return { zeile: r.umdeutung, grund: '' };
   if (r.art === 'punkt' && r.text && !r.ortsvektor) {
     const z = `O${r.name} = ${r.text}`;
     return { zeile: z, grund: '' };

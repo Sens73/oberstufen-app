@@ -30,6 +30,11 @@ function roh(eingabe) {
   const t = String(eingabe).replace(/\s+/g, ' ').trim();
   if (!t) return null;
   let m;
+  // Analysis
+  if (/^lim(es)?\b/i.test(t) && !/→|->/.test(t)) return ['lim x→… f(x)', 'lim x→…- f(x)'];
+  if ((m = /^([a-z])(_[a-z])?\s*\(\s*x\s*\)\s*=?\s*$/.exec(t))) return `${m[1]}${m[2] || ''}(x) = …`;
+  if ((m = /^([a-z])(_[a-z])?\s*\(\s*x\s*$/.exec(t))) return `${m[1]}${m[2] || ''}(x) = …`;
+  if ((m = /^([a-z])\s*'+\s*\(?\s*$/.exec(t))) return [`${t.replace(/\($/, '').trim()}(x)`, `${t.replace(/\($/, '').trim()}(x) = 0`];
   // Gerade oder Ebene mit Namen: „g: …“, „g(A,B): …“
   if ((m = /^([A-Za-z][0-9]?)\s*(\([^)]*\))?\s*:\s*(.*)$/.exec(t))) {
     const [, name, kopf = '', rest] = m;
@@ -51,6 +56,7 @@ function roh(eingabe) {
   // „x = …“ ohne Namen
   if (/^x\s*=/.test(t)) return String(roh(`g: ${t}`)).replace(/^g: /, '');
   // Gerade/Ebene durch Punkte, Punkt mit Koordinaten
+  if ((m = /^([a-z][0-9]?)\s*\(\s*$/.exec(t))) return [`${m[1]}(A,B)`, `${m[1]}(x) = …`];
   if ((m = /^([a-z][0-9]?)\s*\(/.exec(t))) return `${m[1]}(A,B)`;
   if ((m = /^([A-Z][0-9]?)\s*\((.*)$/.exec(t))) {
     if (/^\s*[A-Z]/.test(m[2])) return `${m[1]}(A,B,C)`;

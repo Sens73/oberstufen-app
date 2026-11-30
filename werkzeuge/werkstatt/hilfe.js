@@ -1,6 +1,6 @@
 // Eingabehilfe der Werkstatt: nur die Grundbausteine in Schulschreibweise, als Klappmenüs nach Gebieten.
 // Kombinationen der Bausteine werden nicht eigens erklärt. Die Hilfe belehrt nie, sie zeigt nur korrekte Schreibweisen. Die Eingabe bleibt toleranter als die Hilfe.
-// Ein Gebiet erscheint erst, wenn es Inhalte hat (Analysis und Stochastik folgen).
+// Ein Gebiet erscheint erst, wenn es Inhalte hat (Stochastik folgt).
 
 export const HILFE = [
   {
@@ -28,17 +28,69 @@ export const HILFE = [
         ],
       },
       {
+        titel: 'Figuren',
+        eintraege: [
+          { was: 'Strecke', beispiele: ['Strecke AB'], wie: 'Verbindet zwei Punkte.' },
+          { was: 'Dreieck, Viereck, Vieleck', beispiele: ['ABC', 'ABCD'], wie: 'Die Ecken der Reihe nach.' },
+          { was: 'Punkt in der Ebene', beispiele: ['A(2|1)'], wie: 'Mit zwei Koordinaten zeichnet die Werkstatt eben.' },
+        ],
+      },
+      {
         titel: 'Untersuchen',
         eintraege: [
           { was: 'Punktprobe', beispiele: ['P auf g', 'P in E'], wie: 'Liegt der Punkt auf der Geraden oder in der Ebene? Mit Lösungsweg.' },
+          { was: 'Gleichung mit Vektoren', beispiele: ['AB = r·u + s·v', 'AB = DC'], wie: 'Noch nicht festgelegte Buchstaben werden bestimmt; ohne sie ist die Gleichung wahr oder falsch.' },
           { was: 'Lagebeziehung und Schnittpunkte', beispiele: [], wie: 'Erscheinen von selbst unter der Liste, sobald zwei Geraden oder Ebenen da sind; „Lösungsweg“ zeigt die Rechnung Schritt für Schritt.' },
+        ],
+      },
+    ],
+  },
+  {
+    gebiet: 'Gleichungen',
+    gruppen: [
+      {
+        titel: 'Gleichungen und Gleichungssysteme',
+        eintraege: [
+          { was: 'Gleichung', beispiele: ['x^2 = 4', '2x + 3 = 7'], wie: 'Gesucht ist x.' },
+          { was: 'Gleichungssystem', beispiele: ['x1 + x2 - x3 = 2'], wie: 'Mehrere Gleichungen mit gemeinsamen Unbekannten bilden ein Gleichungssystem.' },
+          { was: 'Gleichung mit Parameter', beispiele: ['x1 + r·x2 = 1'], wie: 'Ein neuer Buchstabe neben x1, x2 … wird zum Regler.' },
+        ],
+      },
+    ],
+  },
+  {
+    gebiet: 'Analysis',
+    gruppen: [
+      {
+        titel: 'Funktionen',
+        eintraege: [
+          { was: 'Funktion', beispiele: ['f(x) = x^2 - 4'], wie: 'Potenz mit ^, Wurzel mit sqrt(x).' },
+          { was: 'Funktionenschar', beispiele: ['f_t(x) = x^3 - 3t·x^2'], wie: 'Der Scharparameter wird zum Regler.' },
+          { was: 'Ableitung', beispiele: ["f'(x)", "f''(x)"], wie: 'Mit Strich hinter dem Namen.' },
+          { was: 'Funktionswert', beispiele: ['f(2)', "f'(1)"], wie: 'Funktion an einer Stelle.' },
+          { was: 'Abschnittsweise definiert', beispiele: ['f(x) = x^2 für x < 1; 2x - 1 für x ≥ 1'], wie: 'Teile mit Strichpunkt trennen.' },
+        ],
+      },
+      {
+        titel: 'Gleichungen und Bedingungen',
+        eintraege: [
+          { was: 'Gleichung mit Funktionen', beispiele: ['f(x) = 0', "f'(x) = 0"], wie: 'Die Lösungen werden auf dem Graphen markiert.' },
+          { was: 'Bedingung', beispiele: ['f(x) = ax^3 + bx^2 + cx + d', 'f(1) = 2', "f'(1) = 0"], wie: 'Ansatz mit Buchstaben; die Bedingungen bestimmen sie.' },
+        ],
+      },
+      {
+        titel: 'Grenzwerte',
+        eintraege: [
+          { was: 'Grenzwert', beispiele: ['lim x→1 f(x)', 'lim x→∞ f(x)'], wie: 'Mit lim, Variable, Pfeil (→ oder ->) und Stelle.' },
+          { was: 'einseitiger Grenzwert', beispiele: ['lim x→1- f(x)', 'lim x→1+ f(x)'], wie: 'Minus: von links, Plus: von rechts.' },
+          { was: 'Differenzenquotient', beispiele: ['lim h→0 (f(1+h) - f(1))/h'], wie: 'Grenzwert mit h.' },
         ],
       },
     ],
   },
 ];
 
-export const REGELN = 'Koordinaten trennst du mit | oder Komma, Dezimalzahlen schreibst du mit Punkt (1.5). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile in der Liste antippen, um sie zu ändern.';
+export const REGELN = 'Koordinaten trennen Sie mit | oder Komma, Dezimalzahlen schreiben Sie mit Punkt (1.5), Potenzen mit ^ (x^2). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile in der Liste antippen, um sie zu ändern.';
 
 export const alleEintraege = () => HILFE.flatMap((b) => b.gruppen.flatMap((g) => g.eintraege));
 
