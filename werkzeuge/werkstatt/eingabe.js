@@ -11,7 +11,7 @@
 import { Bruch, NULL, lies as liesZahl } from '../../kern/bruch.js';
 import * as V from '../../kern/vektor.js';
 import { ebeneParameter, ebeneKoordinaten } from './geometrie.js';
-import { istFunktionszeile, liesFunktion, liesGleichung, liesWert, istGrenzwert, liesGrenzwert, loesen, VARIABLE } from './analysis.js';
+import { istFunktionszeile, liesFunktion, liesGleichung, liesWert, istGrenzwert, liesGrenzwert, istIntegral, liesIntegral, loesen, VARIABLE } from './analysis.js';
 
 const NAME_P = "[A-Z][0-9]?'?";           // Punkt, Ebene
 const NAME_K = '[a-z][0-9]?';             // Vektor, Zahl, Gerade
@@ -204,8 +204,10 @@ export function zeileLesen(zeile, U) {
   if (ueber) return { ...zeileLesen(ueber, U), umdeutung: ueber };
   // Bausteine der Analysis und Gleichungen (vor den Vektoren, weil sie anders gelesen werden)
   if (istGrenzwert(roh)) return liesGrenzwert(roh, U);
+  if (istIntegral(roh)) { try { return liesIntegral(roh, U); } catch (e) { return fehlt(e); } }
   const kopf = /^\s*([a-z])/.exec(roh);
-  const bekannt = kopf && U.get(kopf[1])?.art === 'funktion';
+  const bekannt = (kopf && U.get(kopf[1])?.art === 'funktion')
+    || (/^\s*y\s*=/.test(roh) && [...U.values()].some((o) => o.art === 'gleichung' && (o.variablen || []).includes('y'))); // y als Variable eines Gleichungssystems
   if (istFunktionszeile(roh) && !vektorisch(roh, U) && !bekannt) { try { return liesFunktion(roh, U); } catch (e) { return fehlt(e); } }
   const sm = /^(?:[Ss]trecke\s+|\[\s*)([A-Z][0-9]?'?)\s*,?\s*([A-Z][0-9]?'?)\s*\]?$/.exec(roh);
   if (sm) {
@@ -361,7 +363,7 @@ export function auswerten(zeilen) {
     if (!zeile.trim()) return { zeile, leer: true, index: i };
     try {
       const o = zeileLesen(zeile, U);
-      if (['gleichung', 'wert', 'grenzwert'].includes(o.art)) o.name = `#${i}`;
+      if (['gleichung', 'wert', 'grenzwert', 'integral'].includes(o.art)) o.name = `#${i}`;
       if (o.name === 'O') throw new Error('O ist der Koordinatenursprung.');
       if (U.has(o.name)) throw new Error(o.art === 'probe' ? 'Diese Punktprobe steht schon in der Liste.' : `Den Namen ${o.name} gibt es schon.`);
       U.set(o.name, o);
@@ -370,6 +372,7 @@ export function auswerten(zeilen) {
       return e instanceof Fehlt ? { zeile, fehlt: [e.name_], fehler: e.message, index: i } : { zeile, fehler: e.message, index: i };
     }
   });
+  objekte.giac = [];
   try { loesen(objekte, U); } catch (e) { /* Ergebnisse fehlen dann einzeln */ }
   return objekte;
 }

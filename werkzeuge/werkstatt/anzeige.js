@@ -64,6 +64,7 @@ export function loesungHTML(o) {
     if (l.art === 'alle' && u.length === 1) return m(row(mi('𝕃'), mo('='), mi('ℝ')));
     if (l.art === 'nullstellen') return `${L(row(...l.nullstellen.flatMap((n, i) => (i ? [mo(';'), nullstelleML(n)] : [nullstelleML(n)]))))}${l.bereich ? ` <small class="grau">(gesucht für ${l.bereich[0]} ≤ ${esc(u[0])} ≤ ${l.bereich[1]})</small>` : ''}`;
     if (l.art === 'eindeutig') return L(tupel(u.map((n) => zahl(l.werte[n]))));
+    if (l.art === 'mengen') return L(row(...l.tupel.flatMap((t, i) => (i ? [mo(';'), tupel(t.map((x) => summeML(x)))] : [tupel(t.map((x) => summeML(x)))]))));
     if (l.art === 'unendlich') {
       const par = {}; l.frei.forEach((n, i) => { par[n] = ['t', 's', 'r', 'q'][i] || `t${i}`; });
       const wert = (v) => wertMLsauber({ c: v.c, k: Object.fromEntries(Object.entries(v.k).map(([n, k]) => [par[n], k])) });
@@ -71,6 +72,7 @@ export function loesungHTML(o) {
     }
   }
   switch (l.art) {
+    case 'rechnet': return '<span class="grau">wird berechnet …</span>';
     case 'aussage': return l.wahr ? '<span class="ja">wahr</span>' : '<span class="nein">falsch</span>';
     case 'fehler': return `<span class="grau">${esc(l.text)}</span>`;
     case 'offen': return `<span class="grau">${l.namen.map(esc).join(', ')} noch offen</span>`;
@@ -94,6 +96,7 @@ export function loesungHTML(o) {
       const knopf = !(o.variablen && o.variablen.length) && o.typ !== 'vektor' ? ` <button class="mini weg" data-regler-neu="${esc(l.frei[0])}">${esc(l.frei[0])} als Regler</button>` : '';
       return `<span class="ja">unendlich viele Lösungen:</span> ${frei} beliebig${t ? `, ${t}` : ''}${knopf}`;
     }
+    case 'mengen': return `${m(mo('⇒'))} ${oderListe(l.tupel.map((t) => m(row(...u.flatMap((n, i) => (i ? [mo(','), nameML(n), mo('='), summeML(t[i])] : [nameML(n), mo('='), summeML(t[i])]))))))}`;
     default: return '';
   }
 }
@@ -171,4 +174,20 @@ export function graphObjekt(o, werte, farbe) {
 function mtextKurz(n) {
   const mm = /^([a-z])(?:_?([a-z0-9.\-]+))?([′']*)/.exec(n.replace(/′/g, "'"));
   return mm ? funktionsnameML(mm[1], mm[2] || null, mm[3].length) : mi(n);
+}
+
+// ---------- Integral ----------
+export function integralHTML(o, rechenwerkStatus) {
+  const e = o.ergebnis || {};
+  const grenze = (g) => (g === null ? '' : typeof g === 'number' ? row(g < 0 ? mo('−') : '', mi('∞')) : baumML(g));
+  const zeichen = o.a === null ? mo('∫') : `<msubsup>${mo('∫')}${grenze(o.a)}${grenze(o.b)}</msubsup>`;
+  const links = row(zeichen, baumML(o.baum), '<mspace width="0.2em"/>', mi('d'), mi(o.v));
+  if (e.fehler) return `${m(links)} <span class="grau">${esc(e.fehler)}</span>`;
+  if (e.offen) return `${m(links)} <span class="grau">${e.offen.map(esc).join(', ')} noch offen</span>`;
+  if (e.rechnet) return `${m(links)} <span class="grau">${rechenwerkStatus === 'fehler' ? 'Das Rechenwerk konnte nicht geladen werden.' : 'wird berechnet …'}</span>`;
+  if (e.nichtGeschlossen) return `${m(links)} <span class="grau">Dafür gibt es keine geschlossene Stammfunktion.</span>`;
+  if (e.stammfunktion) return m(row(links, mo('='), summeML(e.stammfunktion, o.v), mo('+'), mi('C')));
+  if (e.divergent) return `${m(links)} <span class="nein">existiert nicht</span> <small class="grau">(wächst über alle Grenzen)</small>`;
+  if (e.exakt) return m(row(links, mo('='), summeML(e.exakt, o.v), e.exakt.konst !== null ? '' : row(mo('≈'), mn(rund(e.zahl, 3)))));
+  return m(row(links, mo('≈'), mn(rund(e.zahl, 3))));
 }

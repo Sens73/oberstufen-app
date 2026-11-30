@@ -10,8 +10,25 @@
 import { Bruch, NULL } from '../../kern/bruch.js';
 import {
   Summe, lies, rechne, ableiten, einsetzen, wertZahl, polynomIn, linearIn, polynomNullstellen,
-  baumNamen, baumAufrufe, einfacherBruch,
+  baumNamen, baumAufrufe, einfacherBruch, summeGiac, giacLesen,
 } from '../../kern/term.js';
+import { ergebnis as giacErgebnis, status as giacStatus } from '../../rechenwerk/rechenwerk.js';
+
+// Befehle an Giac, deren Antwort noch fehlt (sammelt loesen; die Werkstatt fordert sie an)
+let ANFRAGEN = [];
+// Giac fragen: liefert die Antwort (Text) oder undefined und merkt die Frage vor
+function giac(befehl) {
+  const r = giacErgebnis(befehl);
+  if (r === undefined && !ANFRAGEN.includes(befehl)) ANFRAGEN.push(befehl);
+  return r;
+}
+// sichere Namen für Giac (i ist dort die imaginäre Einheit, e die Eulersche Zahl)
+function giacNamen(summen, extra = []) {
+  const n = new Set(extra); for (const s of summen) s.namen(n);
+  const hin = new Map(), zur = new Map(); let k = 0;
+  for (const x of n) { const g = `zz${k++}`; hin.set(x, g); zur.set(g, x); }
+  return { hin, zur };
+}
 import { loeseLinear } from '../../kern/lgs.js';
 
 export const VARIABLE = /^[xyz]\d?$/;
@@ -210,6 +227,7 @@ export function liesGrenzwert(zeile, U) {
 // ---------------------------------------------------------------- Rechnen über alle Objekte
 // Liefert Werte für bestimmte Buchstaben und hängt an Gleichungen, Funktionen, Werte, Grenzwerte ihre Ergebnisse.
 export function loesen(objekte, U) {
+  ANFRAGEN = [];
   const regler = new Map(), werte = new Map();
   for (const o of objekte) if (o.art === 'zahl' && !o.fehler && !o.ohneName) regler.set(o.name, Summe.zahl(o.wert));
   const gl = objekte.filter((o) => o.art === 'gleichung' && !o.fehler);
@@ -249,6 +267,7 @@ export function loesen(objekte, U) {
     const r = gruppeLoesen(gr);
     gr.forEach((a) => { a.g.loesung = { ...r, gruppe: gr.map((b) => b.g), unbekannte: alleUnbekannten(gr), regler: !!a.regler }; });
     if (r.art === 'eindeutig' && !gr.some((a) => a.regler)) for (const [k, v] of Object.entries(r.werte)) werte.set(k, Summe.zahl(v));
+    if (r.art === 'mengen' && r.tupel.length === 1 && !gr.some((a) => a.regler)) r.unbekannte.forEach((k, i) => werte.set(k, r.tupel[0][i]));
   }
 
   // Phase 2: Gleichungen mit Variablen (f′(x) = 0, LGS)
@@ -292,6 +311,9 @@ export function loesen(objekte, U) {
     if (o.art === 'grenzwert') {
       try { o.ergebnis = grenzwert(o, U, alleWerte); } catch (e) { o.ergebnis = { fehler: e.message }; }
     }
+    if (o.art === 'integral') {
+      try { o.ergebnis = integral(o, U, alleWerte); } catch (e) { o.ergebnis = { fehler: e.message }; }
+    }
     if (o.art === 'gleichung' && o.loesung && o.variablen && o.variablen.length === 1 && o.loesung.nullstellen) {
       const auf = baumAufrufe(o.L).concat(baumAufrufe(o.R))[0];
       if (auf) {
@@ -308,6 +330,7 @@ export function loesen(objekte, U) {
       }
     }
   }
+  objekte.giac = ANFRAGEN.slice();
   return { werte, regler };
 }
 const alleUnbekannten = (gr) => [...new Set(gr.flatMap((a) => a.unbekannte))].sort(namenOrdnung);
@@ -331,6 +354,24 @@ function gruppieren(aufgaben) {
 }
 
 function gruppeLoesen(gr) {
+  const r0 = gruppeLoesenEigen(gr);
+  if (r0.art !== 'nichtlinear' || gr.some((a) => a.zeilen)) return r0;
+  // nichtlinear: Giac
+  const unbekannte = alleUnbekannten(gr);
+  const { hin, zur } = giacNamen(gr.map((a) => a.d), unbekannte);
+  const befehl = `solve([${gr.map((a) => `${summeGiac(a.d, hin)}=0`).join(',')}],[${unbekannte.map((u) => hin.get(u)).join(',')}])`;
+  const antwort = giac(befehl);
+  if (antwort === undefined) return giacStatus() === 'fehler' ? r0 : { art: 'rechnet' };
+  try {
+    let L = giacLesen(antwort, zur);
+    if (!Array.isArray(L)) return r0;
+    L = L.map((t) => (Array.isArray(t) ? t : [t]));
+    if (L.some((t) => t.length !== unbekannte.length || t.some((x) => [...x.namen()].length))) return { ...r0, giac: antwort };
+    if (!L.length) return { art: 'keine' };
+    return { art: 'mengen', tupel: L };
+  } catch (e) { return r0; }
+}
+function gruppeLoesenEigen(gr) {
   const unbekannte = alleUnbekannten(gr);
   // linear?
   const zeilen = [];
@@ -495,4 +536,63 @@ function deute(v, fern) {
     for (let n = 1; n <= 12 && !br; n++) { const z = Math.round(c * n); if (Math.abs(z / n - c) < tol && Math.abs(z / n - b) > Math.abs(z / n - c)) br = new Bruch(BigInt(z), BigInt(n)); }
   }
   return br ? { exakt: br, zahl: br.zahl() } : { zahl: L };
+}
+
+// ---------------------------------------------------------------- Integral (Giac)
+// ∫ f(x) dx · ∫_0^3 x^2 dx · integral von 0 bis 3 von x^2 dx · Stammfunktion von f · ∫ f
+export function istIntegral(z) { return /^\s*(?:∫|(?:das\s+)?(?:bestimmte\s+|unbestimmte\s+)?(?:integral|integriere|integrate|int|stammfunktion)\b)/i.test(z); }
+export function liesIntegral(zeile, U) {
+  let s = String(zeile).trim().replace(/\\int/g, '∫').replace(/[−–]/g, '-');
+  let umdeutung = false;
+  s = s.replace(/^(?:das\s+)?(?:bestimmte\s+|unbestimmte\s+)?(?:integral|integriere|integrate|int|stammfunktion)\b\s*/i, (w) => { if (!/integral/i.test(w)) umdeutung = true; return '∫'; });
+  s = s.replace(/^∫\s*/, '');
+  let a = null, b = null, m;
+  if ((m = /^_\s*\{?\s*([^}^\s]+?)\s*\}?\s*\^\s*\{?\s*([^}\s]+?)\s*\}?\s+/.exec(s)) || (m = /^_\s*\{?\s*([^}^\s]+?)\s*\}?\s*\^\s*\{([^}]+)\}\s*/.exec(s))) { a = m[1]; b = m[2]; s = s.slice(m[0].length); }
+  else if ((m = /^von\s+(\S+)\s+bis\s+(\S+)\s*(?:von|über|ueber)?\s*/i.exec(s))) { a = m[1]; b = m[2]; s = s.slice(m[0].length); umdeutung = true; }
+  else if ((m = /^\(\s*([^,;()]+)\s*[;,]\s*([^,;()]+)\s*\)\s*/.exec(s))) { a = m[1]; b = m[2]; s = s.slice(m[0].length); umdeutung = true; }
+  s = s.replace(/^von\s+/i, '');
+  let v = 'x', term = s;
+  if ((m = /^(.+?)\s*(?:\*|·)?\s*d\s*([a-z])\s*$/.exec(s)) && !/^[a-z]$/.test(m[1])) { term = m[1]; v = m[2]; }
+  else umdeutung = true;
+  if (/^[a-z](?:_[a-z0-9.]+)?$/.test(term.trim()) && U.get(term.trim()[0])?.art === 'funktion') { term = `${term.trim()}(x)`; umdeutung = true; }
+  const baum = lies(term, kontextAus(U));
+  for (const auf of baumAufrufe(baum)) if (!U.get(auf.f) || U.get(auf.f).art !== 'funktion') throw new Error(`${auf.f} ist keine Funktion.`);
+  const grenze = (t) => (t === null ? null : /^-?(∞|inf|unendlich)$/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : lies(t, kontextAus(U)));
+  const ga = grenze(a), gb = grenze(b);
+  if ((a === null) !== (b === null)) throw new Error('Beim bestimmten Integral fehlen untere und obere Grenze, z. B. ∫_0^3 x^2 dx.');
+  const fremd = [...baumNamen(baum)].filter((n) => n !== v && !U.has(n));
+  if (fremd.length) { const e = new Error(`„${fremd[0]}“ ist noch nicht festgelegt.`); e.fehlt = fremd[0]; throw e; }
+  const text = a === null ? `∫ ${term.trim()} d${v}` : `∫_${a}^${b} ${term.trim()} d${v}`;
+  return { art: 'integral', baum, v, a: ga, b: gb, umdeutung: umdeutung ? text : null };
+}
+
+function integral(o, U, werte) {
+  const auf = (knoten, arg) => aufrufWert(U.get(knoten.f), knoten, arg, werte, null);
+  const G = einsetzen(rechne(o.baum, auf), werte);
+  const rest = [...G.namen()].filter((n) => n !== o.v);
+  if (rest.length) return { offen: rest };
+  const grenze = (g) => (g === null ? null : typeof g === 'number' ? g : einsetzen(rechne(g, auf), werte));
+  const a = grenze(o.a), b = grenze(o.b);
+  const { hin, zur } = giacNamen([G], [o.v]);
+  const gg = (g) => (typeof g === 'number' ? (g > 0 ? 'inf' : '-inf') : summeGiac(g, hin));
+  const f = (x) => wertZahl(G, { [o.v]: x });
+  if (a === null) {
+    const r = giac(`integrate(${summeGiac(G, hin)},${hin.get(o.v)})`);
+    if (r === undefined) return { rechnet: true };
+    try { return { stammfunktion: giacLesen(r, zur) }; } catch (e) { return { nichtGeschlossen: true }; }
+  }
+  const zahl = (g) => (typeof g === 'number' ? g : wertZahl(g));
+  const grenzen = [zahl(a), zahl(b)];
+  const r = giac(`[integrate(${summeGiac(G, hin)},${hin.get(o.v)},${gg(a)},${gg(b)}),evalf(integrate(${summeGiac(G, hin)},${hin.get(o.v)},${gg(a)},${gg(b)}))]`);
+  if (r === undefined) return { rechnet: true, f, grenzen };
+  const t = String(r).replace(/^list/, '').trim();
+  const innen = t.startsWith('[') ? t.slice(1, -1) : t;
+  let tiefe = 0, k = -1;
+  for (let i = 0; i < innen.length; i++) { const c = innen[i]; if ('([{'.includes(c)) tiefe++; else if (')]}'.includes(c)) tiefe--; else if (c === ',' && tiefe === 0) { k = i; break; } }
+  const exaktText = k < 0 ? innen : innen.slice(0, k), naeherung = k < 0 ? NaN : parseFloat(innen.slice(k + 1));
+  if (/inf/.test(exaktText)) return { divergent: /-inf/.test(exaktText) ? -1 : 1, f, grenzen };
+  let exakt = null;
+  try { exakt = giacLesen(exaktText, zur); if (exakt.namen().size || /integrate/.test(exaktText)) exakt = null; } catch (e) { exakt = null; }
+  const z = exakt ? wertZahl(exakt) : naeherung;
+  return { exakt, zahl: isFinite(z) ? z : naeherung, f, grenzen };
 }

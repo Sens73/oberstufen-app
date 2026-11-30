@@ -54,6 +54,7 @@ export const HILFE = [
           { was: 'Gleichung', beispiele: ['x^2 = 4', '2x + 3 = 7'], wie: 'Gesucht ist x.' },
           { was: 'Gleichungssystem', beispiele: ['x1 + x2 - x3 = 2'], wie: 'Mehrere Gleichungen mit gemeinsamen Unbekannten bilden ein Gleichungssystem.' },
           { was: 'Gleichung mit Parameter', beispiele: ['x1 + r·x2 = 1'], wie: 'Ein neuer Buchstabe neben x1, x2 … wird zum Regler.' },
+          { was: 'nichtlineares System', beispiele: ['x^2 + y^2 = 25'], wie: 'Auch mit Quadraten und Produkten; dazu eine zweite Gleichung, z. B. y = x + 1.' },
         ],
       },
     ],
@@ -76,6 +77,14 @@ export const HILFE = [
         eintraege: [
           { was: 'Gleichung mit Funktionen', beispiele: ['f(x) = 0', "f'(x) = 0"], wie: 'Die Lösungen werden auf dem Graphen markiert.' },
           { was: 'Bedingung', beispiele: ['f(x) = ax^3 + bx^2 + cx + d', 'f(1) = 2', "f'(1) = 0"], wie: 'Ansatz mit Buchstaben; die Bedingungen bestimmen sie.' },
+        ],
+      },
+      {
+        titel: 'Integrale',
+        eintraege: [
+          { was: 'Stammfunktion (unbestimmtes Integral)', beispiele: ['∫ x^2 dx', '∫ f(x) dx'], wie: 'Mit ∫ oder dem Wort integral; dx am Ende.' },
+          { was: 'bestimmtes Integral', beispiele: ['∫_0^3 f(x) dx'], wie: 'Untere Grenze nach _, obere nach ^; die Fläche wird im Graphen markiert.' },
+          { was: 'uneigentliches Integral', beispiele: ['∫_1^∞ 1/x^2 dx'], wie: '∞ als Grenze.' },
         ],
       },
       {
