@@ -1,5 +1,8 @@
 // Kurs-Ansicht im Branding der MO-Ni-App: erst Phase, dann Kurs (GA/EA), dann Themen als quadratische
 // Fotokarten mit Neugierfrage; im Thema die Serien als Karten und der lineare Verlauf mit Häkchen.
+// Serienkopf wie in der Serie (seriengeruest.sty): Inhalte mit Kästchen, Einstieg mit Bild links und Leitfrage.
+// Farben wie in den Serien, höchstens drei Akzente: Rotbraun = Wissen, Grün = Üben, Orange = Neugier;
+// alles andere grau, unterschieden über Rahmen und Symbol (Andreas, 30.11.2026). Anrede überall „Sie“.
 import { KURSE, PHASEN, BALD, FOTO, PHASENBILD } from './kurse.js';
 import * as F from './fortschritt.js';
 import { pfeile, math, spalte, mn } from '../kern/mathml.js';
@@ -8,7 +11,7 @@ import { TABLEAUS } from '../werkzeuge/werkstatt/tableaus.js';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Klartext → HTML: Vektorpfeile und „(1 | 2 | 3)ᵀ“ als Spaltenvektor (Schreibweise wie im Unterricht)
 const txt = (s) => pfeile(esc(s)).replace(/\(([^()]+)\)ᵀ/g, (_, innen) => math(spalte(innen.split('|').map((x) => mn(x.trim())))));
-const ART = { video: 'Video', ziele: 'Lernziele', kopfnuss: 'Kopfnuss', wissen: 'Wissen', startfrage: 'Startfrage', beispiel: 'Beispiel', aufgabe: 'Aufgaben', verweis: 'Aufgaben', test: 'Selbsttest', frage: 'Einstiegsfrage' };
+const ART = { video: 'Video', ziele: 'Lernziele', kopfnuss: 'Kopfnuss', wissen: 'Wissen', startfrage: 'Leitfrage', leitfrage: 'Leitfrage', beispiel: 'Beispiel', aufgabe: 'Aufgaben', verweis: 'Aufgaben', test: 'Selbsttest', frage: 'Einstiegsfrage', einstieg: 'Einstieg', entdecker: 'Entdecken' };
 const TABLEAU_IDS = new Set(TABLEAUS.map((t) => t.id));
 const ICON = {
   video: '<path d="M8 6v12l10-6z" fill="currentColor"/>',
@@ -21,7 +24,10 @@ const ICON = {
   kopfnuss: '<path d="M9.5 18.5h5M10 21h4M12 3a6 6 0 0 0-3.4 10.9c.6.5.9 1.1.9 1.8v.8h5v-.8c0-.7.3-1.3.9-1.8A6 6 0 0 0 12 3z"/><path d="M12 7v3l2 1"/>',
   verweis: '<path d="M5 4.5h5.5a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H5zM19 4.5h-5.5a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H19z"/>',
 };
+ICON.einstieg = '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 16.5l5-5 4 4 2.5-2.5 5.5 5.5"/><circle cx="15.5" cy="9.5" r="1.5"/>';
+ICON.entdecker = '<circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>';
 ICON.startfrage = ICON.frage;
+ICON.leitfrage = ICON.frage;
 // Foto oder, solange keins da ist, eine ruhige Fläche mit der Startfrage bzw. Seriennummer
 const bild = (id, groesse, nr, frage) => id
   ? `<img src="${FOTO(id, groesse)}" alt="" loading="lazy">`
@@ -30,6 +36,27 @@ const icon = (art) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[art]}<
 const schritteVon = (k) => k.serien.flatMap((s) => s.schritte);
 const anteil = (k) => { const a = F.alle(k.id), s = schritteVon(k); return s.length ? s.filter((x) => a[x.id]).length / s.length : 0; };
 const balken = (a) => `<div class="m-balken"><i style="width:${Math.round(a * 100)}%"></i></div>`;
+// Serienkopf: ein Kästchen je Inhalt; Einstieg mit Foto links, Einführung rechts, Leitfrage rechts oder darunter
+const inhalteHtml = (s, alle) => s.inhalte?.length ? `<ul class="m-inhalte">${s.inhalte.map((t, i) => {
+  const id = `${s.nr}-inh-${i}`, an = !!alle[id];
+  return `<li><button class="m-kaest" data-inh="${id}" aria-pressed="${an}" aria-label="${esc(t)}: ${an ? 'Haken entfernen' : 'abhaken'}">${an ? '✓' : ''}</button><span>${esc(t)}</span></li>`;
+}).join('')}</ul>` : '';
+const leitfrageHtml = (frage, ort) => `<div class="m-leitfrage"><p><b>Leitfrage:</b> ${esc(frage)}</p>${ort ? `<small>Auflösung in ${esc(ort)}</small>` : ''}</div>`;
+const einstiegHtml = (s) => {
+  const e = s.einstieg;
+  if (!e) return s.frage ? leitfrageHtml(s.frage, s.ort) : '';
+  return `<div class="m-einstieg">
+    ${s.bild ? `<div class="m-einstieg-bild"><img src="${FOTO(s.bild)}" alt=""><small>Foto: Unsplash</small></div>` : ''}
+    <div class="m-einstieg-text">${e.absaetze.map((p) => `<p>${txt(p)}</p>`).join('')}</div>
+    ${leitfrageHtml(e.frage, e.ort)}</div>`;
+};
+// Ist die Einführung kurz (Bild würde zu flach), rückt die Leitfrage in die rechte Spalte, sonst steht sie darunter.
+function einstiegAnpassen(panel) {
+  const e = panel.querySelector('.m-einstieg'), bild = e?.querySelector('.m-einstieg-bild');
+  if (!bild) return;
+  e.classList.remove('kurz');
+  if (e.querySelector('.m-einstieg-text').offsetHeight < 0.75 * bild.offsetWidth) e.classList.add('kurz');
+}
 const NIVEAU = { GA: ['Grundkurs', 'grundlegendes Niveau'], EA: ['Leistungskurs', 'erhöhtes Niveau'] };
 
 export default {
@@ -52,8 +79,8 @@ export default {
     function auswahl() {
       panel.innerHTML = `
         <section class="m-start">
-          <p class="m-gruss">Hallo! Wo stehst du gerade?</p>
-          <h2 class="m-h2">Deine Phase</h2>
+          <p class="m-gruss">Willkommen! Wo stehen Sie gerade?</p>
+          <h2 class="m-h2">Ihre Phase</h2>
           <div class="m-raster">
             ${Object.entries(PHASEN).map(([k, t]) => `
               <button class="m-karte foto ${phase === k ? 'gewaehlt' : ''}" data-phase="${k}" aria-pressed="${phase === k}">
@@ -62,7 +89,7 @@ export default {
               </button>`).join('')}
           </div>
           ${phase === 'Q' ? `
-          <h2 class="m-h2">Dein Kurs</h2>
+          <h2 class="m-h2">Ihr Kurs</h2>
           <div class="m-raster">
             ${Object.entries(NIVEAU).map(([k, [t, u]]) => `
               <button class="m-karte niveau ${niveau === k ? 'gewaehlt' : ''}" data-niveau="${k}" aria-pressed="${niveau === k}">
@@ -84,7 +111,7 @@ export default {
         ${naechster ? `
         <a class="m-weiter" href="#kurs?k=${aktiv.id}&s=${naechster.id}">
           ${bild(serie.bild, 200, serie.nr)}
-          <span class="m-weiter-text"><small>${anteil(aktiv) > 0 ? 'Weiter, wo du aufgehört hast' : 'Los geht’s'}</small><b>Serie ${serie.nr} · ${txt(naechster.titel)}</b>${balken(anteil(aktiv))}</span>
+          <span class="m-weiter-text"><small>${anteil(aktiv) > 0 ? 'Weiter, wo Sie aufgehört haben' : 'Los geht’s'}</small><b>Serie ${serie.nr} · ${txt(naechster.titel)}</b>${balken(anteil(aktiv))}</span>
           <span class="m-los" aria-hidden="true">›</span>
         </a>` : ''}
         <h2 class="m-h2">Themen</h2>
@@ -119,6 +146,15 @@ export default {
           <span class="m-held-text"><small>${PHASEN[k.phase]} · ${k.niveau} · ${schritte.filter((s) => alle[s.id]).length} von ${schritte.length} erledigt</small>
             <b>${esc(k.titel)}</b>${balken(anteil(k))}</span>
         </section>
+        ${k.einleitung ? `
+        <section class="m-thema-einf">
+          ${k.einleitung.map((p) => `<p>${esc(p)}</p>`).join('')}
+          <h2 class="m-h2">Inhalt</h2>
+          <ol class="m-inhalt">
+            ${k.serien.map((s) => `<li><a href="#kurs?k=${k.id}&s=${s.schritte.find((x) => !alle[x.id])?.id || s.schritte[0].id}"><span class="m-inhalt-nr">${s.nr}</span><span><b>${esc(s.titel)}</b>${s.inhalte?.length ? `<small>${s.inhalte.map(esc).join(' · ')}</small>` : ''}</span></a></li>`).join('')}
+            ${(k.bald || []).map((b) => `<li class="bald"><span class="m-inhalt-nr">·</span><span><b>${esc(b.titel)}</b><small>${esc(b.unter)} · demnächst</small></span></li>`).join('')}
+          </ol>
+        </section>` : ''}
         <div class="m-serien">
           ${k.serien.map((s) => {
             const fertig = s.schritte.filter((x) => alle[x.id]).length, voll = fertig === s.schritte.length;
@@ -129,7 +165,8 @@ export default {
         </div>
         <section class="m-serie-kopf">
           <h2 class="m-h2">Serie ${zeigeSerie.nr}: ${esc(zeigeSerie.titel)}</h2>
-          ${zeigeSerie.frage ? `<p class="m-frage-zeile">„${esc(zeigeSerie.frage)}“</p>${zeigeSerie.ort ? `<p class="m-ziele">Auflösung in ${esc(zeigeSerie.ort)}</p>` : ''}` : ''}
+          ${inhalteHtml(zeigeSerie, alle)}
+          ${einstiegHtml(zeigeSerie)}
         </section>
         <ol class="m-schritte">${zeigeSerie.schritte.map((x) => `
           <li class="m-schritt art-${x.art} ${alle[x.id] ? 'fertig' : ''} ${offen === x.id ? 'offen' : ''} ${x === naechster ? 'naechster' : ''}">
@@ -141,6 +178,7 @@ export default {
             ${offen === x.id ? detail(k, x) : ''}
           </li>`).join('')}
         </ol>`;
+      einstiegAnpassen(panel);
       panel.querySelector('.m-schritt.offen')?.scrollIntoView({ block: 'start' });
       gefeiert = null;
     }
@@ -179,6 +217,7 @@ export default {
       }
       if (b.dataset.niveau) { niveau = b.dataset.niveau; localStorage.setItem('vektorraum-niveau', niveau); waehlen = false; zeichne(); return; }
       if (b.matches('[data-aendern]')) { waehlen = true; zeichne(); return; }
+      if (b.dataset.inh) { F.setze(kursId, b.dataset.inh, !F.erledigt(kursId, b.dataset.inh)); zeichne(); return; }
       if (b.dataset.mehr) { hilfenGezeigt[b.dataset.mehr] = (hilfenGezeigt[b.dataset.mehr] || 0) + 1; zeichne(); return; }
       const id = b.dataset.haken || b.dataset.fertig;
       if (!id) return;
@@ -195,6 +234,8 @@ export default {
       zeichne();
     });
     zeichne();
-    return () => {};
+    const groesse = () => einstiegAnpassen(panel);
+    addEventListener('resize', groesse);
+    return () => removeEventListener('resize', groesse);
   },
 };

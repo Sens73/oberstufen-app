@@ -3,7 +3,7 @@
    weiche Schatten, quadratische Karten, Leiste unten auf dem Handy. */
 :root {
   --green: #176b4d; --green-dark: #2f7055; --green-soft: #e7f4ed; --green-pale: #f2f9f5;
-  --teal: #67b99a; --gold: #f4b942; --gold-soft: #fff4d8; --rot: #d44845; --rot-soft: #fcebea; --orange: #e07020; --orange-soft: #fdeee2;
+  --teal: #67b99a; --gold: #f4b942; --gold-soft: #fff4d8; --rot: #d44845; --rot-soft: #fcebea; --orange: #e07020; --orange-soft: #fdeee2; --rotbraun: #b94b32; --rotbraun-soft: #f8e9e5; --grau: #6b7a73; --grau-soft: #eef2f0;
   --ink: #2f5d4c; --muted: #597367; --line2: #dfe9e3; --canvas: #f3f8f5;
   --shadow: 0 14px 34px rgba(18, 79, 57, .10); --shadow-s: 0 8px 20px rgba(18, 79, 57, .08);
   --r-xl: 28px; --r-lg: 22px; --r-md: 16px;
@@ -88,23 +88,18 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-karte.serie .m-unten { padding: 26px 10px 9px; }
 .m-karte.serie .m-unten b { font-size: .95rem; }
 .m-karte.feier { animation: feier 1.2s ease-out; }
-@keyframes feier { 0% { box-shadow: 0 0 0 0 rgba(244, 185, 66, .9); } 100% { box-shadow: 0 0 0 24px rgba(244, 185, 66, 0); } }
+@keyframes feier { 0% { box-shadow: 0 0 0 0 rgba(23, 107, 77, .6); } 100% { box-shadow: 0 0 0 24px rgba(23, 107, 77, 0); } }
 .m-serie-kopf .m-h2 { margin-bottom: .3rem; }
 .m-frage-zeile { margin: 0 0 .3rem; font-weight: 600; color: var(--green); }
 .m-ziele { margin: 0 0 .7rem; color: var(--muted); font-size: .92rem; }
 .m-schritte { list-style: none; margin: 0; padding: 6px 12px; background: #fff; border-radius: 24px; box-shadow: var(--shadow-s); }
 .m-schritt { display: grid; grid-template-columns: 1fr auto; align-items: center; border-bottom: 1px solid var(--line2); }
 .m-schritt:last-child { border-bottom: 0; }
-.m-schritt.naechster:not(.offen) { background: var(--green-pale); border-radius: 16px; outline: 2px solid var(--gold); outline-offset: -2px; border-bottom-color: transparent; }
+.m-schritt.naechster:not(.offen) { background: var(--green-pale); border-radius: 16px; outline: 2px solid var(--teal); outline-offset: -2px; border-bottom-color: transparent; }
 .m-schritt.offen { background: var(--green-pale); border-radius: 16px; }
 .m-schritt-kopf { display: flex; align-items: center; gap: 12px; padding: 10px 6px; text-decoration: none; color: inherit; min-width: 0; }
 .m-kachel { flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--green-soft); color: var(--green); }
 .m-kachel svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.art-video .m-kachel { background: var(--orange-soft); color: var(--orange); }
-.art-wissen .m-kachel { background: var(--gold-soft); color: #a8740b; }
-.art-aufgabe .m-kachel { background: #e3f0f8; color: #2a6f97; }
-.art-test .m-kachel { background: #efeafa; color: #6a5acd; }
-.art-frage .m-kachel { background: var(--gold-soft); color: #a8740b; }
 .m-schritt-titel { font-weight: 600; min-width: 0; }
 .m-schritt-titel small { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .05em; color: var(--muted); text-transform: uppercase; }
 .m-schritt.fertig .m-schritt-titel { color: var(--muted); }
@@ -114,13 +109,13 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 @media (prefers-reduced-motion: reduce) { .m-ok, .m-karte.feier { animation: none; } }
 .m-detail { grid-column: 1 / -1; padding: 0 12px 14px 60px; }
 .m-auftrag { margin: .2rem 0 .5rem; }
-.m-hilfe { background: var(--gold-soft); border-radius: 14px; padding: .6rem .8rem; margin: .4rem 0; }
-.m-hilfe b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: #8a5a00; }
+.m-hilfe { background: var(--grau-soft); border-radius: 14px; padding: .6rem .8rem; margin: .4rem 0; }
+.m-hilfe b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); }
 .m-hilfe.loesung { background: var(--green-soft); }
 .m-hilfe.loesung b { color: var(--green); }
 .m-knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 .m-knopf { display: inline-flex; align-items: center; padding: .6rem 1rem; border-radius: 14px; border: 0; background: var(--green); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.m-knopf.hell { background: var(--gold-soft); color: #8a5a00; }
+.m-knopf.hell { background: var(--grau-soft); color: var(--ink); }
 .m-knopf.gruen { background: var(--green); }
 .m-knopf.erledigt { background: var(--green-soft); color: var(--green); }
 .m-video { position: relative; padding-top: 56.25%; }
@@ -158,12 +153,62 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-platzhalter b { font-size: 3.2rem; font-weight: 600; color: var(--green); opacity: .55; }
 .m-weiter .m-platzhalter { position: relative; inset: auto; width: 84px; height: 84px; border-radius: 18px; flex: none; }
 .m-weiter .m-platzhalter b { font-size: 1.6rem; }
-.art-ziele .m-kachel, .art-startfrage .m-kachel { background: #fdeee2; color: #c4610f; }
-.art-kopfnuss .m-kachel { background: #e6f1fa; color: #2f7bb5; }
-.art-verweis .m-kachel { background: var(--line2); color: var(--muted); }
-.art-test .m-kachel { background: #e3f3f3; color: #2c7a7b; }
 .m-schritt { scroll-margin-top: 90px; }
 .m-platzhalter.mit-frage { place-items: start; padding: 14px 14px 64px; }
 .m-platzhalter.mit-frage i { font-style: normal; font-weight: 600; font-size: .9rem; line-height: 1.3; color: var(--green-dark); }
 .m-karte.serie .m-unten span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @media (max-width: 560px) { .m-blatt-link { display: block; margin: 0 -10px; } .m-blatt { border-radius: 6px; } }
+
+/* Themenseite (Einleitung, Inhaltsübersicht) und Inhalte mit Kästchen im Serienkopf (Probelauf 30.11.2026) */
+.m-thema-einf { background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow-s); padding: 6px 20px 14px; margin-top: 14px; }
+.m-thema-einf > p { line-height: 1.55; margin: .8rem 0; }
+.m-thema-einf > p:first-child::first-line { font-weight: 600; color: var(--green-dark); }
+.m-thema-einf .m-h2 { margin-top: 1rem; }
+.m-inhalt { list-style: none; margin: 0; padding: 0; }
+.m-inhalt li { border-top: 1px solid var(--line2); }
+.m-inhalt a, .m-inhalt li.bald { display: flex; gap: 14px; align-items: baseline; padding: 10px 2px; color: inherit; text-decoration: none; }
+.m-inhalt a:hover b { color: var(--green); }
+.m-inhalt-nr { flex: none; width: 1.6rem; font-size: 1.3rem; font-weight: 700; color: var(--orange); text-align: right; }
+.m-inhalt b { display: block; font-weight: 600; color: var(--green-dark); }
+.m-inhalt small { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.m-inhalt li.bald { opacity: .6; }
+
+/* Farbcode wie in den Serien (seriengeruest.sty, Andreas 30.11.2026): höchstens drei Akzentfarben.
+   Rotbraun = Wissen · Grün = Üben (Beispiel, Aufgaben, Selbsttest) · Orange = Neugier (Kopfnuss, Leitfrage, Entdecken).
+   Alles andere grau. Innerhalb einer Farbe unterscheiden Rahmen und Symbol: flach = lernen/lesen, Rahmen = selbst tun,
+   voll = Abschluss bzw. Auflösung. */
+.m-kachel { background: var(--grau-soft); color: var(--grau); border: 1.5px solid transparent; box-sizing: border-box; }
+.art-wissen .m-kachel { background: var(--rotbraun-soft); color: var(--rotbraun); }
+.art-beispiel .m-kachel { background: var(--green-soft); color: var(--green); }
+.art-aufgabe .m-kachel { background: #fff; color: var(--green); border-color: var(--green); }
+.art-test .m-kachel { background: var(--green); color: #fff; }
+.art-kopfnuss .m-kachel { background: var(--orange-soft); color: var(--orange); }
+.art-entdecker .m-kachel { background: #fff; color: var(--orange); border-color: var(--orange); }
+.art-leitfrage .m-kachel, .art-startfrage .m-kachel { background: var(--orange); color: #fff; }
+.art-verweis .m-kachel { background: #fff; color: var(--grau); border: 1.5px dashed #b9c6bf; }
+.art-video .m-kachel { background: var(--grau-soft); color: var(--grau); }
+
+/* Serienkopf: Inhalte mit einem Kästchen je Inhalt (wie \inhalte in der Serie) */
+.m-inhalte { list-style: none; margin: .3rem 0 .9rem; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.m-inhalte li { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; color: var(--grau); }
+.m-kaest { flex: none; width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid var(--grau); background: #fff; color: #fff; font-weight: 700; font-size: .85rem; cursor: pointer; padding: 0; }
+.m-kaest[aria-pressed="true"] { background: var(--green); border-color: var(--green); }
+
+/* Einstieg: Foto links, auf Texthöhe zugeschnitten (keine weiße Fläche); Leitfrage darunter oder bei kurzer Einführung rechts */
+.m-einstieg { display: grid; grid-template-columns: 34% 1fr; column-gap: 16px; background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow-s); padding: 14px; margin-bottom: 14px; }
+.m-einstieg-bild { position: relative; grid-row: 1; min-height: 110px; border-radius: 14px; overflow: hidden; }
+.m-einstieg-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.m-einstieg-bild small { position: absolute; right: 6px; bottom: 4px; font-size: .58rem; color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, .6); }
+.m-einstieg-text { grid-column: 2; grid-row: 1; }
+.m-einstieg-text p { margin: 0 0 .55rem; line-height: 1.5; }
+.m-einstieg-text p:last-child { margin-bottom: 0; }
+.m-einstieg .m-leitfrage { grid-column: 1 / -1; grid-row: 2; margin-top: 12px; }
+.m-einstieg.kurz .m-einstieg-bild { grid-row: 1 / span 2; }
+.m-einstieg.kurz .m-leitfrage { grid-column: 2; }
+.m-leitfrage p { margin: 0; color: var(--orange); line-height: 1.45; }
+.m-leitfrage b { font-weight: 700; }
+.m-leitfrage small { display: block; text-align: right; color: var(--muted); font-style: italic; margin-top: 3px; }
+.m-serie-kopf > .m-leitfrage { margin: 0 0 14px; }
+@media (max-width: 560px) {
+  .m-einstieg { grid-template-columns: 36% 1fr; column-gap: 12px; padding: 12px; font-size: .92rem; }
+}

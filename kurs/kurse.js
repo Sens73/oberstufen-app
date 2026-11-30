@@ -1,7 +1,8 @@
 // Kursinhalte. Ein Thema gehört zu Phase (EP, Q) und Niveau (GA, EA) und besteht aus Übungsserien.
 // Die Serien selbst kommen aus den .tex-Quellen (serien_einlesen.py → serien/serien.js); hier steht nur,
 // welche Serien zu welchem Thema gehören, und das Foto je Karte. Schrittarten aus der Serie:
-//   ziele, kopfnuss, wissen, startfrage, beispiel, aufgabe, test  (je ein Baustein der Serie als Bild)
+//   kopfnuss, wissen, beispiel, aufgabe, leitfrage, entdecker, test  (je ein Baustein der Serie als Bild)
+//   Inhalte und Einstieg (Einführung, Leitfrage) setzt die App selbst; das Einstiegsbild ist das Foto der Serienkarte.
 //   verweis   Aufgaben aus Lehrbuch oder Abitur: nur ein Hinweis (Fremdmaterial bleibt bis zur Anmeldung offline)
 // Plätze für Videos, Lösungen und Hilfen folgen; leere Plätze zeigt die App nicht an.
 import { SERIEN } from './serien/serien.js';
@@ -12,12 +13,22 @@ const THEMEN = [
     titel: 'Kurvenanpassung und Funktionenscharen', kurz: 'Kurvenanpassung',
     bild: '1508233620467-f79f1e317a05', frage: 'Wie findet man die Kurve durch vorgegebene Punkte – ohne Knick und ohne Ruck?',
     serien: [1, 2, 3, 4, 5],
+    // Themenseite (Stewart „1 Fundamentals“ als Anregung): neugierig machende Einleitung, dann Inhaltsübersicht
+    einleitung: [
+      'Ein Ingenieur plant eine Straße, die zwei vorhandene Straßen verbindet. Sie soll weder einen Knick haben noch einen Ruck, bei dem das Lenkrad plötzlich herumgerissen werden muss. Eine Ärztin will wissen, wie lange ein Medikament im Blut wirkt, und hat nur ein paar Messwerte.',
+      'Was haben die beiden gemeinsam? Wie viele Angaben braucht man, um eine Kurve festzulegen, und wann gibt es gar keine passende? Das erfahren Sie in diesem Thema.',
+    ],
   },
   {
     id: 'ea-rk1', phase: 'Q', niveau: 'EA', jahrgang: 'Abitur 2028',
     titel: 'Raumanschauung und Koordinatisierung I', kurz: 'Raumanschauung I',
     bild: '1690395782424-81ae275080aa', frage: 'Wie sagt man einer Drohne ganz genau, wohin sie fliegen soll?',
     serien: [6, 7, 8],
+    einleitung: [
+      'Wo genau ist das Flugzeug, dessen Kondensstreifen Sie sehen? Wie lang muss ein Tunnel werden, der zwei Täler verbindet? Und kreuzen sich zwei Bahnen wirklich, oder sieht es nur so aus?',
+      'Wie gibt man einem Punkt im Raum eine Adresse? Und wie rechnet man aus, was das Auge allein nicht entscheiden kann? Das erfahren Sie in diesem Thema.',
+    ],
+    bald: [{ titel: 'Skalarprodukt', unter: 'Winkel und Orthogonalität' }],
   },
 ];
 // Foto je Serie (Unsplash, lokal); fehlt eins, zeigt die Karte die Seriennummer
