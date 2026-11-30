@@ -167,7 +167,7 @@ export class Ebene {
     if (ox > 0 && ox < w && oy > 0 && oy < h) et.push({ text: '0', x: ox - 12, y: oy + 2, k: 'zahl' });
 
     // Inhalt: Flächen zuerst, dann Linien, dann Punkte
-    const ordnung = { vieleck: 0, graph: 1, gerade: 1, strecke: 2, vektor: 3, punkt: 4 };
+    const ordnung = { flaeche: 0, vieleck: 0, graph: 1, gerade: 1, strecke: 2, vektor: 3, punkt: 4 };
     const liste = this.objekte.slice().sort((a, b) => (ordnung[a.art] ?? 5) - (ordnung[b.art] ?? 5));
     for (const o of liste) {
       const f = o.farbe || '#1f4fb8';
@@ -236,6 +236,20 @@ export class Ebene {
       } else if (o.art === 'strecke') {
         const [p, q] = this.px(o.a[0], o.a[1]), [r, t] = this.px(o.b[0], o.b[1]);
         teile.push(`<path d="M${p} ${q}L${r} ${t}" stroke="${f}" stroke-width="2.2"${o.gestrichelt ? ' stroke-dasharray="6 5"' : ''}/>`);
+      } else if (o.art === 'flaeche') {
+        // Fläche zwischen Graph und x-Achse von a bis b (bestimmtes Integral)
+        const lo = Math.max(Math.min(o.a, o.b), xa), hi = Math.min(Math.max(o.a, o.b), xb);
+        if (!(hi > lo)) continue;
+        const n = 240; let d = '';
+        for (let i = 0; i <= n; i++) {
+          const x = lo + (hi - lo) * i / n; let y = o.f(x);
+          if (!isFinite(y)) y = 0;
+          const [p, q] = this.px(x, Math.max(yb - (ya - yb), Math.min(ya + (ya - yb), y)));
+          d += `${i ? 'L' : 'M'}${p.toFixed(1)} ${q.toFixed(1)}`;
+        }
+        const [p1] = this.px(hi, 0), [p0, q0] = this.px(lo, 0);
+        d += `L${p1.toFixed(1)} ${q0.toFixed(1)}L${p0.toFixed(1)} ${q0.toFixed(1)}Z`;
+        teile.push(`<path d="${d}" fill="${f}" fill-opacity="0.22" stroke="none"/>`);
       } else if (o.art === 'vieleck') {
         const d = o.punkte.map((pt, i) => { const [p, q] = this.px(pt[0], pt[1]); return `${i ? 'L' : 'M'}${p} ${q}`; }).join('') + 'Z';
         teile.push(`<path d="${d}" fill="${f}" fill-opacity="0.16" stroke="${f}" stroke-width="2"/>`);
