@@ -56,11 +56,23 @@ const REITER = {
   },
 };
 
+// Alle Tasten im selben Stil wie f(x): als Formel gesetzt, gleiche Schriftgröße (auch sin, ln, für, Ziffern)
+const ANZEIGE = { ln: '\\ln', sin: '\\sin', cos: '\\cos', 'für': '\\text{für}', '·': '\\cdot', '|': '\\mid' };
+function einheitlich(reiter) {
+  const taste = (k) => {
+    if (typeof k === 'string') return k.startsWith('[') ? k : { latex: k, class: 'small' };
+    if (k.label && k.label.startsWith('[')) return k;
+    if (k.label && !k.label.startsWith('<') && ANZEIGE[k.label]) { const { label, ...rest } = k; return { ...rest, latex: ANZEIGE[label], class: 'small' }; }
+    return { class: 'small', ...k };
+  };
+  return { ...reiter, rows: reiter.rows.map((r) => r.map(taste)) };
+}
+
 let stilDa = false;
 function stil() {
   if (stilDa) return; stilDa = true;
   const st = document.createElement('style');
-  st.textContent = ':root { --keycap-small-font-size: 1.1em; }';
+  st.textContent = ':root { --keycap-small-font-size: 1em; } math-field::part(menu-toggle) { display: none; }';
   document.head.append(st);
 }
 
@@ -99,6 +111,12 @@ export async function anbinden(textfeld, optionen) {
   mf.setAttribute('aria-label', 'Eingabe als Formel');
   textfeld.insertAdjacentElement('beforebegin', mf); // Einstellungen erst, wenn das Feld im Dokument ist
   textfeld.hidden = true;
+  mf.menuItems = []; // das Menü (≡) bietet hier nichts Nützliches: ausblenden
+  // Tastatursymbol im Feld: ein zweiter Tipp schließt die Palette wieder
+  mf.addEventListener('pointerdown', (e) => {
+    const t = e.composedPath().find((x) => x && x.getAttribute && /virtual-keyboard-toggle/.test(x.getAttribute('part') || ''));
+    if (t && window.mathVirtualKeyboard && window.mathVirtualKeyboard.visible) { e.preventDefault(); e.stopPropagation(); window.mathVirtualKeyboard.hide(); }
+  }, true);
   mf.smartFence = true;
   mf.mathVirtualKeyboardPolicy = 'auto';
   mf.letterShapeStyle = 'tex';
@@ -108,7 +126,7 @@ export async function anbinden(textfeld, optionen) {
   // Schrägstrich: echter Bruch mit dem Davorstehenden als Zähler (3/4 → ¾ als Bruch)
   mf.keybindings = [...mf.keybindings, { key: '/', command: ['insert', '\\frac{#@}{#?}'] }, { key: '[NumpadDivide]', command: ['insert', '\\frac{#@}{#?}'] }];
   const tastatur = window.mathVirtualKeyboard;
-  const reihenfolge = (erster) => [erster, ...['zahlen', 'funktionen', 'vektoren', 'griechisch'].filter((k) => k !== erster)].map((k) => REITER[k]);
+  const reihenfolge = (erster) => [erster, ...['zahlen', 'funktionen', 'vektoren', 'griechisch'].filter((k) => k !== erster)].map((k) => einheitlich(REITER[k]));
   const reiterSetzen = (r) => { if (tastatur) tastatur.layouts = reihenfolge(r || 'zahlen'); };
   reiterSetzen(optionen.reiter);
   let still = false;
