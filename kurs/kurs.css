@@ -56,6 +56,11 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-haken.klein { width: 24px; height: 24px; font-size: .8rem; top: 7px; right: 7px; }
 .m-karte.niveau { display: flex; flex-direction: column; justify-content: space-between; padding: 18px; box-sizing: border-box; }
 .m-karte.niveau.gewaehlt { background: var(--green-soft); }
+/* Strichzeichnung je Kurs (Andreas, 30.11.2026): GA Graph mit Tangente und Fläche, EA Gerade durch Würfel */
+.m-karte.niveau.mit-motiv { display: grid; grid-template: "gross motiv" minmax(0, 1fr) "text text" auto / auto minmax(0, 1fr); gap: 6px 8px; }
+.m-karte.niveau .m-gross { grid-area: gross; }
+.m-karte.niveau .m-motiv { grid-area: motiv; width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center bottom; pointer-events: none; }
+.m-karte.niveau .m-text { grid-area: text; }
 .m-gross { font-size: 3rem; font-weight: 600; color: var(--green); line-height: 1; }
 .m-text b { display: block; font-size: 1.05rem; color: var(--green-dark); }
 .m-text span { font-size: .85rem; color: var(--muted); }
@@ -212,3 +217,23 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 @media (max-width: 560px) {
   .m-einstieg { grid-template-columns: 36% 1fr; column-gap: 12px; padding: 12px; font-size: .92rem; }
 }
+
+/* Lehrermodus: Reihenfolge verschieben (Andreas, 30.11.2026). Griff fängt Zeiger ab (touch-action: none), damit iPad
+   und Handy beim Ziehen nicht scrollen; das Logo zeigt bei langem Druck kein Systemmenü. */
+.marke { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.m-lehrer { margin: 4px 0 14px; padding: 12px 14px; border-radius: 16px; background: var(--orange-soft); border: 1px solid #f3c9a6; }
+.m-lehrer p { margin: 0 0 8px; font-size: .9rem; color: var(--ink); }
+.m-lehrer p b { color: var(--orange); margin-right: .4em; }
+.m-lehrer-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.m-lehrer .m-knopf[disabled] { opacity: .45; cursor: default; }
+.m-json p { margin: 10px 0 6px; }
+.m-json textarea { width: 100%; box-sizing: border-box; font: .75rem/1.35 ui-monospace, Menlo, monospace; border-radius: 10px; border: 1px solid var(--line2); padding: 8px; color: var(--ink); background: #fff; }
+.m-griff { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: grab; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .94); color: var(--orange); box-shadow: var(--shadow-s); }
+.m-griff svg { width: 20px; height: 20px; fill: currentColor; }
+.m-griff:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.m-karte .m-griff { position: absolute; top: 10px; left: 10px; z-index: 3; }
+.m-schritt.mit-griff { grid-template-columns: auto 1fr auto; }
+.m-schritt.mit-griff .m-griff { margin-left: 4px; box-shadow: none; background: var(--orange-soft); }
+.zieht { opacity: .85; transform: scale(1.03); box-shadow: var(--shadow); z-index: 5; position: relative; cursor: grabbing; }
+.m-schritt.zieht { background: #fff; border-radius: 16px; }
+.m-karte .m-griff ~ .m-frage { left: 50px; }

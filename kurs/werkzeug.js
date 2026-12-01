@@ -5,6 +5,7 @@
 // alles andere grau, unterschieden über Rahmen und Symbol (Andreas, 30.11.2026). Anrede überall „Sie“.
 import { KURSE, PHASEN, BALD, FOTO, PHASENBILD } from './kurse.js';
 import * as F from './fortschritt.js';
+import * as R from './reihenfolge.js';
 import { pfeile, math, spalte, mn } from '../kern/mathml.js';
 import { TABLEAUS } from '../werkzeuge/werkstatt/tableaus.js';
 
@@ -57,6 +58,8 @@ function einstiegAnpassen(panel) {
   e.classList.remove('kurz');
   if (e.querySelector('.m-einstieg-text').offsetHeight < 0.75 * bild.offsetWidth) e.classList.add('kurz');
 }
+// Kurse in der Reihenfolge aus Gerät oder kurs/reihenfolge.json
+const kurse = () => R.anwenden(KURSE, R.aktuell());
 const NIVEAU = { GA: ['Grundkurs', 'grundlegendes Niveau'], EA: ['Leistungskurs', 'erhöhtes Niveau'] };
 
 export default {
@@ -76,6 +79,24 @@ export default {
     const serieNr = params.get('n'); // zuletzt gezeigte Serie, damit Zuklappen nicht in eine andere Serie springt
     const hilfenGezeigt = {};
     let gefeiert = null;
+    if (params.get('lehrer') !== null) R.setzeLehrer(params.get('lehrer') === '1');
+    let lehrer = R.lehrer();
+    let jsonZeigen = false;
+    // Griff zum Verschieben (nur im Lehrermodus); art = themen | serien | schritte, schluessel = Thema bzw. Serie
+    const griff = (art, schluessel) => lehrer ? `<button type="button" class="m-griff" data-griff="${art}" data-schluessel="${schluessel}" aria-label="Verschieben (ziehen oder Pfeiltasten)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></button>` : '';
+    function lehrerLeiste() {
+      if (!lehrer) return '';
+      const geraet = !!R.imGeraet();
+      return `<div class="m-lehrer">
+        <p><b>Lehrermodus</b> Reihenfolge an den Griffen verschieben. ${geraet ? 'Geändert, gilt bisher nur in diesem Gerät.' : 'Reihenfolge wie für alle.'}</p>
+        <div class="m-lehrer-knoepfe">
+          <button class="m-knopf gruen" data-uebernehmen ${geraet ? '' : 'disabled'}>Für alle übernehmen</button>
+          <button class="m-knopf hell" data-zuruecksetzen ${geraet ? '' : 'disabled'}>Zurücksetzen</button>
+          <button class="m-knopf hell" data-lehrer-aus>Beenden</button>
+        </div>
+        ${jsonZeigen ? `<div class="m-json"><p>Die Datei <b>reihenfolge.json</b> ist heruntergeladen. Für alle gilt sie, sobald sie als kurs/reihenfolge.json in der App liegt.</p><textarea readonly rows="6">${esc(JSON.stringify(R.ablesen(kurse()), null, 1))}</textarea></div>` : ''}
+      </div>`;
+    }
 
     function auswahl() {
       panel.innerHTML = `
@@ -93,7 +114,8 @@ export default {
           <h2 class="m-h2">Ihr Kurs</h2>
           <div class="m-raster">
             ${Object.entries(NIVEAU).map(([k, [t, u]]) => `
-              <button class="m-karte niveau ${niveau === k ? 'gewaehlt' : ''}" data-niveau="${k}" aria-pressed="${niveau === k}">
+              <button class="m-karte niveau mit-motiv ${niveau === k ? 'gewaehlt' : ''}" data-niveau="${k}" aria-pressed="${niveau === k}">
+                <img class="m-motiv" src="kurs/niveau-${k.toLowerCase()}.svg" alt="" aria-hidden="true">
                 <span class="m-gross">${k}</span><span class="m-text"><b>${t}</b><span>${u}</span></span>
               </button>`).join('')}
           </div>` : ''}
@@ -101,7 +123,7 @@ export default {
     }
 
     function themen() {
-      const liste = KURSE.filter((k) => k.phase === phase && (phase !== 'Q' || k.niveau === niveau));
+      const liste = kurse().filter((k) => k.phase === phase && (phase !== 'Q' || k.niveau === niveau));
       const bald = BALD.filter((b) => b.phase === phase);
       const aktiv = liste.find((k) => anteil(k) > 0 && anteil(k) < 1) || liste[0];
       const a = aktiv ? F.alle(aktiv.id) : {};
@@ -115,11 +137,12 @@ export default {
           <span class="m-weiter-text"><small>${anteil(aktiv) > 0 ? 'Weiter, wo Sie aufgehört haben' : 'Los geht’s'}</small><b>Serie ${serie.nr} · ${txt(naechster.titel)}</b>${balken(anteil(aktiv))}</span>
           <span class="m-los" aria-hidden="true">›</span>
         </a>` : ''}
+        ${lehrerLeiste()}
         <h2 class="m-h2">Themen</h2>
         <div class="m-raster">
           ${liste.map((k) => `
-            <a class="m-karte foto thema" href="#kurs?k=${k.id}">
-              ${bild(k.bild, 500)}<span class="m-frage">${esc(k.frage)}</span>
+            <a class="m-karte foto thema" data-ziel="${k.id}" href="#kurs?k=${k.id}">
+              ${bild(k.bild, 500)}${griff('themen', '')}<span class="m-frage">${esc(k.frage)}</span>
               <span class="m-unten"><b>${esc(k.kurz || k.titel)}</b><span>${k.serien.length} Serien · ${schritteVon(k).length} Schritte</span>${balken(anteil(k))}</span>
             </a>`).join('')}
           ${bald.map((b) => `
@@ -133,7 +156,7 @@ export default {
     }
 
     function kurs() {
-      const k = KURSE.find((x) => x.id === kursId);
+      const k = kurse().find((x) => x.id === kursId);
       if (!k) return themen();
       const alle = F.alle(k.id);
       const schritte = schritteVon(k);
@@ -141,6 +164,7 @@ export default {
       const zeigeSerie = (offen && k.serien.find((s) => s.schritte.some((x) => x.id === offen))) || (serieNr && k.serien.find((s) => String(s.nr) === serieNr)) || (naechster && k.serien.find((s) => s.schritte.includes(naechster))) || k.serien[0];
       panel.innerHTML = `
         <a class="m-zurueck" href="#kurs">‹ Alle Themen</a>
+        ${lehrerLeiste()}
         <section class="m-held">
           ${bild(k.bild, 900)}
           <span class="m-frage gross">${esc(k.frage)}</span>
@@ -159,8 +183,8 @@ export default {
         <div class="m-serien">
           ${k.serien.map((s) => {
             const fertig = s.schritte.filter((x) => alle[x.id]).length, voll = fertig === s.schritte.length;
-            return `<a class="m-karte foto serie ${s === zeigeSerie ? 'gewaehlt' : ''} ${gefeiert === s.nr ? 'feier' : ''}" href="#kurs?k=${k.id}&n=${s.nr}">
-              ${bild(s.bild, 300, s.nr, s.frage)}${voll ? '<span class="m-haken klein">✓</span>' : ''}
+            return `<a class="m-karte foto serie ${s === zeigeSerie ? 'gewaehlt' : ''} ${gefeiert === s.nr ? 'feier' : ''}" data-ziel="${s.nr}" href="#kurs?k=${k.id}&n=${s.nr}">
+              ${bild(s.bild, 300, s.nr, s.frage)}${griff('serien', k.id)}${voll ? '<span class="m-haken klein">✓</span>' : ''}
               <span class="m-unten"><b>Serie ${s.nr}</b><span>${esc(s.titel)} · ${fertig}/${s.schritte.length}</span></span></a>`;
           }).join('')}
         </div>
@@ -170,8 +194,8 @@ export default {
           ${einstiegHtml(zeigeSerie)}
         </section>
         <ol class="m-schritte">${zeigeSerie.schritte.map((x) => `
-          <li data-schritt="${x.id}" class="m-schritt art-${x.art} ${alle[x.id] ? 'fertig' : ''} ${offen === x.id ? 'offen' : ''} ${x === naechster ? 'naechster' : ''}">
-            <a class="m-schritt-kopf" href="#kurs?k=${k.id}&n=${zeigeSerie.nr}${offen === x.id ? `&z=${x.id}` : `&s=${x.id}`}">
+          <li data-schritt="${x.id}" data-ziel="${x.id}" class="m-schritt ${lehrer ? 'mit-griff' : ''} art-${x.art} ${alle[x.id] ? 'fertig' : ''} ${offen === x.id ? 'offen' : ''} ${x === naechster ? 'naechster' : ''}">
+            ${griff('schritte', zeigeSerie.nr)}<a class="m-schritt-kopf" href="#kurs?k=${k.id}&n=${zeigeSerie.nr}${offen === x.id ? `&z=${x.id}` : `&s=${x.id}`}">
               <span class="m-kachel">${icon(x.art)}</span>
               <span class="m-schritt-titel"><small>${ART[x.art]}${x === naechster ? ' · als Nächstes' : ''}</small>${txt(x.titel)}</span>
             </a>
@@ -219,11 +243,22 @@ export default {
       }
       if (b.dataset.niveau) { niveau = b.dataset.niveau; localStorage.setItem('vektorraum-niveau', niveau); waehlen = false; zeichne(); return; }
       if (b.matches('[data-aendern]')) { waehlen = true; zeichne(); return; }
+      if (b.matches('.m-griff')) return;
+      if (b.matches('[data-lehrer-aus]')) { lehrer = false; R.setzeLehrer(false); jsonZeigen = false; zeichne(); return; }
+      if (b.matches('[data-zuruecksetzen]')) { R.verwerfen(); jsonZeigen = false; zeichne(); return; }
+      if (b.matches('[data-uebernehmen]')) {
+        const datei = new Blob([JSON.stringify(R.ablesen(kurse()), null, 1) + '\n'], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(datei); a.download = 'reihenfolge.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        jsonZeigen = true; zeichne(); return;
+      }
       if (b.dataset.inh) { F.setze(kursId, b.dataset.inh, !F.erledigt(kursId, b.dataset.inh)); zeichne(); return; }
       if (b.dataset.mehr) { hilfenGezeigt[b.dataset.mehr] = (hilfenGezeigt[b.dataset.mehr] || 0) + 1; zeichne(); return; }
       const id = b.dataset.haken || b.dataset.fertig;
       if (!id) return;
-      const k = KURSE.find((x) => x.id === kursId);
+      const k = kurse().find((x) => x.id === kursId);
       const serie = k.serien.find((s) => s.schritte.some((x) => x.id === id));
       const vorher = serie.schritte.every((x) => F.erledigt(k.id, x.id));
       F.setze(k.id, id, b.dataset.fertig ? true : !F.erledigt(k.id, id));
@@ -235,9 +270,90 @@ export default {
       }
       zeichne();
     });
+    // Verschieben: Zeiger (Maus, Finger, Stift) am Griff festhalten und ziehen; Nachbarn rücken live zur Seite.
+    let zug = null, zugEnde = 0;
+    const ziele = (box) => [...box.children].filter((c) => c.hasAttribute('data-ziel'));
+    function merken(box, art, schluessel) {
+      R.setze(KURSE, art, schluessel, ziele(box).map((c) => (art === 'serien' ? Number(c.dataset.ziel) : c.dataset.ziel)));
+    }
+    panel.addEventListener('pointerdown', (e) => {
+      const g = e.target.closest('.m-griff');
+      if (!g || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      e.preventDefault();
+      const el = g.closest('[data-ziel]');
+      zug = { g, el, box: el.parentElement, id: e.pointerId, x0: e.clientX, y0: e.clientY, bewegt: false,
+        raster: getComputedStyle(el.parentElement).display === 'grid' };
+      try { g.setPointerCapture(e.pointerId); } catch (f) { /* ältere Browser */ }
+      el.classList.add('zieht');
+    });
+    panel.addEventListener('pointermove', (e) => {
+      if (!zug || e.pointerId !== zug.id) return;
+      e.preventDefault();
+      if (Math.abs(e.clientX - zug.x0) + Math.abs(e.clientY - zug.y0) > 5) zug.bewegt = true;
+      if (!zug.bewegt) return;
+      if (e.clientY < 70) scrollBy(0, -14); else if (e.clientY > innerHeight - 70) scrollBy(0, 14);
+      const andere = ziele(zug.box).filter((c) => c !== zug.el);
+      let vor = null;
+      for (const c of andere) {
+        const r = c.getBoundingClientRect();
+        if (e.clientY < r.top || (e.clientY <= r.bottom && (zug.raster ? e.clientX < r.left + r.width / 2 : e.clientY < r.top + r.height / 2))) { vor = c; break; }
+      }
+      if (vor) { if (zug.el.nextElementSibling !== vor) zug.box.insertBefore(zug.el, vor); }
+      else { const letzte = andere[andere.length - 1]; if (letzte && letzte.nextElementSibling !== zug.el) zug.box.insertBefore(zug.el, letzte.nextSibling); }
+    });
+    const loslassen = (e) => {
+      if (!zug || e.pointerId !== zug.id) return;
+      const z = zug; zug = null;
+      z.el.classList.remove('zieht');
+      if (z.bewegt) { zugEnde = Date.now(); merken(z.box, z.g.dataset.griff, z.g.dataset.schluessel); zeichne(); }
+    };
+    panel.addEventListener('pointerup', loslassen);
+    panel.addEventListener('pointercancel', loslassen);
+    // Klick auf den Griff oder direkt nach dem Ziehen öffnet nichts
+    panel.addEventListener('click', (e) => {
+      if (e.target.closest('.m-griff') || Date.now() - zugEnde < 400) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    panel.addEventListener('keydown', (e) => {
+      const g = e.target.closest('.m-griff');
+      if (!g) return;
+      const schritt = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
+      if (!schritt) return;
+      e.preventDefault();
+      const el = g.closest('[data-ziel]'), box = el.parentElement, liste = ziele(box), i = liste.indexOf(el), j = i + schritt;
+      if (j < 0 || j >= liste.length) return;
+      box.insertBefore(el, schritt < 0 ? liste[j] : liste[j].nextSibling);
+      merken(box, g.dataset.griff, g.dataset.schluessel);
+      zeichne();
+      const neu = panel.querySelector(`[data-ziel="${el.dataset.ziel}"] .m-griff`);
+      if (neu) neu.focus();
+    });
+    // Unauffälliger Schalter: langer Druck (0,8 s) aufs Logo schaltet den Lehrermodus um
+    const marke = document.querySelector('.marke');
+    let druck = null, lang = false;
+    const ab = () => { lang = false; clearTimeout(druck); druck = setTimeout(() => { lang = true; lehrer = !lehrer; R.setzeLehrer(lehrer); jsonZeigen = false; zeichne(); }, 800); };
+    const auf = () => clearTimeout(druck);
+    const klick = (e) => { if (lang) { e.preventDefault(); e.stopPropagation(); lang = false; } };
+    const menue = (e) => e.preventDefault();
+    if (marke) {
+      marke.addEventListener('pointerdown', ab);
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => marke.addEventListener(t, auf));
+      marke.addEventListener('click', klick, true);
+      marke.addEventListener('contextmenu', menue);
+    }
     zeichne();
+    // Reihenfolge für alle (kurs/reihenfolge.json) einmal laden; neu zeichnen nur, wenn sie etwas ändert
+    if (!R.geladen()) R.laden().then((d) => { if (d && !R.imGeraet()) zeichne(); });
     const groesse = () => einstiegAnpassen(panel);
     addEventListener('resize', groesse);
-    return () => removeEventListener('resize', groesse);
+    return () => {
+      removeEventListener('resize', groesse);
+      clearTimeout(druck);
+      if (marke) {
+        marke.removeEventListener('pointerdown', ab);
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => marke.removeEventListener(t, auf));
+        marke.removeEventListener('click', klick, true);
+        marke.removeEventListener('contextmenu', menue);
+      }
+    };
   },
 };
