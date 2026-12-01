@@ -79,6 +79,8 @@ function umwandeln(s) {
       else if (k === '{' || k === '}') out += k === '{' ? '(' : ')';
       else if (k === '|') out += '|';
       else if (k === 'exponentialE') out += 'e';
+      else if (k === 'placeholder') { const [, j] = gruppe(s, i); i = j; out += '…'; }
+      else if (k === 'square' || k === 'Box') out += '…';
       else out += k;
     } else if (c === '^') {
       const [a, j] = gruppe(s, i + 1); i = j;
@@ -105,17 +107,59 @@ function aufraeumen(t) {
     .trim();
 }
 
-// Einfache Textschreibweise → LaTeX (für Vorlagen und Muster, die ins Formelfeld kommen)
+// Textschreibweise der Werkstatt → LaTeX (für Vorlagen, Muster, Hilfe-Beispiele und das Bearbeiten einer Zeile)
+const WOERTER_TEXT = ['für', 'auf', 'in', 'durch', 'und', 'Strecke', 'Gerade', 'Ebene', 'Punkt', 'von', 'bis', 'sonst', 'wenn'];
+const FUNKTIONEN_LATEX = { sin: '\\sin', cos: '\\cos', tan: '\\tan', ln: '\\ln', exp: '\\exp' };
 export function textZuLatex(text) {
-  let t = String(text);
-  // Spaltenvektoren (a|b|c) ohne Namen davor
-  t = t.replace(/(^|[^A-Za-z0-9])\(([^()|]*\|[^()|]*(?:\|[^()|]*)?)\)/g, (m, vor, innen) => `${vor}\\begin{pmatrix}${innen.split('|').map((x) => x.trim()).join('\\\\')}\\end{pmatrix}`);
-  t = t.replace(/(\d+)\/(\d+)/g, '\\frac{$1}{$2}')
-    .replace(/\^\(([^()]*)\)/g, '^{$1}').replace(/\^(-?[\w.]+)/g, '^{$1}')
-    .replace(/sqrt\(([^()]*)\)/g, '\\sqrt{$1}')
-    .replace(/[·*]/g, '\\cdot ').replace(/→/g, '\\to ').replace(/∞/g, '\\infty ').replace(/≤/g, '\\le ').replace(/≥/g, '\\ge ').replace(/≠/g, '\\ne ')
-    .replace(/∫_([^\s^]+)\^(\S+)/g, '\\int_{$1}^{$2}').replace(/∫/g, '\\int ')
-    .replace(/…/g, '\\placeholder{}');
-  for (const [k, v] of Object.entries(GRIECHISCH)) t = t.split(v).join(`\\${k} `);
-  return t;
+  let t = String(text).trim();
+  // Grenzwert vorne: lim x→1- … → \lim_{x\to 1^{-}}
+  t = t.replace(/^lim\s*([a-z])\s*(?:→|->)\s*([^\s]+?)([+-])?\s+(?=\S)/, (m, v, z, s) => `\\lim_{${v}\\to ${z.replace('∞', '\\infty ')}${s ? `^{${s}}` : ''}} `);
+  // Integral: ∫_a^b … dx, ∫ … dx
+  t = t.replace(/∫_([^\s^]+)\^(\S+)\s*(.*?)\s*d([a-z])$/, (m, a, b, f, v) => `\\int_{${a.replace('∞', '\\infty ')}}^{${b.replace('∞', '\\infty ')}}${f}\\,\\mathrm{d}${v}`)
+    .replace(/∫\s*(.*?)\s*d([a-z])$/, (m, f, v) => `\\int ${f}\\,\\mathrm{d}${v}`);
+  let out = '';
+  let i = 0;
+  const tiefe = []; // offene Klammern: 'punkt' (nach einem Namen) oder 'gruppe'
+  let betragOffen = false;
+  while (i < t.length) {
+    const rest = t.slice(i);
+    let m;
+    if (rest.startsWith('\\')) { m = /^\\[a-zA-Z]+(\{[^}]*\})?(\^\{[^}]*\})?(_\{[^}]*\})?/.exec(rest) || [rest[0] + rest[1]]; out += m[0]; i += m[0].length; continue; }
+    if ((m = /^(x)\s*=/.exec(rest)) && /:\s*$|^\s*$/.test(out)) { out += '\\vec{x}='; i += m[0].length; continue; }
+    if ((m = /^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/.exec(rest))) { out += `\\frac{${m[1]}}{${m[2]}}`; i += m[0].length; continue; }
+    if ((m = /^sqrt\(([^()]*)\)/.exec(rest))) { out += `\\sqrt{${textZuLatex(m[1])}}`; i += m[0].length; continue; }
+    if ((m = /^\^\(([^()]*)\)/.exec(rest)) || (m = /^\^(-?[\w.]+)/.exec(rest))) { out += `^{${m[1]}}`; i += m[0].length; continue; }
+    if ((m = /^_\(?([a-z0-9.\-]+)\)?/.exec(rest))) { out += `_{${m[1]}}`; i += m[0].length; continue; }
+    if ((m = /^[A-Za-zäöüÄÖÜß]{2,}/.exec(rest))) {
+      const w = m[0];
+      if (WOERTER_TEXT.includes(w)) { out += `\\text{ ${w} }`; i += w.length; continue; }
+      if (FUNKTIONEN_LATEX[w]) { out += FUNKTIONEN_LATEX[w] + ' '; i += w.length; continue; }
+      if (w === 'pi') { out += '\\pi '; i += 2; continue; }
+      // zwei Großbuchstaben als eigenes Wort: Vektor zwischen zwei Punkten (OA, AB); mehr Großbuchstaben: Vieleck
+      if (/^(O|[A-Z])[A-Z]$/.test(w) && rest[2] !== '(') { out += `\\overrightarrow{${w}}`; i += 2; continue; }
+      out += w; i += w.length; continue;
+    }
+    if ((m = /^([uvw])(?![a-zA-Z(])/.exec(rest)) && !/[a-zA-Z]$/.test(out)) { out += `\\vec{${m[1]}}`; i += 1; continue; }
+    if ((m = /^([a-z])(\d)(?!\d)/.exec(rest)) && !/[a-zA-Z]$/.test(out)) { out += `${m[1]}_{${m[2]}}`; i += 2; continue; }
+    const c = rest[0];
+    if (c === '(') {
+      // Spaltenvektor (a|b|c) ohne Namen davor
+      const ende = t.indexOf(')', i);
+      const innen = t.slice(i + 1, ende);
+      const vorName = /[A-Za-z0-9']$/.test(out.replace(/\\[a-zA-Z]+\{[^}]*\}$/, 'X'));
+      if (ende > 0 && /^[^()]*\|[^()]*$/.test(innen) && !vorName) { out += `\\begin{pmatrix}${innen.split('|').map((x) => textZuLatex(x.trim())).join('\\\\')}\\end{pmatrix}`; i = ende + 1; continue; }
+      tiefe.push(vorName ? 'punkt' : 'gruppe'); out += '('; i++; continue;
+    }
+    if (c === ')') { tiefe.pop(); out += ')'; i++; continue; }
+    if (c === '|') {
+      if (tiefe.length && tiefe[tiefe.length - 1] === 'punkt') { out += '\\mid '; i++; continue; }
+      out += betragOffen ? '\\right|' : '\\left|'; betragOffen = !betragOffen; i++; continue;
+    }
+    const z = { '·': '\\cdot ', '*': '\\cdot ', '→': '\\to ', '∞': '\\infty ', '≤': '\\le ', '≥': '\\ge ', '≠': '\\ne ', '…': '\\placeholder{}', 'π': '\\pi ' }[c];
+    if (z) { out += z; i++; continue; }
+    const g = Object.entries(GRIECHISCH).find(([, v]) => v === c);
+    if (g) { out += `\\${g[0]} `; i++; continue; }
+    out += c; i++;
+  }
+  return out;
 }

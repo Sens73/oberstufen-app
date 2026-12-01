@@ -9,7 +9,10 @@ const BASIS = new URL('./vendor/mathlive/', import.meta.url).href;
 
 // Tasten: latex mit Platzhaltern (#@ = Auswahl, #? = Lücke, #0 = erste Lücke)
 const T = (latex, label, extra = {}) => (label ? { insert: latex, label, ...extra } : { latex, ...extra });
-const F = (latex, extra = {}) => ({ latex, ...extra }); // als Formel beschriftet
+// als Formel beschriftet; auf der Taste stehen alle Lücken gleich groß (□), eingefügt wird mit Auswahl (#@) und Sprungmarken
+const F = (latex, extra = {}) => ({ insert: latex, latex: latex.replace(/#@|#0/g, '#?'), class: 'small', ...extra });
+// Beschriftung eines Spaltenvektors mit n Lücken, kompakt (passt in jede Taste)
+const vekLabel = (n) => `<span style="display:inline-flex;align-items:center;gap:1px;font-size:22px;line-height:1"><span style="font-size:1.8em;font-weight:200">(</span><span style="display:inline-flex;flex-direction:column;font-size:13px;line-height:0.95">${'<span>□</span>'.repeat(n)}</span><span style="font-size:1.8em;font-weight:200">)</span></span>`;
 const ZURUECK = { label: '[backspace]', width: 1.5 };
 const ENTER = { label: '[return]', width: 1.5 };
 const LINKS = '[left]', RECHTS = '[right]';
@@ -21,7 +24,7 @@ const REITER = {
       ['x', 'y', 't', '7', '8', '9', F('\\frac{#@}{#?}', { tooltip: 'Bruch' }), F('#@^{#?}', { tooltip: 'Potenz' }), ZURUECK],
       ['a', 'b', 'k', '4', '5', '6', T('\\cdot', '·'), F('\\sqrt{#0}', { tooltip: 'Wurzel' }), LINKS],
       ['(', ')', '=', '1', '2', '3', '+', '-', RECHTS],
-      [T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), ',', '.', '0', T('\\pi', 'π'), 'e', '<', '>', ENTER],
+      [T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), ',', '.', '0', { latex: '\\pi' }, 'e', '<', '>', ENTER],
     ],
   },
   funktionen: {
@@ -36,22 +39,30 @@ const REITER = {
   vektoren: {
     label: 'Vektoren', tooltip: 'Punkte, Vektoren, Geraden, Ebenen',
     rows: [
-      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor im Raum' }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor in der Ebene' }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), T('\\mid', '|'), T('\\cdot', '·'), ZURUECK],
+      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor im Raum', label: vekLabel(3) }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor in der Ebene', label: vekLabel(2) }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), T('\\mid', '|'), T('\\cdot', '·'), ZURUECK],
       ['A', 'B', 'C', 'P', 'O', LINKS],
-      [T('g:\\ x=', 'g: x =', { width: 1.5 }), T('E:\\ x=', 'E: x =', { width: 1.5 }), 'r', 's', 't', RECHTS],
+      [F('g:\\ \\vec{x}=', { width: 1.5 }), F('E:\\ \\vec{x}=', { width: 1.5 }), 'r', 's', 't', RECHTS],
       ['u', 'v', 'w', '(', ')', ENTER],
     ],
   },
   griechisch: {
     label: 'αβγ', tooltip: 'Griechische Buchstaben',
     rows: [
-      [T('\\alpha', 'α'), T('\\beta', 'β'), T('\\gamma', 'γ'), T('\\delta', 'δ'), T('\\varepsilon', 'ε'), ZURUECK],
-      [T('\\lambda', 'λ'), T('\\mu', 'μ'), T('\\pi', 'π'), T('\\varphi', 'φ'), T('\\omega', 'ω'), LINKS],
-      [T('\\sigma', 'σ'), T('\\tau', 'τ'), T('\\rho', 'ρ'), T('\\theta', 'θ'), T('\\Delta', 'Δ'), RECHTS],
+      [{ latex: '\\alpha' }, { latex: '\\beta' }, { latex: '\\gamma' }, { latex: '\\delta' }, { latex: '\\varepsilon' }, ZURUECK],
+      [{ latex: '\\lambda' }, { latex: '\\mu' }, { latex: '\\pi' }, { latex: '\\varphi' }, { latex: '\\omega' }, LINKS],
+      [{ latex: '\\sigma' }, { latex: '\\tau' }, { latex: '\\rho' }, { latex: '\\theta' }, { latex: '\\Delta' }, RECHTS],
       ['+', '-', '=', '(', ')', ENTER],
     ],
   },
 };
+
+let stilDa = false;
+function stil() {
+  if (stilDa) return; stilDa = true;
+  const st = document.createElement('style');
+  st.textContent = ':root { --keycap-small-font-size: 1.1em; }';
+  document.head.append(st);
+}
 
 let geladen = null;
 function laden() {
@@ -65,10 +76,24 @@ function laden() {
   return geladen;
 }
 
+// Text der Werkstatt als MathML (für Vorschläge, Muster, Hilfe); null, solange MathLive nicht geladen ist
+let mlModul = null;
+export function alsMathML(text) {
+  if (!mlModul) return null;
+  try {
+    const latex = textZuLatex(text).replace(/\\overrightarrow\{/g, '\\vec{');
+    // Vektorpfeil wie in der Liste: Pfeil über dem ganzen Namen
+    const mm = mlModul.convertLatexToMathMl(latex).replace(/<mo>&#x20d7;<\/mo>/g, '<mo stretchy="true">→</mo>').replace(/<mi>∣<\/mi>/g, '<mo>|</mo>').replace(/<mo>∣<\/mo>/g, '<mo>|</mo>');
+    return `<math>${mm}</math>`;
+  } catch (e) { return null; }
+}
+
 // Ersetzt das Textfeld durch ein Formelfeld. Das Textfeld bleibt unsichtbar und trägt weiter den Text für die Werkstatt.
 // optionen: { beiEingabe(), beiEnter(), reiter: 'zahlen' | 'funktionen' | 'vektoren' }
 export async function anbinden(textfeld, optionen) {
   const ml = await laden();
+  mlModul = ml;
+  stil();
   const mf = new ml.MathfieldElement();
   mf.className = 'formelfeld';
   mf.setAttribute('aria-label', 'Eingabe als Formel');
