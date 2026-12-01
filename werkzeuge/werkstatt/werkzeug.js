@@ -69,6 +69,11 @@ export default {
         .lgs-loesung { margin: .35rem 0 .2rem; }
         .mini-haken { font-size: .82rem; color: var(--grau); margin-left: .3rem; }
         .ansicht-wahl:empty { display: none; }
+        .eingabezeile math-field { flex: 1; min-width: 0; font-size: 1.25rem; border: 1px solid var(--linie, #d8dfdb); border-radius: 10px; padding: .3rem .6rem; background: #fff; }
+        @media (max-width: 640px) { .eingabezeile { flex-wrap: wrap; } .eingabezeile math-field { flex-basis: 100%; } }
+        .obj.bearbeiten form { display: flex; gap: .4rem; align-items: center; } .obj.bearbeiten math-field { flex: 1; min-width: 0; font-size: 1.15rem; border: 1px solid var(--linie, #d8dfdb); border-radius: 8px; padding: .2rem .5rem; background: #fff; }
+        .chips button math, .muster-knopf math { font-size: 1.05em; }
+        .eingabezeile math-field:focus-within { outline: 2px solid var(--gruen, #176b4d); outline-offset: 1px; }
         .ansicht-wahl button[aria-pressed="true"] { border-color: var(--gruen); color: var(--gruen); }`;
       document.head.append(st);
     }
@@ -78,6 +83,9 @@ export default {
     try { zeilen = adresse.get('s') ? JSON.parse(decodeURIComponent(escape(atob(adresse.get('s').replace(/ /g, '+'))))) : JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch { zeilen = null; }
     if (tab) zeilen = [...tab.zeilen];
     if (!Array.isArray(zeilen)) zeilen = ['A(2|1|3)', 'B(-1|4|2)', 'OA', 'AB'];
+    // Formelfeld (MathLive): Eingabe, Vorschläge und Bearbeiten als Formel; ohne MathLive bleibt alles Text
+    let formel = null, formelModul = null;
+    const formelText = (x, ohneCode) => { const mm = formelModul && formelModul.alsMathML(x); return mm || (ohneCode ? esc(x) : `<code>${esc(x)}</code>`); };
     let versteckt = new Set(), verlauf = [], bearbeite = null, offenerWeg = null, schnitteZeigen = true;
     let objekte = [], farben = new Map();
     const ebene = raum.ebene2d || (raum.ebene2d = new Ebene(raum.huelle));
@@ -154,6 +162,7 @@ export default {
         case 'zahl': return mitDezimal(() => m(row(mi(o.name), mo('='), zahl(o.wert))));
         case 'vektor': {
           const roh = /^\(.*\)$/.test(o.text.trim());
+          if (o.ohneName && roh) return m(spalte(o.v)); // reiner Spaltenvektor: nur einmal zeigen
           const links = o.ohneName ? ausdruckML(o.text) : row(pfeil(o.name), roh ? '' : row(mo('='), ausdruckML(o.text)));
           return m(row(links, mo('='), spalte(o.v)));
         }
@@ -212,7 +221,12 @@ export default {
         const i = Number(offenerWeg.slice(1)), o = objekte[i];
         wegZeigen(feld, probeWeg(o.punkt, objekt(o.punkt).p, objekt(o.ziel)).bloecke, offenerWeg);
       }
-      $('[data-liste] form input')?.focus();
+      const editFeld = $('[data-liste] form input');
+      if (editFeld && formelModul) {
+        const form = editFeld.closest('form'), text = editFeld.value;
+        formelModul.anbinden(editFeld, { beiEingabe() {}, beiEnter: () => { if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); }, reiter: passenderReiter() })
+          .then((f) => { f.element.classList.add('formelfeld-zeile'); f.setzen(text); }).catch(() => editFeld.focus());
+      } else if (editFeld) editFeld.focus();
     }
 
     // ---------- Schnitte ----------
@@ -346,7 +360,7 @@ export default {
       // Ebene oder Raum? Beides da: Umschalter
       const hatRaum = obj.some((x) => !x.frei), hatEbene = eben.length > 0;
       const zweiD = hatEbene && (!hatRaum || ansichtWahl !== 'raum');
-      const funktionen = objekte.some((o) => o.art === 'funktion' && !o.fehler);
+      const funktionen = objekte.some((o) => o.art === 'funktion' && !o.fehler) || (vorschau && vorschau.art === 'funktion');
       ebene.zeige(eben, funktionen ? ['x', 'y'] : ['x₁', 'x₂']);
       ebene.sichtbar(zweiD);
       const um = $('[data-ansicht-wahl]');
@@ -357,7 +371,7 @@ export default {
     function beschreibe(o) {
       switch (o.art) {
         case 'punkt': return `Punkt ${m(punkt(o.name, o.p))}`;
-        case 'vektor': return o.ohneName && /^(O|[A-Z])([A-Z])$/.test(o.text.replace(/\s/g, '')) ? `${o.text.startsWith('O') ? 'Ortsvektor' : 'Verbindungsvektor'} ${m(row(ausdruckML(o.text), mo('='), spalte(o.v)))}` : `Vektor ${m(row(o.ohneName ? ausdruckML(o.text) : pfeil(o.name), mo('='), spalte(o.v)))}`;
+        case 'vektor': return o.ohneName && /^(O|[A-Z])([A-Z])$/.test(o.text.replace(/\s/g, '')) ? `${o.text.startsWith('O') ? 'Ortsvektor' : 'Verbindungsvektor'} ${m(row(ausdruckML(o.text), mo('='), spalte(o.v)))}` : o.ohneName && /^\(.*\)$/.test(o.text.trim()) ? `Vektor ${m(spalte(o.v))}` : `Vektor ${m(row(o.ohneName ? ausdruckML(o.text) : pfeil(o.name), mo('='), spalte(o.v)))}`;
         case 'zahl': return `Zahl ${o.name} als Regler`;
         case 'gerade': return `Gerade ${o.name} mit Parameter ${o.parameter}`;
         case 'ebene': return `Ebene ${o.name} (${o.form === 'koordinaten' ? 'Koordinatenform' : 'Parameterform'})`;
@@ -383,7 +397,7 @@ export default {
       } else { v.innerHTML = ''; if (vorschau) { vorschau = null; bild(); } }
       const tl = t.toLowerCase();
       const passend = (t ? VORLAGEN.filter(([p, d]) => p.toLowerCase().startsWith(tl) || d.toLowerCase().includes(tl)) : VORLAGEN).slice(0, t ? 6 : 4);
-      $('[data-vorschlaege]').innerHTML = passend.map(([p, d]) => `<button type="button" data-vorlage="${esc(p)}" title="${esc(d)}"><code>${esc(p)}</code> <span>${esc(d)}</span></button>`).join('');
+      $('[data-vorschlaege]').innerHTML = passend.map(([p, d]) => `<button type="button" data-vorlage="${esc(p)}" title="${esc(d)}">${formelText(p)} <span>${esc(d)}</span></button>`).join('');
     }
     // Beim Tippen nicht rügen: in Grau die vollständige Schreibweise (mit Platzhaltern …) zum Antippen;
     // passt kein Muster oder sieht die Eingabe fertig aus, kommt der Fehler erst nach einer Tipp-Pause, ebenfalls grau.
@@ -393,7 +407,7 @@ export default {
       const gleich = (a) => a.replace(/[\s·*]/g, '');
       if (t.includes('…')) return '<span class="muster">Ersetze noch jedes „…“ durch eine Zahl oder einen Namen.</span>';
       const mu = (muster(t) || []).filter((x) => gleich(x) !== gleich(t));
-      if (mu.length) return `<span class="muster">So geht es weiter: ${mu.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}" title="antippen, um zu übernehmen">${esc(x)}</button>`).join(' oder ')}</span>`;
+      if (mu.length) return `<span class="muster">So geht es weiter: ${mu.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}" title="antippen, um zu übernehmen">${formelText(x, true)}</button>`).join(' oder ')}</span>`;
       pause = setTimeout(() => { const v = $('[data-verstehe]'); if ($('[data-eingabe]').value.trim() === t) v.innerHTML = `<span class="nein">${esc(fehler)}</span>`; }, 1200);
       return '';
     }
@@ -405,16 +419,17 @@ export default {
       if (!t) return;
       const r = ergaenze(zeilen, t);
       if (r.fehler && t.includes('…')) { $('[data-verstehe]').innerHTML = '<span class="nein deutlich">Ersetze noch jedes „…“ durch eine Zahl oder einen Namen.</span>'; return; }
-      if (r.fehler) { clearTimeout(pause); const mu = muster(t); $('[data-verstehe]').innerHTML = `<span class="nein deutlich">${esc(r.fehler)}</span>${mu ? ` <span class="muster">Zum Beispiel: ${mu.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}">${esc(x)}</button>`).join(' oder ')}</span>` : ''}`; return; }
+      if (r.fehler) { clearTimeout(pause); const mu = muster(t); $('[data-verstehe]').innerHTML = `<span class="nein deutlich">${esc(r.fehler)}</span>${mu ? ` <span class="muster">Zum Beispiel: ${mu.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}">${formelText(x, true)}</button>`).join(' oder ')}</span>` : ''}`; return; }
       aendern([...zeilen, ...r.zeilen]);
       $('[data-eingabe]').value = '';
+      if (formel) formel.leeren();
       vorschlaege();
       if (r.umgedeutet) $('[data-verstehe]').innerHTML = `<span class="muster">Übernommen als <code>${esc(r.umgedeutet.zeile.trim())}</code> ${esc(r.umgedeutet.grund)}</span>`;
     });
     $('[data-eingabe]').addEventListener('input', vorschlaege);
     function hilfeZeigen() {
       const suche = $('[data-hilfe-suche]').value.trim(), baum = hilfeFiltern(suche);
-      const zeile = (e) => `<div class="hilfe-zeile"><b>${esc(e.was)}</b> ${e.beispiele.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}">${esc(x)}</button>`).join(' ')}<small>${esc(e.wie)}</small></div>`;
+      const zeile = (e) => `<div class="hilfe-zeile"><b>${esc(e.was)}</b> ${e.beispiele.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}">${formelText(x, true)}</button>`).join(' ')}<small>${esc(e.wie)}</small></div>`;
       $('[data-hilfe-liste]').innerHTML = baum.length ? baum.map((b) => `<details class="hilfe-gebiet" open><summary>${esc(b.gebiet)}</summary>${b.gruppen.map((g) => `<details class="hilfe-gruppe"${suche ? ' open' : ''}><summary>${esc(g.titel)}</summary>${g.eintraege.map(zeile).join('')}</details>`).join('')}</details>`).join('') : '<p class="hinweis-klein">Dazu gibt es noch keine Eingabe.</p>';
     }
     $('[data-hilfe-knopf]').addEventListener('click', () => {
@@ -426,13 +441,14 @@ export default {
     panel.addEventListener('click', (e) => {
       const mk = e.target.closest('[data-muster]');
       if (mk) {
-        const f = $('[data-eingabe]'); f.value = mk.dataset.muster; f.focus();
-        const i = f.value.indexOf('…'); if (i >= 0) f.setSelectionRange(i, i + 1); else f.setSelectionRange(f.value.length, f.value.length);
+        const f = $('[data-eingabe]'); f.value = mk.dataset.muster;
+        if (formel) formel.setzen(mk.dataset.muster);
+        else { f.focus(); const i = f.value.indexOf('…'); if (i >= 0) f.setSelectionRange(i, i + 1); else f.setSelectionRange(f.value.length, f.value.length); }
         vorschlaege(); return;
       }
       const t = e.target.closest('button, [data-bearbeite]');
       if (!t) return;
-      if (t.dataset.vorlage) { $('[data-eingabe]').value = t.dataset.vorlage; $('[data-eingabe]').focus(); vorschlaege(); }
+      if (t.dataset.vorlage) { $('[data-eingabe]').value = t.dataset.vorlage; if (formel) formel.setzen(t.dataset.vorlage); else $('[data-eingabe]').focus(); vorschlaege(); }
       else if (t.dataset.ansichtSetzen) { ansichtWahl = t.dataset.ansichtSetzen; bild(); }
       else if (t.dataset.uebernehmen) {
         const [n, w] = t.dataset.uebernehmen.split('=');
@@ -505,6 +521,14 @@ export default {
 
     alles();
     vorschlaege();
+    // Formelfeld (MathLive) statt Textfeld; scheitert das Laden, bleibt das Textfeld
+    const passenderReiter = () => (objekte.some((o) => ['funktion', 'integral', 'grenzwert', 'wert'].includes(o.art) || (o.art === 'gleichung' && o.typ !== 'vektor')) ? 'funktionen'
+      : objekte.some((o) => ['punkt', 'vektor', 'gerade', 'ebene'].includes(o.art)) ? 'vektoren' : 'zahlen');
+    import('../../formel/formelfeld.js').then((mod) => { formelModul = mod; return mod.anbinden($('[data-eingabe]'), {
+      beiEingabe: vorschlaege,
+      beiEnter: () => { const f = $('[data-form]'); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable: true })); },
+      reiter: passenderReiter(),
+    }); }).then((f) => { formel = f; vorschlaege(); if (!$('[data-hilfe]').hidden) hilfeZeigen(); }).catch(() => { /* Textfeld bleibt */ });
     return () => { ebene.sichtbar(false); };
   },
 };
