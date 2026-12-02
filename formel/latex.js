@@ -5,7 +5,7 @@
 // Die Werkstatt liest den Text wie bisher; damit gelten Toleranz, graue Notiz und Rechnung (auch Giac) unverändert.
 
 const GRIECHISCH = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', epsilon: 'ε', lambda: 'λ', mu: 'μ', pi: 'π', varphi: 'φ', phi: 'φ', omega: 'ω', sigma: 'σ', tau: 'τ', rho: 'ρ', theta: 'θ', Delta: 'Δ' };
-const ZEICHEN = { cdot: '·', times: '·', div: ':', to: '→', rightarrow: '→', infty: '∞', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', pm: '±', mid: '|', vert: '|', lvert: '|', rvert: '|', in: '∈', prime: "'" };
+const ZEICHEN = { approx: '≈', land: '∧', wedge: '∧', lor: '∨', vee: '∨', lnot: '¬', neg: '¬', Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔', notin: '∉', subset: '⊂', subseteq: '⊆', cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', lbrace: '{', rbrace: '}', cdot: '·', times: '·', div: ':', to: '→', rightarrow: '→', infty: '∞', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', pm: '±', mid: '|', vert: '|', lvert: '|', rvert: '|', in: '∈', prime: "'" };
 const FUNKTIONEN = ['sin', 'cos', 'tan', 'ln', 'exp', 'log', 'lim'];
 
 // Liest eine Gruppe { … } oder ein einzelnes Zeichen/Kommando ab Position i
@@ -52,14 +52,20 @@ function umwandeln(s) {
         } else if (art === 'cases') {
           out += innen.split(/\\\\/).map((z) => { const [t, b] = z.split('&'); return `${aufraeumen(umwandeln(t))}${b ? ` für ${aufraeumen(umwandeln(b.replace(/\\text\{\s*(für|falls|wenn)\s*\}/, '')))}` : ''}`; }).join('; ');
         } else out += umwandeln(innen);
+      } else if (k === 'mathbb') {
+        const [a, j] = gruppe(s, i); i = j;
+        out += { N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', C: 'ℂ' }[a.trim()] || a;
+      } else if (k === 'binom') {
+        const [a, j] = gruppe(s, i); const [b2, j2] = gruppe(s, j); i = j2;
+        out += `binom(${umwandeln(a)};${umwandeln(b2)})`;
       } else if (k === 'overrightarrow' || k === 'vec' || k === 'overline' || k === 'mathbf' || k === 'mathrm' || k === 'operatorname' || k === 'mathit' || k === 'text' || k === 'textrm') {
         const [a, j] = gruppe(s, i); i = j;
         out += k === 'text' || k === 'textrm' ? ` ${a} ` : umwandeln(a);
       } else if (k === 'left' || k === 'right' || k === 'big' || k === 'Big' || k === 'bigl' || k === 'bigr') {
         // nächstes Zeichen ist der Begrenzer
         const m2 = /^\\([a-zA-Z]+)|^./.exec(s.slice(i)); i += m2[0].length;
-        const z = m2[1] ? (ZEICHEN[m2[1]] || (m2[1] === 'lbrace' ? '(' : m2[1] === 'rbrace' ? ')' : '')) : m2[0];
-        out += z === '.' ? '' : z === '{' ? '(' : z === '}' ? ')' : z === '[' ? '(' : z === ']' ? ')' : z;
+        const z = m2[1] ? (ZEICHEN[m2[1]] || '') : m2[0];
+        out += z === '.' ? '' : z === '[' ? '(' : z === ']' ? ')' : z;
       } else if (k === 'int') {
         let unten = null, oben = null;
         for (let r = 0; r < 2; r++) {
@@ -76,7 +82,7 @@ function umwandeln(s) {
       else if (ZEICHEN[k] !== undefined) out += ZEICHEN[k];
       else if (FUNKTIONEN.includes(k)) out += k;
       else if (k === ',' || k === ';' || k === ':' || k === ' ' || k === '!' || k === 'quad' || k === 'qquad') out += ' ';
-      else if (k === '{' || k === '}') out += k === '{' ? '(' : ')';
+      else if (k === '{' || k === '}') out += k;
       else if (k === '|') out += '|';
       else if (k === 'exponentialE') out += 'e';
       else if (k === 'placeholder') { const [, j] = gruppe(s, i); i = j; out += '…'; }
@@ -111,7 +117,7 @@ function aufraeumen(t) {
 const WOERTER_TEXT = ['für', 'auf', 'in', 'durch', 'und', 'Strecke', 'Gerade', 'Ebene', 'Punkt', 'von', 'bis', 'sonst', 'wenn'];
 const FUNKTIONEN_LATEX = { sin: '\\sin', cos: '\\cos', tan: '\\tan', ln: '\\ln', exp: '\\exp' };
 export function textZuLatex(text) {
-  let t = String(text).trim();
+  let t = String(text).trim().replace(/binom\(([^;()]*);([^;()]*)\)/g, (m, a, b) => `\\binom{${a}}{${b}}`);
   // Grenzwert vorne: lim x→1- … → \lim_{x\to 1^{-}}
   t = t.replace(/^lim\s*([a-z])\s*(?:→|->)\s*([^\s]+?)([+-])?\s+(?=\S)/, (m, v, z, s) => `\\lim_{${v}\\to ${z.replace('∞', '\\infty ')}${s ? `^{${s}}` : ''}} `);
   // Integral: ∫_a^b … dx, ∫ … dx
@@ -124,7 +130,18 @@ export function textZuLatex(text) {
   while (i < t.length) {
     const rest = t.slice(i);
     let m;
-    if (rest.startsWith('\\')) { m = /^\\[a-zA-Z]+(\{[^}]*\})?(\^\{[^}]*\})?(_\{[^}]*\})?/.exec(rest) || [rest[0] + rest[1]]; out += m[0]; i += m[0].length; continue; }
+    if (rest.startsWith('\\')) {
+      // fertiges LaTeX-Kommando samt Gruppen übernehmen (auch verschachtelt: \lim_{x\to 1^{-}})
+      const k = /^\\[a-zA-Z]+/.exec(rest); let j = k ? k[0].length : 2;
+      for (;;) {
+        let p = j; if (rest[p] === '_' || rest[p] === '^') p++;
+        if (rest[p] !== '{') break;
+        let tiefe = 0, q = p;
+        for (; q < rest.length; q++) { if (rest[q] === '{') tiefe++; else if (rest[q] === '}') { tiefe--; if (!tiefe) break; } }
+        j = q + 1;
+      }
+      out += rest.slice(0, j); i += j; continue;
+    }
     if ((m = /^(x)\s*=/.exec(rest)) && /:\s*$|^\s*$/.test(out)) { out += '\\vec{x}='; i += m[0].length; continue; }
     if ((m = /^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/.exec(rest))) { out += `\\frac{${m[1]}}{${m[2]}}`; i += m[0].length; continue; }
     if ((m = /^sqrt\(([^()]*)\)/.exec(rest))) { out += `\\sqrt{${textZuLatex(m[1])}}`; i += m[0].length; continue; }
@@ -155,7 +172,7 @@ export function textZuLatex(text) {
       if (tiefe.length && tiefe[tiefe.length - 1] === 'punkt') { out += '\\mid '; i++; continue; }
       out += betragOffen ? '\\right|' : '\\left|'; betragOffen = !betragOffen; i++; continue;
     }
-    const z = { '·': '\\cdot ', '*': '\\cdot ', '→': '\\to ', '∞': '\\infty ', '≤': '\\le ', '≥': '\\ge ', '≠': '\\ne ', '…': '\\placeholder{}', 'π': '\\pi ' }[c];
+    const z = { '≈': '\\approx ', '∧': '\\land ', '∨': '\\lor ', '¬': '\\lnot ', '⇒': '\\Rightarrow ', '⇔': '\\Leftrightarrow ', '∈': '\\in ', '∉': '\\notin ', '⊂': '\\subset ', '∪': '\\cup ', '∩': '\\cap ', '∖': '\\setminus ', '∅': '\\emptyset ', 'ℕ': '\\mathbb{N}', 'ℤ': '\\mathbb{Z}', 'ℚ': '\\mathbb{Q}', 'ℝ': '\\mathbb{R}', '{': '\\lbrace ', '}': '\\rbrace ', '·': '\\cdot ', '*': '\\cdot ', '→': '\\to ', '∞': '\\infty ', '≤': '\\le ', '≥': '\\ge ', '≠': '\\ne ', '…': '\\placeholder{}', 'π': '\\pi ' }[c];
     if (z) { out += z; i++; continue; }
     const g = Object.entries(GRIECHISCH).find(([, v]) => v === c);
     if (g) { out += `\\${g[0]} `; i++; continue; }

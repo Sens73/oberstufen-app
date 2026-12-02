@@ -19,32 +19,51 @@ const ZURUECK = { label: '[backspace]', width: 1.5 };
 const ENTER = { label: '[return]', width: 1.5 };
 const LINKS = '[left]', RECHTS = '[right]';
 
+const XVEK = F('\\overrightarrow{x}', { tooltip: 'Ortsvektor x⃗ (für Geraden und Ebenen)' });
 const REITER = {
   zahlen: {
     label: '123', tooltip: 'Zahlen und Rechenzeichen',
     rows: [
-      ['x', 'y', 't', '7', '8', '9', F('\\frac{#@}{#?}', { tooltip: 'Bruch' }), F('#@^{#?}', { tooltip: 'Potenz' }), ZURUECK],
-      ['a', 'b', 'k', '4', '5', '6', T('\\cdot', '·'), F('\\sqrt{#0}', { tooltip: 'Wurzel' }), LINKS],
-      ['(', ')', '=', '1', '2', '3', '+', '-', RECHTS],
-      [T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), ',', '.', '0', { latex: '\\pi' }, 'e', '<', '>', ENTER],
+      ['7', '8', '9', F('\\frac{#@}{#?}', { tooltip: 'Bruch' }), F('#@^{#?}', { tooltip: 'Potenz' }), F('\\sqrt{#0}', { tooltip: 'Wurzel' }), ZURUECK],
+      ['4', '5', '6', T('\\cdot', '·'), F('#@!', { tooltip: 'Fakultät' }), F('\\binom{#0}{#?}', { tooltip: 'Binomialkoeffizient' }), LINKS],
+      ['1', '2', '3', '+', '-', '=', RECHTS],
+      ['0', '.', T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), '(', ')', { latex: '\\pi' }, 'x', ENTER],
     ],
   },
   funktionen: {
     label: 'Funktionen', tooltip: 'Funktionen, Ableitung, Integral, Grenzwert',
     rows: [
-      [F('f(x)=', { width: 1.5 }), F("f'(x)", { width: 1.5 }), F('\\frac{#@}{#?}'), F('#@^{#?}'), F('\\sqrt{#0}'), ZURUECK],
-      [F('\\int_{#?}^{#?}#?\\,\\mathrm{d}x', { width: 1.5, tooltip: 'bestimmtes Integral' }), F('\\int #?\\,\\mathrm{d}x', { width: 1.5, tooltip: 'Stammfunktion' }), F('\\lim_{x\\to#?}', { width: 1.5, tooltip: 'Grenzwert' }), F('\\infty'), LINKS],
-      [F('e^{#0}'), T('\\ln(#0)', 'ln'), T('\\sin(#0)', 'sin'), T('\\cos(#0)', 'cos'), F('\\left|#0\\right|', { tooltip: 'Betrag' }), RECHTS],
-      [T('\\text{ für }', 'für'), F('\\le'), F('\\ge'), 'x', F('f_{t}(x)=', { width: 1.5 }), ENTER],
+      [F('f(x)=', { width: 1.5 }), F("f'(x)", { width: 1.5 }), F('f_{t}(x)=', { width: 1.5 }), F('\\frac{#@}{#?}'), F('#@^{#?}'), ZURUECK],
+      [F('\\int_{#?}^{#?}#?\\,\\mathrm{d}x', { width: 1.5, tooltip: 'bestimmtes Integral' }), F('\\int #?\\,\\mathrm{d}x', { width: 1.5, tooltip: 'Stammfunktion' }), F('\\lim_{x\\to#?}', { width: 1.5, tooltip: 'Grenzwert' }), F('\\infty'), 'x', LINKS],
+      [F('e^{#0}'), T('\\ln(#0)', 'ln'), T('\\sin(#0)', 'sin'), T('\\cos(#0)', 'cos'), F('\\left|#0\\right|', { tooltip: 'Betrag' }), F('\\sqrt{#0}'), RECHTS],
+      [T('\\text{ für }', 'für'), '<', F('\\le'), '>', F('\\ge'), F('\\ne'), ENTER],
     ],
   },
   vektoren: {
     label: 'Vektoren', tooltip: 'Punkte, Vektoren, Geraden, Ebenen',
     rows: [
-      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor im Raum', label: vekLabel(3) }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor in der Ebene', label: vekLabel(2) }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), F('\\vec{x}', { tooltip: 'Ortsvektor x⃗ (für Geraden und Ebenen)' }), T('\\mid', '|'), T('\\cdot', '·'), ZURUECK],
-      [{ label: '[shift]', width: 1.5 }, B('a'), B('b'), B('c'), B('d'), B('p'), B('o'), LINKS],
-      [B('g'), B('h'), B('e'), B('f'), B('r'), B('s'), B('t'), RECHTS],
-      [B('u'), B('v'), B('w'), ':', '=', '+', '(', ')', ENTER],
+      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor im Raum', label: vekLabel(3) }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor in der Ebene', label: vekLabel(2) }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), XVEK, T('\\mid', '|'), T('\\cdot', '·'), ZURUECK],
+      [{ label: '[shift]', width: 1.5 }, B('a'), B('b'), B('c'), B('p'), B('o'), LINKS],
+      [B('g'), B('h'), B('e'), B('r'), B('s'), B('t'), RECHTS],
+      [B('u'), B('v'), ':', '=', F('\\in', { tooltip: 'liegt auf / liegt in (Punktprobe)' }), '(', ')', ENTER],
+    ],
+  },
+  buchstaben: {
+    label: 'abc', tooltip: 'Alle Buchstaben, mit Umschalttaste groß',
+    rows: [
+      ['q', 'w', 'e', 'r', 't', 'z', 'u', 'i', 'o', 'p'].map(B),
+      [...['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'].map(B), ZURUECK],
+      [{ label: '[shift]', width: 1.5 }, ...['y', 'x', 'c', 'v', 'b', 'n', 'm'].map(B), LINKS, RECHTS],
+      ['(', ')', ':', '=', '+', '-', T('\\mid', '|'), ENTER],
+    ],
+  },
+  logik: {
+    label: '≤ ∧ ∈', tooltip: 'Relationen, Logik, Mengen',
+    rows: [
+      ['<', '>', F('\\le'), F('\\ge'), F('\\ne'), F('\\approx'), ZURUECK],
+      [F('\\land', { tooltip: 'und' }), F('\\lor', { tooltip: 'oder' }), F('\\lnot', { tooltip: 'nicht' }), F('\\Rightarrow', { tooltip: 'daraus folgt' }), F('\\Leftrightarrow', { tooltip: 'genau dann, wenn' }), '=', LINKS],
+      [F('\\in'), F('\\notin'), F('\\subset'), F('\\cup', { tooltip: 'vereinigt' }), F('\\cap', { tooltip: 'geschnitten' }), F('\\setminus', { tooltip: 'ohne' }), RECHTS],
+      [F('\\lbrace #0\\rbrace', { tooltip: 'Menge' }), F('\\emptyset'), F('\\mathbb{N}'), F('\\mathbb{Z}'), F('\\mathbb{Q}'), F('\\mathbb{R}'), ENTER],
     ],
   },
   griechisch: {
@@ -74,7 +93,16 @@ let stilDa = false;
 function stil() {
   if (stilDa) return; stilDa = true;
   const st = document.createElement('style');
-  st.textContent = ':root { --keycap-small-font-size: 1em; } math-field::part(menu-toggle) { display: none; }';
+  // Farbvorschlag (Andreas, 02.12.): dunkelgrau mit türkisen Akzenten; ?palette=hell zeigt zum Vergleich die helle Fassung
+  const hell = /palette=hell/.test(location.search + location.hash);
+  const dunkel = `--keyboard-background: #2c3230; --keyboard-border: #2c3230; --keyboard-horizontal-rule: #3d4442;
+    --keyboard-toolbar-background: transparent; --keyboard-toolbar-text: #c9d3cf; --keyboard-toolbar-text-active: #2fb9b2; --keyboard-toolbar-background-hover: #3a4240; --keyboard-toolbar-background-selected: transparent;
+    --keycap-background: #474f4c; --keycap-background-hover: #55605c; --keycap-background-active: #1f8f89; --keycap-background-pressed: #1f8f89; --keycap-border: #474f4c; --keycap-border-bottom: #2a302e;
+    --keycap-text: #f2f6f4; --keycap-text-active: #fff; --keycap-text-hover: #fff; --keycap-text-pressed: #fff;
+    --keycap-secondary-background: #39403e; --keycap-secondary-background-hover: #46504c; --keycap-secondary-border: #39403e; --keycap-secondary-border-bottom: #262b29; --keycap-secondary-text: #e3eae7;
+    --keycap-primary-background: #14958f; --keycap-primary-background-hover: #18aaa3; --keycap-primary-text: #fff;
+    --keycap-shift-color: #2fb9b2; --keycap-shift-text: #2fb9b2; --keyboard-accent-color: #2fb9b2; --box-placeholder-color: #2fb9b2;`;
+  st.textContent = `:root { --keycap-small-font-size: 1em; ${hell ? '' : dunkel} } math-field::part(menu-toggle) { display: none; }${hell ? '' : ' .ML__keyboard .MLK__keycap, .ML__keyboard .MLK__keycap * { color: #f2f6f4 !important; } .ML__keyboard .MLK__keycap .MLK__shift, .ML__keyboard .MLK__keycap .MLK__shift * { color: #2fb9b2 !important; }'}`;
   document.head.append(st);
 }
 
@@ -128,7 +156,7 @@ export async function anbinden(textfeld, optionen) {
   // Schrägstrich: echter Bruch mit dem Davorstehenden als Zähler (3/4 → ¾ als Bruch)
   mf.keybindings = [...mf.keybindings, { key: '/', command: ['insert', '\\frac{#@}{#?}'] }, { key: '[NumpadDivide]', command: ['insert', '\\frac{#@}{#?}'] }];
   const tastatur = window.mathVirtualKeyboard;
-  const reihenfolge = (erster) => [erster, ...['zahlen', 'funktionen', 'vektoren', 'griechisch'].filter((k) => k !== erster)].map((k) => einheitlich(REITER[k]));
+  const reihenfolge = (erster) => [erster, ...['zahlen', 'funktionen', 'vektoren', 'logik', 'buchstaben', 'griechisch'].filter((k) => k !== erster)].map((k) => einheitlich(REITER[k]));
   const reiterSetzen = (r) => { if (tastatur) tastatur.layouts = reihenfolge(r || 'zahlen'); };
   reiterSetzen(optionen.reiter);
   let still = false;
