@@ -64,6 +64,14 @@ export function loesungHTML(o) {
     if (l.art === 'alle' && u.length === 1) return m(row(mi('𝕃'), mo('='), mi('ℝ')));
     if (l.art === 'nullstellen') return `${L(row(...l.nullstellen.flatMap((n, i) => (i ? [mo(';'), nullstelleML(n)] : [nullstelleML(n)]))))}${l.bereich ? ` <small class="grau">(gesucht für ${l.bereich[0]} ≤ ${esc(u[0])} ≤ ${l.bereich[1]})</small>` : ''}`;
     if (l.art === 'eindeutig') return L(tupel(u.map((n) => zahl(l.werte[n]))));
+    if (l.art === 'bereiche') {
+      const R = { '<': '<', '>': '>', '<=': '≤', '>=': '≥', '=': '=' };
+      const bereich = (b) => {
+        if (b.length === 2) { const lo = b.find((x) => x.op === '>' || x.op === '>='), hi = b.find((x) => x.op === '<' || x.op === '<='); if (lo && hi) return row(summeML(lo.w), mo(lo.op === '>' ? '<' : '≤'), nameML(u[0]), mo(R[hi.op]), summeML(hi.w)); }
+        return row(...b.flatMap((x, k) => [k ? mo('∧') : '', nameML(u[0]), mo(R[x.op]), summeML(x.w)]));
+      };
+      return L(row(nameML(u[0]), mo('|'), ...l.bereiche.flatMap((b, k) => (k ? [mo('∨'), bereich(b)] : [bereich(b)]))));
+    }
     if (l.art === 'mengen') return L(row(...l.tupel.flatMap((t, i) => (i ? [mo(';'), tupel(t.map((x) => summeML(x)))] : [tupel(t.map((x) => summeML(x)))]))));
     if (l.art === 'unendlich') {
       const par = {}; l.frei.forEach((n, i) => { par[n] = ['t', 's', 'r', 'q'][i] || `t${i}`; });
@@ -73,6 +81,7 @@ export function loesungHTML(o) {
   }
   switch (l.art) {
     case 'rechnet': return '<span class="grau">wird berechnet …</span>';
+    case 'giactext': return `<span class="grau">${esc(l.text)}</span>`;
     case 'aussage': return l.wahr ? '<span class="ja">wahr</span>' : '<span class="nein">falsch</span>';
     case 'fehler': return `<span class="grau">${esc(l.text)}</span>`;
     case 'offen': return `<span class="grau">${l.namen.map(esc).join(', ')} noch offen</span>`;
@@ -190,4 +199,19 @@ export function integralHTML(o, rechenwerkStatus) {
   if (e.divergent) return `${m(links)} <span class="nein">existiert nicht</span> <small class="grau">(wächst über alle Grenzen)</small>`;
   if (e.exakt) return m(row(links, mo('='), summeML(e.exakt, o.v), e.exakt.konst !== null ? '' : row(mo('≈'), mn(rund(e.zahl, 3)))));
   return m(row(links, mo('≈'), mn(rund(e.zahl, 3))));
+}
+
+// ---------- Ungleichung, Mengen und Logik ----------
+export function ungleichungML(o) { return m(row(baumML(o.L), mo(o.op), baumML(o.R))); }
+export function mengeLogikHTML(o, formelText) {
+  const e = o.ergebnis || {};
+  const links = formelText(o.text, true);
+  switch (e.art) {
+    case 'rechnet': return `${links} <span class="grau">wird berechnet …</span>`;
+    case 'wahr': return `${links} <span class="ja">wahr</span>`;
+    case 'falsch': return `${links} <span class="nein">falsch</span>`;
+    case 'menge': return `${links} ${m(row(mo('='), mo('{'), ...e.elemente.flatMap((x, k) => (k ? [mo(';'), mn(x.replace('.', ','))] : [mn(x.replace('.', ','))])), mo('}')))}`;
+    case 'giactext': return `${links} ${m(mo('='))} ${esc(e.text)}`;
+    default: return `${links} <small class="grau">(nur zum Aufschreiben, rechnen kann ich das noch nicht)</small>`;
+  }
 }

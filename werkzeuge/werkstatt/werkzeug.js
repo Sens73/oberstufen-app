@@ -13,7 +13,7 @@ import { probeWeg, schnittGEWeg } from './rechenwege/probe.js';
 import { TABLEAUS } from './tableaus.js';
 import { Ebene } from '../../ebene/ebene.js';
 import { Summe } from '../../kern/term.js';
-import { funktionML, gleichungML, loesungHTML, systemeHTML, wertHTML, grenzwertHTML, streckeHTML, vieleckHTML, graphObjekt, integralHTML } from './anzeige.js';
+import { funktionML, gleichungML, loesungHTML, systemeHTML, wertHTML, grenzwertHTML, streckeHTML, vieleckHTML, graphObjekt, integralHTML, ungleichungML, mengeLogikHTML } from './anzeige.js';
 import { anfordern, starten as rechenwerkStarten, beiNeuemErgebnis, status as rechenwerkStatus } from '../../rechenwerk/rechenwerk.js';
 
 const FARBEN = ['#1f4fb8', '#c0392b', '#23653d', '#7b2fa8', '#b8860b', '#0e7c86', '#d36f0a', '#5d6d7e'];
@@ -185,6 +185,8 @@ export default {
         case 'wert': return wertHTML(o);
         case 'grenzwert': return grenzwertHTML(o);
         case 'integral': return integralHTML(o, rechenwerkStatus());
+        case 'ungleichung': return `${ungleichungML(o)} ${loesungHTML(o)}`;
+        case 'mengelogik': return mengeLogikHTML(o, formelText);
         case 'strecke': return streckeHTML(o);
         case 'vieleck': return vieleckHTML(o);
         default: return esc(o.zeile);
@@ -196,7 +198,7 @@ export default {
         if (o.leer) return '';
         if (bearbeite === i) return `<li class="obj bearbeiten"><form data-edit="${i}"><input value="${esc(o.zeile)}" spellcheck="false"><button>OK</button></form></li>`;
         if (o.fehler) return `<li class="obj fehlerhaft"><span class="kreis aus"></span><span class="inhalt" data-bearbeite="${i}"><code>${esc(o.zeile)}</code><br><small>${esc(o.fehler)}</small></span><button class="mini" data-weg="${i}" aria-label="löschen">×</button></li>`;
-        const f = farbe(o), an = !versteckt.has(o.name), zeichenbar = !['zahl', 'probe', 'betrag', 'wert', 'grenzwert'].includes(o.art) && !(o.art === 'integral' && !(o.ergebnis && o.ergebnis.grenzen)) && !(o.art === 'gleichung' && !(o.marken && o.marken.length)) && !(o.art === 'funktion' && o.offen && o.offen.length);
+        const f = farbe(o), an = !versteckt.has(o.name), zeichenbar = !['zahl', 'probe', 'betrag', 'wert', 'grenzwert', 'ungleichung', 'mengelogik'].includes(o.art) && !(o.art === 'integral' && !(o.ergebnis && o.ergebnis.grenzen)) && !(o.art === 'gleichung' && !(o.marken && o.marken.length)) && !(o.art === 'funktion' && o.offen && o.offen.length);
         const pars = ortslinie !== o.name || !praesAn('punkt') ? [] : o.art === 'gerade' ? [o.parameter] : (o.art === 'ebene' ? (o.parameter || ['r', 's']) : []);
         const parRegler = pars.map((p, k) => {
           // Bereich so, dass X im sichtbaren Würfel bleibt
@@ -380,6 +382,8 @@ export default {
         case 'funktion': return o.abgeleitet ? 'Ableitung' : o.stuecke.length > 1 ? `abschnittsweise definierte Funktion ${o.name}` : o.schar ? `Funktionenschar ${o.name}<sub>${o.schar}</sub> mit Regler ${o.schar}` : o.offen && o.offen.length ? `Funktion ${o.name} mit ${o.offen.join(', ')} (noch offen)` : `Funktion ${o.name}`;
         case 'gleichung': return o.typ === 'vektor' ? (o.unbekannte.length ? `Gleichung, gesucht ${o.unbekannte.join(', ')}` : 'Vergleich zweier Vektoren') : o.variablen.length ? `Gleichung, gesucht ${o.variablen.join(', ')}` : 'Gleichung (Bedingung)';
         case 'wert': return 'Funktionswert';
+        case 'ungleichung': return 'Ungleichung';
+        case 'mengelogik': return 'Mengen oder Logik';
         case 'integral': return o.a === null ? 'unbestimmtes Integral (Stammfunktion)' : 'bestimmtes Integral';
         case 'grenzwert': return o.seite ? `Grenzwert von ${o.seite < 0 ? 'links' : 'rechts'}` : 'Grenzwert';
         case 'strecke': return 'Strecke';

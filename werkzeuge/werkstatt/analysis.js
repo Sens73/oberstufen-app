@@ -195,7 +195,7 @@ export function liesWert(text, U) {
   const B = lies(text, kontextAus(U));
   const namen = [...baumNamen(B)].filter((n) => !U.has(n));
   if (namen.length) return null;
-  if (!baumAufrufe(B).length) return null;
+  if (!baumAufrufe(B).length && !/!|binom/.test(text)) return null;
   return { art: 'wert', baum: B };
 }
 
@@ -313,6 +313,12 @@ export function loesen(objekte, U) {
     }
     if (o.art === 'integral') {
       try { o.ergebnis = integral(o, U, alleWerte); } catch (e) { o.ergebnis = { fehler: e.message }; }
+    }
+    if (o.art === 'ungleichung') {
+      try { o.loesung = ungleichungLoesen(o, U, alleWerte); } catch (e) { o.loesung = { art: 'fehler', text: e.message }; }
+    }
+    if (o.art === 'mengelogik') {
+      try { o.ergebnis = mengeLogikLoesen(o); } catch (e) { o.ergebnis = { art: 'darstellung' }; }
     }
     if (o.art === 'gleichung' && o.loesung && o.variablen && o.variablen.length === 1 && o.loesung.nullstellen) {
       const auf = baumAufrufe(o.L).concat(baumAufrufe(o.R))[0];
@@ -595,4 +601,67 @@ function integral(o, U, werte) {
   try { exakt = giacLesen(exaktText, zur); if (exakt.namen().size || /integrate/.test(exaktText)) exakt = null; } catch (e) { exakt = null; }
   const z = exakt ? wertZahl(exakt) : naeherung;
   return { exakt, zahl: isFinite(z) ? z : naeherung, f, grenzen };
+}
+
+// ---------------------------------------------------------------- Ungleichung (Giac): x^2 < 4, f(x) ≥ 0
+const RELATION = /(<=|>=|≤|≥|<|>)/;
+export function istUngleichung(z) { return RELATION.test(z) && !/\bfür\b|\bwenn\b/.test(z) && !/^\s*lim/i.test(z); }
+export function liesUngleichung(zeile, U) {
+  const z = String(zeile).replace(/<=/g, '≤').replace(/>=/g, '≥');
+  const teile = z.split(/(≤|≥|<|>)/);
+  if (teile.length !== 3) throw new Error('Bitte nur ein Vergleichszeichen, z. B. x^2 < 4.');
+  const g = liesGleichung(teile[0], teile[2], U);
+  if (g.variablen.length !== 1) throw new Error(g.variablen.length ? 'Ungleichungen mit mehreren Variablen löse ich noch nicht.' : 'In der Ungleichung fehlt eine Variable, z. B. x.');
+  return { ...g, art: 'ungleichung', op: teile[1] };
+}
+function ungleichungLoesen(o, U, werte) {
+  const auf = (knoten, arg) => aufrufWert(U.get(knoten.f), knoten, arg, werte, null);
+  const d = einsetzen(rechne(o.L, auf).minus(rechne(o.R, auf)), werte);
+  const v = o.variablen[0];
+  const rest = [...d.namen()].filter((n) => n !== v);
+  if (rest.length) return { art: 'offen', namen: rest };
+  const { hin, zur } = giacNamen([d], [v]);
+  const op = { '≤': '<=', '≥': '>=', '<': '<', '>': '>' }[o.op];
+  const r = giac(`solve(${summeGiac(d, hin)}${op}0,${hin.get(v)})`);
+  if (r === undefined) return { art: 'rechnet' };
+  // list[((x>-2) && (x<2))] · list[x<-2,x>2] · list[x>=1] · list[] · list[x] (alle)
+  let t = String(r).trim().replace(/^list\s*/, '');
+  for (const [gname, n] of zur) t = t.replace(new RegExp(`\\b${gname}\\b`, 'g'), n);
+  if (!/^\[.*\]$/.test(t)) return { art: 'nichtlinear' };
+  const innen = t.slice(1, -1).trim();
+  if (!innen) return { art: 'keine' };
+  const elemente = []; let tiefe = 0, st = 0;
+  for (let i = 0; i < innen.length; i++) { const c = innen[i]; if ('([{'.includes(c)) tiefe++; else if (')]}'.includes(c)) tiefe--; else if (c === ',' && tiefe === 0) { elemente.push(innen.slice(st, i)); st = i + 1; } }
+  elemente.push(innen.slice(st));
+  const wert = (x) => giacLesen(x.trim(), new Map());
+  try {
+    const bereiche = elemente.map((e) => {
+      const teile = e.replace(/[()]/g, ' ').split(/&&|\band\b/).map((p) => p.trim()).filter(Boolean);
+      if (teile.length === 1 && teile[0] === v) return { alle: true };
+      return teile.map((p) => { const m = /^(.+?)(<=|>=|<|>|=)(.+)$/.exec(p.replace(/\s+/g, '')); if (!m) throw new Error('?'); return m[1] === v ? { op: m[2], w: wert(m[3]) } : { op: { '<': '>', '>': '<', '<=': '>=', '>=': '<=', '=': '=' }[m[2]], w: wert(m[1]) }; });
+    });
+    if (bereiche.some((b) => b.alle)) return { art: 'alle', unbekannte: [v] };
+    return { art: 'bereiche', bereiche, unbekannte: [v] };
+  } catch (e) { return { art: 'giactext', text: t }; }
+}
+
+// ---------------------------------------------------------------- Mengen und Logik (Giac): {1,2} ∪ {2,3}, A ∧ ¬A
+export function istMengeLogik(z) { return /[∪∩∖∧∨¬⇒⇔∉⊂⊆∅ℕℤℚℝ{}]/.test(z); }
+function mengeLogikLoesen(o) {
+  let t = o.text;
+  if (/[⇒⇔⊂⊆ℕℤℚℝ]/.test(t)) return { art: 'darstellung' };
+  t = t.replace(/\{([^{}]*)\}/g, 'set[$1]').replace(/;/g, ',').replace(/∅/g, 'set[]')
+    .replace(/∪/g, ' union ').replace(/∩/g, ' intersect ').replace(/∖/g, ' minus ')
+    .replace(/∧/g, ' and ').replace(/∨/g, ' or ').replace(/¬/g, ' not ');
+  const ein = /^(.+?)∈(.+)$/.exec(t); if (ein) t = `contains(${ein[2]},${ein[1]})>0`;
+  const nicht = /^(.+?)∉(.+)$/.exec(t); if (nicht) t = `contains(${nicht[2]},${nicht[1]})==0`;
+  const r = giac(t);
+  if (r === undefined) return { art: 'rechnet' };
+  const a = String(r).trim();
+  if (/error|Error|undef|syntax/i.test(a) || a.replace(/\s/g, '') === t.replace(/\s/g, '')) return { art: 'darstellung' };
+  if (a === 'true' || a === '1' && /contains/.test(t)) return { art: 'wahr' };
+  if (a === 'false' || a === '0' && /contains/.test(t)) return { art: 'falsch' };
+  const m = /^set\[(.*)\]$/.exec(a);
+  if (m) return { art: 'menge', elemente: m[1] ? m[1].split(',').map((x) => x.trim()) : [] };
+  return { art: 'giactext', text: a.replace(/&&/g, '∧').replace(/\|\|/g, '∨').replace(/!/g, '¬') };
 }
