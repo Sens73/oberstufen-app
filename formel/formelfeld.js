@@ -13,6 +13,8 @@ const T = (latex, label, extra = {}) => (label ? { insert: latex, label, ...extr
 const F = (latex, extra = {}) => ({ insert: latex, latex: latex.replace(/#@|#0/g, '#?'), class: 'small', ...extra });
 // Beschriftung eines Spaltenvektors mit n Lücken, kompakt (passt in jede Taste)
 const vekLabel = (n) => `<span style="display:inline-flex;align-items:center;gap:1px;font-size:22px;line-height:1"><span style="font-size:1.8em;font-weight:200">(</span><span style="display:inline-flex;flex-direction:column;font-size:13px;line-height:0.95">${'<span>□</span>'.repeat(n)}</span><span style="font-size:1.8em;font-weight:200">)</span></span>`;
+// Buchstabe: klein, mit der Umschalttaste groß (A, B, P für Punkte, E für Ebenen); springt nach einem Buchstaben zurück
+const B = (k) => ({ latex: k, shift: { latex: k.toUpperCase(), class: 'small' }, class: 'small' });
 const ZURUECK = { label: '[backspace]', width: 1.5 };
 const ENTER = { label: '[return]', width: 1.5 };
 const LINKS = '[left]', RECHTS = '[right]';
@@ -39,10 +41,10 @@ const REITER = {
   vektoren: {
     label: 'Vektoren', tooltip: 'Punkte, Vektoren, Geraden, Ebenen',
     rows: [
-      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor im Raum', label: vekLabel(3) }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor in der Ebene', label: vekLabel(2) }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), T('\\mid', '|'), T('\\cdot', '·'), ZURUECK],
-      ['A', 'B', 'C', 'P', 'O', LINKS],
-      [F('g:\\ \\vec{x}=', { width: 1.5 }), F('E:\\ \\vec{x}=', { width: 1.5 }), 'r', 's', 't', RECHTS],
-      ['u', 'v', 'w', '(', ')', ENTER],
+      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor im Raum', label: vekLabel(3) }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor in der Ebene', label: vekLabel(2) }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), F('\\vec{x}', { tooltip: 'Ortsvektor x⃗ (für Geraden und Ebenen)' }), T('\\mid', '|'), T('\\cdot', '·'), ZURUECK],
+      [{ label: '[shift]', width: 1.5 }, B('a'), B('b'), B('c'), B('d'), B('p'), B('o'), LINKS],
+      [B('g'), B('h'), B('e'), B('f'), B('r'), B('s'), B('t'), RECHTS],
+      [B('u'), B('v'), B('w'), ':', '=', '+', '(', ')', ENTER],
     ],
   },
   griechisch: {
