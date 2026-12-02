@@ -82,7 +82,7 @@ export default {
     let zeilen;
     try { zeilen = adresse.get('s') ? JSON.parse(decodeURIComponent(escape(atob(adresse.get('s').replace(/ /g, '+'))))) : JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch { zeilen = null; }
     if (tab) zeilen = [...tab.zeilen];
-    if (!Array.isArray(zeilen)) zeilen = ['A(2|1|3)', 'B(-1|4|2)', 'OA', 'AB'];
+    if (!Array.isArray(zeilen)) zeilen = []; // erster Besuch: leer; danach bleiben die eigenen Eingaben auf dem Gerät
     // Formelfeld (MathLive): Eingabe, Vorschläge und Bearbeiten als Formel; ohne MathLive bleibt alles Text
     let formel = null, formelModul = null;
     const formelText = (x, ohneCode) => { const mm = formelModul && formelModul.alsMathML(x); return mm || (ohneCode ? esc(x) : `<code>${esc(x)}</code>`); };
@@ -474,7 +474,7 @@ export default {
       else if (t.dataset.wegZeigen) { offenerWeg = offenerWeg === t.dataset.wegZeigen ? null : t.dataset.wegZeigen; liste(); schnitte(); }
       else if (t.dataset.bearbeite != null && !e.target.closest('input, button')) { bearbeite = Number(t.dataset.bearbeite); liste(); }
       else if (t.matches('[data-rueck]')) { if (verlauf.length) { zeilen = verlauf.pop(); speichern(); alles(); } }
-      else if (t.matches('[data-leeren]')) { offenerWeg = null; aendern([]); }
+      else if (t.matches('[data-leeren]')) { if (zeilen.length && confirm('Alle Eingaben löschen?')) { offenerWeg = null; aendern([]); } }
       else if (t.matches('[data-teilen]')) {
         const s = btoa(unescape(encodeURIComponent(JSON.stringify(zeilen))));
         const url = `${location.origin}${location.pathname}#werkstatt?s=${s}`;
