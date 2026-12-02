@@ -382,7 +382,7 @@ export function numerischeNullstellen(a) {
 // Ergebnis: Baum { t: 'zahl', w, text } | { t: 'name', n } | { t: 'plus', a: [{ vz: 1|-1, x }] } | { t: 'mal', a: [...] }
 //   | { t: 'bruch', a, b } | { t: 'hoch', a, b } | { t: 'fn', f, a } | { t: 'aufruf', f, index, striche, a } | { t: 'betrag', a }
 // kontext.funktion(name) → { index } | null: bekannte Funktionen (f(x), f_t(x)); sonst ist f(…) ein Produkt.
-const WOERTER = { arctan: 'arctan', arcsin: 'arcsin', arccos: 'arccos', atan: 'arctan', asin: 'arcsin', acos: 'arccos', sin: 'sin', cos: 'cos', tan: 'tan', sqrt: 'sqrt', wurzel: 'sqrt', ln: 'ln', exp: 'exp', abs: 'abs', betrag: 'abs', pi: 'π' };
+const WOERTER = { binom: 'binom', arctan: 'arctan', arcsin: 'arcsin', arccos: 'arccos', atan: 'arctan', asin: 'arcsin', acos: 'arccos', sin: 'sin', cos: 'cos', tan: 'tan', sqrt: 'sqrt', wurzel: 'sqrt', ln: 'ln', exp: 'exp', abs: 'abs', betrag: 'abs', pi: 'π' };
 const HOCH = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
 
 export function normTerm(text) {
@@ -403,7 +403,7 @@ function zerlege(s, kontext) {
   while (i < s.length) {
     const c = s[i];
     if (c === ' ') { i++; continue; }
-    if ('+-*/^()|'.includes(c)) { out.push({ t: c }); i++; continue; }
+    if ('+-*/^()|!;'.includes(c)) { out.push({ t: c }); i++; continue; }
     if (c === ',' && /\d/.test(s[i - 1] || '') && /\d/.test(s[i + 1] || '')) throw new Error('Dezimalzahlen bitte mit Punkt schreiben, z. B. 1.5.');
     let m = /^\d+(?:\.\d+)?|^\.\d+/.exec(s.slice(i));
     if (m) { out.push({ t: 'zahl', text: m[0] }); i += m[0].length; continue; }
@@ -490,7 +490,8 @@ export function lies(text, kontext = { funktion: () => null }) {
     return potenzAusdruck();
   }
   function potenzAusdruck() {
-    const basis = grund();
+    let basis = grund();
+    while (sieh() && sieh().t === '!') { i++; basis = { t: 'fak', a: basis }; }
     if (sieh() && sieh().t === '^') {
       i++;
       const e = vorzeichen(); // rechtsassoziativ: 2^3^2 = 2^(3^2), x^-1 erlaubt
@@ -516,6 +517,17 @@ export function lies(text, kontext = { funktion: () => null }) {
       if (!sieh() || sieh().t !== '|') throw new Error('Ein Betragsstrich fehlt.');
       i++;
       return { t: 'betrag', a: x };
+    }
+    if (t.t === 'fn' && t.f === 'binom') {
+      if (!sieh() || sieh().t !== '(') throw new Error('Schreibe den Binomialkoeffizienten so: binom(5;2).');
+      i++;
+      const n = summe();
+      if (!sieh() || sieh().t !== ';') throw new Error('Im Binomialkoeffizienten fehlt der Strichpunkt: binom(5;2).');
+      i++;
+      const k = summe();
+      if (!sieh() || sieh().t !== ')') throw new Error('Eine Klammer wird nicht geschlossen.');
+      i++;
+      return { t: 'binom', a: n, b: k };
     }
     if (t.t === 'fn') {
       let a;
@@ -553,7 +565,8 @@ export function baumNamen(x, menge = new Set()) {
     case 'plus': x.a.forEach((y) => baumNamen(y.x, menge)); break;
     case 'mal': x.a.forEach((y) => baumNamen(y, menge)); break;
     case 'bruch': case 'hoch': baumNamen(x.a, menge); baumNamen(x.b, menge); break;
-    case 'klammer': case 'fn': case 'betrag': baumNamen(x.a, menge); break;
+    case 'klammer': case 'fn': case 'betrag': case 'fak': baumNamen(x.a, menge); break;
+    case 'binom': baumNamen(x.a, menge); baumNamen(x.b, menge); break;
     case 'aufruf': if (x.index && /^[a-z]$/.test(x.index)) menge.add(x.index); baumNamen(x.a, menge); break;
     default:
   }
@@ -565,7 +578,8 @@ export function baumAufrufe(x, liste = []) {
     case 'plus': x.a.forEach((y) => baumAufrufe(y.x, liste)); break;
     case 'mal': x.a.forEach((y) => baumAufrufe(y, liste)); break;
     case 'bruch': case 'hoch': baumAufrufe(x.a, liste); baumAufrufe(x.b, liste); break;
-    case 'klammer': case 'fn': case 'betrag': baumAufrufe(x.a, liste); break;
+    case 'klammer': case 'fn': case 'betrag': case 'fak': baumAufrufe(x.a, liste); break;
+    case 'binom': baumAufrufe(x.a, liste); baumAufrufe(x.b, liste); break;
     case 'aufruf': liste.push(x); baumAufrufe(x.a, liste); break;
     default:
   }
@@ -585,6 +599,19 @@ export function rechne(x, aufruf = () => { throw new Error('Unbekannte Funktion.
     case 'klammer': return r(x.a);
     case 'betrag': return fn('abs', r(x.a));
     case 'fn': return fn(x.f, r(x.a));
+    case 'fak': {
+      const k = r(x.a).konst;
+      if (k === null || !k.ganz || k.negativ || k.z > 170n) throw new Error('Die Fakultät gibt es hier nur für natürliche Zahlen, z. B. 5!.');
+      let p = 1n; for (let j = 2n; j <= k.z; j++) p *= j;
+      return Summe.zahl(new Bruch(p));
+    }
+    case 'binom': {
+      const n = r(x.a).konst, k = r(x.b).konst;
+      if (n === null || k === null || !n.ganz || !k.ganz || n.negativ || k.negativ) throw new Error('Den Binomialkoeffizienten gibt es hier nur für natürliche Zahlen, z. B. binom(5;2).');
+      if (k.z > n.z) return Summe.zahl(0);
+      let p = 1n; for (let j = 1n; j <= k.z; j++) p = p * (n.z - k.z + j) / j;
+      return Summe.zahl(new Bruch(p));
+    }
     case 'aufruf': {
       if (!x.a) throw new Error(`Hinter ${x.f}${"'".repeat(x.striche)} fehlt die Klammer, z. B. ${x.f}${"'".repeat(x.striche)}(x).`);
       return aufruf(x, r(x.a));
@@ -643,6 +670,8 @@ export function baumML(x) {
       return SUP(basis, baumML(ohneKlammer(x.b)));
     }
     case 'klammer': return row(mo('('), baumML(x.a), mo(')'));
+    case 'fak': return row(['zahl', 'name', 'klammer'].includes(x.a.t) ? baumML(x.a) : row(mo('('), baumML(x.a), mo(')')), mo('!'));
+    case 'binom': return row(mo('('), `<mtable rowspacing="0.1em"><mtr><mtd>${baumML(x.a)}</mtd></mtr><mtr><mtd>${baumML(x.b)}</mtd></mtr></mtable>`, mo(')'));
     case 'betrag': return row(mo('|'), baumML(x.a), mo('|'));
     case 'fn':
       if (x.f === 'sqrt') return `<msqrt>${baumML(ohneKlammer(x.a))}</msqrt>`;
