@@ -15,15 +15,17 @@ const F = (latex, extra = {}) => ({ insert: latex, latex: latex.replace(/#@|#0/g
 const vekLabel = (n) => `<span style="display:inline-flex;align-items:center;gap:1px;font-size:22px;line-height:1"><span style="font-size:1.8em;font-weight:200">(</span><span style="display:inline-flex;flex-direction:column;font-size:13px;line-height:0.95">${'<span>□</span>'.repeat(n)}</span><span style="font-size:1.8em;font-weight:200">)</span></span>`;
 // Buchstabe: klein, mit der Umschalttaste groß (A, B, P für Punkte, E für Ebenen); springt nach einem Buchstaben zurück
 const B = (k) => ({ latex: k, shift: { latex: k.toUpperCase(), class: 'small' }, class: 'small' });
-const ZURUECK = { label: '[backspace]', width: 1.5 };
-const ENTER = { label: '[return]', width: 1.5 };
-const LINKS = { label: '[left]', width: 1.5 }, RECHTS = { label: '[right]', width: 1.5 };
+const ZURUECK = { label: '[backspace]', width: 2 };
+const ENTER = { label: '[return]', width: 2 };
 
 const XVEK = F('\\overrightarrow{x}', { tooltip: 'Ortsvektor x⃗ (für Geraden und Ebenen)' });
 // Festes Raster auf allen Seiten (wie bei GeoGebra, Desmos und MathLive): 8 gleich breite Spalten,
-// rechts eine feste Steuerspalte: ⌫ oben, ← und → in der Mitte, ↵ unten. Ziffernblock wie beim Taschenrechner (7-8-9 oben).
-const STEUER = [ZURUECK, LINKS, RECHTS, ENTER];
-const raster = (zeilen) => zeilen.map((z, k) => [...z, STEUER[k]]);
+// rechts eine feste Steuerspalte (zwei Spalten breit). Ziffernblock wie beim Taschenrechner (7-8-9 oben).
+// Steuerspalte rechts, auf jeder Seite gleich: ⌫ / ← → / ↑ ↓ / ↵ (↑ ↓ wechseln z. B. die Koordinate im Spaltenvektor)
+const HALB = (label) => ({ label, width: 1 });
+
+const STEUER = [[ZURUECK], [HALB('[left]'), HALB('[right]')], [HALB('[up]'), HALB('[down]')], [ENTER]];
+const raster = (zeilen) => zeilen.map((z, k) => [...z, ...STEUER[k]]);
 const L1 = (x) => ({ latex: x });
 const REITER = {
   zahlen: {
