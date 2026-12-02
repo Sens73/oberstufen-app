@@ -17,63 +17,68 @@ const vekLabel = (n) => `<span style="display:inline-flex;align-items:center;gap
 const B = (k) => ({ latex: k, shift: { latex: k.toUpperCase(), class: 'small' }, class: 'small' });
 const ZURUECK = { label: '[backspace]', width: 1.5 };
 const ENTER = { label: '[return]', width: 1.5 };
-const LINKS = '[left]', RECHTS = '[right]';
+const LINKS = { label: '[left]', width: 1.5 }, RECHTS = { label: '[right]', width: 1.5 };
 
 const XVEK = F('\\overrightarrow{x}', { tooltip: 'Ortsvektor x⃗ (für Geraden und Ebenen)' });
+// Festes Raster auf allen Seiten (wie bei GeoGebra, Desmos und MathLive): 8 gleich breite Spalten,
+// rechts eine feste Steuerspalte: ⌫ oben, ← und → in der Mitte, ↵ unten. Ziffernblock wie beim Taschenrechner (7-8-9 oben).
+const STEUER = [ZURUECK, LINKS, RECHTS, ENTER];
+const raster = (zeilen) => zeilen.map((z, k) => [...z, STEUER[k]]);
+const L1 = (x) => ({ latex: x });
 const REITER = {
   zahlen: {
     label: '123', tooltip: 'Zahlen und Rechenzeichen',
-    rows: [
-      ['7', '8', '9', F('\\frac{#@}{#?}', { tooltip: 'Bruch' }), F('#@^{#?}', { tooltip: 'Potenz' }), F('\\sqrt{#0}', { tooltip: 'Wurzel' }), ZURUECK],
-      ['4', '5', '6', T('\\cdot', '·'), F('#@!', { tooltip: 'Fakultät' }), F('\\binom{#0}{#?}', { tooltip: 'Binomialkoeffizient' }), LINKS],
-      ['1', '2', '3', '+', '-', '=', RECHTS],
-      ['0', '.', T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), '(', ')', { latex: '\\pi' }, 'x', ENTER],
-    ],
+    rows: raster([
+      ['x', F('#@^{#?}', { tooltip: 'Potenz' }), F('\\sqrt{#0}', { tooltip: 'Wurzel' }), L1('\\pi'), '7', '8', '9', F('\\frac{#@}{#?}', { tooltip: 'Bruch' })],
+      ['(', ')', F('#@!', { tooltip: 'Fakultät' }), F('\\binom{#0}{#?}', { tooltip: 'Binomialkoeffizient' }), '4', '5', '6', T('\\cdot', '·')],
+      [T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), ';', 'e', F('\\left|#0\\right|', { tooltip: 'Betrag' }), '1', '2', '3', '-'],
+      ['<', '>', '=', F('\\infty'), '0', '.', ',', '+'],
+    ]),
   },
   funktionen: {
     label: 'Funktionen', tooltip: 'Funktionen, Ableitung, Integral, Grenzwert',
-    rows: [
-      [F('f(x)=', { width: 1.5 }), F("f'(x)", { width: 1.5 }), F('f_{t}(x)=', { width: 1.5 }), F('\\frac{#@}{#?}'), F('#@^{#?}'), ZURUECK],
-      [F('\\int_{#?}^{#?}#?\\,\\mathrm{d}x', { width: 1.5, tooltip: 'bestimmtes Integral' }), F('\\int #?\\,\\mathrm{d}x', { width: 1.5, tooltip: 'Stammfunktion' }), F('\\lim_{x\\to#?}', { width: 1.5, tooltip: 'Grenzwert' }), F('\\infty'), 'x', LINKS],
-      [F('e^{#0}'), T('\\ln(#0)', 'ln'), T('\\sin(#0)', 'sin'), T('\\cos(#0)', 'cos'), F('\\left|#0\\right|', { tooltip: 'Betrag' }), F('\\sqrt{#0}'), RECHTS],
-      [T('\\text{ für }', 'für'), '<', F('\\le'), '>', F('\\ge'), F('\\ne'), ENTER],
-    ],
+    rows: raster([
+      [F('f(x)='), F("f'(x)"), F('f_{t}(x)=', { latex: 'f_t(x)', tooltip: 'Funktionenschar' }), 'x', F('\\int_{#?}^{#?}#?\\,\\mathrm{d}x', { latex: '\\int_a^b', tooltip: 'bestimmtes Integral' }), F('\\int #?\\,\\mathrm{d}x', { latex: '\\int\\!\\mathrm{d}x', tooltip: 'Stammfunktion' }), F('\\lim_{x\\to#?}', { tooltip: 'Grenzwert' }), F('\\infty')],
+      [F('\\frac{#@}{#?}'), F('#@^{#?}'), F('\\sqrt{#0}'), F('e^{#0}'), T('\\ln(#0)', 'ln'), T('\\sin(#0)', 'sin'), T('\\cos(#0)', 'cos'), F('\\left|#0\\right|', { tooltip: 'Betrag' })],
+      [T('\\text{ für }', 'für'), '<', F('\\le'), '>', F('\\ge'), F('\\ne'), ';', '='],
+      ['(', ')', '+', '-', T('\\cdot', '·'), 't', 'a', 'k'],
+    ]),
   },
   vektoren: {
     label: 'Vektoren', tooltip: 'Punkte, Vektoren, Geraden, Ebenen',
-    rows: [
-      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor im Raum', label: vekLabel(3) }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { width: 1.5, tooltip: 'Vektor in der Ebene', label: vekLabel(2) }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), XVEK, T('\\mid', '|'), T('\\cdot', '·'), ZURUECK],
-      [{ label: '[shift]', width: 1.5 }, B('a'), B('b'), B('c'), B('p'), B('o'), LINKS],
-      [B('g'), B('h'), B('e'), B('r'), B('s'), B('t'), RECHTS],
-      [B('u'), B('v'), ':', '=', F('\\in', { tooltip: 'liegt auf / liegt in (Punktprobe)' }), '(', ')', ENTER],
-    ],
-  },
-  buchstaben: {
-    label: 'abc', tooltip: 'Alle Buchstaben, mit Umschalttaste groß',
-    rows: [
-      ['q', 'w', 'e', 'r', 't', 'z', 'u', 'i', 'o', 'p'].map(B),
-      [...['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'].map(B), ZURUECK],
-      [{ label: '[shift]', width: 1.5 }, ...['y', 'x', 'c', 'v', 'b', 'n', 'm'].map(B), LINKS, RECHTS],
-      ['(', ')', ':', '=', '+', '-', T('\\mid', '|'), ENTER],
-    ],
+    rows: raster([
+      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { tooltip: 'Vektor im Raum', label: vekLabel(3) }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { tooltip: 'Vektor in der Ebene', label: vekLabel(2) }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), XVEK, T('\\mid', '|'), T('\\cdot', '·'), '(', ')'],
+      [{ label: '[shift]', width: 1 }, B('a'), B('b'), B('c'), B('p'), B('o'), F('\\in', { tooltip: 'liegt auf / liegt in (Punktprobe)' }), '='],
+      [B('g'), B('h'), B('e'), B('r'), B('s'), B('t'), ':', '+'],
+      [B('u'), B('v'), B('w'), B('n'), B('d'), B('q'), '-', F('\\left|#0\\right|', { tooltip: 'Länge (Betrag)' })],
+    ]),
   },
   logik: {
     label: '≤ ∧ ∈', tooltip: 'Relationen, Logik, Mengen',
-    rows: [
-      ['<', '>', F('\\le'), F('\\ge'), F('\\ne'), F('\\approx'), ZURUECK],
-      [F('\\land', { tooltip: 'und' }), F('\\lor', { tooltip: 'oder' }), F('\\lnot', { tooltip: 'nicht' }), F('\\Rightarrow', { tooltip: 'daraus folgt' }), F('\\Leftrightarrow', { tooltip: 'genau dann, wenn' }), '=', LINKS],
-      [F('\\in'), F('\\notin'), F('\\subset'), F('\\cup', { tooltip: 'vereinigt' }), F('\\cap', { tooltip: 'geschnitten' }), F('\\setminus', { tooltip: 'ohne' }), RECHTS],
-      [F('\\lbrace #0\\rbrace', { tooltip: 'Menge' }), F('\\emptyset'), F('\\mathbb{N}'), F('\\mathbb{Z}'), F('\\mathbb{Q}'), F('\\mathbb{R}'), ENTER],
-    ],
+    rows: raster([
+      ['<', '>', F('\\le'), F('\\ge'), F('\\ne'), F('\\approx'), '=', ':'],
+      [F('\\land', { tooltip: 'und' }), F('\\lor', { tooltip: 'oder' }), F('\\lnot', { tooltip: 'nicht' }), F('\\Rightarrow', { tooltip: 'daraus folgt' }), F('\\Leftrightarrow', { tooltip: 'genau dann, wenn' }), F('\\forall', { tooltip: 'für alle' }), F('\\exists', { tooltip: 'es gibt' }), T('\\mid', '|')],
+      [F('\\in'), F('\\notin'), F('\\subset'), F('\\subseteq'), F('\\cup', { tooltip: 'vereinigt' }), F('\\cap', { tooltip: 'geschnitten' }), F('\\setminus', { tooltip: 'ohne' }), F('\\emptyset')],
+      [F('\\lbrace #0\\rbrace', { tooltip: 'Menge' }), F('\\mathbb{N}'), F('\\mathbb{Z}'), F('\\mathbb{Q}'), F('\\mathbb{R}'), '(', ')', ';'],
+    ]),
+  },
+  buchstaben: {
+    label: 'abc', tooltip: 'Alle Buchstaben, mit Umschalttaste groß',
+    rows: raster([
+      ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map(B),
+      ['i', 'j', 'k', 'l', 'm', 'n', 'o', 'p'].map(B),
+      ['q', 'r', 's', 't', 'u', 'v', 'w', 'x'].map(B),
+      [{ label: '[shift]', width: 1 }, B('y'), B('z'), '(', ')', ':', '=', ','],
+    ]),
   },
   griechisch: {
     label: 'αβγ', tooltip: 'Griechische Buchstaben',
-    rows: [
-      [{ latex: '\\alpha' }, { latex: '\\beta' }, { latex: '\\gamma' }, { latex: '\\delta' }, { latex: '\\varepsilon' }, ZURUECK],
-      [{ latex: '\\lambda' }, { latex: '\\mu' }, { latex: '\\pi' }, { latex: '\\varphi' }, { latex: '\\omega' }, LINKS],
-      [{ latex: '\\sigma' }, { latex: '\\tau' }, { latex: '\\rho' }, { latex: '\\theta' }, { latex: '\\Delta' }, RECHTS],
-      ['+', '-', '=', '(', ')', ENTER],
-    ],
+    rows: raster([
+      ['\\alpha', '\\beta', '\\gamma', '\\delta', '\\varepsilon', '\\zeta', '\\eta', '\\theta'].map(L1),
+      ['\\lambda', '\\mu', '\\nu', '\\xi', '\\pi', '\\rho', '\\sigma', '\\tau'].map(L1),
+      ['\\varphi', '\\chi', '\\psi', '\\omega', '\\Gamma', '\\Delta', '\\Sigma', '\\Omega'].map(L1),
+      ['+', '-', T('\\cdot', '·'), '=', '(', ')', ';', ','],
+    ]),
   },
 };
 
@@ -177,11 +182,20 @@ export async function anbinden(textfeld, optionen) {
   };
   mf.addEventListener('input', abgleich);
   mf.addEventListener('keyup', abgleich);
-  mf.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); optionen.beiEnter(); } }, true);
-  mf.addEventListener('change', () => { /* Enter auf der Palette */ if (document.activeElement === mf) optionen.beiEnter(); });
-  // Palette offen: Eingabezeile sichtbar halten (Handy)
-  if (tastatur) tastatur.addEventListener('geometrychange', () => { if (document.activeElement === mf || mf.hasFocus()) mf.scrollIntoView({ block: 'center' }); });
-  mf.addEventListener('focusin', () => setTimeout(() => mf.scrollIntoView({ block: 'center' }), 350));
+  // Enter: solange Lücken offen sind (Vektor-Koordinaten, Bruch, Grenzen), zur nächsten Lücke; sonst übernehmen
+  const offeneLuecke = () => /\\placeholder\{\}/.test(mf.value);
+  const enter = () => { if (offeneLuecke()) mf.executeCommand('moveToNextPlaceholder'); else optionen.beiEnter(); };
+  mf.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); enter(); } }, true);
+  mf.addEventListener('beforeinput', (e) => { if (e.inputType === 'insertLineBreak' && offeneLuecke()) { e.preventDefault(); mf.executeCommand('moveToNextPlaceholder'); } }, true);
+  mf.addEventListener('change', () => { /* Enter auf der Palette */ if (document.activeElement === mf) enter(); });
+  // Palette offen: Eingabezeile nur dann verschieben, wenn sie verdeckt ist (sonst springt der Bildschirm beim Antippen)
+  const sichtbarHalten = () => {
+    const r = mf.getBoundingClientRect();
+    const unten = window.innerHeight - (tastatur && tastatur.visible && tastatur.boundingRect ? tastatur.boundingRect.height : 0);
+    if (r.top < 70 || r.bottom > unten - 8) mf.scrollIntoView({ block: 'center' });
+  };
+  if (tastatur) tastatur.addEventListener('geometrychange', () => { if (document.activeElement === mf || mf.hasFocus()) sichtbarHalten(); });
+  mf.addEventListener('focusin', () => setTimeout(sichtbarHalten, 350));
   return {
     element: mf,
     // Text (z. B. aus einer Vorlage) ins Formelfeld bringen
