@@ -99,6 +99,23 @@ function einheitlich(reiter) {
 let stilDa = false;
 function stil() {
   if (stilDa) return; stilDa = true;
+  // iPad/iPhone: nach einem Tipp schickt Safari ein nachgemachtes „mouseup“, und MathLive löscht darauf die Umschaltung.
+  // Darum blieb ⇧ nur bei langem Drücken. Solche mouseup-Ereignisse auf der Palette hier abfangen.
+  // iPhone/iPad: MathLive gibt nach jedem Palettentipp seinem inneren Eingabeelement den Fokus zurück; Safari scrollt
+  // dabei die Seite („der Bildschirm hopst“). Innerhalb des Formelfelds deshalb ohne Scrollen fokussieren;
+  // sichtbar gehalten wird die Zeile von sichtbarHalten() (nur wenn die Palette sie verdeckt).
+  const fokus = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (opt) {
+    const wurzel = this.getRootNode && this.getRootNode();
+    if (wurzel && wurzel.host && wurzel.host.tagName === 'MATH-FIELD') return fokus.call(this, { ...(opt || {}), preventScroll: true });
+    return fokus.call(this, opt);
+  };
+  let letzterTipp = 0;
+  window.addEventListener('pointerup', (e) => { if (e.pointerType === 'touch' || e.pointerType === 'pen') letzterTipp = Date.now(); }, true);
+  window.addEventListener('mouseup', (e) => {
+    const aufPalette = e.target && e.target.closest && e.target.closest('.ML__keyboard');
+    if (aufPalette && Date.now() - letzterTipp < 1500) e.stopPropagation();
+  }, true);
   const st = document.createElement('style');
   // Farbvorschlag (Andreas, 02.12.): dunkelgrau mit türkisen Akzenten; ?palette=hell zeigt zum Vergleich die helle Fassung
   const hell = /palette=hell/.test(location.search + location.hash);
