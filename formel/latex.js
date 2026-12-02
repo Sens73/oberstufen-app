@@ -4,8 +4,8 @@
 //   textZuLatex('x^2 + 3/4')                           → 'x^{2}+\\frac{3}{4}'  (nur einfache Fälle, für Vorlagen)
 // Die Werkstatt liest den Text wie bisher; damit gelten Toleranz, graue Notiz und Rechnung (auch Giac) unverändert.
 
-const GRIECHISCH = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', epsilon: 'ε', lambda: 'λ', mu: 'μ', pi: 'π', varphi: 'φ', phi: 'φ', omega: 'ω', sigma: 'σ', tau: 'τ', rho: 'ρ', theta: 'θ', Delta: 'Δ' };
-const ZEICHEN = { approx: '≈', land: '∧', wedge: '∧', lor: '∨', vee: '∨', lnot: '¬', neg: '¬', Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔', notin: '∉', subset: '⊂', subseteq: '⊆', cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', lbrace: '{', rbrace: '}', cdot: '·', times: '·', div: ':', to: '→', rightarrow: '→', infty: '∞', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', pm: '±', mid: '|', vert: '|', lvert: '|', rvert: '|', in: '∈', prime: "'" };
+const GRIECHISCH = { zeta: 'ζ', eta: 'η', nu: 'ν', xi: 'ξ', chi: 'χ', psi: 'ψ', Gamma: 'Γ', Sigma: 'Σ', Omega: 'Ω', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', epsilon: 'ε', lambda: 'λ', mu: 'μ', pi: 'π', varphi: 'φ', phi: 'φ', omega: 'ω', sigma: 'σ', tau: 'τ', rho: 'ρ', theta: 'θ', Delta: 'Δ' };
+const ZEICHEN = { forall: '∀', exists: '∃', approx: '≈', land: '∧', wedge: '∧', lor: '∨', vee: '∨', lnot: '¬', neg: '¬', Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔', notin: '∉', subset: '⊂', subseteq: '⊆', cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', lbrace: '{', rbrace: '}', cdot: '·', times: '·', div: ':', to: '→', rightarrow: '→', infty: '∞', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', pm: '±', mid: '|', vert: '|', lvert: '|', rvert: '|', in: '∈', prime: "'" };
 const FUNKTIONEN = ['sin', 'cos', 'tan', 'ln', 'exp', 'log', 'lim'];
 
 // Liest eine Gruppe { … } oder ein einzelnes Zeichen/Kommando ab Position i
