@@ -59,7 +59,7 @@ export async function rueckkehr() {
     localStorage.setItem(SITZUNG, JSON.stringify({ token: r.token, rolle: r.rolle }));
     return { ok: true, neu: true };
   } catch (e) {
-    return { fehler: e.status === 403 ? 'Diese Anmeldung ist nur für Mitglieder des Kurses freigeschaltet.' : `Anmeldung fehlgeschlagen: ${e.message}` };
+    return { fehler: e.status === 403 ? 'Diese Anmeldung ist nur für Mitglieder des Kurses freigeschaltet.' : `Anmeldung fehlgeschlagen: ${e.message}${e.antwort?.iserv ? ` (${e.antwort.iserv}${e.antwort.grund ? `: ${e.antwort.grund}` : ''})` : ''}` };
   }
 }
 
