@@ -216,3 +216,32 @@ body.ohne-raum .raum-bereich { display: none; }
 .hilfe-zeile small { flex-basis: 100%; color: var(--grau); }
 .hilfe-feld .muster-knopf { font: .85rem ui-monospace, Menlo, monospace; color: var(--green, #176b4d); background: #f2f6f4; border: 1px dashed #c4d4cc; border-radius: 8px; padding: .05rem .4rem; cursor: pointer; }
 @media (max-width: 520px) { .eingabezeile { flex-wrap: wrap; } .eingabezeile input { flex-basis: 100%; } .eingabezeile .primaer { flex: 1; } }
+
+/* Anmeldung über IServ im Kopf */
+.anmeldung { margin-left: auto; position: relative; font-size: .9rem; }
+.anmeldung button { font: inherit; padding: .4rem .9rem; border-radius: 999px; border: 1px solid var(--gruen); background: #fff; color: var(--gruen); cursor: pointer; }
+.anmeldung summary { list-style: none; cursor: pointer; padding: .4rem .9rem; border-radius: 999px; background: var(--gruen-hell); color: var(--gruen); }
+.anmeldung summary::-webkit-details-marker { display: none; }
+.anmeldung-menue { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 20; width: 17rem; padding: .8rem; background: #fff; border: 1px solid var(--linie); border-radius: 12px; box-shadow: 0 6px 24px rgb(0 0 0 / .08); display: grid; gap: .5rem; }
+.anmeldung-menue p { margin: 0 0 .3rem; color: var(--grau); }
+.anmeldung-menue .leise { border-color: var(--linie); color: var(--grau); }
+.anmeldung-meldung { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 20; width: 17rem; margin: 0; padding: .6rem .8rem; background: #fff7ee; border: 1px solid var(--orange); border-radius: 10px; }
+
+/* Lehrerübersicht */
+.ue-dialog { width: min(960px, 94vw); max-height: 88vh; border: 1px solid var(--linie); border-radius: 14px; padding: 1rem 1.2rem; }
+.ue-dialog::backdrop { background: rgb(0 0 0 / .25); }
+.ue-kopf { display: flex; align-items: center; gap: 1rem; }
+.ue-kopf h2 { margin: 0; font-size: 1.2rem; }
+.ue-kopf select { font: inherit; padding: .3rem .5rem; border-radius: 8px; border: 1px solid var(--linie); }
+.ue-kopf form { margin-left: auto; }
+.ue-kopf form button { font: inherit; border: none; background: none; font-size: 1.2rem; cursor: pointer; color: var(--grau); }
+.ue-hinweis { color: var(--grau); margin: .4rem 0 .8rem; font-size: .9rem; }
+.ue-rahmen { overflow: auto; max-height: 70vh; }
+.ue-tabelle { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.ue-tabelle th, .ue-tabelle td { padding: .4rem .5rem; border-bottom: 1px solid var(--linie); text-align: left; white-space: nowrap; }
+.ue-tabelle thead th { position: sticky; top: 0; background: #fff; color: var(--grau); font-weight: 500; }
+.ue-zahl { display: inline-block; min-width: 2.6em; font-variant-numeric: tabular-nums; }
+.ue-balken { display: inline-block; vertical-align: middle; width: 3.2rem; height: .45rem; border-radius: 99px; background: var(--flaeche); overflow: hidden; margin-left: .3rem; }
+.ue-balken b { display: block; height: 100%; background: var(--gruen); }
+.ue-summe { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ue-datum { color: var(--grau); font-variant-numeric: tabular-nums; }

@@ -1,6 +1,8 @@
 // Hülle: Werkzeugwahl über die Adresse (#lagebeziehung), gemeinsamer 3D-Raum.
 import { Raum } from './raum/raum.js';
 import { WERKZEUGE } from './werkzeuge/verzeichnis.js';
+import * as A from './kurs/anmeldung.js';
+import * as F from './kurs/fortschritt.js';
 
 const nav = document.querySelector('[data-werkzeuge]');
 let panel = document.querySelector('[data-panel]');
@@ -41,4 +43,65 @@ async function oeffne() {
 }
 
 addEventListener('hashchange', oeffne);
-oeffne();
+
+// Anmeldung über IServ: Knopf im Kopf. Vorerst nur sichtbar, wenn angemeldet oder mit #kurs?anmeldung=1
+// eingeschaltet (Probe mit Andreas' Konto), danach für alle.
+const ZEIGEN = 'oberstufen-anmeldung-zeigen';
+const kopf = document.querySelector('.kopf');
+const anm = document.createElement('div');
+anm.className = 'anmeldung';
+kopf.append(anm);
+let meldung = '';
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Nur die Kursansicht neu aufbauen; eine offene Werkstatt behält ihren Stand.
+const kursNeu = () => { if ((location.hash.slice(1).split('?')[0] || 'kurs') === 'kurs') oeffne(); };
+function zeichneAnmeldung() {
+  if (/[?&]anmeldung=1/.test(location.hash)) localStorage.setItem(ZEIGEN, '1');
+  if (/[?&]anmeldung=0/.test(location.hash)) localStorage.removeItem(ZEIGEN);
+  const an = A.angemeldet();
+  anm.hidden = !an && !localStorage.getItem(ZEIGEN) && !meldung;
+  anm.innerHTML = (an
+    ? `<details><summary>✓ Angemeldet${A.rolle() === 'lehrer' ? ' (Lehrkraft)' : ''}</summary><div class="anmeldung-menue">
+        <p>Ihre Häkchen werden über IServ gespeichert und sind auf jedem Gerät da.</p>
+        ${A.rolle() === 'lehrer' ? '<button data-aktion="uebersicht">Kursstand ansehen</button>' : ''}
+        <button data-aktion="abmelden">Abmelden</button>
+        <button data-aktion="loeschen" class="leise">Meine gespeicherten Daten löschen</button></div></details>`
+    : `<button data-aktion="anmelden">Mit IServ anmelden</button>`)
+    + (meldung ? `<p class="anmeldung-meldung">${esc(meldung)}</p>` : '');
+}
+anm.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-aktion]');
+  if (!b) return;
+  meldung = '';
+  if (b.dataset.aktion === 'anmelden') {
+    if (!A.moeglich()) { meldung = 'Die Anmeldung funktioniert nur auf sens73.github.io/oberstufen-app.'; zeichneAnmeldung(); return; }
+    return A.starte();
+  }
+  if (b.dataset.aktion === 'uebersicht') {
+    anm.querySelector('details')?.removeAttribute('open');
+    return (await import('./kurs/uebersicht.js')).zeige();
+  }
+  if (b.dataset.aktion === 'abmelden') {
+    await A.abmelden();
+    F.geraetLeeren();
+  }
+  if (b.dataset.aktion === 'loeschen') {
+    if (!confirm('Alle Ihre Häkchen auf dem Server löschen? Das lässt sich nicht rückgängig machen.')) return;
+    try { await A.datenLoeschen(); F.geraetLeeren(); meldung = 'Ihre Daten sind gelöscht.'; } catch { meldung = 'Löschen hat nicht geklappt. Bitte später noch einmal.'; }
+  }
+  zeichneAnmeldung();
+  kursNeu();
+});
+addEventListener('hashchange', zeichneAnmeldung);
+document.addEventListener('visibilitychange', async () => {
+  if (!document.hidden && await F.abgleichen()) kursNeu();
+});
+
+(async () => {
+  const r = await A.rueckkehr();
+  if (r?.fehler) meldung = r.fehler;
+  zeichneAnmeldung();
+  oeffne();
+  if (await F.abgleichen(!!r?.neu)) kursNeu();
+  zeichneAnmeldung();
+})();
