@@ -44,9 +44,8 @@ async function oeffne() {
 
 addEventListener('hashchange', oeffne);
 
-// Anmeldung über IServ: Knopf im Kopf. Vorerst nur sichtbar, wenn angemeldet oder mit #kurs?anmeldung=1
-// eingeschaltet (Probe mit Andreas' Konto), danach für alle.
-const ZEIGEN = 'oberstufen-anmeldung-zeigen';
+// Anmeldung über IServ: Knopf im Kopf, für alle sichtbar (seit 03.12.2026), aber nur auf der echten Adresse.
+// Vor der Anmeldung steht, was gespeichert wird (Name und Häkchen, keine Mail).
 const kopf = document.querySelector('.kopf');
 const anm = document.createElement('div');
 anm.className = 'anmeldung';
@@ -56,17 +55,19 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 // Nur die Kursansicht neu aufbauen; eine offene Werkstatt behält ihren Stand.
 const kursNeu = () => { if ((location.hash.slice(1).split('?')[0] || 'kurs') === 'kurs') oeffne(); };
 function zeichneAnmeldung() {
-  if (/[?&]anmeldung=1/.test(location.hash)) localStorage.setItem(ZEIGEN, '1');
-  if (/[?&]anmeldung=0/.test(location.hash)) localStorage.removeItem(ZEIGEN);
+  localStorage.removeItem('oberstufen-anmeldung-zeigen'); // alter Probeschalter
   const an = A.angemeldet();
-  anm.hidden = !an && !localStorage.getItem(ZEIGEN) && !meldung;
+  anm.hidden = !an && !A.moeglich() && !meldung;
   anm.innerHTML = (an
     ? `<details><summary>✓ Angemeldet${A.rolle() === 'lehrer' ? ' (Lehrkraft)' : ''}</summary><div class="anmeldung-menue">
         <p>Ihre Häkchen werden über IServ gespeichert und sind auf jedem Gerät da.</p>
         ${A.rolle() === 'lehrer' ? '<button data-aktion="uebersicht">Kursstand ansehen</button>' : ''}
         <button data-aktion="abmelden">Abmelden</button>
         <button data-aktion="loeschen" class="leise">Meine gespeicherten Daten löschen</button></div></details>`
-    : `<button data-aktion="anmelden">Mit IServ anmelden</button>`)
+    : `<details><summary>Anmelden</summary><div class="anmeldung-menue">
+        <p>Mit der Anmeldung über IServ sind Ihre Häkchen auf jedem Gerät da, und Ihre Lehrkraft sieht den Kursstand.
+        Gespeichert werden nur Ihr Name und Ihre Häkchen, keine Mail. Abmelden und Löschen geht jederzeit hier.</p>
+        <button data-aktion="anmelden">Mit IServ anmelden</button></div></details>`)
     + (meldung ? `<p class="anmeldung-meldung">${esc(meldung)}</p>` : '');
 }
 anm.addEventListener('click', async (e) => {
