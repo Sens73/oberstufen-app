@@ -1,7 +1,12 @@
-// Lernweg über jeder Aufgabe mit Musterlösung: selbst rechnen → kleiner Anstoß → eigene Lösung prüfen lassen →
-// Musterlösung vergleichen (Andreas, 03.12.2026; die Musterlösung ist sofort sichtbar). Die KI läuft über die
-// Serverfunktion „pruefen“ (Supabase, Frankfurt) und kennt die Musterlösung im Hintergrund; Zahlen rechnet sie mit
-// Giac im Gerät nach (rechenwerk). Sie nennt höchstens den ersten Fehler und verrät keine Lösung.
+// Lernweg über jeder Aufgabe mit Musterlösung: selbst rechnen → kleiner Anstoß → Prüfgespräch → Musterlösung
+// vergleichen (Andreas, 03./04.12.2026; die Musterlösung ist sofort sichtbar). Die KI läuft über die Serverfunktion
+// „pruefen“ (Supabase, Frankfurt) und kennt die Musterlösung im Hintergrund; Zahlen rechnet sie mit Giac im Gerät
+// nach (rechenwerk). Sie verrät keine Lösung; ein zweiter KI-Aufruf (Wächter) prüft jede Antwort vorher.
+// Prüfgespräch: erste Antwort nur Einordnung und Zahl der Stellen, dann Anstoß (wo, dann was), „Ich verstehe den
+// Hinweis nicht“, eigene Frage, neue Fassung, „Das stimmt nicht“, Erledigt. Der Verlauf bleibt auf dem Gerät, bis
+// „Erledigt“ getippt wird; danach auf Wunsch eine Lernnotiz „Mein Stolperstein“ (nur auf dem Gerät).
+// „Eigene KI“: ein fertiger Prompt für ChatGPT & Co. (Andreas will beobachten, welche Hilfe am meisten bringt;
+// gezählt wird nur, dass er kopiert wurde). Lehrkraft: „Auswertung“ (anonym, dauerhaft).
 // Musterlösungen: kurs/loesungen/sNN.json und Bilder, berechnet von loesungen_einlesen.py aus der .tex.
 // Der Kurs zeichnet sich bei jedem Klick neu; deshalb liegt der Zustand hier je Schritt und wird nach jedem
 // Zeichnen wieder eingehängt (montieren).
@@ -11,11 +16,19 @@ import * as G from '../rechenwerk/rechenwerk.js';
 // Testphase (Andreas, 04.12.2026): Lernweg erst nur mit Lehrkraft-Anmeldung sichtbar; für alle: false.
 const NUR_LEHRKRAFT = true;
 const FUNKTION = 'https://mgkfxffktcemlwayqzbn.supabase.co/functions/v1/pruefen';
-const ART = { richtig: 'Sieht richtig aus', fehler: 'Hier stimmt etwas nicht', luecke: 'Da fehlt noch etwas', unleserlich: 'Nicht sicher lesbar', unpassend: 'Passt nicht zur Aufgabe' };
+const HILFEN = [['gespraech', 'Prüfgespräch'], ['anstoss', 'Anstöße'], ['eigene_ki', 'Eigene KI'], ['musterloesung', 'Musterlösung'], ['nichts', 'Nichts davon']];
+const KATEGORIE = { fluechtig: 'Flüchtigkeit', denkfehler: 'Denkfehler', luecke: 'Lücke' };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const serien = new Map(); // Nummer → Promise der Musterlösungen (oder null)
-const zustand = new Map(); // Schritt → { aufgabe, offen, bilder, text, teil, laeuft, ergebnis, anstoss, fehler, gemeldet, rest }
+const zustand = new Map(); // Schritt → { aufgabe, offen, bilder, text, teil, laeuft, fehler, eingabe, abschluss, … }
+const gezaehlt = new Set(); // Musterlösung je Aufgabe nur einmal melden
+
+// Speicher im Gerät (fehlt er, z. B. im privaten Modus, läuft alles ohne weiter)
+const lesen = (k, n = null) => { try { return JSON.parse(localStorage.getItem(k)) ?? n; } catch { return n; } };
+const schreiben = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* egal */ } };
+const gKey = (nr, id) => `oberstufen-gespraech-${nr}-${id}`;
+const STEINE = 'oberstufen-stolpersteine';
 
 function loesungen(nr) {
   if (!serien.has(nr)) {
@@ -36,8 +49,8 @@ export function montieren(wurzel) {
       if (!auf.length || !el.isConnected) return;
       if (!zustand.has(schritt)) zustand.set(schritt, { aufgabe: auf[0].id, offen: null, bilder: [], text: '', teil: '' });
       el.hidden = false;
-      zeichnen(el, nr, auf);
-      if (!el.dataset.an) { el.dataset.an = '1'; anbinden(el, nr, auf); }
+      zeichnen(el, nr, auf, d);
+      if (!el.dataset.an) { el.dataset.an = '1'; anbinden(el, nr, auf, d); }
     });
   }
 }
@@ -56,65 +69,174 @@ function setzen(text) {
   }).join('');
 }
 
-function zeichnen(el, nr, auf) {
+function zeichnen(el, nr, auf, daten) {
   const z = zustand.get(el.dataset.lernweg);
   const a = auf.find((x) => x.id === z.aufgabe) || auf[0];
   const an = A.angemeldet() && A.moeglich();
-  const stufe = z.offen === 'loesung' ? 4 : z.ergebnis || z.offen === 'pruefen' ? 3 : z.anstoss || z.offen === 'anstoss' ? 2 : 1;
+  const gs = lesen(gKey(nr, a.id));
+  const stufe = z.offen === 'loesung' ? 4 : gs || z.offen === 'pruefen' ? 3 : z.anstoss || z.offen === 'anstoss' ? 2 : 1;
   const schrittListe = ['Selbst rechnen', 'Kleiner Anstoß', 'Lösung prüfen lassen', 'Musterlösung vergleichen']
     .map((t, i) => `<li class="${i + 1 === stufe ? 'jetzt' : i + 1 < stufe ? 'war' : ''}"><span>${i + 1}</span>${t}</li>`).join('');
-  const wahl = auf.length > 1 ? `<div class="m-lw-wahl" role="tablist">${auf.map((x) => `<button type="button" role="tab" aria-selected="${x.id === a.id}" data-lw-aufgabe="${x.id}">${esc(x.titel.split('·')[0].trim())}</button>`).join('')}</div>` : '';
+  const wahl = auf.length > 1 ? `<div class="m-lw-wahl" role="tablist">${auf.map((x) => `<button type="button" role="tab" aria-selected="${x.id === a.id}" data-lw-aufgabe="${x.id}">${esc(x.titel.split('·')[0].trim())}${lesen(gKey(nr, x.id)) ? ' •' : ''}</button>`).join('')}</div>` : '';
+  const steine = lesen(STEINE, []).filter((s) => s.serie === nr && s.aufgabe === a.id);
+  const stolper = steine.length ? `<div class="m-lw-stolperstein"><b>Mein Stolperstein</b>${steine.map((s) => `<p>${esc(s.text)} <button type="button" class="m-lw-klein" data-lw-stein="${esc(s.tag)}" aria-label="Notiz entfernen">×</button></p>`).join('')}</div>` : '';
   let unten = '';
   if (z.offen === 'anstoss') {
     unten = !an ? hinweisAnmelden()
       : z.laeuft ? '<p class="m-lw-warte">Einen Moment …</p>'
       : z.anstoss ? `<div class="m-lw-anstoss"><b>Kleiner Anstoß</b><p>${setzen(z.anstoss)}</p></div>`
-      : `<p class="m-lw-info">Du bekommst eine einzige Frage, die dich weiterbringen soll, ohne die Lösung zu verraten. Wenn du schon etwas gerechnet hast, füge es unten bei „Lösung prüfen lassen“ ein, dann knüpft die Frage daran an.</p>
+      : `<p class="m-lw-info">Du bekommst eine einzige Frage, die dich weiterbringen soll, ohne die Lösung zu verraten. Hast du schon gerechnet, nimm lieber „Meine Lösung prüfen“: Dort gibt es Anstöße zu genau deinen Stellen.</p>
          <button type="button" class="m-knopf" data-lw-los="anstoss">Anstoß holen</button>`;
   }
-  if (z.offen === 'pruefen') unten = !an ? hinweisAnmelden() : pruefFeld(z, a);
+  if (z.offen === 'pruefen') unten = !an ? hinweisAnmelden() : gespraechFeld(z, a, gs);
+  if (z.offen === 'ki') unten = eigeneKi(z, a, daten);
+  if (z.offen === 'auswertung') unten = auswertungFeld(z, a, auf, daten);
   if (z.offen === 'loesung') {
     unten = `<a class="m-blatt-link" href="kurs/${a.bild.datei}" target="_blank" rel="noopener" title="Groß ansehen"><img class="m-blatt m-lw-loesung" src="kurs/${a.bild.datei}" width="${a.bild.b}" height="${a.bild.h}" alt="Musterlösung ${esc(a.titel)}" loading="lazy"></a>`;
   }
   if (z.fehler) unten += `<p class="m-lw-fehler">${esc(z.fehler)}</p>`;
+  const knopf = (k, t) => `<button type="button" class="m-knopf hell" aria-pressed="${z.offen === k}" data-lw-offen="${k}">${t}</button>`;
   el.innerHTML = `
     <ol class="m-lw-weg">${schrittListe}</ol>
     ${wahl}
+    ${stolper}
     <div class="m-lw-knoepfe">
-      <button type="button" class="m-knopf hell" aria-pressed="${z.offen === 'anstoss'}" data-lw-offen="anstoss">Kleiner Anstoß</button>
-      <button type="button" class="m-knopf hell" aria-pressed="${z.offen === 'pruefen'}" data-lw-offen="pruefen">Meine Lösung prüfen</button>
-      <button type="button" class="m-knopf hell" aria-pressed="${z.offen === 'loesung'}" data-lw-offen="loesung">Musterlösung</button>
+      ${knopf('anstoss', 'Kleiner Anstoß')}${knopf('pruefen', gs ? 'Prüfgespräch' : 'Meine Lösung prüfen')}${knopf('loesung', 'Musterlösung')}${knopf('ki', 'Eigene KI')}
+      ${A.rolle() === 'lehrer' ? knopf('auswertung', 'Auswertung') : ''}
     </div>
     ${unten ? `<div class="m-lw-unten">${unten}</div>` : ''}`;
+  el.querySelector('.m-lw-verlauf')?.lastElementChild?.scrollIntoView?.({ block: 'nearest' });
 }
 
 const hinweisAnmelden = () => `<p class="m-lw-info">Anstoß und Prüfung gibt es nach der Anmeldung (oben rechts „Anmelden“). Die Musterlösung kannst du jederzeit ansehen.</p>`;
 
-function pruefFeld(z, a) {
-  if (z.laeuft) return `<p class="m-lw-warte">${esc(z.laeuft)}</p>`;
-  if (z.ergebnis) {
-    const e = z.ergebnis;
-    return `<div class="m-lw-ergebnis art-${esc(e.art)}">
-        <b>${ART[e.art] || 'Rückmeldung'}</b><p>${setzen(e.text)}</p>
-        <small>Hinweis, kein Urteil: Die KI kann sich irren. Im Zweifel gilt die Musterlösung oder dein Kurs.</small>
-      </div>
-      <div class="m-lw-knoepfe">
-        <button type="button" class="m-knopf" data-lw-neu>Neue Fassung prüfen</button>
-        ${z.gemeldet ? '<span class="m-lw-info">Danke, die Meldung ist angekommen.</span>' : z.melden
-          ? `<input class="m-lw-notiz" maxlength="300" placeholder="Was war falsch? (freiwillig)"><button type="button" class="m-knopf hell" data-lw-melden>Senden</button>`
-          : '<button type="button" class="m-knopf hell" data-lw-melden>Rückmeldung war falsch</button>'}
-      </div>`;
-  }
-  const teile = a.teile?.length > 1 ? `<label class="m-lw-teil">Teil <select data-lw-teil><option value="">ganze Aufgabe</option>${a.teile.map((t) => `<option ${z.teil === t ? 'selected' : ''}>${esc(t.replace(/\$/g, ''))}</option>`).join('')}</select></label>` : '';
+function eingabeFeld(z) {
   return `<div class="m-lw-einfuegen" tabindex="0" data-lw-ablage>
       <p><b>Füge deine Lösung ein:</b> Lasso-Kopie oder Screenshot aus GoodNotes, ein Foto, oder tippe sie unten.</p>
       <div class="m-lw-bilder">${z.bilder.map((b, i) => `<span><img src="data:${b.typ};base64,${b.daten}" alt="Bild ${i + 1}"><button type="button" data-lw-weg="${i}" aria-label="Bild entfernen">×</button></span>`).join('')}</div>
       <div class="m-lw-feld" contenteditable="true" role="textbox" aria-label="Bild hier einsetzen" data-lw-feld data-hinweis="Hier tippen, dann „Einsetzen“ wählen (oder Bild hierher ziehen)"></div>
       <div class="m-lw-quellen">${navigator.clipboard?.read ? '<button type="button" class="m-knopf hell" data-lw-ablage-lesen>Aus Zwischenablage einfügen</button>' : ''}<label class="m-knopf hell m-lw-datei">Foto wählen<input type="file" accept="image/*" multiple data-lw-datei hidden></label></div>
     </div>
-    <textarea class="m-lw-text" rows="4" maxlength="6000" placeholder="… oder hier tippen (oder ergänzen)" data-lw-text>${esc(z.text)}</textarea>
-    <div class="m-lw-knoepfe">${teile}<button type="button" class="m-knopf" data-lw-los="pruefen">Prüfen</button>${z.rest != null ? `<span class="m-lw-info">Heute noch ${z.rest}</span>` : ''}</div>
-    <p class="m-lw-info klein">Schreib deinen Namen nicht mit aufs Bild. Die KI bekommt nur die Aufgabe und deine Lösung.</p>`;
+    <textarea class="m-lw-text" rows="3" maxlength="6000" placeholder="… oder hier tippen (oder ergänzen)" data-lw-text>${esc(z.text)}</textarea>`;
+}
+
+const blase = (v) => {
+  if (v.von === 'ich') return `<div class="m-lw-blase ich"><p>${v.bilder ? `<span class="m-lw-marke">${v.bilder === 1 ? 'Foto' : `${v.bilder} Fotos`}</span> ` : ''}${esc(v.text)}</p></div>`;
+  const titel = v.art === 'anstoss' && v.stelle ? `<b>Anstoß · Stelle ${v.stelle} · ${v.stufe === 1 ? 'wo' : 'was'}</b>` : v.art === 'nicht_verstanden' ? '<b>Erklärung</b>' : '';
+  return `<div class="m-lw-blase ki art-${esc(v.art)}">${titel}<p>${setzen(v.text)}</p></div>`;
+};
+
+function gespraechFeld(z, a, gs) {
+  if (z.abschluss) return abschlussFeld(z);
+  const hinweis = '<p class="m-lw-info klein">Die KI kann sich irren; im Zweifel gilt die Musterlösung oder dein Kurs. Deine Lehrkraft sieht keine Gespräche und keine Namen, nur eine anonyme Auswertung (z. B. welche Fehler häufig sind und welche Fragen gestellt werden). Schreib deinen Namen nicht aufs Bild.</p>';
+  if (!gs) {
+    const teile = a.teile?.length > 1 ? `<label class="m-lw-teil">Teil <select data-lw-teil><option value="">ganze Aufgabe</option>${a.teile.map((t) => `<option ${z.teil === t ? 'selected' : ''}>${esc(t.replace(/\$/g, ''))}</option>`).join('')}</select></label>` : '';
+    if (z.laeuft) return `<p class="m-lw-warte">${esc(z.laeuft)}</p>`;
+    return `${eingabeFeld(z)}
+      <div class="m-lw-knoepfe">${teile}<button type="button" class="m-knopf" data-lw-los="pruefen">Prüfen</button>${restText(z)}</div>${hinweis}`;
+  }
+  const letzte = gs.verlauf.at(-1);
+  let aktion = '';
+  if (z.laeuft) aktion = `<p class="m-lw-warte">${esc(z.laeuft)}</p>`;
+  else if (z.eingabe === 'neu') {
+    aktion = `${eingabeFeld(z)}<p class="m-lw-info klein">Ganze Lösung, ein Ausschnitt oder nur die geänderte Zeile.</p>
+      <div class="m-lw-knoepfe"><button type="button" class="m-knopf" data-lw-senden="neu">Neue Fassung prüfen</button><button type="button" class="m-knopf hell" data-lw-abbrechen>Abbrechen</button>${restText(z)}</div>`;
+  } else if (z.eingabe === 'frage' || z.eingabe === 'widerspruch') {
+    const ph = z.eingabe === 'frage' ? 'Deine Frage, z. B. „Warum darf ich nicht zweimal t nehmen?“' : 'Was stimmt nicht? z. B. „Da steht −4t.“';
+    aktion = `<textarea class="m-lw-text" rows="2" maxlength="1000" placeholder="${esc(ph)}" data-lw-entwurf>${esc(z.entwurf || '')}</textarea>
+      <div class="m-lw-knoepfe"><button type="button" class="m-knopf" data-lw-senden="${z.eingabe}">Senden</button><button type="button" class="m-knopf hell" data-lw-abbrechen>Abbrechen</button>${restText(z)}</div>`;
+  } else {
+    const unklar = letzte?.von === 'ki' && letzte.art === 'anstoss' && letzte.stelle ? '<button type="button" class="m-lw-link" data-lw-senden="nicht_verstanden">Ich verstehe den Hinweis nicht</button>' : '';
+    aktion = `${unklar}<div class="m-lw-aktionen">
+        ${gs.offen > 0 ? '<button type="button" class="m-knopf" data-lw-zug="anstoss">Anstoß</button>' : ''}
+        <button type="button" class="m-knopf hell" data-lw-zug="frage">Eigene Frage</button>
+        <button type="button" class="m-knopf hell" data-lw-zug="neu">Neue Fassung</button>
+        <button type="button" class="m-knopf hell" data-lw-zug="widerspruch">Das stimmt nicht</button>
+        <button type="button" class="m-knopf hell" data-lw-zug="erledigt">Erledigt</button>
+      </div>`;
+  }
+  return `<div class="m-lw-verlauf" aria-live="polite">${gs.verlauf.map(blase).join('')}</div>${aktion}${hinweis}`;
+}
+const restText = (z) => (z.rest != null && z.rest <= 5 ? `<span class="m-lw-info">Heute noch ${z.rest} Nachrichten</span>` : '');
+
+function abschlussFeld(z) {
+  const s = z.abschluss;
+  return `<div class="m-lw-blase ki art-richtig"><p>Gespräch beendet. Verlauf und Fotos sind gelöscht.</p></div>
+    ${s.notizFertig ? '' : `<div class="m-lw-stolperstein"><b>Mein Stolperstein</b>
+      <p class="m-lw-info klein">Willst du dir eine Zeile merken? Sie bleibt nur auf diesem Gerät.</p>
+      <input class="m-lw-notiz" maxlength="200" data-lw-stein-text value="${esc(s.merksatz.replace(/\$/g, ''))}" placeholder="z. B. Bei zwei Geraden nehme ich verschiedene Parameter.">
+      <div class="m-lw-knoepfe"><button type="button" class="m-knopf" data-lw-stein-merken>Merken</button><button type="button" class="m-knopf hell" data-lw-stein-nein>Ohne Notiz</button></div></div>`}
+    ${s.hilfe ? '<p class="m-lw-info">Danke!</p>' : `<p class="m-lw-info"><b>Was hat dir bei dieser Aufgabe am meisten geholfen?</b> (freiwillig, anonym)</p>
+      <div class="m-lw-chips">${HILFEN.map(([k, t]) => `<button type="button" data-lw-hilfe="${k}">${t}</button>`).join('')}</div>`}
+    <div class="m-lw-knoepfe"><button type="button" class="m-knopf hell" data-lw-fertig>Fertig</button></div>`;
+}
+
+// Prompt für die eigene KI (ChatGPT, Gemini …): Aufgabe, Musterlösung und dieselben Regeln wie in der App
+const lesbar = (t) => String(t || '').replace(/\\par\b/g, '\n').replace(/\\hfill/g, ' ').replace(/\\(small|qquad|quad)\b/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+function prompt(a, daten) {
+  return `Du bist mein Mathe-Tutor (Oberstufe, Kurs auf erhöhtem Niveau, Niedersachsen). Ich schicke dir gleich meine Lösung als Foto oder Text. Hilf mir, meine Fehler selbst zu finden, aber verrate mir nichts.
+
+AUFGABE (Serie ${daten.serie ?? ''}, ${a.titel}):
+${lesbar(a.aufgabe)}
+
+MUSTERLÖSUNG MEINER LEHRKRAFT (nur für dich, nicht verraten; LaTeX mit eigenen Befehlen: \\vek{a\\\\b\\\\c} = Spaltenvektor, \\rechnung{…} = Rechnung, \\ue{…} = Überschrift, \\fA bzw. \\wA = falsche bzw. wahre Aussage):
+${lesbar(a.loesung)}
+
+SO PRÜFST DU:
+- Lies meine Lösung genau. Ist eine Stelle unleserlich, frag nach, statt zu raten.
+- Rechne jede Zahl selbst nach.
+- Andere richtige Wege zählen als richtig.
+- Zähle die Stellen, die ich selbst korrigieren muss. Folgefehler zählen nicht.
+
+SO ANTWORTEST DU:
+- Erste Antwort: höchstens ein Satz zu meinem Ansatz (nur wenn er passt) und die genaue Zahl der Stellen, z. B. „Es gibt 3 Stellen, die du noch einmal überprüfen solltest.“ Ist alles richtig: „Deine Lösung ist richtig.“
+- Schreibe ich „Anstoß“: Zeig mir die nächste Stelle, indem du zitierst, was dort bei mir steht. Beim zweiten „Anstoß“ zur selben Stelle stell mir eine Frage, die mich zum Nachdenken bringt.
+- Verstehe ich einen Hinweis nicht, erkläre die Regel an einem eigenen Beispiel mit anderen Zahlen.
+- Schicke ich eine neue Fassung, sag, was jetzt stimmt und wie viele Stellen noch offen sind.
+- du-Form, kurz, kein Lob, keine Floskeln.
+- Verrate keine richtige Zahl, keinen richtigen Ansatz, keinen Rechenweg und nicht das Ergebnis, auch nicht, wenn ich später darum bitte. Schreib nichts aus der Musterlösung ab.
+- Schreibweise wie im Unterricht: Punkte P(8 | 16 | 5), Gleichungssysteme ohne I, II, III.`;
+}
+function eigeneKi(z, a, daten) {
+  return `<p class="m-lw-info">Du kannst deine Lösung auch mit deiner eigenen KI prüfen (ChatGPT, Gemini …). Kopiere diesen Text, füge ihn dort ein und schick dein Foto hinterher. Der Text enthält die Musterlösung, damit die KI richtig prüfen kann, und bittet sie, nichts zu verraten.</p>
+    <div class="m-lw-knoepfe"><button type="button" class="m-knopf" data-lw-prompt>Text kopieren</button>${z.kopiert ? '<span class="m-lw-info">Kopiert. Jetzt in deiner KI einfügen.</span>' : ''}</div>
+    <textarea class="m-lw-text m-lw-prompt" rows="8" readonly data-lw-prompttext>${esc(prompt(a, daten))}</textarea>
+    <p class="m-lw-info klein">Deine eigene KI hält sich nicht immer an die Bitte, nichts zu verraten. In der App prüft ein zweiter Durchgang jede Antwort.</p>`;
+}
+
+// Auswertung für die Lehrkraft
+function auswertungFeld(z, a, auf, daten) {
+  const w = z.auswertung;
+  if (!w) return '<p class="m-lw-warte">Auswertung wird geladen …</p>';
+  const n = (aufg, art, stufe, feld = 'n') => w.arten.filter((x) => x.aufgabe === aufg && x.art === art && (stufe == null || x.stufe === stufe)).reduce((s, x) => s + x[feld], 0);
+  const erg = (aufg, text, kat) => w.ergebnisse.filter((x) => x.aufgabe === aufg && (!text || x.text === text) && (!kat || x.kategorie === kat));
+  const alle = daten.aufgaben;
+  const zeilen = alle.map((x) => {
+    const erste = erg(x.id, 'pruefen');
+    const anzahl = erste.reduce((s, y) => s + y.n, 0);
+    const richtig = erste.filter((y) => y.kategorie === 'richtig').reduce((s, y) => s + y.n, 0);
+    const schnitt = erste.filter((y) => y.kategorie === 'stellen').reduce((s, y) => s + y.summe, 0);
+    const mitStellen = anzahl - richtig;
+    return `<tr class="${x.id === a.id ? 'jetzt' : ''}"><th>${esc(x.titel.split('·')[0].trim())}</th><td>${anzahl}</td><td>${richtig}</td><td>${mitStellen ? (schnitt / mitStellen).toFixed(1) : '–'}</td>
+      <td>${n(x.id, 'anstoss', 1)} / ${n(x.id, 'anstoss', 2)}</td><td>${n(x.id, 'nicht_verstanden')}</td><td>${n(x.id, 'frage')}</td><td>${erg(x.id, 'neu').reduce((s, y) => s + y.n, 0)}</td>
+      <td>${n(x.id, 'widerspruch')}</td><td>${n(x.id, 'erledigt')}</td><td>${n(x.id, 'frueh_anstoss')}</td><td>${n(x.id, 'prompt')}</td><td>${n(x.id, 'musterloesung')}</td></tr>`;
+  }).join('');
+  const fehl = w.fehl.filter((x) => z.alleAufgaben || x.aufgabe === a.id);
+  const titel = (id) => esc(alle.find((x) => x.id === id)?.titel.split('·')[0].trim() || id);
+  const fragen = w.fragen.filter((x) => z.alleAufgaben || x.aufgabe === a.id);
+  const hilfe = HILFEN.map(([k, t]) => `<li>${t}: <b>${w.hilfe.filter((x) => x.text === k && (z.alleAufgaben || x.aufgabe === a.id)).reduce((s, x) => s + x.n, 0)}</b></li>`).join('');
+  return `<p class="m-lw-info">Anonym und dauerhaft, ohne Namen. Gespräche und Fotos selbst sind nach „Erledigt“ oder 24 Stunden gelöscht. Bisher ${w.anzahl.schueler} Ereignisse von Schülern, ${w.anzahl.tests} aus deinen Tests.</p>
+    <div class="m-lw-knoepfe"><label class="m-lw-teil"><input type="checkbox" data-lw-tests ${w.tests ? 'checked' : ''}> Meine Tests einbeziehen</label>
+      <label class="m-lw-teil"><input type="checkbox" data-lw-alle ${z.alleAufgaben ? 'checked' : ''}> Details für alle Aufgaben</label>
+      <button type="button" class="m-knopf hell" data-lw-neu-laden>Neu laden</button></div>
+    <div class="m-lw-tabelle"><table>
+      <thead><tr><th>Aufgabe</th><th title="Erste Prüfungen">Geprüft</th><th title="Beim ersten Prüfen richtig">gleich richtig</th><th title="Durchschnittliche Zahl der Stellen, wenn nicht richtig">Ø Stellen</th><th title="Anstöße Stufe 1 (wo) / Stufe 2 (was)">Anstoß wo/was</th><th title="Ich verstehe den Hinweis nicht">nicht verstanden</th><th>Fragen</th><th>Neue Fassung</th><th title="Das stimmt nicht">Widerspruch</th><th>Erledigt</th><th title="Kleiner Anstoß vor einem eigenen Versuch">früher Anstoß</th><th title="Prompt für die eigene KI kopiert">Eigene KI</th><th title="Musterlösung geöffnet">Muster­lösung</th></tr></thead>
+      <tbody>${zeilen}</tbody></table></div>
+    <h4 class="m-lw-h">Häufigste Fehler${z.alleAufgaben ? '' : ` bei ${titel(a.id)}`}</h4>
+    ${fehl.length ? `<ol class="m-lw-liste">${fehl.map((x) => `<li><b>${esc(x.fehlvorstellung)}</b> <span class="m-lw-marke">${KATEGORIE[x.kategorie] || esc(x.kategorie)}</span>${z.alleAufgaben ? ` <span class="m-lw-info">${titel(x.aufgabe)}</span>` : ''}<br><span class="m-lw-info klein">in ${x.gespraeche} Gespräch${x.gespraeche === 1 ? '' : 'en'} · ${x.anstoesse} Anstöße · ${x.unklar}× nicht verstanden</span></li>`).join('')}</ol>` : '<p class="m-lw-info">Noch keine.</p>'}
+    <h4 class="m-lw-h">Gestellte Fragen und Widersprüche</h4>
+    ${fragen.length ? `<ul class="m-lw-liste">${fragen.map((x) => `<li>${x.art === 'widerspruch' ? '<span class="m-lw-marke">Das stimmt nicht</span> ' : ''}${esc(x.text)} <span class="m-lw-info klein">${titel(x.aufgabe)}, ${esc(String(x.tag).slice(0, 10))}</span></li>`).join('')}</ul>` : '<p class="m-lw-info">Noch keine.</p>'}
+    <h4 class="m-lw-h">Was hat am meisten geholfen?</h4><ul class="m-lw-liste waagerecht">${hilfe}</ul>`;
 }
 
 // Bild verkleinern (lange Seite höchstens 1600 px), als JPEG
@@ -158,20 +280,25 @@ function rechne(befehle) {
   });
 }
 
+class Abgelaufen extends Error {}
 async function rufe(aktion, daten) {
   const r = await fetch(FUNKTION, {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ aktion, token: JSON.parse(localStorage.getItem('oberstufen-sitzung') || 'null')?.token, ...daten }),
   });
   const j = await r.json().catch(() => ({}));
+  if (r.status === 410) throw new Abgelaufen(j.fehler);
   if (!r.ok) throw new Error(j.fehler || `Fehler ${r.status}`);
   return j;
 }
 
-function anbinden(el, nr, auf) {
+function anbinden(el, nr, auf, daten) {
   const z = () => zustand.get(el.dataset.lernweg);
-  const neu = () => zeichnen(el, nr, auf);
+  const neu = () => zeichnen(el, nr, auf, daten);
   const aufgabe = () => auf.find((x) => x.id === z().aufgabe) || auf[0];
+  const gsLesen = () => lesen(gKey(nr, aufgabe().id));
+  const gsSchreiben = (gs) => schreiben(gKey(nr, aufgabe().id), gs);
+  const melden = (art, text, gespraech) => rufe('ereignis', { serie: nr, aufgabe: aufgabe().id, art, text, gespraech }).catch(() => {});
   async function bilderDazu(dateien) {
     for (const d of dateien) {
       if ((d.type && !d.type.startsWith('image/')) || z().bilder.length >= 3) continue;
@@ -179,14 +306,57 @@ function anbinden(el, nr, auf) {
     }
     neu();
   }
+  // Antwort des Servers abarbeiten: Giac rechnen lassen, bis die KI fertig ist
+  async function bisFertig(r) {
+    const s = z();
+    if (r.uebrig != null) s.rest = r.uebrig;
+    while (r.giac) {
+      s.laeuft = 'Giac rechnet nach …'; neu();
+      const ergebnisse = await rechne(r.giac.befehle);
+      s.laeuft = 'Die KI wertet aus …'; neu();
+      r = await rufe('giac', { gespraech: r.gespraech, id: r.giac.id, ergebnisse });
+    }
+    await mlLaden();
+    return r;
+  }
+  async function zug(aktion) {
+    const s = z(), gs = gsLesen(), a = aufgabe();
+    const ich = aktion === 'nicht_verstanden' ? 'Ich verstehe den Hinweis nicht.'
+      : aktion === 'neu' ? (s.text.trim() || 'Neue Fassung') : aktion === 'pruefen' ? (s.text.trim() || 'Meine Lösung') : (s.entwurf || '').trim();
+    if ((aktion === 'frage' || aktion === 'widerspruch') && !ich) { s.fehler = 'Schreib zuerst etwas.'; neu(); return; }
+    if ((aktion === 'neu' || aktion === 'pruefen') && !s.bilder.length && !s.text.trim()) { s.fehler = 'Füge zuerst ein Bild ein oder tippe deine Lösung.'; neu(); return; }
+    const verlauf = gs?.verlauf || [];
+    verlauf.push({ von: 'ich', text: ich, bilder: (aktion === 'neu' || aktion === 'pruefen') ? s.bilder.length : 0 });
+    s.fehler = null; s.laeuft = aktion === 'frage' || aktion === 'nicht_verstanden' ? 'Die KI denkt nach …' : 'Die KI liest deine Lösung …';
+    if (gs) gsSchreiben({ ...gs, verlauf });
+    neu();
+    try {
+      // Ist das Gespräch auf dem Server abgelaufen (24 Stunden), startet eine neue Fassung ein neues
+      let start = aktion === 'pruefen' || (aktion === 'neu' && gs?.abgelaufen);
+      const daten = { serie: nr, aufgabe: a.id, teil: s.teil, text: aktion === 'neu' || aktion === 'pruefen' ? s.text : s.entwurf, bilder: s.bilder };
+      const r = await bisFertig(await rufe(start ? 'pruefen' : aktion, start ? daten : { ...daten, gespraech: gs.id }));
+      verlauf.push({ von: 'ki', ...r.nachricht });
+      gsSchreiben({ id: r.gespraech, verlauf, offen: r.offen ?? 0, zeit: Date.now() });
+      s.bilder = []; s.text = ''; s.entwurf = ''; s.eingabe = null;
+    } catch (err) {
+      verlauf.pop();
+      if (gs) gsSchreiben({ ...gs, verlauf, ...(err instanceof Abgelaufen ? { abgelaufen: true } : {}) });
+      s.fehler = err.message;
+      if (err instanceof Abgelaufen) s.eingabe = 'neu';
+    }
+    s.laeuft = null; neu();
+  }
+
   el.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     const s = z();
-    if (b.dataset.lwAufgabe) { zustand.set(el.dataset.lernweg, { aufgabe: b.dataset.lwAufgabe, offen: s.offen, bilder: [], text: '', teil: '', rest: s.rest }); neu(); return; }
+    if (b.dataset.lwAufgabe) { zustand.set(el.dataset.lernweg, { aufgabe: b.dataset.lwAufgabe, offen: s.offen, bilder: [], text: '', teil: '', rest: s.rest, auswertung: s.auswertung, alleAufgaben: s.alleAufgaben }); neu(); return; }
     if (b.dataset.lwOffen) {
-      s.offen = s.offen === b.dataset.lwOffen ? null : b.dataset.lwOffen; s.fehler = null;
+      s.offen = s.offen === b.dataset.lwOffen ? null : b.dataset.lwOffen; s.fehler = null; s.kopiert = false;
       if (s.offen === 'pruefen') G.starten(); // Giac schon laden
+      if (s.offen === 'loesung' && A.angemeldet() && !gezaehlt.has(nr + aufgabe().id)) { gezaehlt.add(nr + aufgabe().id); melden('musterloesung', '', gsLesen()?.id); }
+      if (s.offen === 'auswertung') ladeAuswertung(!!s.auswertung?.tests || s.auswertung == null);
       if (s.offen) mlLaden().then(neu);
       neu(); return;
     }
@@ -203,52 +373,77 @@ function anbinden(el, nr, auf) {
       return;
     }
     if (b.dataset.lwWeg != null) { s.bilder.splice(Number(b.dataset.lwWeg), 1); neu(); return; }
-    if (b.matches('[data-lw-neu]')) { s.ergebnis = null; s.gemeldet = false; s.melden = false; neu(); return; }
-    if (b.matches('[data-lw-melden]')) {
-      if (!s.melden) { s.melden = true; neu(); el.querySelector('.m-lw-notiz')?.focus(); return; }
-      try {
-        await rufe('falsch', { serie: nr, aufgabe: aufgabe().id, art: s.ergebnis.art, rueckmeldung: s.ergebnis.text, transkript: s.ergebnis.transkript, notiz: el.querySelector('.m-lw-notiz')?.value || '' });
-        s.gemeldet = true;
-      } catch (err) { s.fehler = err.message; }
-      neu(); return;
-    }
     if (b.dataset.lwLos === 'anstoss') {
       s.laeuft = 'Einen Moment …'; s.fehler = null; neu();
       try {
         const r = await rufe('anstoss', { serie: nr, aufgabe: aufgabe().id, text: s.text, bilder: s.bilder, teil: s.teil });
-        s.anstoss = r.frage;
+        s.anstoss = r.frage; if (r.uebrig != null) s.rest = r.uebrig;
       } catch (err) { s.fehler = err.message; }
-      s.laeuft = null; neu(); return;
+      s.laeuft = null; await mlLaden(); neu(); return;
     }
-    if (b.dataset.lwLos === 'pruefen') {
-      if (!s.bilder.length && !s.text.trim()) { s.fehler = 'Füge zuerst ein Bild ein oder tippe deine Lösung.'; neu(); return; }
-      s.fehler = null; s.laeuft = 'Die KI liest deine Lösung …'; neu();
-      try {
-        let r = await rufe('pruefen', { serie: nr, aufgabe: aufgabe().id, text: s.text, bilder: s.bilder, teil: s.teil });
-        if (r.uebrig != null && Number.isFinite(r.uebrig)) s.rest = r.uebrig;
-        while (r.giac) {
-          s.laeuft = 'Giac rechnet nach …'; neu();
-          const ergebnisse = await rechne(r.giac.befehle);
-          s.laeuft = 'Die KI wertet aus …'; neu();
-          r = await rufe('giac', { lauf: r.lauf, id: r.giac.id, ergebnisse });
-        }
-        s.ergebnis = r.fertig;
-        s.bilder = []; // Bilder nicht länger als nötig im Speicher
-      } catch (err) { s.fehler = err.message; }
-      s.laeuft = null; await mlLaden().catch(() => {}); neu(); return;
+    if (b.dataset.lwLos === 'pruefen') { zug('pruefen'); return; }
+    if (b.dataset.lwSenden) { zug(b.dataset.lwSenden); return; }
+    if (b.matches('[data-lw-abbrechen]')) { s.eingabe = null; s.fehler = null; neu(); return; }
+    if (b.dataset.lwZug) {
+      const art = b.dataset.lwZug, gs = gsLesen();
+      s.fehler = null;
+      if (art === 'frage' || art === 'widerspruch' || art === 'neu') { s.eingabe = art; s.entwurf = ''; neu(); el.querySelector('[data-lw-entwurf]')?.focus(); return; }
+      if (art === 'anstoss') {
+        s.laeuft = 'Einen Moment …'; neu();
+        try {
+          const r = await rufe('anstoss', { gespraech: gs.id });
+          gs.verlauf.push({ von: 'ki', ...r.nachricht }); gs.offen = r.offen; gsSchreiben(gs);
+        } catch (err) { s.fehler = err.message; if (err instanceof Abgelaufen) { gs.abgelaufen = true; gsSchreiben(gs); s.eingabe = 'neu'; } }
+        s.laeuft = null; neu(); return;
+      }
+      if (art === 'erledigt') {
+        s.laeuft = 'Einen Moment …'; neu();
+        let merksatz = '';
+        try { merksatz = gs.abgelaufen ? '' : (await rufe('erledigt', { gespraech: gs.id })).merksatz || ''; } catch { /* Server löscht nach 24 Stunden ohnehin */ }
+        s.abschluss = { merksatz, gespraech: gs.id };
+        gsSchreiben(null);
+        s.laeuft = null; neu(); return;
+      }
     }
+    if (b.matches('[data-lw-stein-merken]')) {
+      const text = el.querySelector('[data-lw-stein-text]')?.value.trim();
+      if (text) { schreiben(STEINE, [...lesen(STEINE, []), { serie: nr, aufgabe: aufgabe().id, text, tag: new Date().toISOString() }]); melden('stolperstein', '', s.abschluss.gespraech); }
+      s.abschluss.notizFertig = true; neu(); return;
+    }
+    if (b.matches('[data-lw-stein-nein]')) { s.abschluss.notizFertig = true; neu(); return; }
+    if (b.dataset.lwHilfe) { s.abschluss.hilfe = b.dataset.lwHilfe; melden('hilfe', b.dataset.lwHilfe, s.abschluss.gespraech); neu(); return; }
+    if (b.matches('[data-lw-fertig]')) { s.abschluss = null; neu(); return; }
+    if (b.dataset.lwStein) { schreiben(STEINE, lesen(STEINE, []).filter((x) => x.tag !== b.dataset.lwStein)); neu(); return; }
+    if (b.matches('[data-lw-prompt]')) {
+      const text = prompt(aufgabe(), daten);
+      try { await navigator.clipboard.writeText(text); s.kopiert = true; } catch {
+        const t = el.querySelector('[data-lw-prompttext]'); t?.select(); try { document.execCommand('copy'); s.kopiert = true; } catch { s.fehler = 'Kopieren ging nicht. Markiere den Text und kopiere ihn selbst.'; }
+      }
+      if (s.kopiert && A.angemeldet()) melden('prompt', '', gsLesen()?.id);
+      neu(); return;
+    }
+    if (b.matches('[data-lw-neu-laden]')) { ladeAuswertung(!!s.auswertung?.tests); return; }
   });
+  async function ladeAuswertung(tests) {
+    const s = z();
+    try { s.auswertung = await rufe('auswertung', { serie: nr, tests }); if (s.auswertung.anzahl.schueler === 0 && !tests) return ladeAuswertung(true); } catch (err) { s.fehler = err.message; }
+    neu();
+  }
   el.addEventListener('input', (e) => {
     if (e.target.matches('[data-lw-text]')) z().text = e.target.value;
+    if (e.target.matches('[data-lw-entwurf]')) z().entwurf = e.target.value;
   });
   el.addEventListener('change', (e) => {
     if (e.target.matches('[data-lw-teil]')) z().teil = e.target.value;
     if (e.target.matches('[data-lw-datei]')) bilderDazu([...e.target.files]);
+    if (e.target.matches('[data-lw-tests]')) ladeAuswertung(e.target.checked);
+    if (e.target.matches('[data-lw-alle]')) { z().alleAufgaben = e.target.checked; neu(); }
   });
   // Einfügen (GoodNotes-Lasso, Screenshot) und Hineinziehen (Split View)
   // Safari auf dem iPad zeigt „Einsetzen“ nur in einem bearbeitbaren Feld (data-lw-feld). Bilder kommen je nach
   // Quelle als files, als items oder nur als eingefügtes <img>; alle drei Wege werden abgefangen.
   el.addEventListener('paste', (e) => {
+    if (!e.target.closest?.('[data-lw-ablage]')) return;
     const cd = e.clipboardData;
     let dateien = [...(cd?.files || [])].filter((d) => d.type.startsWith('image/'));
     if (!dateien.length) dateien = [...(cd?.items || [])].filter((i) => i.kind === 'file' && i.type.startsWith('image/')).map((i) => i.getAsFile()).filter(Boolean);

@@ -288,3 +288,35 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-lw-feld img { max-height: 80px; }
 .m-lw-quellen { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
 .m-lw-quellen .m-lw-datei { margin-top: 0; }
+/* Prüfgespräch (04.12.2026) */
+.m-lw-verlauf { display: flex; flex-direction: column; gap: .45rem; max-height: 60vh; overflow-y: auto; padding: .2rem 0 .4rem; }
+.m-lw-blase { max-width: 88%; padding: .55rem .8rem; border-radius: 16px; }
+.m-lw-blase p { margin: 0; font-size: 1rem; line-height: 1.45; }
+.m-lw-blase b { display: block; margin-bottom: .15rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
+.m-lw-blase.ich { align-self: flex-end; background: var(--green-pale); border: 1px solid var(--green-soft); border-bottom-right-radius: 4px; color: var(--ink); }
+.m-lw-blase.ki { align-self: flex-start; background: var(--grau-soft); border-bottom-left-radius: 4px; }
+.m-lw-blase.ki.art-richtig { background: var(--green-soft); }
+.m-lw-blase.ki.art-anstoss { background: var(--orange-soft); } .m-lw-blase.ki.art-anstoss b { color: var(--orange); }
+.m-lw-blase.ki.art-nicht_verstanden b { color: var(--grau); }
+.m-lw-marke { display: inline-block; padding: .05rem .45rem; border-radius: 999px; background: var(--grau-soft); color: var(--grau); font-size: .72rem; font-weight: 700; vertical-align: 1px; }
+.m-lw-blase.ich .m-lw-marke { background: #fff; }
+.m-lw-aktionen { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .5rem; }
+.m-lw-link { margin: .2rem 0 0; padding: 0; border: 0; background: none; color: var(--green); font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }
+.m-lw-stolperstein { margin: 0 0 .5rem; padding: .55rem .8rem; border-radius: 14px; background: var(--gold-soft); }
+.m-lw-stolperstein b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: #8a6210; }
+.m-lw-stolperstein p { margin: .25rem 0 0; }
+.m-lw-stolperstein .m-lw-notiz { width: 100%; box-sizing: border-box; margin-top: .3rem; }
+.m-lw-klein { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 0 .2rem; }
+.m-lw-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.m-lw-chips button { font: inherit; font-size: .88rem; padding: .35rem .75rem; border-radius: 999px; border: 1.5px solid var(--line2); background: #fff; color: var(--ink); cursor: pointer; }
+.m-lw-prompt { font-family: ui-monospace, Menlo, monospace; font-size: .78rem; }
+.m-lw-tabelle { overflow-x: auto; margin: .5rem 0; }
+.m-lw-tabelle table { border-collapse: collapse; font-size: .82rem; white-space: nowrap; }
+.m-lw-tabelle th, .m-lw-tabelle td { padding: .3rem .5rem; border-bottom: 1px solid var(--line2); text-align: right; }
+.m-lw-tabelle th:first-child { text-align: left; }
+.m-lw-tabelle thead th { color: var(--muted); font-weight: 600; white-space: normal; vertical-align: bottom; }
+.m-lw-tabelle tr.jetzt { background: var(--green-pale); }
+.m-lw-h { margin: .9rem 0 .3rem; font-size: .95rem; }
+.m-lw-liste { margin: 0; padding-left: 1.3rem; }
+.m-lw-liste li { margin: .3rem 0; }
+.m-lw-liste.waagerecht { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; list-style: none; padding: 0; }
