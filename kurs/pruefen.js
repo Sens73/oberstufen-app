@@ -105,9 +105,10 @@ function pruefFeld(z, a) {
   }
   const teile = a.teile?.length > 1 ? `<label class="m-lw-teil">Teil <select data-lw-teil><option value="">ganze Aufgabe</option>${a.teile.map((t) => `<option ${z.teil === t ? 'selected' : ''}>${esc(t.replace(/\$/g, ''))}</option>`).join('')}</select></label>` : '';
   return `<div class="m-lw-einfuegen" tabindex="0" data-lw-ablage>
-      <p><b>Füge deine Lösung ein:</b> Foto, Screenshot oder Lasso-Kopie aus GoodNotes (einfügen oder hierher ziehen), oder tippe sie unten.</p>
+      <p><b>Füge deine Lösung ein:</b> Lasso-Kopie oder Screenshot aus GoodNotes, ein Foto, oder tippe sie unten.</p>
       <div class="m-lw-bilder">${z.bilder.map((b, i) => `<span><img src="data:${b.typ};base64,${b.daten}" alt="Bild ${i + 1}"><button type="button" data-lw-weg="${i}" aria-label="Bild entfernen">×</button></span>`).join('')}</div>
-      <label class="m-knopf hell m-lw-datei">Foto wählen<input type="file" accept="image/*" multiple data-lw-datei hidden></label>
+      <div class="m-lw-feld" contenteditable="true" role="textbox" aria-label="Bild hier einsetzen" data-lw-feld data-hinweis="Hier tippen, dann „Einsetzen“ wählen (oder Bild hierher ziehen)"></div>
+      <div class="m-lw-quellen">${navigator.clipboard?.read ? '<button type="button" class="m-knopf hell" data-lw-ablage-lesen>Aus Zwischenablage einfügen</button>' : ''}<label class="m-knopf hell m-lw-datei">Foto wählen<input type="file" accept="image/*" multiple data-lw-datei hidden></label></div>
     </div>
     <textarea class="m-lw-text" rows="4" maxlength="6000" placeholder="… oder hier tippen (oder ergänzen)" data-lw-text>${esc(z.text)}</textarea>
     <div class="m-lw-knoepfe">${teile}<button type="button" class="m-knopf" data-lw-los="pruefen">Prüfen</button>${z.rest != null ? `<span class="m-lw-info">Heute noch ${z.rest}</span>` : ''}</div>
@@ -115,8 +116,19 @@ function pruefFeld(z, a) {
 }
 
 // Bild verkleinern (lange Seite höchstens 1600 px), als JPEG
+// (createImageBitmap kann ältere iPads nicht bei jedem Format; dann über ein <img>)
+async function bildOeffnen(datei) {
+  try { return await createImageBitmap(datei); } catch {
+    const url = URL.createObjectURL(datei);
+    try {
+      const img = new Image();
+      await new Promise((ok, nein) => { img.onload = ok; img.onerror = nein; img.src = url; });
+      return img;
+    } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  }
+}
 async function bildLesen(datei) {
-  const bmp = await createImageBitmap(datei);
+  const bmp = await bildOeffnen(datei);
   const f = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas');
   c.width = Math.round(bmp.width * f); c.height = Math.round(bmp.height * f);
@@ -160,7 +172,7 @@ function anbinden(el, nr, auf) {
   const aufgabe = () => auf.find((x) => x.id === z().aufgabe) || auf[0];
   async function bilderDazu(dateien) {
     for (const d of dateien) {
-      if (!d.type.startsWith('image/') || z().bilder.length >= 3) continue;
+      if ((d.type && !d.type.startsWith('image/')) || z().bilder.length >= 3) continue;
       try { z().bilder.push(await bildLesen(d)); } catch { z().fehler = 'Dieses Bild kann ich nicht lesen.'; }
     }
     neu();
@@ -175,6 +187,18 @@ function anbinden(el, nr, auf) {
       if (s.offen === 'pruefen') G.starten(); // Giac schon laden
       if (s.offen) mlLaden().then(neu);
       neu(); return;
+    }
+    if (b.matches('[data-lw-ablage-lesen]')) {
+      try {
+        const dateien = [];
+        for (const teil of await navigator.clipboard.read()) {
+          const typ = teil.types.find((t) => t.startsWith('image/'));
+          if (typ) dateien.push(await teil.getType(typ));
+        }
+        if (dateien.length) bilderDazu(dateien);
+        else { s.fehler = 'In der Zwischenablage ist kein Bild. Kopiere in GoodNotes zuerst mit dem Lasso.'; neu(); }
+      } catch { s.fehler = 'Die Zwischenablage ließ sich nicht lesen. Tippe ins gestrichelte Feld und wähle „Einsetzen“.'; neu(); }
+      return;
     }
     if (b.dataset.lwWeg != null) { s.bilder.splice(Number(b.dataset.lwWeg), 1); neu(); return; }
     if (b.matches('[data-lw-neu]')) { s.ergebnis = null; s.gemeldet = false; s.melden = false; neu(); return; }
@@ -220,9 +244,31 @@ function anbinden(el, nr, auf) {
     if (e.target.matches('[data-lw-datei]')) bilderDazu([...e.target.files]);
   });
   // Einfügen (GoodNotes-Lasso, Screenshot) und Hineinziehen (Split View)
+  // Safari auf dem iPad zeigt „Einsetzen“ nur in einem bearbeitbaren Feld (data-lw-feld). Bilder kommen je nach
+  // Quelle als files, als items oder nur als eingefügtes <img>; alle drei Wege werden abgefangen.
   el.addEventListener('paste', (e) => {
-    const dateien = [...(e.clipboardData?.items || [])].filter((i) => i.type.startsWith('image/')).map((i) => i.getAsFile()).filter(Boolean);
-    if (dateien.length) { e.preventDefault(); bilderDazu(dateien); }
+    const cd = e.clipboardData;
+    let dateien = [...(cd?.files || [])].filter((d) => d.type.startsWith('image/'));
+    if (!dateien.length) dateien = [...(cd?.items || [])].filter((i) => i.kind === 'file' && i.type.startsWith('image/')).map((i) => i.getAsFile()).filter(Boolean);
+    if (dateien.length) { e.preventDefault(); bilderDazu(dateien); return; }
+    const feld = e.target.closest?.('[data-lw-feld]');
+    if (feld) setTimeout(() => ausFeld(feld), 50);
+  });
+  async function ausFeld(feld) {
+    const bilder = [...feld.querySelectorAll('img')];
+    const dateien = [];
+    for (const img of bilder) {
+      try { const b = await (await fetch(img.src)).blob(); if (b.type.startsWith('image/')) dateien.push(b); } catch { /* fremde Adresse */ }
+    }
+    const text = feld.innerText.trim();
+    feld.textContent = '';
+    if (text && !dateien.length) { z().text = (z().text ? z().text + '\n' : '') + text; neu(); return; }
+    if (dateien.length) bilderDazu(dateien);
+    else if (bilder.length) { z().fehler = 'Dieses Bild kann ich nicht übernehmen. Versuche „Foto wählen“.'; neu(); }
+  }
+  el.addEventListener('input', (e) => {
+    const feld = e.target.closest?.('[data-lw-feld]');
+    if (feld && feld.querySelector('img')) setTimeout(() => ausFeld(feld), 50);
   });
   el.addEventListener('dragover', (e) => { if (e.target.closest('[data-lw-ablage]')) e.preventDefault(); });
   el.addEventListener('drop', (e) => {

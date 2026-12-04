@@ -282,3 +282,9 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-lw-ergebnis.art-fehler, .m-lw-ergebnis.art-luecke { background: var(--gold-soft); } .m-lw-ergebnis.art-fehler b, .m-lw-ergebnis.art-luecke b { color: #8a6210; }
 .m-lw-ergebnis small { display: block; margin-top: .3rem; color: var(--muted); font-size: .76rem; }
 .m-lw-loesung { margin-top: .2rem; }
+.m-lw-feld { margin-top: .5rem; min-height: 3.2rem; padding: .6rem .7rem; border: 1px solid var(--line2); border-radius: 10px; background: #fff; font-size: .9rem; outline: none; -webkit-user-select: text; user-select: text; overflow: hidden; }
+.m-lw-feld:empty::before { content: attr(data-hinweis); color: var(--muted); }
+.m-lw-feld:focus { border-color: var(--teal); }
+.m-lw-feld img { max-height: 80px; }
+.m-lw-quellen { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.m-lw-quellen .m-lw-datei { margin-top: 0; }
