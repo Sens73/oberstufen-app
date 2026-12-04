@@ -6,6 +6,7 @@
 import { KURSE, PHASEN, BALD, FOTO, PHASENBILD } from './kurse.js';
 import * as F from './fortschritt.js';
 import * as R from './reihenfolge.js';
+import * as P from './pruefen.js';
 import { pfeile, math, spalte, mn } from '../kern/mathml.js';
 import { TABLEAUS } from '../werkzeuge/werkstatt/tableaus.js';
 
@@ -204,6 +205,7 @@ export default {
           </li>`).join('')}
         </ol>`;
       einstiegAnpassen(panel);
+      P.montieren(panel);
       const ziel = panel.querySelector('.m-schritt.offen') || (params.get('z') && panel.querySelector(`[data-schritt="${params.get('z')}"]`));
       if (ziel) setTimeout(() => ziel.scrollIntoView({ block: 'start' }), 60);
       gefeiert = null;
@@ -219,6 +221,7 @@ export default {
       if (x.bilder) inhalt += x.bilder.map((b) => `<a class="m-blatt-link" href="kurs/${b.datei}" target="_blank" rel="noopener" title="Groß ansehen"><img class="m-blatt" src="kurs/${b.datei}" width="${b.b}" height="${b.h}" alt="${esc(x.titel)}" loading="lazy"></a>`).join('');
       if (x.art === 'verweis') inhalt += `<p class="m-auftrag">${esc(x.text)}</p>${x.themen?.length ? `<ul class="m-themen">${x.themen.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
       else if (x.text) inhalt += `<p class="m-auftrag">${txt(x.text)}</p>`;
+      if (x.art === 'aufgabe') inhalt += P.platz(x.id); // Lernweg mit KI-Prüfung, falls es Musterlösungen gibt
       const knoepfe = [];
       if (x.tableau && TABLEAU_IDS.has(x.tableau)) knoepfe.push(`<a class="m-knopf" href="#werkstatt?tableau=${x.tableau}">In der Werkstatt ansehen</a>`);
       if (x.hilfen?.length) {

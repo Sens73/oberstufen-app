@@ -240,3 +240,45 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .zieht { opacity: .85; transform: scale(1.03); box-shadow: var(--shadow); z-index: 5; position: relative; cursor: grabbing; }
 .m-schritt.zieht { background: #fff; border-radius: 16px; }
 .m-karte .m-griff ~ .m-frage { left: 50px; }
+
+/* Lernweg mit KI-Prüfung (kurs/pruefen.js): grau mit Rahmen, Grün für Üben wie in den Serien */
+.m-lernweg { margin: .2rem 0 .8rem; padding: .8rem .9rem; background: #fff; border: 1px solid var(--line2); border-radius: 18px; }
+.m-lw-weg { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin: 0 0 .6rem; padding: 0; font-size: .82rem; color: var(--muted); }
+.m-lw-weg li { display: inline-flex; align-items: center; gap: .35rem; }
+.m-lw-weg li span { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 1.5px solid var(--line2); font-weight: 700; font-size: .75rem; }
+.m-lw-weg li.war span { background: var(--green-soft); border-color: var(--green-soft); color: var(--green); }
+.m-lw-weg li.jetzt { color: var(--green-dark); font-weight: 700; }
+.m-lw-weg li.jetzt span { background: var(--green); border-color: var(--green); color: #fff; }
+.m-lw-wahl { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .5rem; }
+.m-lw-wahl button { font: inherit; font-size: .88rem; padding: .35rem .75rem; border-radius: 999px; border: 1.5px solid var(--line2); background: #fff; color: var(--ink); cursor: pointer; }
+.m-lw-wahl button[aria-selected="true"] { border-color: var(--green); background: var(--green-pale); color: var(--green-dark); font-weight: 700; }
+.m-lw-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; }
+.m-lw-knoepfe .m-knopf.hell[aria-pressed="true"] { background: var(--green-soft); color: var(--green-dark); outline: 2px solid var(--green); outline-offset: -2px; }
+.m-lw-unten { margin-top: .7rem; }
+.m-lw-info { margin: .3rem 0; color: var(--muted); font-size: .9rem; }
+.m-lw-info.klein { font-size: .78rem; }
+.m-lw-warte { margin: .5rem 0; color: var(--green-dark); font-weight: 600; }
+.m-lw-warte::before { content: ''; display: inline-block; width: .9rem; height: .9rem; margin-right: .5rem; vertical-align: -2px; border: 2px solid var(--green-soft); border-top-color: var(--green); border-radius: 50%; animation: lw-dreh 1s linear infinite; }
+@keyframes lw-dreh { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .m-lw-warte::before { animation: none; } }
+.m-lw-fehler { margin: .5rem 0 0; padding: .5rem .7rem; border-radius: 12px; background: var(--rot-soft); color: #8a2b29; }
+.m-lw-einfuegen { padding: .7rem; border: 2px dashed var(--line2); border-radius: 14px; background: var(--flaeche); outline: none; }
+.m-lw-einfuegen:focus-within, .m-lw-einfuegen:focus { border-color: var(--teal); }
+.m-lw-einfuegen p { margin: 0 0 .5rem; font-size: .9rem; }
+.m-lw-bilder { display: flex; flex-wrap: wrap; gap: .5rem; }
+.m-lw-bilder span { position: relative; }
+.m-lw-bilder img { display: block; height: 96px; max-width: 220px; object-fit: contain; border-radius: 8px; background: #fff; border: 1px solid var(--line2); }
+.m-lw-bilder button { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; cursor: pointer; font-size: 1rem; line-height: 1; }
+.m-lw-datei { margin-top: .5rem; cursor: pointer; }
+.m-lw-text { display: block; box-sizing: border-box; width: 100%; margin-top: .5rem; padding: .6rem .7rem; font: inherit; border: 1px solid var(--line2); border-radius: 12px; resize: vertical; }
+.m-lw-teil { font-size: .9rem; color: var(--muted); }
+.m-lw-teil select { font: inherit; padding: .4rem; border-radius: 10px; border: 1px solid var(--line2); }
+.m-lw-notiz { flex: 1 1 14rem; font: inherit; padding: .55rem .7rem; border: 1px solid var(--line2); border-radius: 12px; }
+.m-lw-anstoss, .m-lw-ergebnis { padding: .7rem .9rem; border-radius: 14px; background: var(--grau-soft); }
+.m-lw-anstoss b, .m-lw-ergebnis b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); }
+.m-lw-anstoss p, .m-lw-ergebnis p { margin: .3rem 0; font-size: 1.02rem; }
+.m-lw-anstoss { background: var(--orange-soft); } .m-lw-anstoss b { color: var(--orange); }
+.m-lw-ergebnis.art-richtig { background: var(--green-soft); } .m-lw-ergebnis.art-richtig b { color: var(--green); }
+.m-lw-ergebnis.art-fehler, .m-lw-ergebnis.art-luecke { background: var(--gold-soft); } .m-lw-ergebnis.art-fehler b, .m-lw-ergebnis.art-luecke b { color: #8a6210; }
+.m-lw-ergebnis small { display: block; margin-top: .3rem; color: var(--muted); font-size: .76rem; }
+.m-lw-loesung { margin-top: .2rem; }
