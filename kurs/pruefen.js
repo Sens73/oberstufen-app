@@ -43,14 +43,16 @@ export function montieren(wurzel) {
 }
 
 // Text der KI mit $…$ als MathML (MathLive, schon im Gerät gespeichert)
-let ml = null;
-const mlLaden = () => (ml ||= import('../formel/vendor/mathlive/mathlive.min.mjs'));
+let ml = null, mlVersprechen = null; // ml = das geladene Modul (nicht das Versprechen)
+const mlLaden = () => (mlVersprechen ||= import('../formel/vendor/mathlive/mathlive.min.mjs').then((m) => (ml = m)).catch(() => null));
+// Ersatz, falls MathLive fehlt: häufige Befehle lesbar machen statt roh anzeigen
+const ohneTex = (t) => t.replace(/\\mid/g, ' | ').replace(/\\cdot/g, '·').replace(/\\vec\{?([a-zA-Z])\}?/g, '$1⃗').replace(/\\[a-zA-Z]+/g, '').replace(/[{}]/g, '');
 function setzen(text) {
   const teile = String(text || '').split(/(\$[^$]+\$)/g);
   return teile.map((t) => {
     if (!/^\$[^$]+\$$/.test(t)) return esc(t);
     const latex = t.slice(1, -1);
-    try { return ml?.convertLatexToMathMl ? `<math>${ml.convertLatexToMathMl(latex)}</math>` : esc(latex); } catch { return esc(latex); }
+    try { return ml?.convertLatexToMathMl ? `<math>${ml.convertLatexToMathMl(latex)}</math>` : esc(ohneTex(latex)); } catch { return esc(ohneTex(latex)); }
   }).join('');
 }
 
