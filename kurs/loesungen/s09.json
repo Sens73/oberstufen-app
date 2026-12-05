@@ -1,0 +1,550 @@
+{
+ "hinweis": "Berechnet von loesungen_einlesen.py aus „Serie 9 - Musterlösungen.tex“. Nicht von Hand ändern.",
+ "serie": 9,
+ "aufgaben": [
+  {
+   "id": "a1",
+   "titel": "Aufgabe 1",
+   "schritt": "s9-11",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)",
+    "e)",
+    "f)"
+   ],
+   "aufgabe": "Prüfen Sie, ob die Vektoren \\(\\vec a\\) und \\(\\vec b\\) zueinander orthogonal sind.",
+   "loesung": "\\nebeneinander{\n\\idee{Orthogonal genau dann, wenn das Skalarprodukt null ist: \\(\\vec a\\perp\\vec b\\ \\Leftrightarrow\\ \\vec a\\cdot\\vec b=0\\).}\n\\teil{a)}\n\\rechnung{\\vek{2\\\\0\\\\0}\\cdot\\vek{0\\\\3\\\\5}&=2\\cdot0+0\\cdot3+0\\cdot5=0}\n$\\Rightarrow$ \\(\\vec a\\perp\\vec b\\)\n}{\n[Skizze]}\n\\teil{b)}\n\\rechnung{\\vek{2\\\\3\\\\-9}\\cdot\\vek{5\\\\1\\\\1}&=2\\cdot5+3\\cdot1+(-9)\\cdot1=10+3-9=4\\neq0}\n$\\Rightarrow$ nicht orthogonal\n\\teil{c)}\n\\rechnung{\\vek{1\\\\1\\\\7}\\cdot\\vek{-3\\\\-4\\\\1}&=1\\cdot(-3)+1\\cdot(-4)+7\\cdot1=-3-4+7=0}\n$\\Rightarrow$ \\(\\vec a\\perp\\vec b\\)\n\\teil{d)}\n\\rechnung{\\vek{0\\\\9\\\\17}\\cdot\\vek{21\\\\17\\\\-9}&=0\\cdot21+9\\cdot17+17\\cdot(-9)=0+153-153=0}\n$\\Rightarrow$ \\(\\vec a\\perp\\vec b\\)\n\\teil{e)}\n\\rechnung{\\vek{13\\\\1\\\\-6}\\cdot\\vek{-2\\\\1\\\\-3}&=13\\cdot(-2)+1\\cdot1+(-6)\\cdot(-3)=-26+1+18=-7\\neq0}\n$\\Rightarrow$ nicht orthogonal\n\\teil{f)}\n\\rechnung{\\vek{-4\\\\9\\\\-3}\\cdot\\vek{3\\\\7\\\\17}&=(-4)\\cdot3+9\\cdot7+(-3)\\cdot17=-12+63-51=0}\n$\\Rightarrow$ \\(\\vec a\\perp\\vec b\\)\n\nDie Vektoren sind in a), c), d) und f) zueinander orthogonal, in b) und e) nicht.\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a1.svg",
+    "b": 1596,
+    "h": 2728
+   }
+  },
+  {
+   "id": "a2",
+   "titel": "Aufgabe 2",
+   "schritt": "s9-11",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\(\\vec a=\\vek{0\\\\7\\\\5}\\), \\(\\vec b=\\vek{-7\\\\0\\\\2}\\), \\(\\vec c=\\vek{5\\\\2\\\\0}\\), \\(\\vec v=\\vek{2\\\\-5\\\\7}\\), \\(\\vec w=\\vek{6\\\\3\\\\-8}\\).\na) Zeigen Sie, dass \\(\\vec v\\) zu \\(\\vec a\\), \\(\\vec b\\) und \\(\\vec c\\) orthogonal ist, und beschreiben Sie, wie man solche Vektoren ohne Rechnung findet.\nb) Geben Sie drei zueinander nicht parallele Vektoren an, die zu \\(\\vec w\\) orthogonal sind.",
+   "loesung": "\\teil{a)}\n\\rechnung{\\vec a\\cdot\\vec v&=0\\cdot2+7\\cdot(-5)+5\\cdot7=0-35+35=0\\\\\n\\vec b\\cdot\\vec v&=(-7)\\cdot2+0\\cdot(-5)+2\\cdot7=-14+0+14=0\\\\\n\\vec c\\cdot\\vec v&=5\\cdot2+2\\cdot(-5)+0\\cdot7=10-10+0=0}\n$\\Rightarrow$ \\(\\vec v\\) ist zu \\(\\vec a\\), \\(\\vec b\\) und \\(\\vec c\\) orthogonal.\n\n\\textbf{Verfahren:} Eine Koordinate von \\(\\vec v\\) wird $0$. Die beiden anderen werden vertauscht, und bei einer davon wird das\nVorzeichen geändert. Dann heben sich die beiden Produkte im Skalarprodukt auf.\n\n\\lehrtext{Bei \\(\\vec a\\): \\(v_1\\) wird $0$, aus \\((-5\\mid7)\\) wird \\((7\\mid5)\\): \\(-5\\cdot7+7\\cdot5=0\\).}\n\\teil{b)}\n\\rechnung{\\vec n_1=\\vek{0\\\\8\\\\3},\\qquad \\vec n_2=\\vek{-3\\\\6\\\\0},\\qquad \\vec n_3=\\vek{8\\\\0\\\\6}}\n\\rechnung[Orange]{\\vec n_1\\cdot\\vec w&=0+24-24=0,\\qquad \\vec n_2\\cdot\\vec w=-18+18+0=0,\\qquad \\vec n_3\\cdot\\vec w=48+0-48=0}\n\\lehrtext{Die drei Vektoren haben ihre Null an verschiedenen Stellen, also ist keiner ein Vielfaches eines anderen.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a2.svg",
+    "b": 1596,
+    "h": 1599
+   }
+  },
+  {
+   "id": "a3",
+   "titel": "Aufgabe 3",
+   "schritt": "s9-11",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)",
+    "e)",
+    "f)"
+   ],
+   "aufgabe": "Bestimmen Sie einen Vektor \\(\\vec n\\neq\\vec o\\), der zu \\(\\vec a\\) und zu \\(\\vec b\\) orthogonal ist.",
+   "loesung": "\\nebeneinander{\n\\idee{Ansatz wie in Beispiel 3: zwei Gleichungen für drei Unbekannte (unterbestimmtes LGS), eine Variable ist frei wählbar.\nIn a) und b) sieht man die Lösung ohne LGS.}\n\\ansatz{\\vec n\\cdot\\vec a=0\\quad\\text{und}\\quad\\vec n\\cdot\\vec b=0}\n}{\n[Skizze]}\n\\teil{a)}\n\\rechnung{5n_1&=0,\\quad 2n_2=0\\quad\\Rightarrow\\quad n_1=n_2=0,\\ n_3\\text{ beliebig}\\quad\\Rightarrow\\quad\\underline{\\vec n=\\vek{0\\\\0\\\\1}}}\n\\teil{b)}\n\\rechnung{4n_3&=0\\quad\\Rightarrow\\quad n_3=0;\\qquad 2n_1+n_2=0\\quad\\Rightarrow\\quad\\underline{\\vec n=\\vek{1\\\\-2\\\\0}}}\n\\teil{c)}\n\\lgs{rcrcrcl}{3n_1&&&+&n_3&=&0\\\\ 2n_1&+&4n_2&+&2n_3&=&0}\n\\lehrtext{\\(n_1=t\\) (frei wählbar):}\n\\rechnung{n_3&=-3t;\\qquad 2t+4n_2-6t=0\\quad\\Leftrightarrow\\quad n_2=t\\\\\n\\vec n&=t\\cdot\\vek{1\\\\1\\\\-3},\\ t\\in\\mathbb R\\setminus\\{0\\};\\qquad\\text{für }t=1:\\ \\underline{\\vec n=\\vek{1\\\\1\\\\-3}}}\n\\rechnung[Orange]{\\text{P: }\\ 3+0-3=0\\wA,\\qquad 2+4-6=0\\wA}\n\\teil{d)}\n\\lgs{rcrcrcl}{n_1&-&n_2&+&4n_3&=&0\\\\ -n_1&+&2n_2&+&n_3&=&0}\n\\lehrtext{Beide Zeilen addieren: \\(n_2+5n_3=0\\); \\(n_3=t\\) (frei wählbar):}\n\\rechnung{n_2&=-5t,\\qquad n_1=n_2-4n_3=-5t-4t=-9t\\\\\n\\vec n&=t\\cdot\\vek{-9\\\\-5\\\\1};\\qquad\\text{für }t=1:\\ \\underline{\\vec n=\\vek{-9\\\\-5\\\\1}}}\n\\rechnung[Orange]{\\text{P: }\\ -9+5+4=0\\wA,\\qquad 9-10+1=0\\wA}\n\\teil{e)}\n\\lgs{rcrcrcl}{2n_1&+&6n_2&+&4n_3&=&0\\\\ -n_1&+&5n_2&+&2n_3&=&0}\n\\lehrtext{Erste Zeile halbieren und die zweite addieren: \\(8n_2+4n_3=0\\); \\(n_2=t\\):}\n\\rechnung{n_3&=-2t,\\qquad n_1=5n_2+2n_3=5t-4t=t\\\\\n\\vec n&=t\\cdot\\vek{1\\\\1\\\\-2};\\qquad\\text{für }t=1:\\ \\underline{\\vec n=\\vek{1\\\\1\\\\-2}}}\n\\rechnung[Orange]{\\text{P: }\\ 2+6-8=0\\wA,\\qquad -1+5-4=0\\wA}\n\\teil{f)}\n\\lgs{rcrcrcl}{3n_1&+&5n_2&-&n_3&=&0\\\\ -2n_1&+&n_2&&&=&0}\n\\rechnung{n_1&=t:\\quad n_2=2t,\\qquad n_3=3t+5\\cdot2t=13t\\\\\n\\vec n&=t\\cdot\\vek{1\\\\2\\\\13};\\qquad\\text{für }t=1:\\ \\underline{\\vec n=\\vek{1\\\\2\\\\13}}}\n\\rechnung[Orange]{\\text{P: }\\ 3+10-13=0\\wA,\\qquad -2+2+0=0\\wA}\n\nJedes Vielfache \\(t\\cdot\\vec n\\) mit \\(t\\neq0\\) ist ebenfalls eine Lösung.\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a3.svg",
+    "b": 1596,
+    "h": 4125
+   }
+  },
+  {
+   "id": "a4",
+   "titel": "Aufgabe 4",
+   "schritt": "s9-11",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "Bestimmen Sie einen Vektor \\(\\vec n\\), der zu \\(\\vec a\\) orthogonal ist und die angegebene Länge hat.\na) \\(\\vec a=\\vek{2\\\\1\\\\2}\\), \\(|\\vec n|=\\sqrt5\\)\\quad b) \\(\\vec a=\\vek{12\\\\-3\\\\4}\\), \\(|\\vec n|=5\\)\\quad c) \\(\\vec a=\\vek{3\\\\-6\\\\2}\\), \\(|\\vec n|=3\\sqrt5\\)",
+   "loesung": "\\idee{Erst eine Richtung finden (wie in Aufgabe 2: eine Koordinate $0$, die anderen tauschen, ein Vorzeichen ändern),\ndann ihre Länge berechnen und auf die verlangte Länge strecken.}\n\\teil{a)}\n\\rechnung{\\vec n&=\\vek{1\\\\-2\\\\0}:\\quad \\vec n\\cdot\\vec a=2-2+0=0,\\qquad|\\vec n|=\\sqrt{1^2+(-2)^2+0^2}=\\sqrt5}\n$\\Rightarrow$ \\(\\underline{\\vec n=\\vek{1\\\\-2\\\\0}}\\) hat schon die richtige Länge.\n\\teil{b)}\n\\rechnung{\\vec n&=\\vek{0\\\\4\\\\3}:\\quad \\vec n\\cdot\\vec a=0-12+12=0,\\qquad|\\vec n|=\\sqrt{0^2+4^2+3^2}=\\sqrt{25}=5}\n$\\Rightarrow$ \\(\\underline{\\vec n=\\vek{0\\\\4\\\\3}}\\)\n\\teil{c)}\n\\rechnung{\\vec m&=\\vek{2\\\\1\\\\0}:\\quad \\vec m\\cdot\\vec a=6-6+0=0,\\qquad|\\vec m|=\\sqrt{2^2+1^2+0^2}=\\sqrt5\\\\\n\\vec n&=3\\cdot\\vec m=\\vek{6\\\\3\\\\0},\\qquad|\\vec n|=3\\sqrt5}\n$\\Rightarrow$ \\(\\underline{\\vec n=\\vek{6\\\\3\\\\0}}\\)\n\\vertiefung{Es gibt unendlich viele Lösungen: alle Vektoren der verlangten Länge in der Ebene senkrecht zu \\(\\vec a\\),\nzum Beispiel auch \\(-\\vec n\\).}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a4.svg",
+    "b": 1596,
+    "h": 2466
+   }
+  },
+  {
+   "id": "a5",
+   "titel": "Aufgabe 5",
+   "schritt": "s9-11",
+   "teile": [
+    "a) wahr",
+    "b) falsch",
+    "c) wahr"
+   ],
+   "aufgabe": "Wahr oder falsch? a) In der Ebene: Aus \\(\\vec a\\perp\\vec b\\) und \\(\\vec b\\perp\\vec c\\) folgt \\(\\vec a\\parallel\\vec c\\).\nb) Dasselbe im Raum. c) Aus \\(\\vec a\\perp\\vec b\\) und \\(\\vec a\\perp\\vec c\\) folgt \\(\\vec a\\perp(r\\cdot\\vec b+s\\cdot\\vec c)\\).",
+   "loesung": "\\nebeneinander{\n\\teil{a) wahr}\nIn der Ebene gibt es zu \\(\\vec b\\neq\\vec o\\) nur eine Richtung senkrecht zu \\(\\vec b\\). \\(\\vec a\\) und \\(\\vec c\\) haben beide diese\nRichtung $\\Rightarrow$ \\(\\vec a\\parallel\\vec c\\).\n\\teil{b) falsch}\nGegenbeispiel:\n\\rechnung{\\vec a=\\vek{1\\\\0\\\\0},\\ \\vec b=\\vek{0\\\\1\\\\0},\\ \\vec c=\\vek{0\\\\0\\\\1}}\n\\(\\vec a\\cdot\\vec b=0\\), \\(\\vec b\\cdot\\vec c=0\\), aber \\(\\vec a\\) und \\(\\vec c\\) sind nicht parallel (sogar orthogonal).\n}{\n[Skizze]}\n\\teil{c) wahr}\n\\rechnung{\\vec a\\cdot\\bigl(r\\cdot\\vec b+s\\cdot\\vec c\\bigr)&=r\\cdot(\\vec a\\cdot\\vec b)+s\\cdot(\\vec a\\cdot\\vec c)=r\\cdot0+s\\cdot0=0}\n\\lehrtext{Gesetze aus Beispiel 2 b) (Distributivgesetz) und das gemischte Assoziativgesetz.}\n$\\Rightarrow$ \\(\\vec a\\) ist zu jedem Vektor \\(r\\cdot\\vec b+s\\cdot\\vec c\\) orthogonal.\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a5.svg",
+    "b": 1596,
+    "h": 1316
+   }
+  },
+  {
+   "id": "a6",
+   "titel": "Aufgabe 6",
+   "schritt": "s9-11",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Würfel \\(ABCDEFGH\\). a) Welche Kanten sind zu \\(\\overline{AB}\\) orthogonal und schneiden \\(\\overline{AB}\\)?\nb) Welche Kanten sind zu \\(\\overline{AB}\\) orthogonal, schneiden \\(\\overline{AB}\\) aber nicht? Wie liegen sie zu \\(\\overline{AB}\\)?",
+   "loesung": "\\nebeneinander{\n\\teil{a)}\n\\(\\overline{AD}\\), \\(\\overline{BC}\\), \\(\\overline{AE}\\), \\(\\overline{BF}\\)\n\\teil{b)}\n\\(\\overline{EH}\\), \\(\\overline{FG}\\), \\(\\overline{CG}\\), \\(\\overline{DH}\\)\\par\nDiese Kanten sind zu \\(\\overline{AB}\\) windschief.\n\n\\lehrtext{„Geben Sie an“: Begründung in Orange. Orthogonal sind alle Kanten, die nicht parallel zu \\(\\overline{AB}\\) sind.\nDavon gehen vier von $A$ oder $B$ aus; die anderen vier liegen in der gegenüberliegenden Fläche oder parallel versetzt\nund haben mit \\(\\overline{AB}\\) keinen Punkt gemeinsam.}\n}{\n[Skizze]}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a6.svg",
+    "b": 1596,
+    "h": 953
+   }
+  },
+  {
+   "id": "a7",
+   "titel": "Aufgabe 7",
+   "schritt": "s9-11",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "Geben Sie eine Gerade $h$ an, die $g$ orthogonal schneidet. Wie viele solche Geraden gibt es?",
+   "loesung": "\\nebeneinander{\n\\idee{$h$ schneidet $g$: Stützpunkt von $g$ als Stützpunkt von $h$. $h$ orthogonal zu $g$: Richtungsvektor\n\\(\\vec v\\) mit \\(\\vec v\\cdot\\vec u=0\\) (wie in Aufgabe 2).}\n\\ansatz{h\\colon\\ \\vec x=\\ov{OP}+k\\cdot\\vec v\\quad\\text{mit}\\quad\\vec v\\cdot\\vec u=0}\n}{\n[Skizze]}\n\\teil{a)}\n\\rechnung{\\vek{0\\\\1\\\\0}\\cdot\\vek{3\\\\0\\\\4}&=0\\quad\\Rightarrow\\quad\\underline{h\\colon\\ \\vec x=\\vek{4\\\\1\\\\1}+k\\cdot\\vek{0\\\\1\\\\0}}}\n\\teil{b)}\n\\rechnung{\\vek{1\\\\-5\\\\0}\\cdot\\vek{5\\\\1\\\\-3}&=5-5+0=0\\quad\\Rightarrow\\quad\\underline{h\\colon\\ \\vec x=\\vek{2\\\\7\\\\-2}+k\\cdot\\vek{1\\\\-5\\\\0}}}\n\\teil{c)}\n\\rechnung{\\vek{1\\\\2\\\\0}\\cdot\\vek{2\\\\-1\\\\2}&=2-2+0=0\\quad\\Rightarrow\\quad\\underline{h\\colon\\ \\vec x=\\vek{-5\\\\0\\\\2}+k\\cdot\\vek{1\\\\2\\\\0}}}\n\nEs gibt unendlich viele solche Geraden: Jeder Punkt von $g$ kann Schnittpunkt sein, und durch jeden Punkt von $g$ gibt es\nim Raum unendlich viele Richtungen senkrecht zu $g$.\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a7.svg",
+    "b": 1596,
+    "h": 1706
+   }
+  },
+  {
+   "id": "a8",
+   "titel": "Aufgabe 8",
+   "schritt": "s9-11",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\(A(-5\\mid0\\mid-6)\\), \\(B(2\\mid5\\mid-2)\\), \\(C(5\\mid5\\mid4)\\), \\(D(-3\\mid-5\\mid8)\\).\na) Zeigen Sie, dass \\(\\overline{AC}\\) und \\(\\overline{BD}\\) gleich lang und zueinander orthogonal sind.\nb) Lena folgert: „Dann ist \\(ABCD\\) ein Quadrat.“ Beurteilen Sie.",
+   "loesung": "\\teil{a)}\n\\rechnung{\\ov{AC}&=\\vek{5-(-5)\\\\5-0\\\\4-(-6)}=\\vek{10\\\\5\\\\10},\\qquad \\betrag{\\ov{AC}}=\\sqrt{10^2+5^2+10^2}=\\sqrt{225}=15\\\\\n\\ov{BD}&=\\vek{-3-2\\\\-5-5\\\\8-(-2)}=\\vek{-5\\\\-10\\\\10},\\qquad \\betrag{\\ov{BD}}=\\sqrt{(-5)^2+(-10)^2+10^2}=\\sqrt{225}=15\\\\\n\\ov{AC}\\cdot\\ov{BD}&=10\\cdot(-5)+5\\cdot(-10)+10\\cdot10=-50-50+100=0}\n$\\Rightarrow$ Die Diagonalen sind gleich lang ($15$) und zueinander orthogonal.\n\\teil{b)}\n\\nebeneinander{\n\\idee{In einem Quadrat halbieren sich die Diagonalen außerdem gegenseitig: gleicher Mittelpunkt?}\n\\rechnung{\\ov{OM_{AC}}&=\\tfrac12\\cdot\\bigl(\\ov{OA}+\\ov{OC}\\bigr)=\\tfrac12\\cdot\\vek{0\\\\5\\\\-2}=\\vek{0\\\\2{,}5\\\\-1}\\\\\n\\ov{OM_{BD}}&=\\tfrac12\\cdot\\bigl(\\ov{OB}+\\ov{OD}\\bigr)=\\tfrac12\\cdot\\vek{-1\\\\0\\\\6}=\\vek{-0{,}5\\\\0\\\\3}}\n}{\n[Skizze]}\n$\\Rightarrow$ \\(M_{AC}(0\\mid2{,}5\\mid-1)\\neq M_{BD}(-0{,}5\\mid0\\mid3)\\): Die Diagonalen halbieren sich nicht.\\par\nLena hat nicht recht: \\(ABCD\\) ist kein Quadrat (nicht einmal ein Parallelogramm). Gleich lange, orthogonale Diagonalen reichen nicht.\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a8.svg",
+    "b": 1596,
+    "h": 1843
+   }
+  },
+  {
+   "id": "a9",
+   "titel": "Aufgabe 9",
+   "schritt": "s9-11",
+   "teile": [],
+   "aufgabe": "Klettergerüst mit \\(A(2{,}45\\mid1{,}3\\mid2{,}25)\\), \\(B(1{,}9\\mid4{,}45\\mid2{,}38)\\), \\(C(3{,}75\\mid3{,}05\\mid2{,}57)\\).\nÜberprüfen und beurteilen Sie die Angabe „rechter Winkel bei $C$“.",
+   "loesung": "\\nebeneinander{\n\\idee{Am Scheitel $C$ beginnen beide Vektoren: \\(\\ov{CA}\\) und \\(\\ov{CB}\\).}\n\\rechnung{\\ov{CA}&=\\vek{2{,}45-3{,}75\\\\1{,}3-3{,}05\\\\2{,}25-2{,}57}=\\vek{-1{,}3\\\\-1{,}75\\\\-0{,}32}\\\\\n\\ov{CB}&=\\vek{1{,}9-3{,}75\\\\4{,}45-3{,}05\\\\2{,}38-2{,}57}=\\vek{-1{,}85\\\\1{,}4\\\\-0{,}19}}\n}{\n[Skizze]}\n\\rechnung{\\ov{CA}\\cdot\\ov{CB}&=(-1{,}3)\\cdot(-1{,}85)+(-1{,}75)\\cdot1{,}4+(-0{,}32)\\cdot(-0{,}19)\\\\\n&=2{,}405-2{,}45+0{,}0608=0{,}0158\\neq0}\n\\rechnung{\\gamma&=\\acos\\left(\\frac{\\ov{CA}\\cdot\\ov{CB}}{\\betrag{\\ov{CA}}\\cdot\\betrag{\\ov{CB}}}\\right)\n=\\acos\\left(\\frac{0{,}0158}{\\sqrt{4{,}8549}\\cdot\\sqrt{5{,}4186}}\\right)\\approx89{,}8^\\circ}\nMathematisch ist der Winkel bei $C$ kein rechter Winkel, er weicht aber nur um \\(0{,}2^\\circ\\) davon ab. Bei Messwerten,\ndie auf Zentimeter gerundet sind, ist das im Rahmen der Messgenauigkeit: Die Angabe des Herstellers ist praktisch richtig.\n\n\\neu",
+   "bild": {
+    "datei": "loesungen/s09/a9.svg",
+    "b": 1596,
+    "h": 1290
+   }
+  },
+  {
+   "id": "a10",
+   "titel": "Aufgabe 10",
+   "schritt": "s9-12",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)",
+    "e) bis h)"
+   ],
+   "aufgabe": "Berechnen Sie den Winkel zwischen \\(\\vec a\\) und \\(\\vec b\\); bei e) bis h) zuerst schätzen.",
+   "loesung": "\\nebeneinander{\n\\idee{Formel aus dem Wissenskasten, Taschenrechner im Modus DEG.}\n\\ansatz{\\alpha=\\acos\\left(\\frac{\\vec a\\cdot\\vec b}{|\\vec a|\\cdot|\\vec b|}\\right)}\n}{\\winkelskizze}\n\\teil{a)}\n\\rechnung{\\alpha&=\\acos\\left(\\frac{2\\cdot1+4\\cdot3+1\\cdot0}{\\sqrt{2^2+4^2+1^2}\\cdot\\sqrt{1^2+3^2+0^2}}\\right)\n=\\acos\\left(\\frac{14}{\\sqrt{21}\\cdot\\sqrt{10}}\\right)\\approx\\underline{15{,}0^\\circ}}\n\\teil{b)}\n\\rechnung{\\alpha&=\\acos\\left(\\frac{-4-42+6}{\\sqrt{69}\\cdot\\sqrt{46}}\\right)=\\acos\\left(\\frac{-40}{\\sqrt{3174}}\\right)\\approx\\underline{135{,}2^\\circ}}\n\\teil{c)}\n\\rechnung{\\alpha&=\\acos\\left(\\frac{-6-24-35}{\\sqrt{70}\\cdot\\sqrt{69}}\\right)=\\acos\\left(\\frac{-65}{\\sqrt{4830}}\\right)\\approx\\underline{159{,}3^\\circ}}\n\\teil{d)}\n\\rechnung{\\alpha&=\\acos\\left(\\frac{4+0-8}{\\sqrt{80}\\cdot\\sqrt3}\\right)=\\acos\\left(\\frac{-4}{\\sqrt{240}}\\right)\\approx\\underline{105{,}0^\\circ}}\n\\teil{e) bis h)}\n\\nebeneinander[.62]{\n\\rechnung{\\text{e) }\\alpha&=\\acos\\left(\\frac{18+5}{\\sqrt{37}\\cdot\\sqrt{34}}\\right)\\approx\\underline{49{,}6^\\circ}\\\\\n\\text{f) }\\alpha&=\\acos\\left(\\frac{24+0}{6\\cdot\\sqrt{52}}\\right)\\approx\\underline{56{,}3^\\circ}\\\\\n\\text{g) }\\alpha&=\\acos\\left(\\frac{-15+8}{\\sqrt{29}\\cdot5}\\right)\\approx\\underline{105{,}1^\\circ}\\\\\n\\text{h) }\\vec a\\cdot\\vec b&=10-10=0\\quad\\Rightarrow\\quad\\underline{\\alpha=90^\\circ}}\n}{\n[Skizze]}\n\\lehrtext{Schätzen an der Skizze: Liegt \\(\\vec b\\) im spitzen Bereich, ist \\(\\vec a\\cdot\\vec b>0\\); in g) zeigt \\(\\vec b\\) „nach hinten“,\nder Winkel ist stumpf.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a10.svg",
+    "b": 1596,
+    "h": 2171
+   }
+  },
+  {
+   "id": "a11",
+   "titel": "Aufgabe 11",
+   "schritt": "s9-12",
+   "teile": [],
+   "aufgabe": "\\(\\vec a=\\vek{-4\\\\0\\\\-3}\\), \\(\\vec b=\\vek{2\\\\4\\\\1}\\). Winkel zwischen \\(\\vec a\\) und \\(\\vec b\\); ohne Rechnung: \\(2\\vec a\\) und \\(2\\vec b\\),\n\\(\\vec a\\) und \\(-\\vec b\\), \\(-\\vec a\\) und \\(\\vec b\\), \\(-\\vec a\\) und \\(-\\vec b\\).",
+   "loesung": "\\rechnung{\\alpha&=\\acos\\left(\\frac{-8+0-3}{\\sqrt{25}\\cdot\\sqrt{21}}\\right)=\\acos\\left(\\frac{-11}{5\\sqrt{21}}\\right)\\approx\\underline{118{,}7^\\circ}}\n\\nebeneinander{\n\\idee{Strecken ändert die Richtung nicht; ein Minuszeichen dreht den Pfeil um \\(180^\\circ\\).}\n\\rechnung{2\\vec a,\\ 2\\vec b:&\\quad118{,}7^\\circ\\\\\n\\vec a,\\ -\\vec b:&\\quad180^\\circ-118{,}7^\\circ=61{,}3^\\circ\\\\\n-\\vec a,\\ \\vec b:&\\quad61{,}3^\\circ\\\\\n-\\vec a,\\ -\\vec b:&\\quad118{,}7^\\circ}\n}{\n[Skizze]}\n\\rechnung[Orange]{\\text{Kontrolle: }\\ (-\\vec a)\\cdot\\vec b=11:\\quad\\acos\\left(\\frac{11}{5\\sqrt{21}}\\right)\\approx61{,}3^\\circ}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a11.svg",
+    "b": 1596,
+    "h": 1197
+   }
+  },
+  {
+   "id": "a12",
+   "titel": "Aufgabe 12",
+   "schritt": "s9-12",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "a) Begründen Sie: Der Winkel ist genau dann spitz, wenn \\(\\vec a\\cdot\\vec b>0\\). Wann ist er stumpf?\nb) Sandra: „Je größer der Winkel zwischen zwei Vektoren der Länge 1, desto kleiner ihr Skalarprodukt.“",
+   "loesung": "\\nebeneinander{\n\\teil{a)}\n\\rechnung{\\vec a\\cdot\\vec b&=\\underbrace{|\\vec a|\\cdot|\\vec b|}_{>0}\\cdot\\cos(\\alpha)}\n$\\Rightarrow$ \\(\\vec a\\cdot\\vec b\\) hat dasselbe Vorzeichen wie \\(\\cos(\\alpha)\\). Für \\(0^\\circ\\le\\alpha<90^\\circ\\) ist\n\\(\\cos(\\alpha)>0\\), für \\(90^\\circ<\\alpha\\le180^\\circ\\) ist \\(\\cos(\\alpha)<0\\).\\par\nAlso: spitz \\(\\Leftrightarrow\\vec a\\cdot\\vec b>0\\); stumpf \\(\\Leftrightarrow\\vec a\\cdot\\vec b<0\\); rechter Winkel \\(\\Leftrightarrow\\vec a\\cdot\\vec b=0\\).\n}{\n[Skizze]}\n\\teil{b)}\n\\rechnung{|\\vec a|=|\\vec b|=1\\quad\\Rightarrow\\quad\\vec a\\cdot\\vec b&=1\\cdot1\\cdot\\cos(\\alpha)=\\cos(\\alpha)}\nDie Kosinusfunktion ist auf \\([0^\\circ;180^\\circ]\\) streng monoton fallend. Sandra hat recht.\n\\vertiefung{Ohne die Bedingung „Länge 1“ stimmt die Aussage nicht: \\(\\vec a=\\vek{1\\\\0\\\\0}\\) und \\(\\vec b=\\vek{1\\\\1\\\\0}\\)\nschließen \\(45^\\circ\\) ein, Skalarprodukt $1$; \\(\\vec a\\) und \\(\\vec c=\\vek{2\\\\10\\\\0}\\) schließen etwa \\(78{,}7^\\circ\\) ein, Skalarprodukt $2$.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a12.svg",
+    "b": 1596,
+    "h": 1474
+   }
+  },
+  {
+   "id": "a13",
+   "titel": "Aufgabe 13 · Fehlerdetektiv",
+   "schritt": "s9-12",
+   "teile": [],
+   "aufgabe": "Dreieck mit \\(A(-2\\mid1\\mid3)\\), \\(B(-5\\mid5\\mid4)\\), \\(C(3\\mid2\\mid1)\\). Mike erhält \\(\\alpha\\approx117{,}7^\\circ\\) und \\(\\beta\\approx147{,}6^\\circ\\).\nFinden Sie den Fehler und berechnen Sie alle Innenwinkel.",
+   "loesung": "\\nebeneinander{\n\\idee{Zwei stumpfe Innenwinkel sind unmöglich (\\(117{,}7^\\circ+147{,}6^\\circ>180^\\circ\\)).}\n\\textbf{Fehler in Zeile (3):} Für den Winkel bei $B$ müssen beide Vektoren in $B$ beginnen. Mike nimmt \\(\\ov{AB}\\) statt\n\\(\\ov{BA}\\) und berechnet so den Nebenwinkel \\(180^\\circ-\\beta\\).\n}{\n[Skizze]}\n\\rechnung{\\ov{AB}&=\\vek{-3\\\\4\\\\1},\\quad \\ov{AC}=\\vek{5\\\\1\\\\-2},\\quad \\ov{BA}=\\vek{3\\\\-4\\\\-1},\\quad \\ov{BC}=\\vek{8\\\\-3\\\\-3},\\quad\n\\ov{CA}=\\vek{-5\\\\-1\\\\2},\\quad \\ov{CB}=\\vek{-8\\\\3\\\\3}}\n\\rechnung{\\alpha&=\\acos\\left(\\frac{\\ov{AB}\\cdot\\ov{AC}}{\\betrag{\\ov{AB}}\\cdot\\betrag{\\ov{AC}}}\\right)\n=\\acos\\left(\\frac{-15+4-2}{\\sqrt{26}\\cdot\\sqrt{30}}\\right)\\approx\\underline{117{,}7^\\circ}\\\\\n\\beta&=\\acos\\left(\\frac{\\ov{BA}\\cdot\\ov{BC}}{\\betrag{\\ov{BA}}\\cdot\\betrag{\\ov{BC}}}\\right)\n=\\acos\\left(\\frac{24+12+3}{\\sqrt{26}\\cdot\\sqrt{82}}\\right)\\approx\\underline{32{,}4^\\circ}\\\\\n\\gamma&=\\acos\\left(\\frac{\\ov{CA}\\cdot\\ov{CB}}{\\betrag{\\ov{CA}}\\cdot\\betrag{\\ov{CB}}}\\right)\n=\\acos\\left(\\frac{40-3+6}{\\sqrt{30}\\cdot\\sqrt{82}}\\right)\\approx\\underline{29{,}9^\\circ}}\n\\rechnung[Orange]{\\text{Kontrolle: }\\ 117{,}7^\\circ+32{,}4^\\circ+29{,}9^\\circ=180^\\circ}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a13.svg",
+    "b": 1596,
+    "h": 1531
+   }
+  },
+  {
+   "id": "a14",
+   "titel": "Aufgabe 14",
+   "schritt": "s9-12",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\(A(2\\mid-1\\mid0)\\), \\(B(0\\mid0\\mid0)\\), \\(C(-2\\mid1\\mid-1)\\), \\(D(-2\\mid2\\mid4)\\).\na) Zeigen Sie, dass die vier Punkte nicht in einer Ebene liegen. b) Innenwinkel des Vierecks \\(ABCD\\) und ihre Summe.",
+   "loesung": "\\teil{a)}\n\\nebeneinander{\n\\idee{Liegen die Punkte in einer Ebene, ist \\(\\ov{AD}\\) eine Linearkombination von \\(\\ov{AB}\\) und \\(\\ov{AC}\\) (Serie 7).}\n\\ansatz{\\ov{AD}=c_1\\cdot\\ov{AB}+c_2\\cdot\\ov{AC}}\n}{\n[Skizze]}\n\\rechnung{\\vek{-4\\\\3\\\\4}&=c_1\\cdot\\vek{-2\\\\1\\\\0}+c_2\\cdot\\vek{-4\\\\2\\\\-1}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &-2c_1&-&4c_2&=&-4&\\\\\n\\Pm\\ \\ &c_1&+&2c_2&=&3&\\\\\n\\cdot\\ \\ &&-&c_2&=&4&\\qquad\\Leftrightarrow\\quad\\underline{c_2=-4}}\n\\rechnung{-2c_1-4\\cdot(-4)&=-4\\quad\\Leftrightarrow\\quad\\underline{c_1=10}}\nP: \\(10+2\\cdot(-4)=2\\neq3\\)\\fA\\par\n$\\Rightarrow$ \\(\\ov{AD}\\) ist keine Linearkombination von \\(\\ov{AB}\\) und \\(\\ov{AC}\\): Die vier Punkte liegen nicht in einer Ebene.\n\\teil{b)}\n\\rechnung{\\alpha&=\\acos\\left(\\frac{\\ov{AB}\\cdot\\ov{AD}}{\\betrag{\\ov{AB}}\\cdot\\betrag{\\ov{AD}}}\\right)\n=\\acos\\left(\\frac{\\vek{-2\\\\1\\\\0}\\cdot\\vek{-4\\\\3\\\\4}}{\\sqrt5\\cdot\\sqrt{41}}\\right)=\\acos\\left(\\frac{11}{\\sqrt{205}}\\right)\\approx\\underline{39{,}8^\\circ}\\\\\n\\beta&=\\acos\\left(\\frac{\\vek{2\\\\-1\\\\0}\\cdot\\vek{-2\\\\1\\\\-1}}{\\sqrt5\\cdot\\sqrt6}\\right)=\\acos\\left(\\frac{-5}{\\sqrt{30}}\\right)\\approx\\underline{155{,}9^\\circ}\\\\\n\\gamma&=\\acos\\left(\\frac{\\vek{2\\\\-1\\\\1}\\cdot\\vek{0\\\\1\\\\5}}{\\sqrt6\\cdot\\sqrt{26}}\\right)=\\acos\\left(\\frac{4}{\\sqrt{156}}\\right)\\approx\\underline{71{,}3^\\circ}\\\\\n\\delta&=\\acos\\left(\\frac{\\vek{0\\\\-1\\\\-5}\\cdot\\vek{4\\\\-3\\\\-4}}{\\sqrt{26}\\cdot\\sqrt{41}}\\right)=\\acos\\left(\\frac{23}{\\sqrt{1066}}\\right)\\approx\\underline{45{,}2^\\circ}}\n\\lehrtext{Vektoren am Scheitel: bei $B$ \\(\\ov{BA},\\ov{BC}\\); bei $C$ \\(\\ov{CB},\\ov{CD}\\); bei $D$ \\(\\ov{DC},\\ov{DA}\\).}\n\\rechnung{\\alpha+\\beta+\\gamma+\\delta&\\approx312{,}2^\\circ}\nDie Winkelsumme beträgt etwa \\(312{,}2^\\circ\\) und nicht \\(360^\\circ\\) wie in jedem ebenen Viereck. Der Satz über die Winkelsumme\ngilt nur für ebene Vierecke; \\(ABCD\\) ist „geknickt“.\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a14.svg",
+    "b": 1596,
+    "h": 3382
+   }
+  },
+  {
+   "id": "a15",
+   "titel": "Aufgabe 15",
+   "schritt": "s9-12",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "a) Begründen Sie \\(A_\\triangle=\\frac12\\cdot|\\ov{AB}|\\cdot|\\ov{AC}|\\cdot\\sin(\\alpha)\\).\nb) Flächeninhalt für \\(A(-1\\mid2)\\), \\(B(5\\mid1)\\), \\(C(3\\mid3)\\). c) Für \\(A(3\\mid1\\mid4)\\), \\(B(-1\\mid5\\mid-2)\\), \\(C(0\\mid3\\mid7)\\).",
+   "loesung": "\\teil{a)}\n\\nebeneinander{\n\\(A_\\triangle=\\frac12\\cdot g\\cdot h\\) mit der Grundseite \\(g=\\betrag{\\ov{AB}}\\). Im rechtwinkligen Dreieck aus $A$, $C$ und dem\nHöhenfußpunkt gilt \\(\\sin(\\alpha)=\\frac{h}{\\betrag{\\ov{AC}}}\\), also \\(h=\\betrag{\\ov{AC}}\\cdot\\sin(\\alpha)\\).\n\\rechnung{A_\\triangle&=\\tfrac12\\cdot\\betrag{\\ov{AB}}\\cdot\\betrag{\\ov{AC}}\\cdot\\sin(\\alpha)}\n}{\n[Skizze]}\n\\teil{b)}\n\\rechnung{\\ov{AB}&=\\vek{6\\\\-1},\\quad \\ov{AC}=\\vek{4\\\\1};\\qquad\n\\alpha=\\acos\\left(\\frac{24-1}{\\sqrt{37}\\cdot\\sqrt{17}}\\right)\\approx23{,}50^\\circ\\\\\nA_\\triangle&=\\tfrac12\\cdot\\sqrt{37}\\cdot\\sqrt{17}\\cdot\\sin(23{,}50^\\circ)\\approx\\underline{5}}\n\\teil{c)}\n\\rechnung{\\ov{AB}&=\\vek{-4\\\\4\\\\-6},\\quad \\ov{AC}=\\vek{-3\\\\2\\\\3};\\qquad\n\\alpha=\\acos\\left(\\frac{12+8-18}{\\sqrt{68}\\cdot\\sqrt{22}}\\right)\\approx87{,}04^\\circ\\\\\nA_\\triangle&=\\tfrac12\\cdot\\sqrt{68}\\cdot\\sqrt{22}\\cdot\\sin(87{,}04^\\circ)\\approx\\underline{19{,}31}}\nDie Flächeninhalte betragen $5$ FE und etwa \\(19{,}31\\) FE.\n\\vertiefung{Mit \\(\\sin^2+\\cos^2=1\\) ergibt sich ohne Winkel \\(A_\\triangle=\\frac12\\sqrt{|\\ov{AB}|^2\\,|\\ov{AC}|^2-(\\ov{AB}\\cdot\\ov{AC})^2}\\),\nin b) \\(\\frac12\\sqrt{37\\cdot17-23^2}=\\frac12\\sqrt{100}=5\\) exakt; in c) \\(\\frac12\\sqrt{1496-4}=\\frac12\\sqrt{1492}\\).}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a15.svg",
+    "b": 1596,
+    "h": 1687
+   }
+  },
+  {
+   "id": "a16",
+   "titel": "Aufgabe 16",
+   "schritt": "s9-12",
+   "teile": [],
+   "aufgabe": "Arbeit \\(W=\\vec F\\cdot\\vec s\\) mit \\(\\vec F=\\vek{3\\\\2}\\) (N) und \\(\\vec s=\\vek{12\\\\4}\\) (m). Berechnen Sie $W$ und erläutern Sie,\nwarum nur der Anteil der Kraft in Wegrichtung zählt.",
+   "loesung": "\\nebeneinander{\n\\rechnung{W&=\\vek{3\\\\2}\\cdot\\vek{12\\\\4}=36+8=44}\nDie Arbeit beträgt \\(44\\,\\mathrm{J}\\) (\\(1\\,\\mathrm N\\cdot1\\,\\mathrm m=1\\,\\mathrm J\\)).\n\n\\rechnung{W&=\\underbrace{|\\vec F|\\cdot\\cos(\\alpha)}_{F_s}\\cdot|\\vec s|,\\qquad\nF_s=\\frac{44}{\\sqrt{160}}\\approx3{,}48\\ \\mathrm N}\nNach dem Wissenskasten ist \\(|\\vec F|\\cdot\\cos(\\alpha)\\) die Länge der Projektion von \\(\\vec F\\) auf \\(\\vec s\\): der Anteil der\nKraft in Wegrichtung. Der Anteil senkrecht zum Weg drückt nur gegen den Hang und bewegt den Wagen nicht.\n}{\n[Skizze]}\n\n\\neu",
+   "bild": {
+    "datei": "loesungen/s09/a16.svg",
+    "b": 1596,
+    "h": 992
+   }
+  },
+  {
+   "id": "a17",
+   "titel": "Aufgabe 17",
+   "schritt": "s9-13",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)"
+   ],
+   "aufgabe": "Schneiden sich $g$ und $h$? Bestimmen Sie gegebenenfalls Schnittpunkt und Schnittwinkel.",
+   "loesung": "\\nebeneinander{\n\\idee{Erst die Lage (Serie 8, Baustein C11), denn einen Schnittwinkel gibt es nur, wenn sich die Geraden schneiden.\nDann der Schnittwinkel mit Betrag im Zähler.}\n\\ansatz{\\cos(\\gamma)=\\frac{|\\vec u\\cdot\\vec v|}{|\\vec u|\\cdot|\\vec v|}}\n}{\n[Skizze]}\n\\lehrtext{Im Buch steht in a) der Stützvektor \\((5\\mid-9\\mid-8)\\); damit schneiden sich $g$ und $h$ nicht. Die Serie verwendet\n\\((5\\mid-9\\mid0)\\).}\n\\teil{a)}\n\\ue{1) $g\\parallel h$ ?}\n\\rechnung{\\vek{3\\\\0\\\\-1}&=k\\cdot\\vek{1\\\\-2\\\\1}:\\quad 0=-2k\\ \\Leftrightarrow\\ k=0;\\qquad 3=0\\fA}\n$\\Rightarrow$ nicht parallel\n\\ue{2) $g=h$}\n\\rechnung{\\vek{4\\\\-7\\\\-1}+r\\cdot\\vek{3\\\\0\\\\-1}&=\\vek{5\\\\-9\\\\0}+s\\cdot\\vek{1\\\\-2\\\\1}\\\\\nr\\cdot\\vek{3\\\\0\\\\-1}-s\\cdot\\vek{1\\\\-2\\\\1}&=\\vek{1\\\\-2\\\\1}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &3r&-&s&=&1&\\\\\n\\cdot\\ \\ &&&2s&=&-2&\\qquad\\Leftrightarrow\\quad\\underline{s=-1}\\\\\n\\Pm\\ \\ &-r&-&s&=&1&}\n\\rechnung{3r-(-1)&=1\\quad\\Leftrightarrow\\quad\\underline{r=0}}\nP: \\(-0-(-1)=1\\)\\wA\\ $\\Rightarrow$ $g$ und $h$ schneiden sich.\n\\rechnung{\\ov{OS}&=\\vek{4\\\\-7\\\\-1}+0\\cdot\\vek{3\\\\0\\\\-1}=\\vek{4\\\\-7\\\\-1}\\quad\\Rightarrow\\quad\\underline{S(4\\mid-7\\mid-1)}}\n\\rechnung{\\gamma&=\\acos\\left(\\frac{|3+0-1|}{\\sqrt{10}\\cdot\\sqrt6}\\right)=\\acos\\left(\\frac{2}{\\sqrt{60}}\\right)\\approx\\underline{75{,}0^\\circ}}\n\\teil{b)}\n\\lehrtext{Richtungsvektoren \\((8\\mid1\\mid-2)\\) und \\((-1\\mid1\\mid1)\\) sind nicht kollinear (erste Koordinate: \\(k=-8\\), zweite: \\(1=-8\\)\\fA).}\n\\rechnung{r\\cdot\\vek{8\\\\1\\\\-2}-s\\cdot\\vek{-1\\\\1\\\\1}&=\\vek{-8\\\\-1\\\\2}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &8r&+&s&=&-8&\\\\\n\\cdot\\ \\ &r&-&s&=&-1&\\\\\n\\Pm\\ \\ &-2r&-&s&=&2&}\n\\lehrtext{Erste und zweite Zeile addieren:} \\(9r=-9\\ \\Leftrightarrow\\ \\underline{r=-1}\\), dann \\(-1-s=-1\\ \\Leftrightarrow\\ \\underline{s=0}\\).\\par\nP: \\(-2\\cdot(-1)-0=2\\)\\wA\n\\rechnung{\\ov{OS}&=\\vek{-1\\\\7\\\\1}-1\\cdot\\vek{8\\\\1\\\\-2}=\\vek{-9\\\\6\\\\3}\\quad\\Rightarrow\\quad\\underline{S(-9\\mid6\\mid3)}\\\\\n\\gamma&=\\acos\\left(\\frac{|-8+1-2|}{\\sqrt{69}\\cdot\\sqrt3}\\right)=\\acos\\left(\\frac{9}{\\sqrt{207}}\\right)\\approx\\underline{51{,}3^\\circ}}\n\\lehrtext{Ohne Betrag erhält man \\(128{,}7^\\circ\\), den stumpfen Nebenwinkel. Der Schnittwinkel ist der kleinere: \\(180^\\circ-128{,}7^\\circ=51{,}3^\\circ\\).}\n\\teil{c)}\n\\lehrtext{Richtungsvektoren \\((7\\mid-2\\mid3)\\) und \\((1\\mid2\\mid-1)\\) sind nicht kollinear (\\(k=7\\), \\(-2=14\\)\\fA).}\n\\rechnung{r\\cdot\\vek{7\\\\-2\\\\3}-s\\cdot\\vek{1\\\\2\\\\-1}&=\\vek{2\\\\4\\\\-2}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &7r&-&s&=&2&\\\\\n\\Pm\\ \\ &-2r&-&2s&=&4&\\\\\n\\cdot\\ \\ &3r&+&s&=&-2&}\n\\lehrtext{Erste und dritte Zeile addieren:} \\(10r=0\\ \\Leftrightarrow\\ \\underline{r=0}\\), dann \\(-s=2\\ \\Leftrightarrow\\ \\underline{s=-2}\\).\\par\nP: \\(0-2\\cdot(-2)=4\\)\\wA\n\\rechnung{\\ov{OS}&=\\vek{-2\\\\0\\\\3}\\quad\\Rightarrow\\quad\\underline{S(-2\\mid0\\mid3)};\\qquad\n\\vek{7\\\\-2\\\\3}\\cdot\\vek{1\\\\2\\\\-1}=7-4-3=0\\quad\\Rightarrow\\quad\\underline{\\gamma=90^\\circ}}\n\\teil{d)}\n\\rechnung{\\vek{-6{,}3\\\\9{,}3\\\\-4{,}8}&=k\\cdot\\vek{2{,}1\\\\-3{,}1\\\\1{,}6}\\quad\\Rightarrow\\quad\\text{für }k=-3\\text{ erfüllt}}\n$\\Rightarrow$ parallel. Beide Geraden haben denselben Stützpunkt \\((4{,}2\\mid1\\mid-0{,}3)\\) $\\Rightarrow$ $g$ und $h$ sind identisch.\nEs gibt keinen Schnittpunkt und keinen Schnittwinkel.\n\\lehrtext{Wer sofort die Formel benutzt, erhält \\(\\cos(\\gamma)=1\\), also \\(0^\\circ\\), und übersieht, dass die Geraden zusammenfallen.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a17.svg",
+    "b": 1596,
+    "h": 5005
+   }
+  },
+  {
+   "id": "a18",
+   "titel": "Aufgabe 18",
+   "schritt": "s9-13",
+   "teile": [],
+   "aufgabe": "\\(g\\colon\\vec x=\\vek{6\\\\-10\\\\-3}+r\\cdot\\vek{2\\\\-1\\\\3}\\), \\(h\\colon\\vec x=\\vek{4\\\\-2\\\\1}+s\\cdot\\vek{1\\\\3\\\\a}\\).\nBestimmen Sie $a$ so, dass sich $g$ und $h$ schneiden; Schnittpunkt und Schnittwinkel.",
+   "loesung": "\\idee{Gefragt ist nur nach dem Schnitt: direkt gleichsetzen (C11). Die erste und zweite Zeile enthalten kein $a$.}\n\\ue{$g=h$}\n\\rechnung{\\vek{6\\\\-10\\\\-3}+r\\cdot\\vek{2\\\\-1\\\\3}&=\\vek{4\\\\-2\\\\1}+s\\cdot\\vek{1\\\\3\\\\a}\\\\\nr\\cdot\\vek{2\\\\-1\\\\3}-s\\cdot\\vek{1\\\\3\\\\a}&=\\vek{-2\\\\8\\\\4}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2r&-&s&=&-2&\\op{a18}{\\cdot(-3)}\\\\\n\\cdot\\ \\ &-r&-&3s&=&8\\ziel{a18}&\\\\\n&3r&-&as&=&4&}\n\\zpfeil{a18}\n\\rechnung{-7r&=14\\quad\\Leftrightarrow\\quad\\underline{r=-2};\\qquad 2\\cdot(-2)-s=-2\\quad\\Leftrightarrow\\quad\\underline{s=-2}}\n\\lehrtext{Die dritte Zeile muss ebenfalls erfüllt sein:}\n\\rechnung{3\\cdot(-2)-a\\cdot(-2)&=4\\quad\\Leftrightarrow\\quad 2a=10\\quad\\Leftrightarrow\\quad\\underline{a=5}}\n\\rechnung{\\ov{OS}&=\\vek{6\\\\-10\\\\-3}-2\\cdot\\vek{2\\\\-1\\\\3}=\\vek{2\\\\-8\\\\-9}\\quad\\Rightarrow\\quad\\underline{S(2\\mid-8\\mid-9)}\\\\\n\\gamma&=\\acos\\left(\\frac{|2-3+15|}{\\sqrt{14}\\cdot\\sqrt{35}}\\right)=\\acos\\left(\\frac{14}{\\sqrt{490}}\\right)\\approx\\underline{50{,}8^\\circ}}\nFür \\(a=5\\) schneiden sich $g$ und $h$ in \\(S(2\\mid-8\\mid-9)\\) unter etwa \\(50{,}8^\\circ\\).\n\\lehrtext{Die Richtungsvektoren sind für kein $a$ kollinear (erste und zweite Koordinate: \\(k=2\\), aber \\(-1\\neq6\\)).}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/a18.svg",
+    "b": 1596,
+    "h": 2049
+   }
+  },
+  {
+   "id": "a19",
+   "titel": "Aufgabe 19",
+   "schritt": "s9-13",
+   "teile": [],
+   "aufgabe": "Landeanflug auf \\(g\\colon\\vec x=\\vek{20\\\\-40\\\\30}+t\\cdot\\vek{50\\\\10\\\\-3}\\), Schatten auf \\(g'\\colon\\vec x=\\vek{20\\\\-40\\\\0}+s\\cdot\\vek{50\\\\10\\\\0}\\).\nUnter welchem Winkel sinkt das Flugzeug?",
+   "loesung": "\\nebeneinander{\n\\idee{$g'$ ist die senkrechte Projektion von $g$ auf den Boden. Der Sinkwinkel ist der Winkel zwischen $g$ und $g'$.}\n\\rechnung{\\gamma&=\\acos\\left(\\frac{|2500+100+0|}{\\sqrt{2609}\\cdot\\sqrt{2600}}\\right)\\approx\\underline{3{,}4^\\circ}}\n}{\n[Skizze]}\n\\lehrtext{Die Geraden schneiden sich: Für \\(t=s=10\\) liegen beide im Aufsetzpunkt \\((520\\mid60\\mid0)\\) (dort ist \\(x_3=30-3\\cdot10=0\\)).}\nDas Flugzeug sinkt unter einem Winkel von etwa \\(3{,}4^\\circ\\).\n\n\\neu",
+   "bild": {
+    "datei": "loesungen/s09/a19.svg",
+    "b": 1596,
+    "h": 771
+   }
+  },
+  {
+   "id": "leitfrage-raumdiagonalen-im-wuerfel",
+   "titel": "Leitfrage · Raumdiagonalen im Würfel",
+   "schritt": "s9-14",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "Würfel mit der Kantenlänge \\(4\\,\\mathrm{dm}\\). a) Schätzen Sie den Winkel zwischen zwei Raumdiagonalen. b) Berechnen Sie ihn.\nc) Sind die Schnittwinkel für verschiedene Paare von Raumdiagonalen verschieden groß?",
+   "loesung": "\\nebeneinander{\n\\teil{a)}\n\\lehrtext{Schätzungen liegen oft bei \\(90^\\circ\\) oder \\(60^\\circ\\). Beides ist falsch.}\n\\teil{b)}\n\\idee{Würfel so ins Koordinatensystem legen, dass $A$ im Ursprung liegt: \\(A(0\\mid0\\mid0)\\), \\(B(4\\mid0\\mid0)\\), \\(G(4\\mid4\\mid4)\\), \\(H(0\\mid4\\mid4)\\).\nDie Raumdiagonalen \\(\\overline{AG}\\) und \\(\\overline{BH}\\) schneiden sich im Mittelpunkt \\(M(2\\mid2\\mid2)\\).}\n}{\n[Skizze]}\n\\rechnung{\\ov{AG}&=\\vek{4\\\\4\\\\4},\\qquad \\ov{BH}=\\vek{-4\\\\4\\\\4}\\\\\n\\gamma&=\\acos\\left(\\frac{|{-16}+16+16|}{\\sqrt{48}\\cdot\\sqrt{48}}\\right)=\\acos\\left(\\frac{16}{48}\\right)=\\acos\\left(\\frac13\\right)\\approx\\underline{70{,}5^\\circ}}\nZwei Raumdiagonalen schneiden sich unter etwa \\(70{,}5^\\circ\\).\n\\teil{c)}\nDie vier Raumdiagonalen haben die Richtungsvektoren \\(\\vek{4\\\\4\\\\4}\\), \\(\\vek{-4\\\\4\\\\4}\\), \\(\\vek{4\\\\-4\\\\4}\\) und \\(\\vek{4\\\\4\\\\-4}\\). Je zwei\nunterscheiden sich in genau einem Vorzeichen (oder in zweien, dann ist ein Vorzeichen von \\(-\\vec u\\) verschieden). Das\nSkalarprodukt ist deshalb immer \\(\\pm16\\), die Beträge sind immer \\(\\sqrt{48}\\).\n$\\Rightarrow$ Alle Paare schneiden sich unter demselben Winkel von etwa \\(70{,}5^\\circ\\). Das passt zur Symmetrie des Würfels.\n\\vertiefung{Der Winkel hängt nicht von der Kantenlänge ab: Mit Kantenlänge $a$ wird jedes Skalarprodukt zu \\(\\pm a^2\\) und\njeder Betrag zu \\(\\sqrt3\\,a\\), der Bruch bleibt \\(\\frac13\\). Derselbe Winkel steckt im Spat der Abituraufgabe 2012 3B.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/leitfrage-raumdiagonalen-im-wuerfel.svg",
+    "b": 1596,
+    "h": 1793
+   }
+  },
+  {
+   "id": "entdecken-die-cauchy-schwarz-ungleichung",
+   "titel": "Entdecken · Die Cauchy-Schwarz-Ungleichung",
+   "schritt": "s9-15",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "a) Begründen Sie \\(|\\vec a\\cdot\\vec b|\\le|\\vec a|\\cdot|\\vec b|\\). Wann gilt das Gleichheitszeichen?\nb) Folgern Sie \\((a_1b_1+a_2b_2+a_3b_3)^2\\le(a_1^2+a_2^2+a_3^2)(b_1^2+b_2^2+b_3^2)\\).\nc) Zeigen Sie: Aus \\(x+2y+2z=9\\) folgt \\(x^2+y^2+z^2\\ge9\\). Wann gilt das Gleichheitszeichen?",
+   "loesung": "\\teil{a)}\nFür \\(\\vec a=\\vec o\\) oder \\(\\vec b=\\vec o\\) sind beide Seiten $0$. Sonst gilt mit dem Winkel $\\alpha$ zwischen \\(\\vec a\\) und \\(\\vec b\\):\n\\rechnung{|\\vec a\\cdot\\vec b|&=|\\vec a|\\cdot|\\vec b|\\cdot\\underbrace{|\\cos(\\alpha)|}_{\\le1}\\le|\\vec a|\\cdot|\\vec b|}\nGleichheit gilt genau dann, wenn \\(|\\cos(\\alpha)|=1\\), also \\(\\alpha=0^\\circ\\) oder \\(\\alpha=180^\\circ\\): wenn \\(\\vec a\\) und \\(\\vec b\\)\nkollinear sind (oder einer der Nullvektor ist).\n\\teil{b)}\nBeide Seiten von a) sind nicht negativ, man darf quadrieren:\n\\rechnung{(\\vec a\\cdot\\vec b)^2&\\le|\\vec a|^2\\cdot|\\vec b|^2\\\\\n(a_1b_1+a_2b_2+a_3b_3)^2&\\le\\bigl(a_1^2+a_2^2+a_3^2\\bigr)\\cdot\\bigl(b_1^2+b_2^2+b_3^2\\bigr)}\n\\lehrtext{Eine Aussage über Vektoren wird zu einer Aussage über beliebige sechs reelle Zahlen.}\n\\teil{c)}\n\\idee{Die linke Seite \\(x+2y+2z\\) als Skalarprodukt schreiben.}\n\\rechnung{\\vec a=\\vek{1\\\\2\\\\2},\\ \\vec b=\\vek{x\\\\y\\\\z}:\\qquad 9^2=(\\vec a\\cdot\\vec b)^2&\\le|\\vec a|^2\\cdot|\\vec b|^2=9\\cdot\\bigl(x^2+y^2+z^2\\bigr)\\\\\nx^2+y^2+z^2&\\ge\\tfrac{81}{9}=9}\nGleichheit gilt nach a) nur für \\(\\vec b=k\\cdot\\vec a\\): \\(k+4k+4k=9\\ \\Leftrightarrow\\ k=1\\), also \\(x=1\\), \\(y=2\\), \\(z=2\\).\\par\n\\rechnung[Orange]{\\text{P: }\\ 1+4+4=9\\wA,\\qquad 1^2+2^2+2^2=9\\wA}\n\\vertiefung{Geometrisch: \\(x+2y+2z=9\\) beschreibt eine Ebene (Serie 22), \\(x^2+y^2+z^2\\) ist das Quadrat des Abstands\neines ihrer Punkte vom Ursprung. Der nächste Punkt ist \\((1\\mid2\\mid2)\\) mit Abstand $3$; \\(\\vec a\\) ist ein Normalenvektor der Ebene.}\n\n\\neu",
+   "bild": {
+    "datei": "loesungen/s09/entdecken-die-cauchy-schwarz-ungleichung.svg",
+    "b": 1596,
+    "h": 1819
+   }
+  },
+  {
+   "id": "zentralabitur-2018-pflichtteil-ea-p5",
+   "titel": "Zentralabitur 2018, Pflichtteil eA, P5",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Rohrleitung vom Ursprung in Richtung \\(\\vec r=\\vek{2\\\\2\\\\1}\\), zwei gleich lange, symmetrische Streben; rechte Strebe von\n\\(B(3\\mid6\\mid0)\\) nach \\(C(4\\mid4\\mid2)\\). a) Weisen Sie nach, dass die rechte Strebe senkrecht auf der Rohrleitung steht. [3 BE]\nb) Geben Sie die Koordinaten des in der $xy$-Ebene liegenden Punktes $A$ an. [2 BE]",
+   "loesung": "\\leitfragen{\\lf{Welcher Vektor beschreibt die Strebe, und womit prüft man „senkrecht“?}\n\\lf{b) Wie liegt das Rohr zur $x$- und $y$-Achse, wenn \\(r_1=r_2\\) ist? Was bedeutet dann „symmetrisch“?}}\n\\teil{a)}\n\\rechnung{\\ov{BC}&=\\vek{4-3\\\\4-6\\\\2-0}=\\vek{1\\\\-2\\\\2};\\qquad \\ov{BC}\\cdot\\vec r=1\\cdot2+(-2)\\cdot2+2\\cdot1=2-4+2=0}\n$\\Rightarrow$ Die rechte Strebe steht senkrecht auf der Rohrleitung.\n\\teil{b)}\n\\rechnung{\\underline{A(6\\mid3\\mid0)}}\n\\lehrtext{„Geben Sie an“: Begründung in Orange. Das Rohr hat gleiche $x$- und $y$-Koordinaten, es liegt in der senkrechten Ebene\n\\(x=y\\). Die Spiegelung an dieser Ebene vertauscht $x$ und $y$: aus \\(B(3\\mid6\\mid0)\\) wird \\(A(6\\mid3\\mid0)\\).\nKontrolle: \\(\\ov{AC}=(-2\\mid1\\mid2)\\), \\(\\ov{AC}\\cdot\\vec r=-4+2+2=0\\) und \\(|\\ov{AC}|=|\\ov{BC}|=3\\).}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/zentralabitur-2018-pflichtteil-ea-p5.svg",
+    "b": 1596,
+    "h": 1452
+   }
+  },
+  {
+   "id": "nach-abitur-nordrhein-westfalen-2025-leistungskurs-pruefungsteil-a",
+   "titel": "Nach Abitur Nordrhein-Westfalen 2025, Leistungskurs, Prüfungsteil A",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "a) Ankreuzen: Ist \\(\\vec a\\cdot(\\vec a+\\vec b)\\) bzw. \\(\\vec a+(\\vec a\\cdot\\vec b)\\) ein Vektor, eine reelle Zahl oder nicht definiert? [2 BE]\nb) \\(\\vec u=\\vek{2\\\\3\\\\0}\\), \\(\\vec v_r=\\vek{r\\\\4\\\\2}\\). Für welche $r$ ist der Winkel mindestens \\(90^\\circ\\)? [3 BE]",
+   "loesung": "\\leitfragen{\\lf{Was kommt bei einem Skalarprodukt heraus, und kann man eine Zahl zu einem Vektor addieren?}\n\\lf{b) Woran erkennt man am Skalarprodukt, dass ein Winkel mindestens \\(90^\\circ\\) ist?}}\n\\teil{a)}\n\\rechnung{\\vec a\\cdot(\\vec a+\\vec b)&:\\quad\\text{reelle Zahl}\\\\ \\vec a+(\\vec a\\cdot\\vec b)&:\\quad\\text{nicht definiert}}\n\\lehrtext{\\(\\vec a+\\vec b\\) ist ein Vektor, das Skalarprodukt zweier Vektoren eine Zahl. \\(\\vec a\\cdot\\vec b\\) ist eine Zahl;\neine Zahl und ein Vektor lassen sich nicht addieren.}\n\\teil{b)}\n\\rechnung{\\alpha\\ge90^\\circ\\quad\\Leftrightarrow\\quad\\vec u\\cdot\\vec v_r&\\le0\\\\\n2r+12+0&\\le0\\quad\\Leftrightarrow\\quad\\underline{r\\le-6}}\nFür \\(r\\le-6\\) ist der Winkel mindestens \\(90^\\circ\\).\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/nach-abitur-nordrhein-westfalen-2025-leistungskurs-pruefungsteil-a.svg",
+    "b": 1596,
+    "h": 1326
+   }
+  },
+  {
+   "id": "zentralabitur-2023-pflichtteil-ea-p6",
+   "titel": "Zentralabitur 2023, Pflichtteil eA, P6",
+   "schritt": "s9-16",
+   "teile": [],
+   "aufgabe": "Dreieck $ABC$ mit \\(A(0\\mid0\\mid0)\\), \\(B(3\\mid5\\mid-4)\\): gleichschenklig und rechtwinklig, \\(\\overline{AB}\\) ist Kathete, die\nzweite Kathete liegt in der $xz$-Ebene. Ermitteln Sie die Koordinaten eines möglichen Punktes $C$. [5 BE]",
+   "loesung": "\\leitfragen{\\lf{Wo liegt der rechte Winkel, wenn die zweite Kathete in der $xz$-Ebene liegt, $B$ aber nicht?}\n\\lf{Welche zwei Bedingungen muss $C$ erfüllen?}}\n\\nebeneinander{\n\\idee{$B$ liegt nicht in der $xz$-Ebene (\\(y=5\\)), also beginnt die zweite Kathete in $A$: rechter Winkel bei $A$,\n\\(C(x\\mid0\\mid z)\\).}\n\\ansatz{\\ov{AB}\\cdot\\ov{AC}=0\\quad\\text{und}\\quad\\betrag{\\ov{AC}}=\\betrag{\\ov{AB}}}\n}{\n[Skizze]}\n\\rechnung{\\vek{3\\\\5\\\\-4}\\cdot\\vek{x\\\\0\\\\z}&=3x-4z=0\\quad\\Leftrightarrow\\quad x=\\tfrac43z\\\\\n\\betrag{\\ov{AB}}^2&=9+25+16=50,\\qquad \\betrag{\\ov{AC}}^2=x^2+z^2=\\tfrac{16}{9}z^2+z^2=\\tfrac{25}{9}z^2\\\\\n\\tfrac{25}{9}z^2&=50\\quad\\Leftrightarrow\\quad z^2=18\\quad\\Leftrightarrow\\quad z=3\\sqrt2\\ \\ (\\text{oder } z=-3\\sqrt2)}\n\\rechnung{x&=\\tfrac43\\cdot3\\sqrt2=4\\sqrt2\\quad\\Rightarrow\\quad\\underline{C(4\\sqrt2\\mid0\\mid3\\sqrt2)}}\nEin möglicher Punkt ist \\(C(4\\sqrt2\\mid0\\mid3\\sqrt2)\\), der andere \\(C(-4\\sqrt2\\mid0\\mid-3\\sqrt2)\\).\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/zentralabitur-2023-pflichtteil-ea-p6.svg",
+    "b": 1596,
+    "h": 1367
+   }
+  },
+  {
+   "id": "nach-abitur-baden-wuerttemberg-2016-pflichtteil",
+   "titel": "Nach Abitur Baden-Württemberg 2016, Pflichtteil",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\(g\\colon\\vec x=\\vek{3\\\\0\\\\1}+r\\cdot\\vek{1\\\\4\\\\3}\\). a) Gibt es einen Punkt auf $g$ mit drei gleichen Koordinaten?\nb) $h$ geht durch \\(Q(8\\mid5\\mid10)\\) und schneidet $g$ orthogonal. Bestimmen Sie eine Gleichung von $h$. [5 BE]",
+   "loesung": "\\leitfragen{\\lf{Wie sieht ein allgemeiner Punkt von $g$ aus?}\n\\lf{b) Welcher Punkt von $g$ ist der Schnittpunkt? Was gilt für den Vektor von dort nach $Q$?}}\n\\teil{a)}\n\\rechnung{\\ov{OP_r}&=\\vek{3+r\\\\4r\\\\1+3r}:\\qquad 3+r=4r\\quad\\Leftrightarrow\\quad\\underline{r=1};\\qquad 1+3\\cdot1=4\\wA}\nFür \\(r=1\\) sind alle drei Koordinaten gleich: Es gibt den Punkt \\(\\underline{(4\\mid4\\mid4)}\\).\n\\teil{b)}\n\\nebeneinander{\n\\idee{Gesucht ist der Punkt \\(P_r\\) auf $g$ (Lotfußpunkt), für den \\(\\ov{P_rQ}\\) senkrecht zu $g$ ist.}\n\\ansatz{\\ov{P_rQ}\\cdot\\vek{1\\\\4\\\\3}=0}\n}{\n[Skizze]}\n\\rechnung{\\ov{P_rQ}&=\\vek{8-(3+r)\\\\5-4r\\\\10-(1+3r)}=\\vek{5-r\\\\5-4r\\\\9-3r}\\\\\n1\\cdot(5-r)+4\\cdot(5-4r)+3\\cdot(9-3r)&=0\\\\\n52-26r&=0\\quad\\Leftrightarrow\\quad\\underline{r=2}}\n\\rechnung{\\ov{P_2Q}&=\\vek{3\\\\-3\\\\3}=3\\cdot\\vek{1\\\\-1\\\\1}\\quad\\Rightarrow\\quad \\underline{h\\colon\\ \\vec x=\\vek{8\\\\5\\\\10}+s\\cdot\\vek{1\\\\-1\\\\1}}}\n\\lehrtext{Schnittpunkt \\(P_2(5\\mid8\\mid7)\\); Kontrolle: \\(\\vek{1\\\\-1\\\\1}\\cdot\\vek{1\\\\4\\\\3}=1-4+3=0\\).}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/nach-abitur-baden-wuerttemberg-2016-pflichtteil.svg",
+    "b": 1596,
+    "h": 2319
+   }
+  },
+  {
+   "id": "zentralabitur-2024-pruefungsteil-a-ea-p4",
+   "titel": "Zentralabitur 2024, Prüfungsteil A eA, P4",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\(B(4\\mid3\\mid12)\\), \\(C(2\\mid4\\mid10)\\) Eckpunkte des Parallelogramms $ABCD$ mit Diagonalenschnittpunkt \\(M(3\\mid2\\mid1)\\).\na) Zeichnen Sie \\(A'B'C'D'\\) und \\(M'\\) (Projektion parallel zur \\(x_3\\)-Achse) ein. [3 BE]\nb) Berechnen Sie \\(\\ov{CM}\\cdot\\ov{CB}\\) und beurteilen Sie, ob der Winkel kleiner als \\(90^\\circ\\) ist. [2 BE]",
+   "loesung": "\\leitfragen{\\lf{Was passiert mit den Koordinaten, wenn man parallel zur \\(x_3\\)-Achse in die \\(x_1x_2\\)-Ebene verschiebt?}\n\\lf{Wie findet man $A$ und $D$, wenn $M$ die Diagonalen halbiert?}}\n\\teil{a)}\n\\nebeneinander{\n\\idee{Die \\(x_3\\)-Koordinate wird $0$. $M$ ist Mittelpunkt von \\(\\overline{AC}\\) und \\(\\overline{BD}\\).}\n\\ansatz{\\ov{OA}=\\ov{OC}+2\\cdot\\ov{CM}}\n\\rechnung{\\ov{OA}&=\\vek{2\\\\4\\\\10}+2\\cdot\\vek{1\\\\-2\\\\-9}=\\vek{4\\\\0\\\\-8}\\\\\n\\ov{OD}&=\\vek{4\\\\3\\\\12}+2\\cdot\\vek{-1\\\\-1\\\\-11}=\\vek{2\\\\1\\\\-10}}\n\\(A'(4\\mid0)\\), \\(B'(4\\mid3)\\), \\(C'(2\\mid4)\\), \\(D'(2\\mid1)\\), \\(M'(3\\mid2)\\)\n}{\n[Skizze]}\n\\teil{b)}\n\\rechnung{\\ov{CM}\\cdot\\ov{CB}&=\\vek{1\\\\-2\\\\-9}\\cdot\\vek{2\\\\-1\\\\2}=2+2-18=-14<0}\n$\\Rightarrow$ Der Winkel zwischen \\(\\ov{CM}\\) und \\(\\ov{CB}\\) ist stumpf, also nicht kleiner als \\(90^\\circ\\).\n\\lehrtext{In der Projektion sieht der Winkel bei \\(C'\\) spitz aus. Winkel bleiben beim Projizieren nicht erhalten.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/zentralabitur-2024-pruefungsteil-a-ea-p4.svg",
+    "b": 1596,
+    "h": 1804
+   }
+  },
+  {
+   "id": "nach-abitur-nordrhein-westfalen-2021-leistungskurs-pruefungsteil-a",
+   "titel": "Nach Abitur Nordrhein-Westfalen 2021, Leistungskurs, Prüfungsteil A",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\(A(2\\mid-3\\mid1)\\), \\(B(2\\mid3\\mid1)\\). a) Begründen Sie, dass die Gerade \\(AB\\) parallel zur \\(x_2\\)-Achse verläuft. [1 BE]\nb) $C$ liegt auf der \\(x_2\\)-Achse, \\(AC\\perp BC\\). Bestimmen Sie alle solchen Punkte $C$. [4 BE]",
+   "loesung": "\\leitfragen{\\lf{Wie sehen die Koordinaten eines Punktes auf der \\(x_2\\)-Achse aus?}\n\\lf{Welche Gleichung liefert „senkrecht“, und wie viele Lösungen kann sie haben?}}\n\\teil{a)}\n\\rechnung{\\ov{AB}&=\\vek{0\\\\6\\\\0}=6\\cdot\\vek{0\\\\1\\\\0}}\n$\\Rightarrow$ Der Richtungsvektor ist ein Vielfaches des Richtungsvektors der \\(x_2\\)-Achse, $A$ liegt nicht auf ihr: parallel.\n\\teil{b)}\n\\nebeneinander{\n\\ansatz{\\ov{CA}\\cdot\\ov{CB}=0\\quad\\text{mit}\\quad C(0\\mid c\\mid0)}\n\\rechnung{\\vek{2\\\\-3-c\\\\1}\\cdot\\vek{2\\\\3-c\\\\1}&=4+(-3-c)(3-c)+1\\\\&=4-9+c^2+1=c^2-4=0\\\\\nc&=2\\quad\\text{oder}\\quad c=-2}\n}{\n[Skizze]}\nEs gibt zwei Punkte: \\(\\underline{C_1(0\\mid2\\mid0)}\\) und \\(\\underline{C_2(0\\mid-2\\mid0)}\\).\n\\vertiefung{Thales im Raum: Alle Punkte $C$ mit \\(AC\\perp BC\\) liegen auf der Kugel mit dem Durchmesser \\(\\overline{AB}\\).}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/nach-abitur-nordrhein-westfalen-2021-leistungskurs-pruefungsteil-a.svg",
+    "b": 1596,
+    "h": 1701
+   }
+  },
+  {
+   "id": "nach-abitur-hamburg-2018-hilfsmittelfreier-teil",
+   "titel": "Nach Abitur Hamburg 2018, hilfsmittelfreier Teil",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\(A(7\\mid3\\mid0)\\), \\(B(5\\mid3\\mid4)\\), \\(C_t(5+2t\\mid3\\mid4+t)\\), \\(t\\neq0\\). a) Zeigen Sie: rechter Winkel bei $B$. [2 BE]\nb) Für welche $t$ sind zwei Innenwinkel gleich groß? [3 BE]",
+   "loesung": "\\leitfragen{\\lf{Welche zwei Winkel können gleich groß sein, wenn einer schon \\(90^\\circ\\) hat?}\n\\lf{Was folgt daraus für die Seiten des Dreiecks?}}\n\\teil{a)}\n\\rechnung{\\ov{BA}\\cdot\\ov{BC_t}&=\\vek{2\\\\0\\\\-4}\\cdot\\vek{2t\\\\0\\\\t}=4t+0-4t=0}\n$\\Rightarrow$ Für jedes $t$ hat das Dreieck bei $B$ einen rechten Winkel.\n\\teil{b)}\n\\idee{Gleich groß können nur die Winkel bei $A$ und \\(C_t\\) sein (je \\(45^\\circ\\)). Dann ist das Dreieck gleichschenklig\nmit \\(|\\ov{BA}|=|\\ov{BC_t}|\\).}\n\\rechnung{\\betrag{\\ov{BA}}^2&=4+0+16=20,\\qquad\\betrag{\\ov{BC_t}}^2=4t^2+t^2=5t^2\\\\\n5t^2&=20\\quad\\Leftrightarrow\\quad\\underline{t=2}\\ \\text{oder}\\ \\underline{t=-2}}\nFür \\(t=2\\) und \\(t=-2\\) hat das Dreieck zwei gleich große Innenwinkel.\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/nach-abitur-hamburg-2018-hilfsmittelfreier-teil.svg",
+    "b": 1596,
+    "h": 1290
+   }
+  },
+  {
+   "id": "zentralabitur-2026-pruefungsteil-a-ea-q5",
+   "titel": "Zentralabitur 2026, Prüfungsteil A eA, Q5",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Dreiecke \\(AB_sC_t\\) mit \\(A(0\\mid0\\mid0)\\), \\(B_s(4s\\mid3s\\mid0)\\), \\(C_t(0\\mid0\\mid t)\\), \\(s,t>0\\).\na) Begründen Sie: rechtwinklig in $A$. [2 BE] b) Zeigen Sie, dass die Punkte \\((s\\mid t)\\) mit gleichschenkligem Dreieck auf\nder abgebildeten Geraden liegen. [3 BE]",
+   "loesung": "\\leitfragen{\\lf{Welche Schenkel müssen bei einem rechten Winkel in $A$ gleich lang sein?}\n\\lf{Wie lautet die Gerade aus der Abbildung (Steigung, Achsenabschnitt)?}}\n\\teil{a)}\n\\rechnung{\\ov{AB_s}\\cdot\\ov{AC_t}&=\\vek{4s\\\\3s\\\\0}\\cdot\\vek{0\\\\0\\\\t}=0+0+0=0}\n$\\Rightarrow$ rechter Winkel in $A$ für alle \\(s,t\\).\n\\teil{b)}\n\\rechnung{\\betrag{\\ov{AB_s}}&=\\sqrt{16s^2+9s^2}=5s,\\qquad\\betrag{\\ov{AC_t}}=t\\qquad(s,t>0)\\\\\n5s&=t}\nGleichschenklig ist das Dreieck, wenn die Katheten gleich lang sind: \\(t=5s\\). Die Punkte \\((s\\mid t)\\) liegen auf der Geraden\n\\(t=5s\\) durch den Ursprung mit der Steigung $5$, der abgebildeten Geraden.\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/zentralabitur-2026-pruefungsteil-a-ea-q5.svg",
+    "b": 1596,
+    "h": 1284
+   }
+  },
+  {
+   "id": "nach-abitur-nordrhein-westfalen-2026-pruefungsteil-a",
+   "titel": "Nach Abitur Nordrhein-Westfalen 2026, Prüfungsteil A",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\(O(0\\mid0\\mid0)\\), \\(A(8\\mid6\\mid0)\\), \\(B(0\\mid0\\mid10)\\). a) Zeigen Sie: rechtwinklig in $O$, Katheten \\(10\\) LE. [3 BE]\nb) Pyramide $OABS$, Volumen \\(100\\) VE, \\(\\ov{OS}\\cdot\\ov{OA}=0\\) und \\(\\ov{OS}\\cdot\\ov{OB}=0\\). Bestimmen Sie \\(|\\ov{OS}|\\). [2 BE]",
+   "loesung": "\\leitfragen{\\lf{Was bedeutet es für die Kante \\(\\overline{OS}\\), wenn sie zu \\(\\ov{OA}\\) und \\(\\ov{OB}\\) orthogonal ist?}\n\\lf{Wie lautet die Volumenformel einer Pyramide?}}\n\\teil{a)}\n\\rechnung{\\ov{OA}\\cdot\\ov{OB}&=0+0+0=0,\\qquad\\betrag{\\ov{OA}}=\\sqrt{64+36}=10,\\qquad\\betrag{\\ov{OB}}=10}\n$\\Rightarrow$ rechtwinklig in $O$ mit zwei Katheten der Länge \\(10\\) LE.\n\\teil{b)}\n\\idee{\\(\\ov{OS}\\) ist ein Normalenvektor zu \\(\\ov{OA}\\) und \\(\\ov{OB}\\): \\(\\overline{OS}\\) steht senkrecht auf der Grundfläche, ist also die Höhe.}\n\\rechnung{G&=\\tfrac12\\cdot10\\cdot10=50\\\\\nV&=\\tfrac13\\cdot G\\cdot h:\\qquad 100=\\tfrac13\\cdot50\\cdot\\betrag{\\ov{OS}}\\quad\\Leftrightarrow\\quad\\underline{\\betrag{\\ov{OS}}=6}}\n\n\\neu",
+   "bild": {
+    "datei": "loesungen/s09/nach-abitur-nordrhein-westfalen-2026-pruefungsteil-a.svg",
+    "b": 1596,
+    "h": 1081
+   }
+  },
+  {
+   "id": "zentralabitur-2014-wahlteil-ea-aufgabe-3b-bergrettung",
+   "titel": "Zentralabitur 2014, Wahlteil eA, Aufgabe 3B · Bergrettung",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "Bergwacht \\(O(0\\mid0\\mid0)\\), Hubschrauber \\(H(-4\\mid6\\mid1)\\), Einheit km. a) Notruf aus \\(\\vec u=\\vek{1\\\\-3\\\\2}\\) (von $O$) und\n\\(\\vec v=\\vek{2\\\\-4\\\\1}\\) (von $H$): Punkt $N$; Flugzeit von $H$ nach $N$ bei \\(250\\,\\frac{\\mathrm{km}}{\\mathrm h}\\). (9 BE)\nb) Von $N$ mit Kurs \\(\\vec k=\\vek{-1\\\\0\\\\-2}\\) bis $P$, dann Kurs \\(\\vec m=\\vek{-0{,}5\\\\2\\\\-1}\\) zur Bergwacht: $P$ und Winkel der\nKursänderung. (8 BE) c) Gibt es \\(P_z(1{,}5\\mid-6\\mid z)\\), sodass der Kurs in \\(P_z\\) um \\(90^\\circ\\) geändert wird? (7 BE)",
+   "loesung": "\\leitfragen{\\lf{Auf welchen beiden Geraden liegt $N$?}\n\\lf{b) Welche zwei Geraden schneiden sich in $P$, und welcher Winkel ist die Kursänderung?}\n\\lf{c) Welche zwei Flugvektoren müssen in \\(P_z\\) senkrecht zueinander sein?}}\n\\teil{a)}\n\\nebeneinander{\n\\ue{$g=h$}\n\\rechnung{r\\cdot\\vek{1\\\\-3\\\\2}&=\\vek{-4\\\\6\\\\1}+t\\cdot\\vek{2\\\\-4\\\\1}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &r&-&2t&=&-4&\\\\\n\\cdot\\ \\ &2r&-&t&=&1&\\\\\n\\Pm\\ \\ &-3r&+&4t&=&6&}\n}{\n[Skizze]}\n\\lehrtext{Zweite Zeile minus zweimal die erste:} \\(3t=9\\ \\Leftrightarrow\\ \\underline{t=3}\\); \\(r-6=-4\\ \\Leftrightarrow\\ \\underline{r=2}\\).\nP: \\(-6+12=6\\)\\wA\n\\rechnung{\\ov{ON}&=2\\cdot\\vek{1\\\\-3\\\\2}=\\vek{2\\\\-6\\\\4}\\quad\\Rightarrow\\quad\\underline{N(2\\mid-6\\mid4)}}\n\\rechnung{\\betrag{\\ov{HN}}&=\\betrag*{\\vek{6\\\\-12\\\\3}}=\\sqrt{36+144+9}=\\sqrt{189}\\approx13{,}75\\ \\mathrm{km}\\\\\nt&=\\frac{13{,}75\\ \\mathrm{km}}{250\\ \\frac{\\mathrm{km}}{\\mathrm h}}=0{,}055\\ \\mathrm h=0{,}055\\cdot60\\ \\mathrm{min}\\approx\\underline{3{,}3\\ \\mathrm{min}}}\nDie Bergsteiger sind in \\(N(2\\mid-6\\mid4)\\); der Hubschrauber braucht etwa \\(3{,}3\\) Minuten.\n\\teil{b)}\n\\idee{$P$ liegt auf der Geraden durch $N$ mit Richtung \\(\\vec k\\) und auf der Geraden durch $O$ mit Richtung \\(\\vec m\\).}\n\\rechnung{\\vek{2\\\\-6\\\\4}+a\\cdot\\vek{-1\\\\0\\\\-2}&=b\\cdot\\vek{-0{,}5\\\\2\\\\-1}}\n\\lgs{lrcrcrl}{\n\\Pm\\ \\ &2-a&=&-0{,}5b&\\\\\n\\cdot\\ \\ &-6&=&2b&\\qquad\\Leftrightarrow\\quad\\underline{b=-3}\\\\\n\\cdot\\ \\ &4-2a&=&-b&\\qquad\\Leftrightarrow\\quad 4-2a=3\\ \\Leftrightarrow\\ \\underline{a=0{,}5}}\nP: \\(2-0{,}5=1{,}5=-0{,}5\\cdot(-3)\\)\\wA\n\\rechnung{\\ov{OP}&=\\vek{2\\\\-6\\\\4}+0{,}5\\cdot\\vek{-1\\\\0\\\\-2}=\\vek{1{,}5\\\\-6\\\\3}\\quad\\Rightarrow\\quad\\underline{P(1{,}5\\mid-6\\mid3)}}\n\\lehrtext{Die Kursänderung ist der Winkel zwischen den Flugrichtungen \\(\\vec k\\) und \\(\\vec m\\), beide in Flugrichtung gelesen\n(kein Betrag: Der Hubschrauber kann um mehr als \\(90^\\circ\\) abdrehen).}\n\\rechnung{\\alpha&=\\acos\\left(\\frac{\\vec k\\cdot\\vec m}{|\\vec k|\\cdot|\\vec m|}\\right)=\\acos\\left(\\frac{0{,}5+0+2}{\\sqrt5\\cdot\\sqrt{5{,}25}}\\right)\\approx\\underline{60{,}8^\\circ}}\nDer Hubschrauber ändert seinen Kurs in $P$ um etwa \\(60{,}8^\\circ\\).\n\\teil{c)}\n\\ansatz{\\ov{NP_z}\\cdot\\ov{P_zO}=0}\n\\rechnung{\\vek{-0{,}5\\\\0\\\\z-4}\\cdot\\vek{-1{,}5\\\\6\\\\-z}&=0{,}75+0-z(z-4)=0\\\\\nz^2-4z-0{,}75&=0\\quad\\Leftrightarrow\\quad z=2\\pm\\sqrt{4{,}75}\\\\\nz&\\approx\\underline{4{,}18}\\quad\\text{oder}\\quad z\\approx\\underline{-0{,}18}}\nEs gibt zwei solche Werte: \\(z\\approx4{,}18\\) und \\(z\\approx-0{,}18\\). Ob \\(P_z\\) mit \\(z\\approx-0{,}18\\) unterhalb der Bergwacht\nerreichbar ist, hängt vom Gelände ab.\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s09/zentralabitur-2014-wahlteil-ea-aufgabe-3b-bergrettung.svg",
+    "b": 1596,
+    "h": 4321
+   }
+  },
+  {
+   "id": "zentralabitur-2016-wahlteil-ea-aufgabe-3b-a-b-pyramide",
+   "titel": "Zentralabitur 2016, Wahlteil eA, Aufgabe 3B a), b) · Pyramide",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\(A(2\\mid0\\mid1)\\), \\(B(4\\mid2\\mid1)\\), \\(C(2\\mid4\\mid1)\\), \\(S(2\\mid2\\mid6)\\). a) $ABC$ gleichschenklig und rechtwinklig in $B$;\n$D$ zum Quadrat; Winkel zwischen \\(\\overline{AS}\\) und \\(\\overline{AC}\\). (9 BE) b) Punkte auf \\(\\overline{AS}\\) mit Abstand \\(4{,}5\\) von $C$;\nFlächeninhalt des Quadrats aus den Teilungspunkten im Verhältnis \\(a:b\\). (8 BE)",
+   "loesung": "\\leitfragen{\\lf{Mit welchen zwei Rechnungen zeigt man „gleichschenklig und rechtwinklig in $B$“?}\n\\lf{b) Wie beschreibt man einen Punkt der Strecke \\(\\overline{AS}\\) mit einem Parameter, und welche Werte darf er haben?}\n\\lf{b) Um welchen Faktor ist das kleine Quadrat gegenüber $ABCD$ verkleinert?}}\n\\teil{a)}\n\\rechnung{\\ov{BA}&=\\vek{-2\\\\-2\\\\0},\\quad\\ov{BC}=\\vek{-2\\\\2\\\\0};\\qquad\\ov{BA}\\cdot\\ov{BC}=4-4+0=0\\\\\n\\betrag{\\ov{BA}}&=\\sqrt8=\\betrag{\\ov{BC}}}\n$\\Rightarrow$ gleichschenklig und rechtwinklig in $B$.\n\\rechnung{\\ov{OD}&=\\ov{OA}+\\ov{BC}=\\vek{2\\\\0\\\\1}+\\vek{-2\\\\2\\\\0}=\\vek{0\\\\2\\\\1}\\quad\\Rightarrow\\quad\\underline{D(0\\mid2\\mid1)}}\n\\rechnung{\\alpha&=\\acos\\left(\\frac{\\ov{AS}\\cdot\\ov{AC}}{\\betrag{\\ov{AS}}\\cdot\\betrag{\\ov{AC}}}\\right)\n=\\acos\\left(\\frac{\\vek{0\\\\2\\\\5}\\cdot\\vek{0\\\\4\\\\0}}{\\sqrt{29}\\cdot4}\\right)=\\acos\\left(\\frac{8}{4\\sqrt{29}}\\right)\\approx\\underline{68{,}2^\\circ}}\n\\teil{b)}\n\\rechnung{\\ov{OP_\\lambda}&=\\vek{2\\\\0\\\\1}+\\lambda\\cdot\\vek{0\\\\2\\\\5}=\\vek{2\\\\2\\lambda\\\\1+5\\lambda},\\quad 0\\le\\lambda\\le1\\\\\n\\betrag{\\ov{CP_\\lambda}}^2&=0^2+(2\\lambda-4)^2+(5\\lambda)^2=29\\lambda^2-16\\lambda+16=4{,}5^2=20{,}25\\\\\n29\\lambda^2-16\\lambda-4{,}25&=0\\quad\\Leftrightarrow\\quad\\lambda\\approx0{,}748\\ \\ \\text{oder}\\ \\ \\lambda\\approx-0{,}196}\nNur \\(\\lambda\\approx0{,}748\\) liegt in \\([0;1]\\): Es gibt genau einen Punkt, \\(\\underline{P(2\\mid1{,}50\\mid4{,}74)}\\).\n\n\\idee{Jeder Teilungspunkt liegt auf \\(\\overline{SX}\\) bei \\(\\frac{a}{a+b}\\) der Strecke von $S$ aus. Die Punkte entstehen also aus\n$A$, $B$, $C$, $D$ durch Streckung von $S$ aus mit dem Faktor \\(\\frac{a}{a+b}\\); Längen werden mit diesem Faktor multipliziert.}\n\\rechnung{A_{\\text{Quadrat}}&=\\left(\\tfrac{a}{a+b}\\cdot\\sqrt8\\right)^2=\\underline{8\\cdot\\left(\\tfrac{a}{a+b}\\right)^2}}\n\n\\neu",
+   "bild": {
+    "datei": "loesungen/s09/zentralabitur-2016-wahlteil-ea-aufgabe-3b-a-b-pyramide.svg",
+    "b": 1596,
+    "h": 2446
+   }
+  },
+  {
+   "id": "zentralabitur-2013-ea-aufgabe-3b-wuerfel",
+   "titel": "Zentralabitur 2013, eA, Aufgabe 3B · Würfel",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "\\(A(0\\mid0\\mid0)\\), \\(B(4\\mid0\\mid0)\\), \\(F(4\\mid0\\mid4)\\), \\(H(0\\mid4\\mid4)\\). a) $D$, $G$; \\(g_1\\colon\\vec x=t\\cdot\\vek{0\\\\1\\\\1}\\) durch $A$ und $H$;\n\\(g_2\\) durch die Mitten von \\(\\overline{AB}\\) und \\(\\overline{FG}\\); Lage von \\(g_1\\), \\(g_2\\). (12 BE) b) Dreieck \\(BFQ_2\\): gleichschenklig,\nZeichnung, Innenwinkel. (10 BE) c) $t$ mit Seitenhalbierender zu \\(\\overline{BF}\\) der Länge 5; Mitten der Höhen auf einer Geraden. (8 BE)",
+   "loesung": "\\leitfragen{\\lf{Welche Kanten des Würfels liegen auf den Koordinatenachsen?}\n\\lf{b) Welche zwei Seiten sind gleich lang, und an welchen Scheiteln beginnen die Vektoren für die Winkel?}\n\\lf{c) Wo liegt der Fußpunkt der Höhe von \\(Q_t\\) auf \\(\\overline{BF}\\)?}}\n\\teil{a)}\n\\rechnung{\\underline{D(0\\mid4\\mid0)},\\qquad\\underline{G(4\\mid4\\mid4)}}\n\\lehrtext{„Geben Sie an“: \\(\\ov{OD}=\\ov{OH}+\\ov{FB}\\), \\(\\ov{OG}=\\ov{OF}+\\ov{AD}\\).}\n\\rechnung{\\ov{AH}&=\\vek{0\\\\4\\\\4}=4\\cdot\\vek{0\\\\1\\\\1}}\n$A$ ist der Ursprung und \\(\\ov{AH}\\) ist ein Vielfaches von \\(\\vek{0\\\\1\\\\1}\\): \\(g_1\\) geht durch $A$ und $H$.\n\\rechnung{M_{AB}(2\\mid0\\mid0),\\quad M_{FG}(4\\mid2\\mid4):\\qquad g_2\\colon\\ \\vec x&=\\vek{2\\\\0\\\\0}+s\\cdot\\vek{2\\\\2\\\\4}}\n\\ue{1) $g_1\\parallel g_2$ ?}\n\\rechnung{\\vek{0\\\\1\\\\1}&=k\\cdot\\vek{2\\\\2\\\\4}:\\quad 0=2k\\ \\Leftrightarrow\\ k=0;\\qquad 1=0\\fA}\n\\ue{2) $g_1=g_2$}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &0&=&2+2s&\\qquad\\Leftrightarrow\\quad\\underline{s=-1}\\\\\n\\cdot\\ \\ &t&=&2s&\\qquad\\Rightarrow\\quad\\underline{t=-2}\\\\\n\\Pm\\ \\ &t&=&4s&}\nP: \\(-2=-4\\)\\fA\\ $\\Rightarrow$ \\(g_1\\) und \\(g_2\\) sind windschief.\n\\teil{b)}\n\\rechnung{Q_2(0\\mid2\\mid2):\\quad\\ov{BQ_2}&=\\vek{-4\\\\2\\\\2},\\ \\betrag{\\ov{BQ_2}}=\\sqrt{24};\\qquad\n\\ov{FQ_2}=\\vek{-4\\\\2\\\\-2},\\ \\betrag{\\ov{FQ_2}}=\\sqrt{24}}\n$\\Rightarrow$ gleichschenklig mit der Basis \\(\\overline{BF}\\). Die Höhe verläuft von \\(Q_2\\) zur Mitte \\((4\\mid0\\mid2)\\) von \\(\\overline{BF}\\).\n\\rechnung{\\beta&=\\acos\\left(\\frac{\\ov{BF}\\cdot\\ov{BQ_2}}{\\betrag{\\ov{BF}}\\cdot\\betrag{\\ov{BQ_2}}}\\right)\n=\\acos\\left(\\frac{\\vek{0\\\\0\\\\4}\\cdot\\vek{-4\\\\2\\\\2}}{4\\cdot\\sqrt{24}}\\right)=\\acos\\left(\\frac{8}{4\\sqrt{24}}\\right)\\approx\\underline{65{,}9^\\circ}\\\\\n\\varphi&=\\beta\\approx\\underline{65{,}9^\\circ}\\ (\\text{bei }F),\\qquad \\kappa=180^\\circ-2\\cdot65{,}9^\\circ\\approx\\underline{48{,}2^\\circ}\\ (\\text{bei }Q_2)}\n\\teil{c)}\n\\rechnung{M_{BF}(4\\mid0\\mid2),\\quad Q_t(0\\mid t\\mid t):\\qquad\\betrag{\\ov{M_{BF}Q_t}}^2&=16+t^2+(t-2)^2=25\\\\\n2t^2-4t-5&=0\\quad\\Leftrightarrow\\quad t=1\\pm\\sqrt{3{,}5}}\nNur \\(t=1+\\sqrt{3{,}5}\\approx\\underline{2{,}87}\\) liegt in \\([0;4]\\).\n\n\\idee{\\(\\overline{BF}\\) liegt auf der Geraden \\(x=4\\), \\(y=0\\); der Fußpunkt der Höhe hat dieselbe Höhe $z$ wie \\(Q_t\\): \\(L_t(4\\mid0\\mid t)\\).}\n\\rechnung[Orange]{\\ov{L_tQ_t}\\cdot\\ov{BF}&=\\vek{-4\\\\t\\\\0}\\cdot\\vek{0\\\\0\\\\4}=0\\wA}\n\\rechnung{\\ov{OM_t}&=\\tfrac12\\cdot\\bigl(\\ov{OQ_t}+\\ov{OL_t}\\bigr)=\\vek{2\\\\\\frac t2\\\\t}=\\vek{2\\\\0\\\\0}+t\\cdot\\vek{0\\\\0{,}5\\\\1}}\nDas ist die Parameterdarstellung einer Geraden: Alle Mittelpunkte der Höhen liegen auf ihr.\n\n\\neu",
+   "bild": {
+    "datei": "loesungen/s09/zentralabitur-2013-ea-aufgabe-3b-wuerfel.svg",
+    "b": 1596,
+    "h": 4102
+   }
+  },
+  {
+   "id": "zentralabitur-2012-ea-aufgabe-3b-a-b-spat",
+   "titel": "Zentralabitur 2012, eA, Aufgabe 3B a), b) · Spat",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\(O(0\\mid0\\mid0)\\), \\(A(2\\mid0\\mid8)\\), \\(C(-2\\mid4\\mid4)\\), \\(D(6\\mid8\\mid0)\\). a) \\(\\ov{AC}\\neq k\\cdot\\ov{CD}\\) und Deutung; Winkel zwischen\n\\(\\vec c\\) und \\(\\vec d\\); $T$ teilt \\(\\overline{CD}\\) im Verhältnis \\(1:3\\); $T$ und $F$. b) $M$ halbiert \\(\\overline{CD}\\); Gerade $AM$ schneidet\n\\(\\overline{OF}\\) in $S$; keine andere Gerade durch $A$ und einen Punkt von \\(\\overline{CD}\\) trifft \\(\\overline{OF}\\).",
+   "loesung": "\\leitfragen{\\lf{Welche drei Kantenvektoren spannen den Spat auf, und wie erreicht man $F$?}\n\\lf{b) In welcher Ebene liegen alle Geraden durch $A$ und einen Punkt von \\(\\overline{CD}\\)?}}\n\\teil{a)}\n\\rechnung{\\ov{AC}&=\\vek{-4\\\\4\\\\-4},\\quad\\ov{CD}=\\vek{8\\\\4\\\\-4}:\\qquad -4=8k\\ \\Leftrightarrow\\ k=-\\tfrac12;\\qquad 4=-2\\fA}\n$\\Rightarrow$ \\(\\ov{AC}\\) ist kein Vielfaches von \\(\\ov{CD}\\): $A$, $C$ und $D$ liegen nicht auf einer Geraden, sie bilden ein Dreieck.\n\\rechnung{\\alpha&=\\acos\\left(\\frac{\\vec c\\cdot\\vec d}{|\\vec c|\\cdot|\\vec d|}\\right)=\\acos\\left(\\frac{-12+32+0}{6\\cdot10}\\right)=\\acos\\left(\\frac13\\right)\\approx\\underline{70{,}5^\\circ}}\n\\rechnung{\\ov{OT}&=\\ov{OC}+\\tfrac14\\cdot\\ov{CD}=\\vek{-2\\\\4\\\\4}+\\vek{2\\\\1\\\\-1}=\\vek{0\\\\5\\\\3}\\quad\\Rightarrow\\quad\\underline{T(0\\mid5\\mid3)}\\\\\n\\ov{OF}&=\\vec a+\\vec c+\\vec d=\\vek{2\\\\0\\\\8}+\\vek{-2\\\\4\\\\4}+\\vek{6\\\\8\\\\0}=\\vek{6\\\\12\\\\12}\\quad\\Rightarrow\\quad\\underline{F(6\\mid12\\mid12)}}\n\\lehrtext{Der Winkel ist derselbe wie zwischen den Raumdiagonalen des Würfels (Leitfrage).}\n\\teil{b)}\n\\rechnung{\\ov{OM}&=\\tfrac12\\cdot\\bigl(\\ov{OC}+\\ov{OD}\\bigr)=\\tfrac12\\cdot\\vek{4\\\\12\\\\4}=\\vek{2\\\\6\\\\2}\\quad\\Rightarrow\\quad M(2\\mid6\\mid2)}\n\\ue{$AM=OF$}\n\\rechnung{\\vek{2\\\\0\\\\8}+\\mu\\cdot\\vek{0\\\\6\\\\-6}&=\\nu\\cdot\\vek{6\\\\12\\\\12}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2&=&6\\nu&\\qquad\\Leftrightarrow\\quad\\underline{\\nu=\\tfrac13}\\\\\n\\cdot\\ \\ &6\\mu&=&12\\nu&\\qquad\\Leftrightarrow\\quad\\underline{\\mu=\\tfrac23}\\\\\n\\Pm\\ \\ &8-6\\mu&=&12\\nu&}\nP: \\(8-4=4\\)\\wA\\ \\ $\\Rightarrow$ \\(\\ov{OS}=\\frac13\\cdot\\vek{6\\\\12\\\\12}=\\vek{2\\\\4\\\\4}\\), \\(\\underline{S(2\\mid4\\mid4)}\\); wegen \\(0\\le\\nu\\le1\\) liegt $S$ auf der Strecke.\n\nAlle Geraden durch $A$ und einen Punkt von \\(\\overline{CD}\\) liegen in der Ebene durch $A$, $C$ und $D$ (sie existiert nach a)).\nDie Raumdiagonale \\(\\overline{OF}\\) liegt nicht in dieser Ebene ($O$ liegt nicht darin), trifft sie also höchstens in einem Punkt, und\ndas ist $S$. Eine Gerade durch $A$ trifft \\(\\overline{OF}\\) deshalb nur, wenn sie durch $S$ geht; durch $A$ und $S$ geht aber nur\ndie Gerade $AM$.\n\\lehrtext{Dass $O$ nicht in der Ebene liegt: \\(\\ov{OA}\\) ist keine Kombination \\(\\ov{OC}+r\\cdot\\ov{CA}+s\\cdot\\ov{CD}\\) (LGS wie in Aufgabe 14).\nTeil c) braucht Ebenen und folgt in Serie 22.}",
+   "bild": {
+    "datei": "loesungen/s09/zentralabitur-2012-ea-aufgabe-3b-a-b-spat.svg",
+    "b": 1596,
+    "h": 2881
+   }
+  }
+ ]
+}

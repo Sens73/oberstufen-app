@@ -7,6 +7,7 @@
 //   E: x = OA + r·AB + s·AC · E durch A, B und C · E: 2x1 + x2 − x3 = 4
 //   OP = g · P auf g · liegt P in E?                 Punktprobe
 //   |AB| · |u|                                       Betrag
+//   u·v · AB·BC · u ⊥ v · winkel(u, v) · winkel zwischen g und h · normalenvektor(u, v)   Skalarprodukt und Winkel (Serie 9)
 // lies(zeilen) liefert für jede Zeile ein Objekt oder { fehler } bzw. { fehlt: [Namen fehlender Regler] }.
 import { Bruch, NULL, lies as liesZahl } from '../../kern/bruch.js';
 import * as V from '../../kern/vektor.js';
@@ -114,7 +115,7 @@ export function wert(text, U, params = null, skalar = false) {
       const o = U.get(n);
       if (o?.art === 'zahl') { faktor = faktor.mal(o.wert); ref.push(n); continue; }
       if (o?.art === 'vektor') { if (vektor) throw new Error('Zwei Vektoren kann man so nicht multiplizieren.'); vektor = o.v; ref.push(n); continue; }
-      if (o?.art === 'punkt') throw new Error(`${n} ist ein Punkt. Seinen Ortsvektor schreiben Sie O${n}.`);
+      if (o?.art === 'punkt') throw new Error(`${n} ist ein Punkt. Seinen Ortsvektor schreibst du O${n}.`);
       if (o) throw new Error(`${n} ist schon der Name ${o.art === 'gerade' ? 'einer Geraden' : o.art === 'ebene' ? 'einer Ebene' : 'eines Objekts'}. Nimm hier einen anderen Buchstaben.`);
       if (params && params.includes(n)) { if (par) throw new Error('Pro Summand nur ein Parameter.'); par = n; continue; }
       if (/^[a-zα-ω]$/.test(n) && (skalar || istFaktor(toks[i]) || (i >= 2 && toks[i - 2]?.t === 'zahl'))) throw new Fehlt(n);
@@ -272,6 +273,9 @@ export function zeileLesen(zeile, U) {
     if (!['gerade', 'ebene'].includes(o?.art)) throw new Error(`${m[2]} ist keine Gerade und keine Ebene.`);
     return { art: 'probe', name: `${m[1]} ∈ ${m[2]}`, punkt: m[1], ziel: m[2] };
   }
+  // Skalarprodukt, Orthogonalität, Winkel, Normalenvektor (nur Ergebnis, kein Rechenweg)
+  const sw = skalarWinkel(roh, z, U);
+  if (sw) return sw;
   // Betrag
   if ((m = /^\|(.+)\|$/.exec(z))) {
     const r = wert(m[1], U);
@@ -358,6 +362,84 @@ export function zeileLesen(zeile, U) {
   return { art: 'vektor', name: z.replace(/\s+/g, ''), v: r.vektor, text: z, ohneName: true, ref: r.ref };
 }
 
+// ---------- Skalarprodukt und Winkel ----------
+// An Kommas oder Rechenzeichen auf oberster Klammerebene trennen
+function oben(s, zeichen) {
+  const teile = []; let tiefe = 0, start = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '(') tiefe++; else if (s[i] === ')') tiefe--;
+    else if (!tiefe && zeichen.includes(s[i])) { teile.push([s.slice(start, i), i]); start = i + 1; }
+  }
+  teile.push([s.slice(start), s.length]);
+  return teile;
+}
+const vektorOder = (t, U) => { try { const r = wert(t, U); return r.vektor && !Object.keys(r.par || {}).length ? r.vektor : null; } catch (e) { if (e instanceof Fehlt) throw e; return null; } };
+const objektArt = (t, U) => { const o = U.get(String(t).trim()); return o && ['gerade', 'ebene'].includes(o.art) ? o : null; };
+// Zwei Argumente: „(u, v)“, „u und v“, „u, v“
+function zwei(rest) {
+  let r = rest.trim();
+  if (/^\(.*\)$/.test(r) && oben(r.slice(1, -1), ',;').length === 2) r = r.slice(1, -1);
+  const k = oben(r, ',;');
+  if (k.length === 2) return [k[0][0].trim(), k[1][0].trim()];
+  const u = /^(.+?)\s+und\s+(.+)$/.exec(r);
+  return u ? [u[1].trim(), u[2].trim()] : null;
+}
+function skalarWinkel(roh, z, U) {
+  let m, a;
+  const t = z.replace(/∘/g, '*');
+  // Winkel / Schnittwinkel
+  if ((m = /^(?:der\s+)?(?:schnitt)?winkel\s*(?:zwischen|von)?\s*(.+)$/i.exec(t)) || (m = /^∠\s*(.+)$/.exec(t))) {
+    if ((a = zwei(m[1]))) {
+      const [g, h] = a.map((x) => objektArt(x, U));
+      if (g && h) return { art: 'schnittwinkel', name: `∠(${g.name},${h.name})`, a: g.name, b: h.name };
+      const [u, v] = a.map((x) => vektorOder(x, U));
+      if (u && v) {
+        if (u.length !== v.length) throw new Error('Ein Vektor der Ebene und ein Vektor des Raums passen nicht zusammen.');
+        if (V.nullvektor(u) || V.nullvektor(v)) throw new Error('Der Nullvektor hat keine Richtung, also auch keinen Winkel.');
+        return { art: 'winkel', name: `∠(${a[0]},${a[1]})`, texte: a, u, v };
+      }
+      throw new Error('Winkel gibt es zwischen zwei Vektoren oder zwischen Geraden und Ebenen, z. B. winkel(u, v) oder Winkel zwischen g und h.');
+    }
+  }
+  // Normalenvektor zu zwei Vektoren oder einer Ebene
+  if ((m = /^normalen(?:vektor)?\s*(?:zu|von)?\s*(.+)$/i.exec(t))) {
+    const E = objektArt(m[1].replace(/^\((.*)\)$/, '$1'), U);
+    if (E?.art === 'ebene') return { art: 'normale', name: `n(${E.name})`, texte: [E.name], n: E.n, ebene: E.name };
+    if ((a = zwei(m[1]))) {
+      const [u, v] = a.map((x) => vektorOder(x, U));
+      if (u && v && u.length === 3 && v.length === 3) return { art: 'normale', name: `n(${a[0]},${a[1]})`, texte: a, u, v };
+    }
+    throw new Error('Normalenvektor zu zwei Vektoren im Raum, z. B. normalenvektor(u, v), oder zu einer Ebene.');
+  }
+  // Orthogonal?
+  if ((m = /^(.+?)\s*⊥\s*(.+?)\s*\??$/.exec(t)) || (m = /^(?:sind\s+|ist\s+)?(.+?)\s+(?:und|zu)\s+(.+?)\s+(?:orthogonal|senkrecht)\s*\??$/i.exec(t))
+    || (m = /^(?:ist\s+)?(.+?)\s+(?:orthogonal|senkrecht)\s+zu\s+(.+?)\s*\??$/i.exec(t)) || ((m = /^(?:orthogonal|senkrecht)\s*(.+)$/i.exec(t)) && (m = [null, ...(zwei(m[1]) || [])]) && m[2])) {
+    const [g, h] = [m[1], m[2]].map((x) => objektArt(x, U));
+    if (g && h) return { art: 'orthogonal', name: `${g.name}⊥${h.name}`, texte: [g.name, h.name], u: g.art === 'gerade' ? g.richtung : g.n, v: h.art === 'gerade' ? h.richtung : h.n, objekte: [g.art, h.art] };
+    const [u, v] = [m[1], m[2]].map((x) => vektorOder(x, U));
+    if (u && v) {
+      if (u.length !== v.length) throw new Error('Ein Vektor der Ebene und ein Vektor des Raums passen nicht zusammen.');
+      return { art: 'orthogonal', name: `${m[1].trim()}⊥${m[2].trim()}`, texte: [m[1].trim(), m[2].trim()], u, v };
+    }
+    throw new Error('Orthogonal prüft man für zwei Vektoren oder zwei Geraden, z. B. u ⊥ v.');
+  }
+  // Skalarprodukt: u·v, AB·BC, (1|2|3)·(3|0|−1), „Skalarprodukt von u und v“
+  if ((m = /^skalarprodukt\s*(?:von|aus)?\s*(.+)$/i.exec(t)) && (a = zwei(m[1]))) {
+    const [u, v] = a.map((x) => vektorOder(x, U));
+    if (u && v && u.length === v.length) return { art: 'skalarprodukt', name: `${a[0]}·${a[1]}`, texte: a, u, v };
+    throw new Error('Das Skalarprodukt braucht zwei Vektoren, z. B. Skalarprodukt von u und v.');
+  }
+  if (/[=:|]/.test(t.replace(/\([^()]*\)/g, ''))) return null;
+  for (const [links, i] of oben(t, '*').slice(0, -1)) {
+    const u = vektorOder(links, U), v = u && vektorOder(t.slice(i + 1), U);
+    if (u && v) {
+      if (u.length !== v.length) throw new Error('Ein Vektor der Ebene und ein Vektor des Raums passen nicht zusammen.');
+      return { art: 'skalarprodukt', name: `${links.trim()}·${t.slice(i + 1).trim()}`, texte: [links.trim(), t.slice(i + 1).trim()], u, v };
+    }
+  }
+  return null;
+}
+
 // Alle Zeilen auswerten. Fehlerhafte Zeilen blockieren die anderen nicht.
 export function auswerten(zeilen) {
   const U = new Map();
@@ -365,7 +447,7 @@ export function auswerten(zeilen) {
     if (!zeile.trim()) return { zeile, leer: true, index: i };
     try {
       const o = zeileLesen(zeile, U);
-      if (['gleichung', 'wert', 'grenzwert', 'integral', 'ungleichung', 'mengelogik'].includes(o.art)) o.name = `#${i}`;
+      if (['gleichung', 'wert', 'grenzwert', 'integral', 'ungleichung', 'mengelogik', 'skalarprodukt', 'winkel', 'schnittwinkel', 'orthogonal', 'normale'].includes(o.art)) o.name = `#${i}`;
       if (o.name === 'O') throw new Error('O ist der Koordinatenursprung.');
       if (U.has(o.name)) throw new Error(o.art === 'probe' ? 'Diese Punktprobe steht schon in der Liste.' : `Den Namen ${o.name} gibt es schon.`);
       U.set(o.name, o);

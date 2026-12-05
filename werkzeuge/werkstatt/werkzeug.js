@@ -6,6 +6,7 @@ import { zeigeRechenweg } from '../../kern/darstellung.js';
 import { zahlen } from '../../kern/vektor.js';
 import { math, row, mi, mo, mn, zahl, spalte, pfeil, punkt, linear, mitDezimal } from '../../kern/mathml.js';
 import { wurzel, wurzelML, ungefaehr } from '../../kern/wurzel.js';
+import * as W from '../../kern/winkel.js';
 import { auswerten, ergaenze } from './eingabe.js';
 import { schnittGeradeGerade, schnittGeradeEbene, schnittEbeneEbene, skalar } from './geometrie.js';
 import { lagebeziehung } from './rechenwege/lage.js';
@@ -28,6 +29,7 @@ const VORLAGEN = [
   ['g(A,B)', 'Gerade durch zwei Punkte'], ['E: x = OA + r·AB + s·AC', 'Ebene in Parameterform'], ['E(A,B,C)', 'Ebene durch drei Punkte'],
   ['E: 2x1 + x2 - x3 = 4', 'Ebene in Koordinatenform'], ['OP = g', 'Punktprobe: liegt P auf g?'], ['P auf E', 'Punktprobe in einer Ebene'],
   ['|AB|', 'Länge (Betrag)'], ['a = 2', 'Zahl als Regler'],
+  ['u·v', 'Skalarprodukt'], ['u ⊥ v', 'orthogonal?'], ['winkel(u, v)', 'Winkel zwischen Vektoren'], ['winkel(g, h)', 'Schnittwinkel'], ['normalenvektor(u, v)', 'Normalenvektor'],
   ['a = r·u + s·v', 'Gleichung: r und s werden bestimmt'], ['AB = DC', 'Vektoren vergleichen'], ['Strecke AB', 'Strecke'], ['ABCD', 'Vieleck (Dreieck, Viereck …)'],
   ['x1 + x2 - x3 = 2', 'Gleichung, mehrere bilden ein LGS'], ['f(x) = x^2 - 4', 'Funktion'], ['f_t(x) = x^3 - 3t·x^2', 'Funktionenschar mit Regler t'],
   ["f'(x)", 'Ableitung zeichnen'], ["f'(x) = 0", 'Gleichung lösen'], ['f(1) = 2', 'Bedingung (Ansatz mit a, b, c …)'], ['f(2)', 'Funktionswert'],
@@ -170,6 +172,7 @@ export default {
           const q = o.v.reduce((s, x) => s.plus(x.mal(x)), o.v[0].mal(0)), w = wurzel(q);
           return m(row(mo('|'), ausdruckML(o.text), mo('|'), mo('='), wurzelML(w), w.rational ? '' : row(mo('≈'), mn(ungefaehr(w.zahl)))));
         }
+        case 'skalarprodukt': case 'winkel': case 'schnittwinkel': case 'orthogonal': case 'normale': return winkelHTML(o);
         case 'gerade': return m(row(mi(o.name), mo(':'), pfeil('x'), mo('='), spalte(o.stuetz), mo('+'), mi(o.parameter), mo('·'), spalte(o.richtung)));
         case 'ebene': return o.form === 'koordinaten'
           ? m(row(mi(o.name), mo(':'), koordML(o)))
@@ -193,12 +196,70 @@ export default {
       }
     }
 
+    // Skalarprodukt und Winkel (Serie 9): nur das Ergebnis, kein Rechenweg
+    function winkelHTML(o) {
+      const arg = (t) => (objekt(t) && ['gerade', 'ebene'].includes(objekt(t).art) ? mi(t) : ausdruckML(t));
+      const paar = (a, b) => row(mo('('), arg(a), mo(','), arg(b), mo(')'));
+      const grau = (t) => ` <small class="grau">${t}</small>`;
+      const cosML = (u, v, sym, betrag) => { const k = W.kosinus(u, v); return row(mi('cos'), mo('('), mi(sym), mo(')'), mo('='), k.negativ && !betrag ? mo('−') : '', wurzelML(k.w)); };
+      switch (o.art) {
+        case 'skalarprodukt': {
+          const s = W.skalar(o.u, o.v);
+          return m(row(arg(o.texte[0]), mo('·'), arg(o.texte[1]), mo('='), zahl(s))) + (s.null ? grau('orthogonal') : grau(s.negativ ? 'stumpfer Winkel' : 'spitzer Winkel'));
+        }
+        case 'orthogonal': {
+          // Gerade ⊥ Ebene: Richtungsvektor parallel zum Normalenvektor; sonst Skalarprodukt 0
+          const geEb = o.objekte && o.objekte.includes('gerade') && o.objekte.includes('ebene');
+          const s = W.skalar(o.u, o.v), ja = geEb ? W.istNull(W.kreuz(o.u, o.v)) : s.null;
+          let zusatz = '';
+          if (o.objekte && o.objekte.join() === 'gerade,gerade' && ja) {
+            const r = schnittGeradeGerade(objekt(o.texte[0]), objekt(o.texte[1]));
+            zusatz = r.art === 'windschief' ? grau('orthogonal, aber windschief') : r.art === 'punkt' ? grau('schneiden sich senkrecht') : '';
+          }
+          const was = o.objekte ? grau(o.objekte.includes('ebene') ? '(Richtungs- bzw. Normalenvektoren)' : '(Richtungsvektoren)') : '';
+          return `${m(row(arg(o.texte[0]), mo('⊥'), arg(o.texte[1]), mo('?')))} <span class="${ja ? 'ja' : 'nein'}">${ja ? 'orthogonal' : 'nicht orthogonal'}</span>${geEb ? grau(ja ? 'Richtungsvektor und Normalenvektor sind kollinear' : 'Richtungsvektor und Normalenvektor sind nicht kollinear') : grau(`Skalarprodukt ${s.text()}`) + was}${zusatz}`;
+        }
+        case 'winkel': {
+          const w = W.winkelGrad(o.u, o.v);
+          return `${m(row(mo('∠'), paar(o.texte[0], o.texte[1]), mo('≈'), mn(W.grad(w).slice(0, -1)), mo('°')))}${grau(m(cosML(o.u, o.v, 'α')))}`;
+        }
+        case 'normale': {
+          const n = o.ebene ? W.kuerzen(o.n) : W.normalenvektor(o.u, o.v);
+          if (!n) return `${m(paar(o.texte[0], o.texte[1]))} <span class="nein">kollinear</span>${grau('Dazu gibt es unendlich viele Normalenrichtungen.')}`;
+          return `${m(row(pfeil('n'), mo('='), spalte(n)))}${grau(o.ebene ? `Normalenvektor von ${esc(o.ebene)}` : `orthogonal zu beiden; jedes Vielfache ≠ 0⃗ ebenso`)}`;
+        }
+        case 'schnittwinkel': {
+          const g = objekt(o.a), h = objekt(o.b);
+          if (!g || !h) return esc(o.zeile);
+          const kopf = m(row(mo('∠'), paar(o.a, o.b)));
+          const rich = (x) => (x.art === 'gerade' ? x.richtung : x.n);
+          const winkel = (u, v, sym, sinus) => { const w = W.schnittwinkelGrad(u, v), phi = sinus ? 90 - w : w; return `${m(row(mi(sym), mo('≈'), mn(W.grad(phi).slice(0, -1)), mo('°')))}${grau(m(row(mi(sinus ? 'sin' : 'cos'), mi(sym), mo('='), wurzelML(W.kosinus(u, v).w))))}`; };
+          if (g.art === 'gerade' && h.art === 'gerade') {
+            if (g.stuetz.length !== 3 || h.stuetz.length !== 3) return `${kopf} ${winkel(g.richtung, h.richtung, 'φ')}`;
+            const r = schnittGeradeGerade(g, h);
+            if (r.art === 'identisch' || r.art === 'parallel') return `${kopf} <span class="nein">${r.art === 'identisch' ? 'identisch' : 'parallel'}</span>${grau('kein Schnittwinkel')}`;
+            return `${kopf} ${winkel(g.richtung, h.richtung, 'φ')}${r.art === 'windschief' ? grau('windschief: Winkel zwischen den Richtungen') : ''}`;
+          }
+          if (g.art === 'ebene' && h.art === 'ebene') {
+            const r = schnittEbeneEbene(g, h);
+            if (r.art !== 'gerade') return `${kopf} <span class="nein">${r.art === 'identisch' ? 'identisch' : 'parallel'}</span>${grau('kein Schnittwinkel')}`;
+            return `${kopf} ${winkel(g.n, h.n, 'φ')}`;
+          }
+          const [G, E] = g.art === 'gerade' ? [g, h] : [h, g];
+          const r = schnittGeradeEbene(G, E);
+          if (r.art !== 'punkt') return `${kopf} <span class="nein">${r.art === 'enthalten' ? `${G.name} liegt in ${E.name}` : 'parallel'}</span>${grau('kein Schnittwinkel')}`;
+          return `${kopf} ${winkel(rich(G), rich(E), 'φ', true)}`;
+        }
+        default: return '';
+      }
+    }
+
     function liste() {
       $('[data-liste]').innerHTML = objekte.map((o, i) => {
         if (o.leer) return '';
         if (bearbeite === i) return `<li class="obj bearbeiten"><form data-edit="${i}"><input value="${esc(o.zeile)}" spellcheck="false"><button>OK</button></form></li>`;
         if (o.fehler) return `<li class="obj fehlerhaft"><span class="kreis aus"></span><span class="inhalt" data-bearbeite="${i}"><code>${esc(o.zeile)}</code><br><small>${esc(o.fehler)}</small></span><button class="mini" data-weg="${i}" aria-label="löschen">×</button></li>`;
-        const f = farbe(o), an = !versteckt.has(o.name), zeichenbar = !['zahl', 'probe', 'betrag', 'wert', 'grenzwert', 'ungleichung', 'mengelogik'].includes(o.art) && !(o.art === 'integral' && !(o.ergebnis && o.ergebnis.grenzen)) && !(o.art === 'gleichung' && !(o.marken && o.marken.length)) && !(o.art === 'funktion' && o.offen && o.offen.length);
+        const f = farbe(o), an = !versteckt.has(o.name), zeichenbar = !['zahl', 'probe', 'betrag', 'skalarprodukt', 'winkel', 'schnittwinkel', 'orthogonal', 'normale', 'wert', 'grenzwert', 'ungleichung', 'mengelogik'].includes(o.art) && !(o.art === 'integral' && !(o.ergebnis && o.ergebnis.grenzen)) && !(o.art === 'gleichung' && !(o.marken && o.marken.length)) && !(o.art === 'funktion' && o.offen && o.offen.length);
         const pars = ortslinie !== o.name || !praesAn('punkt') ? [] : o.art === 'gerade' ? [o.parameter] : (o.art === 'ebene' ? (o.parameter || ['r', 's']) : []);
         const parRegler = pars.map((p, k) => {
           // Bereich so, dass X im sichtbaren Würfel bleibt
@@ -379,6 +440,11 @@ export default {
         case 'ebene': return `Ebene ${o.name} (${o.form === 'koordinaten' ? 'Koordinatenform' : 'Parameterform'})`;
         case 'probe': return `Punktprobe: liegt ${o.punkt} ${objekt(o.ziel)?.art === 'ebene' ? 'in' : 'auf'} ${o.ziel}?`;
         case 'betrag': return 'Länge des Vektors';
+        case 'skalarprodukt': return 'Skalarprodukt';
+        case 'winkel': return 'Winkel zwischen zwei Vektoren';
+        case 'schnittwinkel': return 'Schnittwinkel';
+        case 'orthogonal': return 'Orthogonal?';
+        case 'normale': return 'Normalenvektor';
         case 'funktion': return o.abgeleitet ? 'Ableitung' : o.stuecke.length > 1 ? `abschnittsweise definierte Funktion ${o.name}` : o.schar ? `Funktionenschar ${o.name}<sub>${o.schar}</sub> mit Regler ${o.schar}` : o.offen && o.offen.length ? `Funktion ${o.name} mit ${o.offen.join(', ')} (noch offen)` : `Funktion ${o.name}`;
         case 'gleichung': return o.typ === 'vektor' ? (o.unbekannte.length ? `Gleichung, gesucht ${o.unbekannte.join(', ')}` : 'Vergleich zweier Vektoren') : o.variablen.length ? `Gleichung, gesucht ${o.variablen.join(', ')}` : 'Gleichung (Bedingung)';
         case 'wert': return 'Funktionswert';

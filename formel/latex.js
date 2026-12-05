@@ -4,8 +4,8 @@
 //   textZuLatex('x^2 + 3/4')                           → 'x^{2}+\\frac{3}{4}'  (nur einfache Fälle, für Vorlagen)
 // Die Werkstatt liest den Text wie bisher; damit gelten Toleranz, graue Notiz und Rechnung (auch Giac) unverändert.
 
-const GRIECHISCH = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', epsilon: 'ε', lambda: 'λ', mu: 'μ', pi: 'π', varphi: 'φ', phi: 'φ', omega: 'ω', sigma: 'σ', tau: 'τ', rho: 'ρ', theta: 'θ', Delta: 'Δ' };
-const ZEICHEN = { approx: '≈', land: '∧', wedge: '∧', lor: '∨', vee: '∨', lnot: '¬', neg: '¬', Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔', notin: '∉', subset: '⊂', subseteq: '⊆', cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', lbrace: '{', rbrace: '}', cdot: '·', times: '·', div: ':', to: '→', rightarrow: '→', infty: '∞', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', pm: '±', mid: '|', vert: '|', lvert: '|', rvert: '|', in: '∈', prime: "'" };
+const GRIECHISCH = { zeta: 'ζ', eta: 'η', nu: 'ν', xi: 'ξ', chi: 'χ', psi: 'ψ', Gamma: 'Γ', Sigma: 'Σ', Omega: 'Ω', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', epsilon: 'ε', lambda: 'λ', mu: 'μ', pi: 'π', varphi: 'φ', phi: 'φ', omega: 'ω', sigma: 'σ', tau: 'τ', rho: 'ρ', theta: 'θ', Delta: 'Δ' };
+const ZEICHEN = { forall: '∀', exists: '∃', approx: '≈', land: '∧', wedge: '∧', lor: '∨', vee: '∨', lnot: '¬', neg: '¬', Rightarrow: '⇒', implies: '⇒', Leftrightarrow: '⇔', iff: '⇔', notin: '∉', subset: '⊂', subseteq: '⊆', cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅', varnothing: '∅', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', lbrace: '{', rbrace: '}', cdot: '·', times: '·', div: ':', to: '→', rightarrow: '→', infty: '∞', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', pm: '±', mid: '|', vert: '|', lvert: '|', rvert: '|', in: '∈', prime: "'", perp: '⊥', angle: '∠' };
 const FUNKTIONEN = ['sin', 'cos', 'tan', 'ln', 'exp', 'log', 'lim'];
 
 // Liest eine Gruppe { … } oder ein einzelnes Zeichen/Kommando ab Position i
@@ -114,7 +114,7 @@ function aufraeumen(t) {
 }
 
 // Textschreibweise der Werkstatt → LaTeX (für Vorlagen, Muster, Hilfe-Beispiele und das Bearbeiten einer Zeile)
-const WOERTER_TEXT = ['für', 'auf', 'in', 'durch', 'und', 'Strecke', 'Gerade', 'Ebene', 'Punkt', 'von', 'bis', 'sonst', 'wenn'];
+const WOERTER_TEXT = ['für', 'auf', 'in', 'durch', 'und', 'Strecke', 'Gerade', 'Ebene', 'Punkt', 'von', 'bis', 'sonst', 'wenn', 'zu', 'zwischen', 'Winkel', 'winkel', 'Schnittwinkel', 'schnittwinkel', 'normalenvektor', 'Normalenvektor', 'Skalarprodukt', 'skalarprodukt', 'orthogonal', 'sind', 'ist'];
 const FUNKTIONEN_LATEX = { sin: '\\sin', cos: '\\cos', tan: '\\tan', ln: '\\ln', exp: '\\exp' };
 export function textZuLatex(text) {
   let t = String(text).trim().replace(/binom\(([^;()]*);([^;()]*)\)/g, (m, a, b) => `\\binom{${a}}{${b}}`);
@@ -172,7 +172,7 @@ export function textZuLatex(text) {
       if (tiefe.length && tiefe[tiefe.length - 1] === 'punkt') { out += '\\mid '; i++; continue; }
       out += betragOffen ? '\\right|' : '\\left|'; betragOffen = !betragOffen; i++; continue;
     }
-    const z = { '≈': '\\approx ', '∧': '\\land ', '∨': '\\lor ', '¬': '\\lnot ', '⇒': '\\Rightarrow ', '⇔': '\\Leftrightarrow ', '∈': '\\in ', '∉': '\\notin ', '⊂': '\\subset ', '∪': '\\cup ', '∩': '\\cap ', '∖': '\\setminus ', '∅': '\\emptyset ', 'ℕ': '\\mathbb{N}', 'ℤ': '\\mathbb{Z}', 'ℚ': '\\mathbb{Q}', 'ℝ': '\\mathbb{R}', '{': '\\lbrace ', '}': '\\rbrace ', '·': '\\cdot ', '*': '\\cdot ', '→': '\\to ', '∞': '\\infty ', '≤': '\\le ', '≥': '\\ge ', '≠': '\\ne ', '…': '\\placeholder{}', 'π': '\\pi ' }[c];
+    const z = { '≈': '\\approx ', '∧': '\\land ', '∨': '\\lor ', '¬': '\\lnot ', '⇒': '\\Rightarrow ', '⇔': '\\Leftrightarrow ', '∈': '\\in ', '∉': '\\notin ', '⊂': '\\subset ', '∪': '\\cup ', '∩': '\\cap ', '∖': '\\setminus ', '∅': '\\emptyset ', 'ℕ': '\\mathbb{N}', 'ℤ': '\\mathbb{Z}', 'ℚ': '\\mathbb{Q}', 'ℝ': '\\mathbb{R}', '{': '\\lbrace ', '}': '\\rbrace ', '·': '\\cdot ', '*': '\\cdot ', '→': '\\to ', '∞': '\\infty ', '≤': '\\le ', '≥': '\\ge ', '≠': '\\ne ', '…': '\\placeholder{}', 'π': '\\pi ', '⊥': '\\perp ', '∠': '\\angle ' }[c];
     if (z) { out += z; i++; continue; }
     const g = Object.entries(GRIECHISCH).find(([, v]) => v === c);
     if (g) { out += `\\${g[0]} `; i++; continue; }

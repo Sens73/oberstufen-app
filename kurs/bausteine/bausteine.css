@@ -1,0 +1,86 @@
+/* Bausteine der Kurs-App (Training, Bilder zum Ausprobieren, Fehlerdetektiv, Selbsttest, Abitur-Fundus).
+   Gleiche Formen wie die Kursseiten: runde Karten, Grün für Üben, Orange für Neugier, sonst grau. */
+.t-karte, .p-karte, .w-karte, .d-karte, .q-karte, .f-karte { margin: .9rem 0; padding: .9rem 1rem 1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line2); box-shadow: var(--shadow-s); }
+.t-karte, .d-karte, .q-karte, .f-karte { border-left: 5px solid var(--green); }
+.p-karte { border-left: 5px solid var(--rotbraun); }
+.w-karte { border-left: 5px solid var(--orange); }
+.t-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; margin: 0 0 .6rem; }
+.t-kopf b { color: var(--green-dark); font-weight: 600; }
+.w-karte .t-kopf b { color: var(--orange); } .p-karte .t-kopf b { color: var(--rotbraun); }
+.t-kopf span { color: var(--muted); font-size: .85rem; }
+.t-frage { line-height: 2.1; margin: .2rem 0 .6rem; }
+.t-eingabe { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.t-eingabe input, .t-vektor input { font: inherit; font-size: 1.05rem; padding: .35rem .5rem; border: 1px solid var(--line2); border-radius: 10px; background: #fff; }
+.t-zahl { width: 6.5rem; }
+.t-vektor { display: inline-flex; flex-direction: column; gap: 3px; padding: 2px 8px; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); border-radius: 12px; }
+.t-vektor input { width: 4.2rem; text-align: center; padding: .2rem .3rem; }
+.t-eingabe input.falsch, .t-vektor input.falsch { border-color: var(--rot); background: var(--rot-soft); }
+.t-eingabe input:disabled { background: var(--grau-soft); }
+.t-rueck { margin: .7rem 0 0; padding: .55rem .75rem; border-radius: 12px; line-height: 1.9; }
+.t-rueck.ja { background: var(--green-soft); color: var(--green-dark); }
+.t-rueck.fast { background: var(--gold-soft); color: #7a5a00; }
+.t-rueck.nein { background: var(--rot-soft); color: #8a2a28; }
+.t-loesung { margin: .6rem 0 0; line-height: 2.1; color: #095ae8; }
+.t-knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; align-items: center; }
+.leise-knopf { border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: .85rem; }
+
+/* Bild zur Projektion */
+.p-bild, .w-bild { width: 100%; max-width: 520px; display: block; margin: 0 auto; touch-action: none; cursor: grab; user-select: none; }
+.p-bild text, .w-bild text { font-size: 15px; font-family: inherit; }
+.p-regler { display: flex; align-items: center; gap: .6rem; margin: .3rem 0; }
+.p-regler input { flex: 1; accent-color: var(--orange); }
+.p-regler output { min-width: 3rem; font-weight: 600; }
+.p-formel { margin: .3rem 0; overflow-x: auto; }
+.p-art { margin: .2rem 0; padding: .45rem .7rem; border-radius: 10px; background: var(--grau-soft); }
+.p-art.ja { background: var(--green-soft); } .p-art.nein { background: var(--rot-soft); }
+.p-frage { color: var(--orange); font-weight: 600; margin: .6rem 0 0; }
+
+/* Würfel */
+.w-namen text { fill: var(--muted); font-size: 13px; text-anchor: middle; }
+.w-zeile { margin: .3rem 0; } .w-tipp { color: var(--muted); font-size: .9rem; margin: .2rem 0; }
+.w-spaeter { color: var(--muted); font-size: .88rem; }
+.m-einstieg .w-karte { grid-column: 1 / -1; }
+
+/* Fehlerdetektiv */
+.d-auftrag { margin: 0 0 .5rem; line-height: 1.9; }
+.d-zeilen { list-style: none; padding: 0; margin: 0; counter-reset: z; }
+.d-zeilen li { counter-increment: z; display: flex; align-items: center; gap: .5rem; margin: .3rem 0; }
+.d-zeilen li::before { content: counter(z); width: 1.6rem; color: var(--muted); font-size: .85rem; text-align: right; }
+.d-zeile { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: .6rem; text-align: left; font: inherit; font-size: 1.05rem; padding: .45rem .7rem; border-radius: 12px; border: 1px solid var(--line2); background: #fff; cursor: pointer; }
+.d-zeile:hover:not(:disabled) { border-color: var(--green); }
+.d-zeile.stimmt { background: var(--green-pale); border-color: #c8e2d5; }
+.d-zeile.falsch { background: var(--rot-soft); border-color: var(--rot); }
+.d-zeile i { font-style: normal; font-size: .82rem; color: var(--muted); white-space: nowrap; }
+.d-zeile.falsch i { color: var(--rot); font-weight: 600; }
+.d-zeile:disabled { cursor: default; color: inherit; }
+
+/* Selbsttest */
+.q-fragen { list-style: none; padding: 0; margin: 0; }
+.q-frage { display: flex; gap: .7rem; padding: .7rem 0; border-top: 1px solid var(--line2); }
+.q-frage:first-child { border-top: 0; }
+.q-frage > div { flex: 1; min-width: 0; } .q-frage p { margin: 0 0 .45rem; line-height: 1.8; }
+.q-nr { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; background: var(--grau-soft); color: var(--muted); font-weight: 600; font-size: .9rem; }
+.q-frage.gewusst .q-nr { background: var(--green); color: #fff; }
+.q-auswahl { display: flex; flex-wrap: wrap; gap: .45rem; }
+.q-option { font: inherit; padding: .4rem .8rem; border-radius: 12px; border: 1px solid var(--line2); background: #fff; cursor: pointer; }
+.q-option:hover:not(:disabled) { border-color: var(--green); }
+.q-option.richtig { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); font-weight: 600; }
+.q-option.falsch { background: var(--rot-soft); border-color: var(--rot); }
+.q-option:disabled { cursor: default; color: inherit; }
+.q-antwort { background: var(--grau-soft); padding: .5rem .7rem; border-radius: 10px; }
+.q-selbst { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* Abitur-Fundus */
+.f-liste { list-style: none; padding: 0; margin: 0; }
+.f-aufgabe { border-top: 1px solid var(--line2); padding: .35rem 0; }
+.f-aufgabe:first-child { border-top: 0; }
+.f-zeile { display: flex; align-items: center; gap: .6rem; }
+.f-titel { flex: 1; display: flex; align-items: baseline; gap: .6rem; text-align: left; border: 0; background: none; font: inherit; cursor: pointer; padding: .35rem 0; color: inherit; }
+.f-titel b { font-weight: 600; } .f-titel small { color: var(--muted); } .f-titel span { margin-left: auto; color: var(--muted); }
+.f-aufgabe.fertig .f-titel b { color: var(--green-dark); }
+.f-inhalt { padding: .3rem 0 .5rem 2.4rem; } .f-leer { color: var(--muted); font-size: .9rem; }
+.e-ergebnisse, .f-ergebnis { margin: .8rem 0; border: 1px solid var(--line2); border-radius: 12px; padding: .5rem .8rem; background: #fff; }
+.e-ergebnisse summary, .f-ergebnis summary { cursor: pointer; font-weight: 600; color: var(--green-dark); }
+.e-ergebnisse ul { margin: .5rem 0 0; padding-left: 1.2rem; line-height: 1.9; }
+.m-entwurf { margin: .5rem 0; padding: .5rem .8rem; border-radius: 12px; background: var(--gold-soft); color: #7a5a00; font-size: .9rem; }
+.t-karte .m-knopf:disabled, .w-karte .m-knopf:disabled { opacity: .45; cursor: default; }

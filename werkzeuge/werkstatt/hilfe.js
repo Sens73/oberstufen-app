@@ -43,6 +43,16 @@ export const HILFE = [
           { was: 'Lagebeziehung und Schnittpunkte', beispiele: [], wie: 'Erscheinen von selbst unter der Liste, sobald zwei Geraden oder Ebenen da sind; „Lösungsweg“ zeigt die Rechnung Schritt für Schritt.' },
         ],
       },
+      {
+        titel: 'Skalarprodukt und Winkel',
+        eintraege: [
+          { was: 'Skalarprodukt', beispiele: ['u·v', 'AB·AC'], wie: 'Eine Zahl; null genau dann, wenn die Vektoren orthogonal sind.' },
+          { was: 'Orthogonal?', beispiele: ['u ⊥ v', 'AB ⊥ AC'], wie: 'Prüft mit dem Skalarprodukt; auch für Geraden und Ebenen (g ⊥ h).' },
+          { was: 'Winkel zwischen Vektoren', beispiele: ['winkel(u, v)', 'winkel(AB, AC)'], wie: 'Winkel zwischen 0° und 180°.' },
+          { was: 'Schnittwinkel', beispiele: ['winkel(g, E)', 'Winkel zwischen g und E'], wie: 'Zwischen Geraden und Ebenen, höchstens 90°.' },
+          { was: 'Normalenvektor', beispiele: ['normalenvektor(u, v)'], wie: 'Ein Vektor, der zu u und v orthogonal ist.' },
+        ],
+      },
     ],
   },
   {
@@ -99,7 +109,7 @@ export const HILFE = [
   },
 ];
 
-export const REGELN = 'Koordinaten trennen Sie mit | oder Komma, Dezimalzahlen schreiben Sie mit Punkt (1.5), Potenzen mit ^ (x^2). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile in der Liste antippen, um sie zu ändern.';
+export const REGELN = 'Koordinaten trennst du mit | oder Komma, Dezimalzahlen schreibst du mit Punkt (1.5), Potenzen mit ^ (x^2). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile in der Liste antippen, um sie zu ändern.';
 
 export const alleEintraege = () => HILFE.flatMap((b) => b.gruppen.flatMap((g) => g.eintraege));
 

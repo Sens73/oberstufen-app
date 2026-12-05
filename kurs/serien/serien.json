@@ -1518,5 +1518,710 @@
     "id": "s8-17"
    }
   ]
+ },
+ "9": {
+  "nr": 9,
+  "kurs": "ea-rk1",
+  "titel": "Skalarprodukt und Winkel",
+  "frage": "Unter welchem Winkel schneiden sich zwei Raumdiagonalen eines Würfels?",
+  "ort": "der Leitfrage-Aufgabe am Ende der Übungen",
+  "inhalte": [
+   "Skalarprodukt",
+   "Orthogonalität von Vektoren und Geraden",
+   "Normalenvektoren",
+   "Winkel zwischen Vektoren",
+   "Schnittwinkel zweier Geraden"
+  ],
+  "einstieg": {
+   "absaetze": [
+    "Ein Spielwürfel liegt auf dem Tisch. Spannen Sie in Gedanken zwei Fäden quer durch sein Inneres, jeden von einer Ecke zur gegenüberliegenden. Die Fäden kreuzen sich genau in der Mitte des Würfels. Wie groß ist der Winkel zwischen ihnen?",
+    "Wie prüft man, ob ein Dachbalken wirklich senkrecht auf einem anderen steht, wenn man kein Geodreieck anlegen kann? Wie misst man einen Winkel, der irgendwo im Raum liegt? Und wie viel verrät eine einzige Zahl über zwei Pfeile? Das erfahren Sie in dieser Serie."
+   ],
+   "frage": "Unter welchem Winkel schneiden sich zwei Raumdiagonalen eines Würfels?",
+   "ort": "der Leitfrage-Aufgabe am Ende der Übungen"
+  },
+  "schritte": [
+   {
+    "art": "kopfnuss",
+    "titel": "Kopfnuss",
+    "abschnitt": "",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-01.svg",
+      "b": 1450,
+      "h": 222
+     }
+    ],
+    "id": "s9-01"
+   },
+   {
+    "art": "wissen",
+    "titel": "Skalarprodukt und Orthogonalität",
+    "abschnitt": "Wissen und Beispiele",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-02.svg",
+      "b": 1450,
+      "h": 869
+     }
+    ],
+    "id": "s9-02"
+   },
+   {
+    "art": "beispiel",
+    "titel": "Beispiel 1: Rechter Winkel im Dreieck",
+    "abschnitt": "Wissen und Beispiele",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-03.svg",
+      "b": 1450,
+      "h": 380
+     }
+    ],
+    "tableau": "ea-s9-b1",
+    "id": "s9-03"
+   },
+   {
+    "art": "beispiel",
+    "titel": "Beispiel 2: Zwei kleine Beweise",
+    "abschnitt": "Wissen und Beispiele",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-04.svg",
+      "b": 1450,
+      "h": 382
+     }
+    ],
+    "tableau": "ea-s9-b2",
+    "id": "s9-04"
+   },
+   {
+    "art": "wissen",
+    "titel": "Normalenvektor zu zwei Vektoren",
+    "abschnitt": "Wissen und Beispiele",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-05.svg",
+      "b": 1450,
+      "h": 494
+     }
+    ],
+    "id": "s9-05"
+   },
+   {
+    "art": "beispiel",
+    "titel": "Beispiel 3: Normalenvektoren bestimmen",
+    "abschnitt": "Wissen und Beispiele",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-06.svg",
+      "b": 1450,
+      "h": 336
+     }
+    ],
+    "tableau": "ea-s9-b3",
+    "id": "s9-06"
+   },
+   {
+    "art": "wissen",
+    "titel": "Winkel zwischen zwei Vektoren",
+    "abschnitt": "Wissen und Beispiele",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-07.svg",
+      "b": 1450,
+      "h": 702
+     }
+    ],
+    "interaktiv": "projektion",
+    "id": "s9-07"
+   },
+   {
+    "art": "beispiel",
+    "titel": "Beispiel 4: Winkel in einer Pyramide",
+    "abschnitt": "Wissen und Beispiele",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-08.svg",
+      "b": 1450,
+      "h": 548
+     }
+    ],
+    "tableau": "ea-s9-b4",
+    "id": "s9-08"
+   },
+   {
+    "art": "wissen",
+    "titel": "Schnittwinkel zweier Geraden",
+    "abschnitt": "Wissen und Beispiele",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-09.svg",
+      "b": 1450,
+      "h": 528
+     }
+    ],
+    "id": "s9-09"
+   },
+   {
+    "art": "beispiel",
+    "titel": "Beispiel 5: Schnittwinkel zweier Geraden",
+    "abschnitt": "Wissen und Beispiele",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-10.svg",
+      "b": 1450,
+      "h": 437
+     }
+    ],
+    "tableau": "ea-s9-b5",
+    "id": "s9-10"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Skalarprodukt und Orthogonalität",
+    "abschnitt": "Übungsaufgaben",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-11.svg",
+      "b": 1450,
+      "h": 336
+     },
+     {
+      "datei": "serien/s09/teil-12.svg",
+      "b": 1450,
+      "h": 347
+     },
+     {
+      "datei": "serien/s09/teil-13.svg",
+      "b": 1450,
+      "h": 336
+     },
+     {
+      "datei": "serien/s09/teil-14.svg",
+      "b": 1450,
+      "h": 209
+     },
+     {
+      "datei": "serien/s09/teil-15.svg",
+      "b": 1450,
+      "h": 308
+     },
+     {
+      "datei": "serien/s09/teil-16.svg",
+      "b": 1450,
+      "h": 342
+     },
+     {
+      "datei": "serien/s09/teil-17.svg",
+      "b": 1450,
+      "h": 252
+     },
+     {
+      "datei": "serien/s09/teil-18.svg",
+      "b": 1450,
+      "h": 246
+     },
+     {
+      "datei": "serien/s09/teil-19.svg",
+      "b": 1450,
+      "h": 212
+     }
+    ],
+    "kennungen": [
+     "ea-s9-u1",
+     "ea-s9-u2",
+     "ea-s9-u3",
+     "ea-s9-u4",
+     "ea-s9-u5",
+     "ea-s9-u6",
+     "ea-s9-u7",
+     "ea-s9-u8",
+     "ea-s9-u9"
+    ],
+    "training": [
+     "orthogonal-pruefen",
+     "normalenvektor"
+    ],
+    "ergebnisse": [
+     {
+      "titel": "Aufgabe 1",
+      "text": "a) ja; b) nein (4); c) ja; d) ja; e) nein (-7); f) ja"
+     },
+     {
+      "titel": "Aufgabe 2",
+      "text": "a) a·v = b·v = c·v = 0; b) z. B. (0|8|3), (-3|6|0), (8|0|6)"
+     },
+     {
+      "titel": "Aufgabe 3",
+      "text": "a) (0|0|1); b) (1|-2|0); c) (1|1|-3); d) (-9|-5|1); e) (1|1|-2); f) (1|2|13)"
+     },
+     {
+      "titel": "Aufgabe 4",
+      "text": "z. B. a) (1|-2|0); b) (0|4|3); c) (6|3|0)"
+     },
+     {
+      "titel": "Aufgabe 5",
+      "text": "a) wahr; b) falsch; c) wahr"
+     },
+     {
+      "titel": "Aufgabe 6",
+      "text": "a) AD, BC, AE, BF; b) EH, FG, CG, DH"
+     },
+     {
+      "titel": "Aufgabe 7",
+      "text": "z. B. a) h: x = (4|1|1) + k·(0|1|0); b) h: x = (2|7|-2) + k·(1|-5|0); c) h: x = (-5|0|2) + k·(1|2|0)"
+     },
+     {
+      "titel": "Aufgabe 8",
+      "text": "a) |AC| = |BD| = 15, AC·BD = 0; b) kein Quadrat"
+     },
+     {
+      "titel": "Aufgabe 9",
+      "text": "89,8°"
+     }
+    ],
+    "id": "s9-11"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Winkel zwischen zwei Vektoren",
+    "abschnitt": "Übungsaufgaben",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-20.svg",
+      "b": 1450,
+      "h": 370
+     },
+     {
+      "datei": "serien/s09/teil-21.svg",
+      "b": 1450,
+      "h": 224
+     },
+     {
+      "datei": "serien/s09/teil-22.svg",
+      "b": 1450,
+      "h": 239
+     },
+     {
+      "datei": "serien/s09/teil-23.svg",
+      "b": 1450,
+      "h": 399
+     },
+     {
+      "datei": "serien/s09/teil-24.svg",
+      "b": 1450,
+      "h": 237
+     },
+     {
+      "datei": "serien/s09/teil-25.svg",
+      "b": 1450,
+      "h": 292
+     },
+     {
+      "datei": "serien/s09/teil-26.svg",
+      "b": 1450,
+      "h": 382
+     }
+    ],
+    "kennungen": [
+     "ea-s9-u10",
+     "ea-s9-u11",
+     "ea-s9-u12",
+     "ea-s9-detektiv",
+     "ea-s9-u14",
+     "ea-s9-u15",
+     "ea-s9-u16"
+    ],
+    "training": [
+     "winkel-vektoren"
+    ],
+    "detektiv": {
+     "zeilen": [
+      "\\cos(\\alpha)=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{|\\overrightarrow{AB}|\\cdot|\\overrightarrow{AC}|}\\approx-0{,}47",
+      "\\alpha\\approx117{,}7^\\circ",
+      "\\cos(\\beta)=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{BC}}{|\\overrightarrow{AB}|\\cdot|\\overrightarrow{BC}|}\\approx-0{,}84",
+      "\\beta\\approx147{,}6^\\circ"
+     ],
+     "falsch": 3,
+     "warum": "Für den Winkel bei B müssen beide Vektoren in B beginnen: BA statt AB."
+    },
+    "ergebnisse": [
+     {
+      "titel": "Aufgabe 10",
+      "text": "a) 15,0°; b) 135,2°; c) 159,3°; d) 105,0°; e) 49,6°; f) 56,3°; g) 105,1°; h) 90,0°"
+     },
+     {
+      "titel": "Aufgabe 11",
+      "text": "118,7°; 118,7°; 61,3°; 61,3°; 118,7°"
+     },
+     {
+      "titel": "Aufgabe 12",
+      "text": "a) a·b > 0: spitz, = 0: rechter Winkel, < 0: stumpf; b) Sandra hat recht"
+     },
+     {
+      "titel": "",
+      "text": "α ≈ 117,7°; β ≈ 32,4°; γ ≈ 29,9°"
+     },
+     {
+      "titel": "Aufgabe 14",
+      "text": "a) nicht in einer Ebene; b) 39,8°; 155,9°; 71,3°; 45,2°; Summe 312,2°"
+     },
+     {
+      "titel": "Aufgabe 15",
+      "text": "a) A = ½·|AB|·|AC|·sin(α); b) 5; c) 19,31"
+     },
+     {
+      "titel": "Aufgabe 16",
+      "text": "44 J"
+     }
+    ],
+    "id": "s9-12"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Schnittwinkel zweier Geraden",
+    "abschnitt": "Übungsaufgaben",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-27.svg",
+      "b": 1450,
+      "h": 649
+     },
+     {
+      "datei": "serien/s09/teil-28.svg",
+      "b": 1450,
+      "h": 211
+     },
+     {
+      "datei": "serien/s09/teil-29.svg",
+      "b": 1450,
+      "h": 312
+     }
+    ],
+    "kennungen": [
+     "ea-s9-u17",
+     "ea-s9-u18",
+     "ea-s9-u19"
+    ],
+    "training": [
+     "schnittwinkel-geraden"
+    ],
+    "ergebnisse": [
+     {
+      "titel": "Aufgabe 17",
+      "text": "a) S(4|-7|-1), 75,0°; b) S(-9|6|3), 51,3°; c) S(-2|0|3), 90,0°; d) identisch"
+     },
+     {
+      "titel": "Aufgabe 18",
+      "text": "a = 5; S(2|-8|-9); 50,8°"
+     },
+     {
+      "titel": "Aufgabe 19",
+      "text": "3,4°"
+     }
+    ],
+    "id": "s9-13"
+   },
+   {
+    "art": "leitfrage",
+    "titel": "Zurück zur Leitfrage",
+    "abschnitt": "Übungsaufgaben",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-30.svg",
+      "b": 1450,
+      "h": 649
+     }
+    ],
+    "zusatz": "Raumdiagonalen im Würfel",
+    "kennung": "ea-s9-leitfrage",
+    "interaktiv": "wuerfeldiagonalen",
+    "ergebnisse": [
+     {
+      "titel": "",
+      "text": "70,5°"
+     }
+    ],
+    "id": "s9-14"
+   },
+   {
+    "art": "entdecker",
+    "titel": "Entdecken",
+    "abschnitt": "Entdecken",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-31.svg",
+      "b": 1450,
+      "h": 563
+     }
+    ],
+    "kennung": "ea-s9-entdecken1",
+    "id": "s9-15"
+   },
+   {
+    "art": "aufgabe",
+    "titel": "Abituraufgaben",
+    "abschnitt": "Abituraufgaben",
+    "bilder": [],
+    "kennungen": [
+     "ea-s9-abi1",
+     "ea-s9-abi2",
+     "ea-s9-abi3",
+     "ea-s9-abi4",
+     "ea-s9-abi5",
+     "ea-s9-abi6",
+     "ea-s9-abi7",
+     "ea-s9-abi8",
+     "ea-s9-abi9",
+     "ea-s9-abi10",
+     "ea-s9-abi12",
+     "ea-s9-abi11",
+     "ea-s9-abi13"
+    ],
+    "fundus": [
+     {
+      "kennung": "ea-s9-abi1",
+      "titel": "Abituraufgabe 1",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-32.svg",
+        "b": 1450,
+        "h": 534
+       }
+      ],
+      "ergebnis": "a) BC·r = 0; b) A(6|3|0)"
+     },
+     {
+      "kennung": "ea-s9-abi2",
+      "titel": "Abituraufgabe 2",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-33.svg",
+        "b": 1450,
+        "h": 647
+       }
+      ],
+      "ergebnis": "a) reelle Zahl; nicht definiert; b) r ≤ -6"
+     },
+     {
+      "kennung": "ea-s9-abi3",
+      "titel": "Abituraufgabe 3",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-34.svg",
+        "b": 1450,
+        "h": 424
+       }
+      ],
+      "ergebnis": "z. B. C(4√2|0|3√2)"
+     },
+     {
+      "kennung": "ea-s9-abi4",
+      "titel": "Abituraufgabe 4",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-35.svg",
+        "b": 1450,
+        "h": 382
+       }
+      ],
+      "ergebnis": "a) ja, (4|4|4); b) h: x = (8|5|10) + s·(-1|1|-1)"
+     },
+     {
+      "kennung": "ea-s9-abi5",
+      "titel": "Abituraufgabe 5",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-36.svg",
+        "b": 1450,
+        "h": 901
+       }
+      ],
+      "ergebnis": "a) A'(4|0), D'(2|1); b) -14, nicht kleiner als 90°"
+     },
+     {
+      "kennung": "ea-s9-abi6",
+      "titel": "Abituraufgabe 6",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-37.svg",
+        "b": 1450,
+        "h": 384
+       }
+      ],
+      "ergebnis": "a) AB = (0|6|0); b) C(0|2|0) und C(0|-2|0)"
+     },
+     {
+      "kennung": "ea-s9-abi7",
+      "titel": "Abituraufgabe 7",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-38.svg",
+        "b": 1450,
+        "h": 384
+       }
+      ],
+      "ergebnis": "a) BA·BC_t = 0; b) t = 2 oder t = -2"
+     },
+     {
+      "kennung": "ea-s9-abi8",
+      "titel": "Abituraufgabe 8",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-39.svg",
+        "b": 1450,
+        "h": 786
+       }
+      ],
+      "ergebnis": "a) AB_s·AC_t = 0; b) t = 5s"
+     },
+     {
+      "kennung": "ea-s9-abi9",
+      "titel": "Abituraufgabe 9",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-40.svg",
+        "b": 1450,
+        "h": 391
+       }
+      ],
+      "ergebnis": "a) OA·OB = 0, |OA| = |OB| = 10; b) |OS| = 6"
+     },
+     {
+      "kennung": "ea-s9-abi10",
+      "titel": "Abituraufgabe 10",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-41.svg",
+        "b": 1450,
+        "h": 1361
+       }
+      ],
+      "ergebnis": "a) N(2|-6|4), etwa 3,3 min; b) P(1,5|-6|3), etwa 60,8°; c) ja, z ≈ 4,18 oder z ≈ -0,18"
+     },
+     {
+      "kennung": "ea-s9-abi12",
+      "titel": "Abituraufgabe 12",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-42.svg",
+        "b": 1450,
+        "h": 621
+       }
+      ],
+      "ergebnis": "a) D(0|2|1), etwa 68,2°; b) ja, P(2|1,50|4,74); 8·(a/(a+b))²"
+     },
+     {
+      "kennung": "ea-s9-abi11",
+      "titel": "Abituraufgabe 11",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-43.svg",
+        "b": 1450,
+        "h": 1263
+       }
+      ],
+      "ergebnis": "a) D(0|4|0), G(4|4|4), windschief; b) 65,9°, 65,9°, 48,2°; c) t ≈ 2,87"
+     },
+     {
+      "kennung": "ea-s9-abi13",
+      "titel": "Abituraufgabe 13",
+      "herkunft": "",
+      "bilder": [
+       {
+        "datei": "serien/s09/teil-44.svg",
+        "b": 1450,
+        "h": 1149
+       }
+      ],
+      "ergebnis": "a) A, C, D nicht auf einer Geraden; 70,5°; T(0|5|3), F(6|12|12); b) S(2|4|4)"
+     }
+    ],
+    "id": "s9-16"
+   },
+   {
+    "art": "test",
+    "titel": "Selbsttest",
+    "abschnitt": "Abituraufgaben",
+    "bilder": [
+     {
+      "datei": "serien/s09/teil-45.svg",
+      "b": 1450,
+      "h": 907
+     }
+    ],
+    "fragen": [
+     {
+      "kennung": "ea-s9-st1",
+      "frage": "Ist das Skalarprodukt zweier Vektoren ein Vektor oder eine Zahl? Berechnen Sie $\\vek{1\\\\2\\\\3}\\cdot\\vek{2\\\\-1\\\\4}$.",
+      "antwort": "Eine Zahl: $2-2+12=12$.",
+      "auswahl": [
+       "ein Vektor",
+       "eine Zahl",
+       "nicht definiert"
+      ],
+      "richtig": 2
+     },
+     {
+      "kennung": "ea-s9-st2",
+      "frage": "Das Skalarprodukt zweier Vektoren ist negativ. Was wissen Sie über den Winkel zwischen ihnen?",
+      "antwort": "Er ist stumpf, also größer als $90^\\circ$, denn $\\cos(\\alpha)<0$.",
+      "auswahl": [
+       "spitz",
+       "rechter Winkel",
+       "stumpf"
+      ],
+      "richtig": 3
+     },
+     {
+      "kennung": "ea-s9-st3",
+      "frage": "Warum gibt es zu zwei nicht kollinearen Vektoren unendlich viele Normalenvektoren? Geben Sie einen zu $\\vek{1\\\\0\\\\0}$und $\\vek{0\\\\1\\\\0}$an.",
+      "antwort": "Zwei Gleichungen, drei Unbekannte: Jedes Vielfache eines Normalenvektors ist wieder einer. Zum Beispiel $\\vek{0\\\\0\\\\1}$."
+     },
+     {
+      "kennung": "ea-s9-st4",
+      "frage": "Zwei Geraden sind orthogonal zueinander. Schneiden sie sich dann immer?",
+      "antwort": "Nein. Im Raum können orthogonale Geraden windschief sein, etwa zwei Kanten eines Würfels.",
+      "auswahl": [
+       "ja, immer",
+       "nein, sie können auch windschief sein"
+      ],
+      "richtig": 2
+     },
+     {
+      "kennung": "ea-s9-st5",
+      "frage": "Warum steht beim Schnittwinkel zweier Geraden ein Betrag im Zähler, beim Winkel zwischen zwei Vektoren aber nicht?",
+      "antwort": "Geraden haben keine Orientierung; der Schnittwinkel ist der kleinere der beiden Winkel (höchstens $90^\\circ$). Bei Vektoren zählt die Richtung, der Winkel kann bis $180^\\circ$groß sein."
+     },
+     {
+      "kennung": "ea-s9-st6",
+      "frage": "An welchem Scheitel müssen die beiden Vektoren beginnen, wenn Sie den Innenwinkel $\\beta$eines Dreiecks $ABC$berechnen?",
+      "antwort": "Im Punkt $B$: $\\cos(\\beta)=\\dfrac{\\overrightarrow{BA}\\cdot\\overrightarrow{BC}}{|\\overrightarrow{BA}|\\cdot|\\overrightarrow{BC}|}$."
+     }
+    ],
+    "kennungen": [
+     "ea-s9-st1",
+     "ea-s9-st2",
+     "ea-s9-st3",
+     "ea-s9-st4",
+     "ea-s9-st5",
+     "ea-s9-st6"
+    ],
+    "id": "s9-17"
+   }
+  ]
  }
 }

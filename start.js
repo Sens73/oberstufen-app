@@ -60,13 +60,13 @@ function zeichneAnmeldung() {
   anm.hidden = !an && !A.moeglich() && !meldung;
   anm.innerHTML = (an
     ? `<details><summary>✓ Angemeldet${A.rolle() === 'lehrer' ? ' (Lehrkraft)' : ''}</summary><div class="anmeldung-menue">
-        <p>Ihre Häkchen werden über IServ gespeichert und sind auf jedem Gerät da.</p>
+        <p>Deine Häkchen werden über IServ gespeichert und sind auf jedem Gerät da.</p>
         ${A.rolle() === 'lehrer' ? '<button data-aktion="uebersicht">Kursstand ansehen</button>' : ''}
         <button data-aktion="abmelden">Abmelden</button>
         <button data-aktion="loeschen" class="leise">Meine gespeicherten Daten löschen</button></div></details>`
     : `<details><summary>Anmelden</summary><div class="anmeldung-menue">
-        <p>Mit der Anmeldung über IServ sind Ihre Häkchen auf jedem Gerät da, und Ihre Lehrkraft sieht den Kursstand.
-        Gespeichert werden nur Ihr Name und Ihre Häkchen, keine Mail. Abmelden und Löschen geht jederzeit hier.</p>
+        <p>Mit der Anmeldung über IServ sind deine Häkchen auf jedem Gerät da, und deine Lehrkraft sieht den Kursstand.
+        Gespeichert werden nur dein Name und deine Häkchen. Abmelden und Löschen geht jederzeit hier.</p>
         <button data-aktion="anmelden">Mit IServ anmelden</button></div></details>`)
     + (meldung ? `<p class="anmeldung-meldung">${esc(meldung)}</p>` : '');
 }
@@ -87,8 +87,8 @@ anm.addEventListener('click', async (e) => {
     F.geraetLeeren();
   }
   if (b.dataset.aktion === 'loeschen') {
-    if (!confirm('Alle Ihre Häkchen auf dem Server löschen? Das lässt sich nicht rückgängig machen.')) return;
-    try { await A.datenLoeschen(); F.geraetLeeren(); meldung = 'Ihre Daten sind gelöscht.'; } catch { meldung = 'Löschen hat nicht geklappt. Bitte später noch einmal.'; }
+    if (!confirm('Alle deine Häkchen auf dem Server löschen? Das lässt sich nicht rückgängig machen.')) return;
+    try { await A.datenLoeschen(); F.geraetLeeren(); meldung = 'Deine Daten sind gelöscht.'; } catch { meldung = 'Löschen hat nicht geklappt. Bitte später noch einmal.'; }
   }
   zeichneAnmeldung();
   kursNeu();
