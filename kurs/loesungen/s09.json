@@ -19,7 +19,7 @@
    "bild": {
     "datei": "loesungen/s09/a1.svg",
     "b": 1596,
-    "h": 2728
+    "h": 2689
    }
   },
   {
@@ -35,7 +35,7 @@
    "bild": {
     "datei": "loesungen/s09/a2.svg",
     "b": 1596,
-    "h": 1599
+    "h": 1545
    }
   },
   {
@@ -55,7 +55,7 @@
    "bild": {
     "datei": "loesungen/s09/a3.svg",
     "b": 1596,
-    "h": 4125
+    "h": 4096
    }
   },
   {
@@ -72,7 +72,7 @@
    "bild": {
     "datei": "loesungen/s09/a4.svg",
     "b": 1596,
-    "h": 2466
+    "h": 2449
    }
   },
   {
@@ -89,7 +89,7 @@
    "bild": {
     "datei": "loesungen/s09/a5.svg",
     "b": 1596,
-    "h": 1316
+    "h": 1309
    }
   },
   {
@@ -105,7 +105,7 @@
    "bild": {
     "datei": "loesungen/s09/a6.svg",
     "b": 1596,
-    "h": 953
+    "h": 951
    }
   },
   {
@@ -122,7 +122,7 @@
    "bild": {
     "datei": "loesungen/s09/a7.svg",
     "b": 1596,
-    "h": 1706
+    "h": 1691
    }
   },
   {
@@ -138,7 +138,7 @@
    "bild": {
     "datei": "loesungen/s09/a8.svg",
     "b": 1596,
-    "h": 1843
+    "h": 1798
    }
   },
   {
@@ -151,7 +151,7 @@
    "bild": {
     "datei": "loesungen/s09/a9.svg",
     "b": 1596,
-    "h": 1290
+    "h": 1286
    }
   },
   {
@@ -170,7 +170,7 @@
    "bild": {
     "datei": "loesungen/s09/a10.svg",
     "b": 1596,
-    "h": 2171
+    "h": 2145
    }
   },
   {
@@ -183,7 +183,7 @@
    "bild": {
     "datei": "loesungen/s09/a11.svg",
     "b": 1596,
-    "h": 1197
+    "h": 1184
    }
   },
   {
@@ -199,7 +199,7 @@
    "bild": {
     "datei": "loesungen/s09/a12.svg",
     "b": 1596,
-    "h": 1474
+    "h": 1423
    }
   },
   {
@@ -212,7 +212,7 @@
    "bild": {
     "datei": "loesungen/s09/a13.svg",
     "b": 1596,
-    "h": 1531
+    "h": 1529
    }
   },
   {
@@ -228,7 +228,7 @@
    "bild": {
     "datei": "loesungen/s09/a14.svg",
     "b": 1596,
-    "h": 3382
+    "h": 3369
    }
   },
   {
@@ -241,11 +241,11 @@
     "c)"
    ],
    "aufgabe": "a) Begründen Sie \\(A_\\triangle=\\frac12\\cdot|\\ov{AB}|\\cdot|\\ov{AC}|\\cdot\\sin(\\alpha)\\).\nb) Flächeninhalt für \\(A(-1\\mid2)\\), \\(B(5\\mid1)\\), \\(C(3\\mid3)\\). c) Für \\(A(3\\mid1\\mid4)\\), \\(B(-1\\mid5\\mid-2)\\), \\(C(0\\mid3\\mid7)\\).",
-   "loesung": "\\teil{a)}\n\\nebeneinander{\n\\(A_\\triangle=\\frac12\\cdot g\\cdot h\\) mit der Grundseite \\(g=\\betrag{\\ov{AB}}\\). Im rechtwinkligen Dreieck aus $A$, $C$ und dem\nHöhenfußpunkt gilt \\(\\sin(\\alpha)=\\frac{h}{\\betrag{\\ov{AC}}}\\), also \\(h=\\betrag{\\ov{AC}}\\cdot\\sin(\\alpha)\\).\n\\rechnung{A_\\triangle&=\\tfrac12\\cdot\\betrag{\\ov{AB}}\\cdot\\betrag{\\ov{AC}}\\cdot\\sin(\\alpha)}\n}{\n[Skizze]}\n\\teil{b)}\n\\rechnung{\\ov{AB}&=\\vek{6\\\\-1},\\quad \\ov{AC}=\\vek{4\\\\1};\\qquad\n\\alpha=\\acos\\left(\\frac{24-1}{\\sqrt{37}\\cdot\\sqrt{17}}\\right)\\approx23{,}50^\\circ\\\\\nA_\\triangle&=\\tfrac12\\cdot\\sqrt{37}\\cdot\\sqrt{17}\\cdot\\sin(23{,}50^\\circ)\\approx\\underline{5}}\n\\teil{c)}\n\\rechnung{\\ov{AB}&=\\vek{-4\\\\4\\\\-6},\\quad \\ov{AC}=\\vek{-3\\\\2\\\\3};\\qquad\n\\alpha=\\acos\\left(\\frac{12+8-18}{\\sqrt{68}\\cdot\\sqrt{22}}\\right)\\approx87{,}04^\\circ\\\\\nA_\\triangle&=\\tfrac12\\cdot\\sqrt{68}\\cdot\\sqrt{22}\\cdot\\sin(87{,}04^\\circ)\\approx\\underline{19{,}31}}\nDie Flächeninhalte betragen $5$ FE und etwa \\(19{,}31\\) FE.\n\\vertiefung{Mit \\(\\sin^2+\\cos^2=1\\) ergibt sich ohne Winkel \\(A_\\triangle=\\frac12\\sqrt{|\\ov{AB}|^2\\,|\\ov{AC}|^2-(\\ov{AB}\\cdot\\ov{AC})^2}\\),\nin b) \\(\\frac12\\sqrt{37\\cdot17-23^2}=\\frac12\\sqrt{100}=5\\) exakt; in c) \\(\\frac12\\sqrt{1496-4}=\\frac12\\sqrt{1492}\\).}\n\n\\naechste",
+   "loesung": "\\teil{a)}\n\\nebeneinander{\n\\(A_\\triangle=\\frac12\\cdot g\\cdot h\\) mit der Grundseite \\(g=\\betrag{\\ov{AB}}\\). Im rechtwinkligen Dreieck aus $A$, $C$ und dem\nHöhenfußpunkt gilt \\(\\sin(\\alpha)=\\frac{h}{\\betrag{\\ov{AC}}}\\), also \\(h=\\betrag{\\ov{AC}}\\cdot\\sin(\\alpha)\\).\n\\rechnung{A_\\triangle&=\\tfrac12\\cdot\\betrag{\\ov{AB}}\\cdot\\betrag{\\ov{AC}}\\cdot\\sin(\\alpha)}\n}{\n[Skizze]}\n\\teil{b)}\n\\rechnung{\\ov{AB}&=\\vek{6\\\\-1},\\quad \\ov{AC}=\\vek{4\\\\1};\\qquad\n\\alpha=\\acos\\left(\\frac{24-1}{\\sqrt{37}\\cdot\\sqrt{17}}\\right)\\approx23{,}50^\\circ\\\\\nA_\\triangle&=\\tfrac12\\cdot\\sqrt{37}\\cdot\\sqrt{17}\\cdot\\sin(23{,}50^\\circ)\\approx\\underline{5}\\ \\text{(FE)}}\n\\teil{c)}\n\\rechnung{\\ov{AB}&=\\vek{-4\\\\4\\\\-6},\\quad \\ov{AC}=\\vek{-3\\\\2\\\\3};\\qquad\n\\alpha=\\acos\\left(\\frac{12+8-18}{\\sqrt{68}\\cdot\\sqrt{22}}\\right)\\approx87{,}04^\\circ\\\\\nA_\\triangle&=\\tfrac12\\cdot\\sqrt{68}\\cdot\\sqrt{22}\\cdot\\sin(87{,}04^\\circ)\\approx\\underline{19{,}31}\\ \\text{(FE)}}\nDie Flächeninhalte betragen $5$ Flächeneinheiten und etwa \\(19{,}31\\) Flächeneinheiten.\n\\vertiefung{Mit \\(\\sin^2+\\cos^2=1\\) ergibt sich ohne Winkel \\(A_\\triangle=\\frac12\\sqrt{|\\ov{AB}|^2\\,|\\ov{AC}|^2-(\\ov{AB}\\cdot\\ov{AC})^2}\\),\nin b) \\(\\frac12\\sqrt{37\\cdot17-23^2}=\\frac12\\sqrt{100}=5\\) exakt; in c) \\(\\frac12\\sqrt{1496-4}=\\frac12\\sqrt{1492}\\).}\n\n\\naechste",
    "bild": {
     "datei": "loesungen/s09/a15.svg",
     "b": 1596,
-    "h": 1687
+    "h": 1681
    }
   },
   {
@@ -254,11 +254,11 @@
    "schritt": "s9-12",
    "teile": [],
    "aufgabe": "Arbeit \\(W=\\vec F\\cdot\\vec s\\) mit \\(\\vec F=\\vek{3\\\\2}\\) (N) und \\(\\vec s=\\vek{12\\\\4}\\) (m). Berechnen Sie $W$ und erläutern Sie,\nwarum nur der Anteil der Kraft in Wegrichtung zählt.",
-   "loesung": "\\nebeneinander{\n\\rechnung{W&=\\vek{3\\\\2}\\cdot\\vek{12\\\\4}=36+8=44}\nDie Arbeit beträgt \\(44\\,\\mathrm{J}\\) (\\(1\\,\\mathrm N\\cdot1\\,\\mathrm m=1\\,\\mathrm J\\)).\n\n\\rechnung{W&=\\underbrace{|\\vec F|\\cdot\\cos(\\alpha)}_{F_s}\\cdot|\\vec s|,\\qquad\nF_s=\\frac{44}{\\sqrt{160}}\\approx3{,}48\\ \\mathrm N}\nNach dem Wissenskasten ist \\(|\\vec F|\\cdot\\cos(\\alpha)\\) die Länge der Projektion von \\(\\vec F\\) auf \\(\\vec s\\): der Anteil der\nKraft in Wegrichtung. Der Anteil senkrecht zum Weg drückt nur gegen den Hang und bewegt den Wagen nicht.\n}{\n[Skizze]}\n\n\\neu",
+   "loesung": "\\nebeneinander{\n\\rechnung{W&=\\vek{3\\\\2}\\cdot\\vek{12\\\\4}=36+8=44\\ \\text{(J)}}\nDie Arbeit beträgt \\(44\\,\\mathrm{J}\\) (\\(1\\,\\mathrm N\\cdot1\\,\\mathrm m=1\\,\\mathrm J\\)).\n\n\\rechnung{W&=\\underbrace{|\\vec F|\\cdot\\cos(\\alpha)}_{F_s}\\cdot|\\vec s|,\\qquad\nF_s=\\frac{44}{\\sqrt{160}}\\approx3{,}48\\ \\text{(N)}}\nNach dem Wissenskasten ist \\(|\\vec F|\\cdot\\cos(\\alpha)\\) die Länge der Projektion von \\(\\vec F\\) auf \\(\\vec s\\): der Anteil der\nKraft in Wegrichtung. Der Anteil senkrecht zum Weg drückt nur gegen den Hang und bewegt den Wagen nicht.\n}{\n[Skizze]}\n\n\\neu",
    "bild": {
     "datei": "loesungen/s09/a16.svg",
     "b": 1596,
-    "h": 992
+    "h": 984
    }
   },
   {
@@ -272,11 +272,11 @@
     "d)"
    ],
    "aufgabe": "Schneiden sich $g$ und $h$? Bestimmen Sie gegebenenfalls Schnittpunkt und Schnittwinkel.",
-   "loesung": "\\nebeneinander{\n\\idee{Erst die Lage (Serie 8, Baustein C11), denn einen Schnittwinkel gibt es nur, wenn sich die Geraden schneiden.\nDann der Schnittwinkel mit Betrag im Zähler.}\n\\ansatz{\\cos(\\gamma)=\\frac{|\\vec u\\cdot\\vec v|}{|\\vec u|\\cdot|\\vec v|}}\n}{\n[Skizze]}\n\\lehrtext{Im Buch steht in a) der Stützvektor \\((5\\mid-9\\mid-8)\\); damit schneiden sich $g$ und $h$ nicht. Die Serie verwendet\n\\((5\\mid-9\\mid0)\\).}\n\\teil{a)}\n\\ue{1) $g\\parallel h$ ?}\n\\rechnung{\\vek{3\\\\0\\\\-1}&=k\\cdot\\vek{1\\\\-2\\\\1}:\\quad 0=-2k\\ \\Leftrightarrow\\ k=0;\\qquad 3=0\\fA}\n$\\Rightarrow$ nicht parallel\n\\ue{2) $g=h$}\n\\rechnung{\\vek{4\\\\-7\\\\-1}+r\\cdot\\vek{3\\\\0\\\\-1}&=\\vek{5\\\\-9\\\\0}+s\\cdot\\vek{1\\\\-2\\\\1}\\\\\nr\\cdot\\vek{3\\\\0\\\\-1}-s\\cdot\\vek{1\\\\-2\\\\1}&=\\vek{1\\\\-2\\\\1}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &3r&-&s&=&1&\\\\\n\\cdot\\ \\ &&&2s&=&-2&\\qquad\\Leftrightarrow\\quad\\underline{s=-1}\\\\\n\\Pm\\ \\ &-r&-&s&=&1&}\n\\rechnung{3r-(-1)&=1\\quad\\Leftrightarrow\\quad\\underline{r=0}}\nP: \\(-0-(-1)=1\\)\\wA\\ $\\Rightarrow$ $g$ und $h$ schneiden sich.\n\\rechnung{\\ov{OS}&=\\vek{4\\\\-7\\\\-1}+0\\cdot\\vek{3\\\\0\\\\-1}=\\vek{4\\\\-7\\\\-1}\\quad\\Rightarrow\\quad\\underline{S(4\\mid-7\\mid-1)}}\n\\rechnung{\\gamma&=\\acos\\left(\\frac{|3+0-1|}{\\sqrt{10}\\cdot\\sqrt6}\\right)=\\acos\\left(\\frac{2}{\\sqrt{60}}\\right)\\approx\\underline{75{,}0^\\circ}}\n\\teil{b)}\n\\lehrtext{Richtungsvektoren \\((8\\mid1\\mid-2)\\) und \\((-1\\mid1\\mid1)\\) sind nicht kollinear (erste Koordinate: \\(k=-8\\), zweite: \\(1=-8\\)\\fA).}\n\\rechnung{r\\cdot\\vek{8\\\\1\\\\-2}-s\\cdot\\vek{-1\\\\1\\\\1}&=\\vek{-8\\\\-1\\\\2}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &8r&+&s&=&-8&\\\\\n\\cdot\\ \\ &r&-&s&=&-1&\\\\\n\\Pm\\ \\ &-2r&-&s&=&2&}\n\\lehrtext{Erste und zweite Zeile addieren:} \\(9r=-9\\ \\Leftrightarrow\\ \\underline{r=-1}\\), dann \\(-1-s=-1\\ \\Leftrightarrow\\ \\underline{s=0}\\).\\par\nP: \\(-2\\cdot(-1)-0=2\\)\\wA\n\\rechnung{\\ov{OS}&=\\vek{-1\\\\7\\\\1}-1\\cdot\\vek{8\\\\1\\\\-2}=\\vek{-9\\\\6\\\\3}\\quad\\Rightarrow\\quad\\underline{S(-9\\mid6\\mid3)}\\\\\n\\gamma&=\\acos\\left(\\frac{|-8+1-2|}{\\sqrt{69}\\cdot\\sqrt3}\\right)=\\acos\\left(\\frac{9}{\\sqrt{207}}\\right)\\approx\\underline{51{,}3^\\circ}}\n\\lehrtext{Ohne Betrag erhält man \\(128{,}7^\\circ\\), den stumpfen Nebenwinkel. Der Schnittwinkel ist der kleinere: \\(180^\\circ-128{,}7^\\circ=51{,}3^\\circ\\).}\n\\teil{c)}\n\\lehrtext{Richtungsvektoren \\((7\\mid-2\\mid3)\\) und \\((1\\mid2\\mid-1)\\) sind nicht kollinear (\\(k=7\\), \\(-2=14\\)\\fA).}\n\\rechnung{r\\cdot\\vek{7\\\\-2\\\\3}-s\\cdot\\vek{1\\\\2\\\\-1}&=\\vek{2\\\\4\\\\-2}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &7r&-&s&=&2&\\\\\n\\Pm\\ \\ &-2r&-&2s&=&4&\\\\\n\\cdot\\ \\ &3r&+&s&=&-2&}\n\\lehrtext{Erste und dritte Zeile addieren:} \\(10r=0\\ \\Leftrightarrow\\ \\underline{r=0}\\), dann \\(-s=2\\ \\Leftrightarrow\\ \\underline{s=-2}\\).\\par\nP: \\(0-2\\cdot(-2)=4\\)\\wA\n\\rechnung{\\ov{OS}&=\\vek{-2\\\\0\\\\3}\\quad\\Rightarrow\\quad\\underline{S(-2\\mid0\\mid3)};\\qquad\n\\vek{7\\\\-2\\\\3}\\cdot\\vek{1\\\\2\\\\-1}=7-4-3=0\\quad\\Rightarrow\\quad\\underline{\\gamma=90^\\circ}}\n\\teil{d)}\n\\rechnung{\\vek{-6{,}3\\\\9{,}3\\\\-4{,}8}&=k\\cdot\\vek{2{,}1\\\\-3{,}1\\\\1{,}6}\\quad\\Rightarrow\\quad\\text{für }k=-3\\text{ erfüllt}}\n$\\Rightarrow$ parallel. Beide Geraden haben denselben Stützpunkt \\((4{,}2\\mid1\\mid-0{,}3)\\) $\\Rightarrow$ $g$ und $h$ sind identisch.\nEs gibt keinen Schnittpunkt und keinen Schnittwinkel.\n\\lehrtext{Wer sofort die Formel benutzt, erhält \\(\\cos(\\gamma)=1\\), also \\(0^\\circ\\), und übersieht, dass die Geraden zusammenfallen.}\n\n\\naechste",
+   "loesung": "\\nebeneinander{\n\\idee{Erst die Lage (Serie 8, Baustein C11), denn einen Schnittwinkel gibt es nur, wenn sich die Geraden schneiden.\nDann der Schnittwinkel mit Betrag im Zähler.}\n\\ansatz{\\cos(\\gamma)=\\frac{|\\vec u\\cdot\\vec v|}{|\\vec u|\\cdot|\\vec v|}}\n}{\n[Skizze]}\n\\lehrtext{Im Buch steht in a) der Stützvektor \\((5\\mid-9\\mid-8)\\); damit schneiden sich $g$ und $h$ nicht. Die Serie verwendet\n\\((5\\mid-9\\mid0)\\).}\n\\teil{a)}\n\\ue{1) $g\\parallel h$ ?}\n\\rechnung{\\vek{3\\\\0\\\\-1}&=c\\cdot\\vek{1\\\\-2\\\\1}:\\quad 0=-2c\\ \\Leftrightarrow\\ c=0;\\qquad 3=0\\fA}\n$\\Rightarrow$ nicht parallel\n\\ue{2) $g=h$}\n\\rechnung{\\vek{4\\\\-7\\\\-1}+r\\cdot\\vek{3\\\\0\\\\-1}&=\\vek{5\\\\-9\\\\0}+s\\cdot\\vek{1\\\\-2\\\\1}\\\\\nr\\cdot\\vek{3\\\\0\\\\-1}-s\\cdot\\vek{1\\\\-2\\\\1}&=\\vek{1\\\\-2\\\\1}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &3r&-&s&=&1&\\\\\n\\cdot\\ \\ &&&2s&=&-2&\\qquad\\Leftrightarrow\\quad\\underline{s=-1}\\\\\n\\Pm\\ \\ &-r&-&s&=&1&}\n\\rechnung{3r-(-1)&=1\\quad\\Leftrightarrow\\quad\\underline{r=0}}\nP: \\(-0-(-1)=1\\)\\wA\\ $\\Rightarrow$ $g$ und $h$ schneiden sich.\n\\rechnung{\\ov{OS}&=\\vek{4\\\\-7\\\\-1}+0\\cdot\\vek{3\\\\0\\\\-1}=\\vek{4\\\\-7\\\\-1}\\quad\\Rightarrow\\quad\\underline{S(4\\mid-7\\mid-1)}}\n\\rechnung{\\gamma&=\\acos\\left(\\frac{|3+0-1|}{\\sqrt{10}\\cdot\\sqrt6}\\right)=\\acos\\left(\\frac{2}{\\sqrt{60}}\\right)\\approx\\underline{75{,}0^\\circ}}\n\\teil{b)}\n\\lehrtext{Richtungsvektoren \\((8\\mid1\\mid-2)\\) und \\((-1\\mid1\\mid1)\\) sind nicht kollinear (erste Koordinate: \\(c=-8\\), zweite: \\(1=-8\\)\\fA).}\n\\rechnung{r\\cdot\\vek{8\\\\1\\\\-2}-s\\cdot\\vek{-1\\\\1\\\\1}&=\\vek{-8\\\\-1\\\\2}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &8r&+&s&=&-8&\\\\\n\\cdot\\ \\ &r&-&s&=&-1&\\\\\n\\Pm\\ \\ &-2r&-&s&=&2&}\n\\lehrtext{Erste und zweite Zeile addieren:} \\(9r=-9\\ \\Leftrightarrow\\ \\underline{r=-1}\\), dann \\(-1-s=-1\\ \\Leftrightarrow\\ \\underline{s=0}\\).\\par\nP: \\(-2\\cdot(-1)-0=2\\)\\wA\n\\rechnung{\\ov{OS}&=\\vek{-1\\\\7\\\\1}-1\\cdot\\vek{8\\\\1\\\\-2}=\\vek{-9\\\\6\\\\3}\\quad\\Rightarrow\\quad\\underline{S(-9\\mid6\\mid3)}\\\\\n\\gamma&=\\acos\\left(\\frac{|-8+1-2|}{\\sqrt{69}\\cdot\\sqrt3}\\right)=\\acos\\left(\\frac{9}{\\sqrt{207}}\\right)\\approx\\underline{51{,}3^\\circ}}\n\\lehrtext{Ohne Betrag erhält man \\(128{,}7^\\circ\\), den stumpfen Nebenwinkel. Der Schnittwinkel ist der kleinere: \\(180^\\circ-128{,}7^\\circ=51{,}3^\\circ\\).}\n\\teil{c)}\n\\lehrtext{Richtungsvektoren \\((7\\mid-2\\mid3)\\) und \\((1\\mid2\\mid-1)\\) sind nicht kollinear (\\(c=7\\), \\(-2=14\\)\\fA).}\n\\rechnung{r\\cdot\\vek{7\\\\-2\\\\3}-s\\cdot\\vek{1\\\\2\\\\-1}&=\\vek{2\\\\4\\\\-2}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &7r&-&s&=&2&\\\\\n\\Pm\\ \\ &-2r&-&2s&=&4&\\\\\n\\cdot\\ \\ &3r&+&s&=&-2&}\n\\lehrtext{Erste und dritte Zeile addieren:} \\(10r=0\\ \\Leftrightarrow\\ \\underline{r=0}\\), dann \\(-s=2\\ \\Leftrightarrow\\ \\underline{s=-2}\\).\\par\nP: \\(0-2\\cdot(-2)=4\\)\\wA\n\\rechnung{\\ov{OS}&=\\vek{-2\\\\0\\\\3}\\quad\\Rightarrow\\quad\\underline{S(-2\\mid0\\mid3)};\\qquad\n\\vek{7\\\\-2\\\\3}\\cdot\\vek{1\\\\2\\\\-1}=7-4-3=0\\quad\\Rightarrow\\quad\\underline{\\gamma=90^\\circ}}\n\\teil{d)}\n\\rechnung{\\vek{-6{,}3\\\\9{,}3\\\\-4{,}8}&=c\\cdot\\vek{2{,}1\\\\-3{,}1\\\\1{,}6}\\quad\\Rightarrow\\quad\\text{für }c=-3\\text{ erfüllt}}\n$\\Rightarrow$ parallel. Beide Geraden haben denselben Stützpunkt \\((4{,}2\\mid1\\mid-0{,}3)\\) $\\Rightarrow$ $g$ und $h$ sind identisch.\nEs gibt keinen Schnittpunkt und keinen Schnittwinkel.\n\\lehrtext{Wer sofort die Formel benutzt, erhält \\(\\cos(\\gamma)=1\\), also \\(0^\\circ\\), und übersieht, dass die Geraden zusammenfallen.}\n\n\\naechste",
    "bild": {
     "datei": "loesungen/s09/a17.svg",
     "b": 1596,
-    "h": 5005
+    "h": 4982
    }
   },
   {
@@ -285,11 +285,11 @@
    "schritt": "s9-13",
    "teile": [],
    "aufgabe": "\\(g\\colon\\vec x=\\vek{6\\\\-10\\\\-3}+r\\cdot\\vek{2\\\\-1\\\\3}\\), \\(h\\colon\\vec x=\\vek{4\\\\-2\\\\1}+s\\cdot\\vek{1\\\\3\\\\a}\\).\nBestimmen Sie $a$ so, dass sich $g$ und $h$ schneiden; Schnittpunkt und Schnittwinkel.",
-   "loesung": "\\idee{Gefragt ist nur nach dem Schnitt: direkt gleichsetzen (C11). Die erste und zweite Zeile enthalten kein $a$.}\n\\ue{$g=h$}\n\\rechnung{\\vek{6\\\\-10\\\\-3}+r\\cdot\\vek{2\\\\-1\\\\3}&=\\vek{4\\\\-2\\\\1}+s\\cdot\\vek{1\\\\3\\\\a}\\\\\nr\\cdot\\vek{2\\\\-1\\\\3}-s\\cdot\\vek{1\\\\3\\\\a}&=\\vek{-2\\\\8\\\\4}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2r&-&s&=&-2&\\op{a18}{\\cdot(-3)}\\\\\n\\cdot\\ \\ &-r&-&3s&=&8\\ziel{a18}&\\\\\n&3r&-&as&=&4&}\n\\zpfeil{a18}\n\\rechnung{-7r&=14\\quad\\Leftrightarrow\\quad\\underline{r=-2};\\qquad 2\\cdot(-2)-s=-2\\quad\\Leftrightarrow\\quad\\underline{s=-2}}\n\\lehrtext{Die dritte Zeile muss ebenfalls erfüllt sein:}\n\\rechnung{3\\cdot(-2)-a\\cdot(-2)&=4\\quad\\Leftrightarrow\\quad 2a=10\\quad\\Leftrightarrow\\quad\\underline{a=5}}\n\\rechnung{\\ov{OS}&=\\vek{6\\\\-10\\\\-3}-2\\cdot\\vek{2\\\\-1\\\\3}=\\vek{2\\\\-8\\\\-9}\\quad\\Rightarrow\\quad\\underline{S(2\\mid-8\\mid-9)}\\\\\n\\gamma&=\\acos\\left(\\frac{|2-3+15|}{\\sqrt{14}\\cdot\\sqrt{35}}\\right)=\\acos\\left(\\frac{14}{\\sqrt{490}}\\right)\\approx\\underline{50{,}8^\\circ}}\nFür \\(a=5\\) schneiden sich $g$ und $h$ in \\(S(2\\mid-8\\mid-9)\\) unter etwa \\(50{,}8^\\circ\\).\n\\lehrtext{Die Richtungsvektoren sind für kein $a$ kollinear (erste und zweite Koordinate: \\(k=2\\), aber \\(-1\\neq6\\)).}\n\n\\naechste",
+   "loesung": "\\idee{Gefragt ist nur nach dem Schnitt: direkt gleichsetzen (C11). Die erste und zweite Zeile enthalten kein $a$.}\n\\ue{$g=h$}\n\\rechnung{\\vek{6\\\\-10\\\\-3}+r\\cdot\\vek{2\\\\-1\\\\3}&=\\vek{4\\\\-2\\\\1}+s\\cdot\\vek{1\\\\3\\\\a}\\\\\nr\\cdot\\vek{2\\\\-1\\\\3}-s\\cdot\\vek{1\\\\3\\\\a}&=\\vek{-2\\\\8\\\\4}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2r&-&s&=&-2&\\op{a18}{\\cdot(-3)}\\\\\n\\cdot\\ \\ &-r&-&3s&=&8\\ziel{a18}&\\\\\n&3r&-&as&=&4&}\n\\zpfeil{a18}\n\\rechnung{-7r&=14\\quad\\Leftrightarrow\\quad\\underline{r=-2};\\qquad 2\\cdot(-2)-s=-2\\quad\\Leftrightarrow\\quad\\underline{s=-2}}\n\\lehrtext{Die dritte Zeile muss ebenfalls erfüllt sein:}\n\\rechnung{3\\cdot(-2)-a\\cdot(-2)&=4\\quad\\Leftrightarrow\\quad 2a=10\\quad\\Leftrightarrow\\quad\\underline{a=5}}\n\\rechnung{\\ov{OS}&=\\vek{6\\\\-10\\\\-3}-2\\cdot\\vek{2\\\\-1\\\\3}=\\vek{2\\\\-8\\\\-9}\\quad\\Rightarrow\\quad\\underline{S(2\\mid-8\\mid-9)}\\\\\n\\gamma&=\\acos\\left(\\frac{|2-3+15|}{\\sqrt{14}\\cdot\\sqrt{35}}\\right)=\\acos\\left(\\frac{14}{\\sqrt{490}}\\right)\\approx\\underline{50{,}8^\\circ}}\nFür \\(a=5\\) schneiden sich $g$ und $h$ in \\(S(2\\mid-8\\mid-9)\\) unter etwa \\(50{,}8^\\circ\\).\n\\lehrtext{Die Richtungsvektoren sind für kein $a$ kollinear (erste und zweite Koordinate: \\(c=2\\), aber \\(-1\\neq6\\)).}\n\n\\naechste",
    "bild": {
     "datei": "loesungen/s09/a18.svg",
     "b": 1596,
-    "h": 2049
+    "h": 2048
    }
   },
   {
@@ -302,7 +302,7 @@
    "bild": {
     "datei": "loesungen/s09/a19.svg",
     "b": 1596,
-    "h": 771
+    "h": 774
    }
   },
   {
@@ -319,7 +319,7 @@
    "bild": {
     "datei": "loesungen/s09/leitfrage-raumdiagonalen-im-wuerfel.svg",
     "b": 1596,
-    "h": 1793
+    "h": 1788
    }
   },
   {
@@ -332,11 +332,11 @@
     "c)"
    ],
    "aufgabe": "a) Begründen Sie \\(|\\vec a\\cdot\\vec b|\\le|\\vec a|\\cdot|\\vec b|\\). Wann gilt das Gleichheitszeichen?\nb) Folgern Sie \\((a_1b_1+a_2b_2+a_3b_3)^2\\le(a_1^2+a_2^2+a_3^2)(b_1^2+b_2^2+b_3^2)\\).\nc) Zeigen Sie: Aus \\(x+2y+2z=9\\) folgt \\(x^2+y^2+z^2\\ge9\\). Wann gilt das Gleichheitszeichen?",
-   "loesung": "\\teil{a)}\nFür \\(\\vec a=\\vec o\\) oder \\(\\vec b=\\vec o\\) sind beide Seiten $0$. Sonst gilt mit dem Winkel $\\alpha$ zwischen \\(\\vec a\\) und \\(\\vec b\\):\n\\rechnung{|\\vec a\\cdot\\vec b|&=|\\vec a|\\cdot|\\vec b|\\cdot\\underbrace{|\\cos(\\alpha)|}_{\\le1}\\le|\\vec a|\\cdot|\\vec b|}\nGleichheit gilt genau dann, wenn \\(|\\cos(\\alpha)|=1\\), also \\(\\alpha=0^\\circ\\) oder \\(\\alpha=180^\\circ\\): wenn \\(\\vec a\\) und \\(\\vec b\\)\nkollinear sind (oder einer der Nullvektor ist).\n\\teil{b)}\nBeide Seiten von a) sind nicht negativ, man darf quadrieren:\n\\rechnung{(\\vec a\\cdot\\vec b)^2&\\le|\\vec a|^2\\cdot|\\vec b|^2\\\\\n(a_1b_1+a_2b_2+a_3b_3)^2&\\le\\bigl(a_1^2+a_2^2+a_3^2\\bigr)\\cdot\\bigl(b_1^2+b_2^2+b_3^2\\bigr)}\n\\lehrtext{Eine Aussage über Vektoren wird zu einer Aussage über beliebige sechs reelle Zahlen.}\n\\teil{c)}\n\\idee{Die linke Seite \\(x+2y+2z\\) als Skalarprodukt schreiben.}\n\\rechnung{\\vec a=\\vek{1\\\\2\\\\2},\\ \\vec b=\\vek{x\\\\y\\\\z}:\\qquad 9^2=(\\vec a\\cdot\\vec b)^2&\\le|\\vec a|^2\\cdot|\\vec b|^2=9\\cdot\\bigl(x^2+y^2+z^2\\bigr)\\\\\nx^2+y^2+z^2&\\ge\\tfrac{81}{9}=9}\nGleichheit gilt nach a) nur für \\(\\vec b=k\\cdot\\vec a\\): \\(k+4k+4k=9\\ \\Leftrightarrow\\ k=1\\), also \\(x=1\\), \\(y=2\\), \\(z=2\\).\\par\n\\rechnung[Orange]{\\text{P: }\\ 1+4+4=9\\wA,\\qquad 1^2+2^2+2^2=9\\wA}\n\\vertiefung{Geometrisch: \\(x+2y+2z=9\\) beschreibt eine Ebene (Serie 22), \\(x^2+y^2+z^2\\) ist das Quadrat des Abstands\neines ihrer Punkte vom Ursprung. Der nächste Punkt ist \\((1\\mid2\\mid2)\\) mit Abstand $3$; \\(\\vec a\\) ist ein Normalenvektor der Ebene.}\n\n\\neu",
+   "loesung": "\\teil{a)}\nFür \\(\\vec a=\\vec o\\) oder \\(\\vec b=\\vec o\\) sind beide Seiten $0$. Sonst gilt mit dem Winkel $\\alpha$ zwischen \\(\\vec a\\) und \\(\\vec b\\):\n\\rechnung{|\\vec a\\cdot\\vec b|&=|\\vec a|\\cdot|\\vec b|\\cdot\\underbrace{|\\cos(\\alpha)|}_{\\le1}\\le|\\vec a|\\cdot|\\vec b|}\nGleichheit gilt genau dann, wenn \\(|\\cos(\\alpha)|=1\\), also \\(\\alpha=0^\\circ\\) oder \\(\\alpha=180^\\circ\\): wenn \\(\\vec a\\) und \\(\\vec b\\)\nkollinear sind (oder einer der Nullvektor ist).\n\\teil{b)}\nBeide Seiten von a) sind nicht negativ, man darf quadrieren:\n\\rechnung{(\\vec a\\cdot\\vec b)^2&\\le|\\vec a|^2\\cdot|\\vec b|^2\\\\\n(a_1b_1+a_2b_2+a_3b_3)^2&\\le\\bigl(a_1^2+a_2^2+a_3^2\\bigr)\\cdot\\bigl(b_1^2+b_2^2+b_3^2\\bigr)}\n\\lehrtext{Eine Aussage über Vektoren wird zu einer Aussage über beliebige sechs reelle Zahlen.}\n\\teil{c)}\n\\idee{Die linke Seite \\(x+2y+2z\\) als Skalarprodukt schreiben.}\n\\rechnung{\\vec a=\\vek{1\\\\2\\\\2},\\ \\vec b=\\vek{x\\\\y\\\\z}:\\qquad 9^2=(\\vec a\\cdot\\vec b)^2&\\le|\\vec a|^2\\cdot|\\vec b|^2=9\\cdot\\bigl(x^2+y^2+z^2\\bigr)\\\\\nx^2+y^2+z^2&\\ge\\tfrac{81}{9}=9}\nGleichheit gilt nach a) nur für \\(\\vec b=c\\cdot\\vec a\\): \\(c+4c+4c=9\\ \\Leftrightarrow\\ c=1\\), also \\(x=1\\), \\(y=2\\), \\(z=2\\).\\par\n\\rechnung[Orange]{\\text{P: }\\ 1+4+4=9\\wA,\\qquad 1^2+2^2+2^2=9\\wA}\n\\vertiefung{Geometrisch: \\(x+2y+2z=9\\) beschreibt eine Ebene (Serie 22), \\(x^2+y^2+z^2\\) ist das Quadrat des Abstands\neines ihrer Punkte vom Ursprung. Der nächste Punkt ist \\((1\\mid2\\mid2)\\) mit Abstand $3$; \\(\\vec a\\) ist ein Normalenvektor der Ebene.}\n\n\\neu",
    "bild": {
     "datei": "loesungen/s09/entdecken-die-cauchy-schwarz-ungleichung.svg",
     "b": 1596,
-    "h": 1819
+    "h": 1814
    }
   },
   {
@@ -352,7 +352,7 @@
    "bild": {
     "datei": "loesungen/s09/zentralabitur-2018-pflichtteil-ea-p5.svg",
     "b": 1596,
-    "h": 1452
+    "h": 1431
    }
   },
   {
@@ -368,7 +368,7 @@
    "bild": {
     "datei": "loesungen/s09/nach-abitur-nordrhein-westfalen-2025-leistungskurs-pruefungsteil-a.svg",
     "b": 1596,
-    "h": 1326
+    "h": 1307
    }
   },
   {
@@ -381,7 +381,7 @@
    "bild": {
     "datei": "loesungen/s09/zentralabitur-2023-pflichtteil-ea-p6.svg",
     "b": 1596,
-    "h": 1367
+    "h": 1352
    }
   },
   {
@@ -397,7 +397,7 @@
    "bild": {
     "datei": "loesungen/s09/nach-abitur-baden-wuerttemberg-2016-pflichtteil.svg",
     "b": 1596,
-    "h": 2319
+    "h": 2320
    }
   },
   {
@@ -413,7 +413,7 @@
    "bild": {
     "datei": "loesungen/s09/zentralabitur-2024-pruefungsteil-a-ea-p4.svg",
     "b": 1596,
-    "h": 1804
+    "h": 1750
    }
   },
   {
@@ -429,7 +429,7 @@
    "bild": {
     "datei": "loesungen/s09/nach-abitur-nordrhein-westfalen-2021-leistungskurs-pruefungsteil-a.svg",
     "b": 1596,
-    "h": 1701
+    "h": 1696
    }
   },
   {
@@ -445,7 +445,7 @@
    "bild": {
     "datei": "loesungen/s09/nach-abitur-hamburg-2018-hilfsmittelfreier-teil.svg",
     "b": 1596,
-    "h": 1290
+    "h": 1279
    }
   },
   {
@@ -461,7 +461,7 @@
    "bild": {
     "datei": "loesungen/s09/zentralabitur-2026-pruefungsteil-a-ea-q5.svg",
     "b": 1596,
-    "h": 1284
+    "h": 1277
    }
   },
   {
@@ -473,11 +473,11 @@
     "b)"
    ],
    "aufgabe": "\\(O(0\\mid0\\mid0)\\), \\(A(8\\mid6\\mid0)\\), \\(B(0\\mid0\\mid10)\\). a) Zeigen Sie: rechtwinklig in $O$, Katheten \\(10\\) LE. [3 BE]\nb) Pyramide $OABS$, Volumen \\(100\\) VE, \\(\\ov{OS}\\cdot\\ov{OA}=0\\) und \\(\\ov{OS}\\cdot\\ov{OB}=0\\). Bestimmen Sie \\(|\\ov{OS}|\\). [2 BE]",
-   "loesung": "\\leitfragen{\\lf{Was bedeutet es für die Kante \\(\\overline{OS}\\), wenn sie zu \\(\\ov{OA}\\) und \\(\\ov{OB}\\) orthogonal ist?}\n\\lf{Wie lautet die Volumenformel einer Pyramide?}}\n\\teil{a)}\n\\rechnung{\\ov{OA}\\cdot\\ov{OB}&=0+0+0=0,\\qquad\\betrag{\\ov{OA}}=\\sqrt{64+36}=10,\\qquad\\betrag{\\ov{OB}}=10}\n$\\Rightarrow$ rechtwinklig in $O$ mit zwei Katheten der Länge \\(10\\) LE.\n\\teil{b)}\n\\idee{\\(\\ov{OS}\\) ist ein Normalenvektor zu \\(\\ov{OA}\\) und \\(\\ov{OB}\\): \\(\\overline{OS}\\) steht senkrecht auf der Grundfläche, ist also die Höhe.}\n\\rechnung{G&=\\tfrac12\\cdot10\\cdot10=50\\\\\nV&=\\tfrac13\\cdot G\\cdot h:\\qquad 100=\\tfrac13\\cdot50\\cdot\\betrag{\\ov{OS}}\\quad\\Leftrightarrow\\quad\\underline{\\betrag{\\ov{OS}}=6}}\n\n\\neu",
+   "loesung": "\\leitfragen{\\lf{Was bedeutet es für die Kante \\(\\overline{OS}\\), wenn sie zu \\(\\ov{OA}\\) und \\(\\ov{OB}\\) orthogonal ist?}\n\\lf{Wie lautet die Volumenformel einer Pyramide?}}\n\\teil{a)}\n\\rechnung{\\ov{OA}\\cdot\\ov{OB}&=0+0+0=0,\\qquad\\betrag{\\ov{OA}}=\\sqrt{64+36}=10\\ \\text{(LE)},\\qquad\\betrag{\\ov{OB}}=10\\ \\text{(LE)}}\n$\\Rightarrow$ rechtwinklig in $O$ mit zwei Katheten der Länge \\(10\\) Längeneinheiten.\n\\teil{b)}\n\\idee{\\(\\ov{OS}\\) ist ein Normalenvektor zu \\(\\ov{OA}\\) und \\(\\ov{OB}\\): \\(\\overline{OS}\\) steht senkrecht auf der Grundfläche, ist also die Höhe.}\n\\rechnung{G&=\\tfrac12\\cdot10\\cdot10=50\\ \\text{(FE)}\\\\\nV&=\\tfrac13\\cdot G\\cdot h:\\qquad 100=\\tfrac13\\cdot50\\cdot\\betrag{\\ov{OS}}\\quad\\Leftrightarrow\\quad\\underline{\\betrag{\\ov{OS}}=6}\\ \\text{(LE)}}\n\n\\neu",
    "bild": {
     "datei": "loesungen/s09/nach-abitur-nordrhein-westfalen-2026-pruefungsteil-a.svg",
     "b": 1596,
-    "h": 1081
+    "h": 979
    }
   },
   {
@@ -490,11 +490,11 @@
     "c)"
    ],
    "aufgabe": "Bergwacht \\(O(0\\mid0\\mid0)\\), Hubschrauber \\(H(-4\\mid6\\mid1)\\), Einheit km. a) Notruf aus \\(\\vec u=\\vek{1\\\\-3\\\\2}\\) (von $O$) und\n\\(\\vec v=\\vek{2\\\\-4\\\\1}\\) (von $H$): Punkt $N$; Flugzeit von $H$ nach $N$ bei \\(250\\,\\frac{\\mathrm{km}}{\\mathrm h}\\). (9 BE)\nb) Von $N$ mit Kurs \\(\\vec k=\\vek{-1\\\\0\\\\-2}\\) bis $P$, dann Kurs \\(\\vec m=\\vek{-0{,}5\\\\2\\\\-1}\\) zur Bergwacht: $P$ und Winkel der\nKursänderung. (8 BE) c) Gibt es \\(P_z(1{,}5\\mid-6\\mid z)\\), sodass der Kurs in \\(P_z\\) um \\(90^\\circ\\) geändert wird? (7 BE)",
-   "loesung": "\\leitfragen{\\lf{Auf welchen beiden Geraden liegt $N$?}\n\\lf{b) Welche zwei Geraden schneiden sich in $P$, und welcher Winkel ist die Kursänderung?}\n\\lf{c) Welche zwei Flugvektoren müssen in \\(P_z\\) senkrecht zueinander sein?}}\n\\teil{a)}\n\\nebeneinander{\n\\ue{$g=h$}\n\\rechnung{r\\cdot\\vek{1\\\\-3\\\\2}&=\\vek{-4\\\\6\\\\1}+t\\cdot\\vek{2\\\\-4\\\\1}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &r&-&2t&=&-4&\\\\\n\\cdot\\ \\ &2r&-&t&=&1&\\\\\n\\Pm\\ \\ &-3r&+&4t&=&6&}\n}{\n[Skizze]}\n\\lehrtext{Zweite Zeile minus zweimal die erste:} \\(3t=9\\ \\Leftrightarrow\\ \\underline{t=3}\\); \\(r-6=-4\\ \\Leftrightarrow\\ \\underline{r=2}\\).\nP: \\(-6+12=6\\)\\wA\n\\rechnung{\\ov{ON}&=2\\cdot\\vek{1\\\\-3\\\\2}=\\vek{2\\\\-6\\\\4}\\quad\\Rightarrow\\quad\\underline{N(2\\mid-6\\mid4)}}\n\\rechnung{\\betrag{\\ov{HN}}&=\\betrag*{\\vek{6\\\\-12\\\\3}}=\\sqrt{36+144+9}=\\sqrt{189}\\approx13{,}75\\ \\mathrm{km}\\\\\nt&=\\frac{13{,}75\\ \\mathrm{km}}{250\\ \\frac{\\mathrm{km}}{\\mathrm h}}=0{,}055\\ \\mathrm h=0{,}055\\cdot60\\ \\mathrm{min}\\approx\\underline{3{,}3\\ \\mathrm{min}}}\nDie Bergsteiger sind in \\(N(2\\mid-6\\mid4)\\); der Hubschrauber braucht etwa \\(3{,}3\\) Minuten.\n\\teil{b)}\n\\idee{$P$ liegt auf der Geraden durch $N$ mit Richtung \\(\\vec k\\) und auf der Geraden durch $O$ mit Richtung \\(\\vec m\\).}\n\\rechnung{\\vek{2\\\\-6\\\\4}+a\\cdot\\vek{-1\\\\0\\\\-2}&=b\\cdot\\vek{-0{,}5\\\\2\\\\-1}}\n\\lgs{lrcrcrl}{\n\\Pm\\ \\ &2-a&=&-0{,}5b&\\\\\n\\cdot\\ \\ &-6&=&2b&\\qquad\\Leftrightarrow\\quad\\underline{b=-3}\\\\\n\\cdot\\ \\ &4-2a&=&-b&\\qquad\\Leftrightarrow\\quad 4-2a=3\\ \\Leftrightarrow\\ \\underline{a=0{,}5}}\nP: \\(2-0{,}5=1{,}5=-0{,}5\\cdot(-3)\\)\\wA\n\\rechnung{\\ov{OP}&=\\vek{2\\\\-6\\\\4}+0{,}5\\cdot\\vek{-1\\\\0\\\\-2}=\\vek{1{,}5\\\\-6\\\\3}\\quad\\Rightarrow\\quad\\underline{P(1{,}5\\mid-6\\mid3)}}\n\\lehrtext{Die Kursänderung ist der Winkel zwischen den Flugrichtungen \\(\\vec k\\) und \\(\\vec m\\), beide in Flugrichtung gelesen\n(kein Betrag: Der Hubschrauber kann um mehr als \\(90^\\circ\\) abdrehen).}\n\\rechnung{\\alpha&=\\acos\\left(\\frac{\\vec k\\cdot\\vec m}{|\\vec k|\\cdot|\\vec m|}\\right)=\\acos\\left(\\frac{0{,}5+0+2}{\\sqrt5\\cdot\\sqrt{5{,}25}}\\right)\\approx\\underline{60{,}8^\\circ}}\nDer Hubschrauber ändert seinen Kurs in $P$ um etwa \\(60{,}8^\\circ\\).\n\\teil{c)}\n\\ansatz{\\ov{NP_z}\\cdot\\ov{P_zO}=0}\n\\rechnung{\\vek{-0{,}5\\\\0\\\\z-4}\\cdot\\vek{-1{,}5\\\\6\\\\-z}&=0{,}75+0-z(z-4)=0\\\\\nz^2-4z-0{,}75&=0\\quad\\Leftrightarrow\\quad z=2\\pm\\sqrt{4{,}75}\\\\\nz&\\approx\\underline{4{,}18}\\quad\\text{oder}\\quad z\\approx\\underline{-0{,}18}}\nEs gibt zwei solche Werte: \\(z\\approx4{,}18\\) und \\(z\\approx-0{,}18\\). Ob \\(P_z\\) mit \\(z\\approx-0{,}18\\) unterhalb der Bergwacht\nerreichbar ist, hängt vom Gelände ab.\n\n\\naechste",
+   "loesung": "\\leitfragen{\\lf{Auf welchen beiden Geraden liegt $N$?}\n\\lf{b) Welche zwei Geraden schneiden sich in $P$, und welcher Winkel ist die Kursänderung?}\n\\lf{c) Welche zwei Flugvektoren müssen in \\(P_z\\) senkrecht zueinander sein?}}\n\\teil{a)}\n\\nebeneinander{\n\\ue{$g=h$}\n\\rechnung{r\\cdot\\vek{1\\\\-3\\\\2}&=\\vek{-4\\\\6\\\\1}+t\\cdot\\vek{2\\\\-4\\\\1}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &r&-&2t&=&-4&\\\\\n\\cdot\\ \\ &2r&-&t&=&1&\\\\\n\\Pm\\ \\ &-3r&+&4t&=&6&}\n}{\n[Skizze]}\n\\lehrtext{Zweite Zeile minus zweimal die erste:} \\(3t=9\\ \\Leftrightarrow\\ \\underline{t=3}\\); \\(r-6=-4\\ \\Leftrightarrow\\ \\underline{r=2}\\).\nP: \\(-6+12=6\\)\\wA\n\\rechnung{\\ov{ON}&=2\\cdot\\vek{1\\\\-3\\\\2}=\\vek{2\\\\-6\\\\4}\\quad\\Rightarrow\\quad\\underline{N(2\\mid-6\\mid4)}}\n\\rechnung{\\betrag{\\ov{HN}}&=\\betrag*{\\vek{6\\\\-12\\\\3}}=\\sqrt{36+144+9}=\\sqrt{189}\\approx13{,}75\\ \\text{(km)}\\\\\nt&=\\frac{13{,}75}{250}=0{,}055\\ \\text{(h)}\\\\0{,}055\\ \\mathrm h&=0{,}055\\cdot60\\ \\mathrm{min}\\approx\\underline{3{,}3\\ \\mathrm{min}}}\nDie Bergsteiger sind in \\(N(2\\mid-6\\mid4)\\); der Hubschrauber braucht etwa \\(3{,}3\\) Minuten.\n\\teil{b)}\n\\idee{$P$ liegt auf der Geraden durch $N$ mit Richtung \\(\\vec k\\) und auf der Geraden durch $O$ mit Richtung \\(\\vec m\\).}\n\\rechnung{\\vek{2\\\\-6\\\\4}+a\\cdot\\vek{-1\\\\0\\\\-2}&=b\\cdot\\vek{-0{,}5\\\\2\\\\-1}}\n\\lgs{lrcrcrl}{\n\\Pm\\ \\ &2-a&=&-0{,}5b&\\\\\n\\cdot\\ \\ &-6&=&2b&\\qquad\\Leftrightarrow\\quad\\underline{b=-3}\\\\\n\\cdot\\ \\ &4-2a&=&-b&\\qquad\\Leftrightarrow\\quad 4-2a=3\\ \\Leftrightarrow\\ \\underline{a=0{,}5}}\nP: \\(2-0{,}5=1{,}5=-0{,}5\\cdot(-3)\\)\\wA\n\\rechnung{\\ov{OP}&=\\vek{2\\\\-6\\\\4}+0{,}5\\cdot\\vek{-1\\\\0\\\\-2}=\\vek{1{,}5\\\\-6\\\\3}\\quad\\Rightarrow\\quad\\underline{P(1{,}5\\mid-6\\mid3)}}\n\\lehrtext{Die Kursänderung ist der Winkel zwischen den Flugrichtungen \\(\\vec k\\) und \\(\\vec m\\), beide in Flugrichtung gelesen\n(kein Betrag: Der Hubschrauber kann um mehr als \\(90^\\circ\\) abdrehen).}\n\\rechnung{\\alpha&=\\acos\\left(\\frac{\\vec k\\cdot\\vec m}{|\\vec k|\\cdot|\\vec m|}\\right)=\\acos\\left(\\frac{0{,}5+0+2}{\\sqrt5\\cdot\\sqrt{5{,}25}}\\right)\\approx\\underline{60{,}8^\\circ}}\nDer Hubschrauber ändert seinen Kurs in $P$ um etwa \\(60{,}8^\\circ\\).\n\\teil{c)}\n\\ansatz{\\ov{NP_z}\\cdot\\ov{P_zO}=0}\n\\rechnung{\\vek{-0{,}5\\\\0\\\\z-4}\\cdot\\vek{-1{,}5\\\\6\\\\-z}&=0{,}75+0-z(z-4)=0\\\\\nz^2-4z-0{,}75&=0\\quad\\Leftrightarrow\\quad z=2\\pm\\sqrt{4{,}75}\\\\\nz&\\approx\\underline{4{,}18}\\quad\\text{oder}\\quad z\\approx\\underline{-0{,}18}}\nEs gibt zwei solche Werte: \\(z\\approx4{,}18\\) und \\(z\\approx-0{,}18\\). Ob \\(P_z\\) mit \\(z\\approx-0{,}18\\) unterhalb der Bergwacht\nerreichbar ist, hängt vom Gelände ab.\n\n\\naechste",
    "bild": {
     "datei": "loesungen/s09/zentralabitur-2014-wahlteil-ea-aufgabe-3b-bergrettung.svg",
     "b": 1596,
-    "h": 4321
+    "h": 4311
    }
   },
   {
@@ -510,7 +510,7 @@
    "bild": {
     "datei": "loesungen/s09/zentralabitur-2016-wahlteil-ea-aufgabe-3b-a-b-pyramide.svg",
     "b": 1596,
-    "h": 2446
+    "h": 2383
    }
   },
   {
@@ -523,11 +523,11 @@
     "c)"
    ],
    "aufgabe": "\\(A(0\\mid0\\mid0)\\), \\(B(4\\mid0\\mid0)\\), \\(F(4\\mid0\\mid4)\\), \\(H(0\\mid4\\mid4)\\). a) $D$, $G$; \\(g_1\\colon\\vec x=t\\cdot\\vek{0\\\\1\\\\1}\\) durch $A$ und $H$;\n\\(g_2\\) durch die Mitten von \\(\\overline{AB}\\) und \\(\\overline{FG}\\); Lage von \\(g_1\\), \\(g_2\\). (12 BE) b) Dreieck \\(BFQ_2\\): gleichschenklig,\nZeichnung, Innenwinkel. (10 BE) c) $t$ mit Seitenhalbierender zu \\(\\overline{BF}\\) der Länge 5; Mitten der Höhen auf einer Geraden. (8 BE)",
-   "loesung": "\\leitfragen{\\lf{Welche Kanten des Würfels liegen auf den Koordinatenachsen?}\n\\lf{b) Welche zwei Seiten sind gleich lang, und an welchen Scheiteln beginnen die Vektoren für die Winkel?}\n\\lf{c) Wo liegt der Fußpunkt der Höhe von \\(Q_t\\) auf \\(\\overline{BF}\\)?}}\n\\teil{a)}\n\\rechnung{\\underline{D(0\\mid4\\mid0)},\\qquad\\underline{G(4\\mid4\\mid4)}}\n\\lehrtext{„Geben Sie an“: \\(\\ov{OD}=\\ov{OH}+\\ov{FB}\\), \\(\\ov{OG}=\\ov{OF}+\\ov{AD}\\).}\n\\rechnung{\\ov{AH}&=\\vek{0\\\\4\\\\4}=4\\cdot\\vek{0\\\\1\\\\1}}\n$A$ ist der Ursprung und \\(\\ov{AH}\\) ist ein Vielfaches von \\(\\vek{0\\\\1\\\\1}\\): \\(g_1\\) geht durch $A$ und $H$.\n\\rechnung{M_{AB}(2\\mid0\\mid0),\\quad M_{FG}(4\\mid2\\mid4):\\qquad g_2\\colon\\ \\vec x&=\\vek{2\\\\0\\\\0}+s\\cdot\\vek{2\\\\2\\\\4}}\n\\ue{1) $g_1\\parallel g_2$ ?}\n\\rechnung{\\vek{0\\\\1\\\\1}&=k\\cdot\\vek{2\\\\2\\\\4}:\\quad 0=2k\\ \\Leftrightarrow\\ k=0;\\qquad 1=0\\fA}\n\\ue{2) $g_1=g_2$}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &0&=&2+2s&\\qquad\\Leftrightarrow\\quad\\underline{s=-1}\\\\\n\\cdot\\ \\ &t&=&2s&\\qquad\\Rightarrow\\quad\\underline{t=-2}\\\\\n\\Pm\\ \\ &t&=&4s&}\nP: \\(-2=-4\\)\\fA\\ $\\Rightarrow$ \\(g_1\\) und \\(g_2\\) sind windschief.\n\\teil{b)}\n\\rechnung{Q_2(0\\mid2\\mid2):\\quad\\ov{BQ_2}&=\\vek{-4\\\\2\\\\2},\\ \\betrag{\\ov{BQ_2}}=\\sqrt{24};\\qquad\n\\ov{FQ_2}=\\vek{-4\\\\2\\\\-2},\\ \\betrag{\\ov{FQ_2}}=\\sqrt{24}}\n$\\Rightarrow$ gleichschenklig mit der Basis \\(\\overline{BF}\\). Die Höhe verläuft von \\(Q_2\\) zur Mitte \\((4\\mid0\\mid2)\\) von \\(\\overline{BF}\\).\n\\rechnung{\\beta&=\\acos\\left(\\frac{\\ov{BF}\\cdot\\ov{BQ_2}}{\\betrag{\\ov{BF}}\\cdot\\betrag{\\ov{BQ_2}}}\\right)\n=\\acos\\left(\\frac{\\vek{0\\\\0\\\\4}\\cdot\\vek{-4\\\\2\\\\2}}{4\\cdot\\sqrt{24}}\\right)=\\acos\\left(\\frac{8}{4\\sqrt{24}}\\right)\\approx\\underline{65{,}9^\\circ}\\\\\n\\varphi&=\\beta\\approx\\underline{65{,}9^\\circ}\\ (\\text{bei }F),\\qquad \\kappa=180^\\circ-2\\cdot65{,}9^\\circ\\approx\\underline{48{,}2^\\circ}\\ (\\text{bei }Q_2)}\n\\teil{c)}\n\\rechnung{M_{BF}(4\\mid0\\mid2),\\quad Q_t(0\\mid t\\mid t):\\qquad\\betrag{\\ov{M_{BF}Q_t}}^2&=16+t^2+(t-2)^2=25\\\\\n2t^2-4t-5&=0\\quad\\Leftrightarrow\\quad t=1\\pm\\sqrt{3{,}5}}\nNur \\(t=1+\\sqrt{3{,}5}\\approx\\underline{2{,}87}\\) liegt in \\([0;4]\\).\n\n\\idee{\\(\\overline{BF}\\) liegt auf der Geraden \\(x=4\\), \\(y=0\\); der Fußpunkt der Höhe hat dieselbe Höhe $z$ wie \\(Q_t\\): \\(L_t(4\\mid0\\mid t)\\).}\n\\rechnung[Orange]{\\ov{L_tQ_t}\\cdot\\ov{BF}&=\\vek{-4\\\\t\\\\0}\\cdot\\vek{0\\\\0\\\\4}=0\\wA}\n\\rechnung{\\ov{OM_t}&=\\tfrac12\\cdot\\bigl(\\ov{OQ_t}+\\ov{OL_t}\\bigr)=\\vek{2\\\\\\frac t2\\\\t}=\\vek{2\\\\0\\\\0}+t\\cdot\\vek{0\\\\0{,}5\\\\1}}\nDas ist die Parameterdarstellung einer Geraden: Alle Mittelpunkte der Höhen liegen auf ihr.\n\n\\neu",
+   "loesung": "\\leitfragen{\\lf{Welche Kanten des Würfels liegen auf den Koordinatenachsen?}\n\\lf{b) Welche zwei Seiten sind gleich lang, und an welchen Scheiteln beginnen die Vektoren für die Winkel?}\n\\lf{c) Wo liegt der Fußpunkt der Höhe von \\(Q_t\\) auf \\(\\overline{BF}\\)?}}\n\\teil{a)}\n\\rechnung{\\underline{D(0\\mid4\\mid0)},\\qquad\\underline{G(4\\mid4\\mid4)}}\n\\lehrtext{„Geben Sie an“: \\(\\ov{OD}=\\ov{OH}+\\ov{FB}\\), \\(\\ov{OG}=\\ov{OF}+\\ov{AD}\\).}\n\\rechnung{\\ov{AH}&=\\vek{0\\\\4\\\\4}=4\\cdot\\vek{0\\\\1\\\\1}}\n$A$ ist der Ursprung und \\(\\ov{AH}\\) ist ein Vielfaches von \\(\\vek{0\\\\1\\\\1}\\): \\(g_1\\) geht durch $A$ und $H$.\n\\rechnung{M_{AB}(2\\mid0\\mid0),\\quad M_{FG}(4\\mid2\\mid4):\\qquad g_2\\colon\\ \\vec x&=\\vek{2\\\\0\\\\0}+s\\cdot\\vek{2\\\\2\\\\4}}\n\\ue{1) $g_1\\parallel g_2$ ?}\n\\rechnung{\\vek{0\\\\1\\\\1}&=c\\cdot\\vek{2\\\\2\\\\4}:\\quad 0=2c\\ \\Leftrightarrow\\ c=0;\\qquad 1=0\\fA}\n\\ue{2) $g_1=g_2$}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &0&=&2+2s&\\qquad\\Leftrightarrow\\quad\\underline{s=-1}\\\\\n\\cdot\\ \\ &t&=&2s&\\qquad\\Rightarrow\\quad\\underline{t=-2}\\\\\n\\Pm\\ \\ &t&=&4s&}\nP: \\(-2=-4\\)\\fA\\ $\\Rightarrow$ \\(g_1\\) und \\(g_2\\) sind windschief.\n\\teil{b)}\n\\rechnung{Q_2(0\\mid2\\mid2):\\quad\\ov{BQ_2}&=\\vek{-4\\\\2\\\\2},\\ \\betrag{\\ov{BQ_2}}=\\sqrt{24};\\qquad\n\\ov{FQ_2}=\\vek{-4\\\\2\\\\-2},\\ \\betrag{\\ov{FQ_2}}=\\sqrt{24}}\n$\\Rightarrow$ gleichschenklig mit der Basis \\(\\overline{BF}\\). Die Höhe verläuft von \\(Q_2\\) zur Mitte \\((4\\mid0\\mid2)\\) von \\(\\overline{BF}\\).\n\\rechnung{\\beta&=\\acos\\left(\\frac{\\ov{BF}\\cdot\\ov{BQ_2}}{\\betrag{\\ov{BF}}\\cdot\\betrag{\\ov{BQ_2}}}\\right)\n=\\acos\\left(\\frac{\\vek{0\\\\0\\\\4}\\cdot\\vek{-4\\\\2\\\\2}}{4\\cdot\\sqrt{24}}\\right)=\\acos\\left(\\frac{8}{4\\sqrt{24}}\\right)\\approx\\underline{65{,}9^\\circ}\\\\\n\\varphi&=\\beta\\approx\\underline{65{,}9^\\circ}\\ (\\text{bei }F),\\qquad \\kappa=180^\\circ-2\\cdot65{,}9^\\circ\\approx\\underline{48{,}2^\\circ}\\ (\\text{bei }Q_2)}\n\\teil{c)}\n\\rechnung{M_{BF}(4\\mid0\\mid2),\\quad Q_t(0\\mid t\\mid t):\\qquad\\betrag{\\ov{M_{BF}Q_t}}^2&=16+t^2+(t-2)^2=25\\\\\n2t^2-4t-5&=0\\quad\\Leftrightarrow\\quad t=1\\pm\\sqrt{3{,}5}}\nNur \\(t=1+\\sqrt{3{,}5}\\approx\\underline{2{,}87}\\) liegt in \\([0;4]\\).\n\n\\idee{\\(\\overline{BF}\\) liegt auf der Geraden \\(x=4\\), \\(y=0\\); der Fußpunkt der Höhe hat dieselbe Höhe $z$ wie \\(Q_t\\): \\(L_t(4\\mid0\\mid t)\\).}\n\\rechnung[Orange]{\\ov{L_tQ_t}\\cdot\\ov{BF}&=\\vek{-4\\\\t\\\\0}\\cdot\\vek{0\\\\0\\\\4}=0\\wA}\n\\rechnung{\\ov{OM_t}&=\\tfrac12\\cdot\\bigl(\\ov{OQ_t}+\\ov{OL_t}\\bigr)=\\vek{2\\\\\\frac t2\\\\t}=\\vek{2\\\\0\\\\0}+t\\cdot\\vek{0\\\\0{,}5\\\\1}}\nDas ist die Parameterdarstellung einer Geraden: Alle Mittelpunkte der Höhen liegen auf ihr.\n\n\\neu",
    "bild": {
     "datei": "loesungen/s09/zentralabitur-2013-ea-aufgabe-3b-wuerfel.svg",
     "b": 1596,
-    "h": 4102
+    "h": 4027
    }
   },
   {
@@ -543,7 +543,7 @@
    "bild": {
     "datei": "loesungen/s09/zentralabitur-2012-ea-aufgabe-3b-a-b-spat.svg",
     "b": 1596,
-    "h": 2881
+    "h": 2822
    }
   }
  ]
