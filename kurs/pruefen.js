@@ -17,7 +17,7 @@ import * as G from '../rechenwerk/rechenwerk.js';
 const NUR_LEHRKRAFT = true;
 const FUNKTION = 'https://mgkfxffktcemlwayqzbn.supabase.co/functions/v1/pruefen';
 const HILFEN = [['gespraech', 'Prüfgespräch'], ['anstoss', 'Anstöße'], ['eigene_ki', 'Eigene KI'], ['musterloesung', 'Musterlösung'], ['nichts', 'Nichts davon']];
-const KATEGORIE = { fluechtig: 'Flüchtigkeit', denkfehler: 'Denkfehler', luecke: 'Lücke' };
+const KATEGORIE = { fluechtig: 'Flüchtigkeit', denkfehler: 'Denkfehler', luecke: 'Lücke', operator: 'Operator' };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const serien = new Map(); // Nummer → Promise der Musterlösungen (oder null)
