@@ -385,8 +385,24 @@ export function numerischeNullstellen(a) {
 const WOERTER = { binom: 'binom', arctan: 'arctan', arcsin: 'arcsin', arccos: 'arccos', atan: 'arctan', asin: 'arcsin', acos: 'arccos', sin: 'sin', cos: 'cos', tan: 'tan', sqrt: 'sqrt', wurzel: 'sqrt', ln: 'ln', exp: 'exp', abs: 'abs', betrag: 'abs', pi: 'π' };
 const HOCH = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
 
+// log_b(x) und log(x) → (ln(x)/ln(b)); b ist Zahl, Buchstabe oder Klammer
+function logarithmen(t) {
+  let out = '', i = 0;
+  for (;;) {
+    const m = /log(?:_\s*(\([^()]*\)|[\d.]+|[a-z]))?\s*\(/.exec(t.slice(i));
+    if (!m) return out + t.slice(i);
+    const start = i + m.index, auf = start + m[0].length - 1;
+    let tiefe = 0, k = auf;
+    for (; k < t.length; k++) { if (t[k] === '(') tiefe++; else if (t[k] === ')' && --tiefe === 0) break; }
+    if (k >= t.length) return out + t.slice(i);
+    const arg = t.slice(auf + 1, k), basis = m[1] || '10';
+    out += t.slice(i, start) + `(ln(${logarithmen(arg)})/ln(${basis}))`;
+    i = k + 1;
+  }
+}
+
 export function normTerm(text) {
-  return String(text)
+  return logarithmen(String(text).replace(/\\log_\{([^{}]*)\}/g, 'log_($1)').replace(/\\log\b/g, 'log'))
     .replace(/[−–]/g, '-').replace(/[·⋅×∙]/g, '*').replace(/÷/g, '/').replace(/\*\*/g, '^')
     .replace(/[′’´`]/g, "'").replace(/″/g, "''")
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (s) => `^(${[...s].map((c) => HOCH[c]).join('')})`)
