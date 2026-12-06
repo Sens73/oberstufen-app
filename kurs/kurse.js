@@ -48,6 +48,12 @@ const serie = (nr) => (neuSichtbar() && NEU[nr]) || BISHER[nr];
 const NUR_LEHRKRAFT = [9];
 const sichtbar = (nr) => serie(nr) && (!NUR_LEHRKRAFT.includes(nr) || rolle() === 'lehrer');
 
+// Serie als PDF (Andreas 06.12.2026): die Fassung neben der Quelle, beim Hochladen nach kurs/serien/pdf/sNN.pdf gelegt.
+// Sichtbar wie die Serie; ist die Serie neu gefasst (NEU), erst ab NEU_AB, damit PDF und Schritte zusammenpassen.
+const PDF_SERIEN = [8];  // Andreas 06.12.2026: vorerst nur Serie 8 (Serien 1–7 erst nach neuem Satz)
+export const serienPdf = (nr) => PDF_SERIEN.includes(nr) && sichtbar(nr) && (!NEU[nr] || neuSichtbar())
+  ? `kurs/serien/pdf/s${String(nr).padStart(2, '0')}.pdf` : null;
+
 // serien und bald als Getter: die Anmeldung kann nach dem Laden der Seite noch kommen.
 export const KURSE = THEMEN.map((t) => {
   const k = { ...t };
