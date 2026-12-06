@@ -94,7 +94,7 @@ export const HILFE = [
         eintraege: [
           { was: 'Stammfunktion (unbestimmtes Integral)', beispiele: ['∫ x^2 dx', '∫ f(x) dx'], wie: 'Mit ∫ oder dem Wort integral; dx am Ende.' },
           { was: 'bestimmtes Integral', beispiele: ['∫_0^3 f(x) dx'], wie: 'Untere Grenze nach _, obere nach ^; die Fläche wird im Graphen markiert.' },
-          { was: 'uneigentliches Integral', beispiele: ['∫_1^∞ 1/x^2 dx'], wie: '∞ als Grenze.' },
+          { was: 'uneigentliches Integral', beispiele: ['lim b→∞ ∫_1^b 1/x^2 dx', 'lim u→0+ ∫_u^1 1/sqrt(x) dx', '∫_1^∞ 1/x^2 dx'], wie: 'Als Grenzwert: die Grenzvariable steht in der Grenze (1. Art: gegen ∞, 2. Art: gegen eine Stelle). Kurz geht auch ∞ als Grenze.' },
         ],
       },
       {
@@ -109,7 +109,7 @@ export const HILFE = [
   },
 ];
 
-export const REGELN = 'Koordinaten trennst du mit | oder Komma, Dezimalzahlen schreibst du mit Punkt (1.5), Potenzen mit ^ (x^2). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile in der Liste antippen, um sie zu ändern.';
+export const REGELN = 'Koordinaten trennst du mit | oder Komma, Dezimalzahlen schreibst du mit Punkt (1.5), Potenzen mit ^ (x^2). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile in der Liste antippen, um sie zu ändern. Tasten mit orangem Punkt bieten bei langem Druck weitere Formen an. Erkennt die Werkstatt, was du schreibst (z. B. g:), schlägt sie die ganze Form vor: antippen oder Tab.';
 
 export const alleEintraege = () => HILFE.flatMap((b) => b.gruppen.flatMap((g) => g.eintraege));
 

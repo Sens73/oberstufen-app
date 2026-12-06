@@ -21,17 +21,21 @@ const fertig = (t) => {
 };
 const ohneParameter = (t, p) => t.replace(new RegExp(`^${p}\\s*[*·]?\\s*`), '');
 
-export function muster(eingabe) {
-  const r = roh(eingabe);
+// kontext.belegt: schon vergebene Parameter (Gerade g mit t → h bekommt s)
+export function muster(eingabe, kontext = {}) {
+  const r = roh(eingabe, kontext.belegt || []);
   return r === null ? null : [].concat(r);
 }
 
-function roh(eingabe) {
+function roh(eingabe, belegt = []) {
   const t = String(eingabe).replace(/\s+/g, ' ').trim();
   if (!t) return null;
   let m;
   // Analysis
-  if (/^lim(es)?\b/i.test(t) && !/→|->/.test(t)) return ['lim x→… f(x)', 'lim x→…- f(x)'];
+  if (/^lim(es)?\b/i.test(t) && !/→|->/.test(t)) return ['lim x→… f(x)', 'lim x→…- f(x)', 'lim b→∞ ∫_…^b … dx'];
+  // Integral: bestimmt, unbestimmt; uneigentlich mit lim (Andreas 06.12.)
+  if (/^(∫|int(egral)?\b)\s*$/i.test(t)) return ['∫_…^… … dx', '∫ … dx'];
+  if ((m = /^lim\s*([a-z])\s*(?:→|->)\s*(\S*)\s*∫\s*$/i.exec(t))) return `lim ${m[1]}→${m[2] || '…'} ∫_…^${m[1]} … dx`;
   if ((m = /^([a-z])(_[a-z])?\s*\(\s*x\s*\)\s*=?\s*$/.exec(t))) return `${m[1]}${m[2] || ''}(x) = …`;
   if ((m = /^([a-z])(_[a-z])?\s*\(\s*x\s*$/.exec(t))) return `${m[1]}${m[2] || ''}(x) = …`;
   if ((m = /^([a-z])\s*'+\s*\(?\s*$/.exec(t))) return [`${t.replace(/\($/, '').trim()}(x)`, `${t.replace(/\($/, '').trim()}(x) = 0`];
@@ -40,14 +44,18 @@ function roh(eingabe) {
     const [, name, kopf = '', rest] = m;
     const vorne = `${name}${kopf}:`;
     const eben = /^[A-Z]/.test(name);
-    if (eben && !rest.trim()) return [`${vorne} x = OA + r·AB + s·AC`, `${vorne} …x1 + …x2 + …x3 = …`];
+    // Auto-Ausfüllen (Andreas 06.12.): leere Koordinaten zuerst, Parameter nach Namen und schon vergebenen
+    const p = (name === 'h' ? ['s', 't'] : ['t', 's']).concat(['u', 'v', 'k']).find((x) => !belegt.includes(x)) || 't';
+    if (eben && !rest.trim()) return [`${vorne} x = (…|…|…) + r·(…|…|…) + s·(…|…|…)`, `${vorne} …x1 + …x2 + …x3 = …`, `${vorne} x = OA + r·AB + s·AC`];
+    if (!eben && !rest.trim()) return [`${vorne} x = (…|…|…) + ${p}·(…|…|…)`, `${vorne} x = OA + ${p}·AB`];
     if (eben && /x\s*[123]/.test(rest.replace(/^x\s*=/, '')) && !/^x\s*=/.test(rest)) return `${vorne} …x1 + …x2 + …x3 = …`;
     const rechts = rest.replace(/^(?:vektor\s+)?x?\s*=?\s*/i, '');
     const s = rechts ? summanden(rechts) : [];
     const stuetz = fertig(s[0]) ? s[0] : 'OA';
     if (!eben) {
-      const r = s[1] !== undefined && fertig(ohneParameter(s[1], 't')) && /^t/.test(s[1]) ? ohneParameter(s[1], 't') : (stuetz.startsWith('(') ? luecke(stuetz) : 'AB');
-      return `${vorne} x = ${stuetz} + t·${r}`;
+      const q = s[1] !== undefined && /^([a-z])\s*[*·]/.test(s[1]) ? s[1][0] : p;
+      const r = s[1] !== undefined && fertig(ohneParameter(s[1], q)) && s[1].startsWith(q) ? ohneParameter(s[1], q) : (stuetz.startsWith('(') ? luecke(stuetz) : 'AB');
+      return `${vorne} x = ${stuetz} + ${q}·${r}`;
     }
     const r1 = s[1] !== undefined && /^r/.test(s[1]) && fertig(ohneParameter(s[1], 'r')) ? ohneParameter(s[1], 'r') : (stuetz.startsWith('(') ? luecke(stuetz) : 'AB');
     const r2 = s[2] !== undefined && /^s/.test(s[2]) && fertig(ohneParameter(s[2], 's')) ? ohneParameter(s[2], 's') : (stuetz.startsWith('(') ? luecke(stuetz) : 'AC');

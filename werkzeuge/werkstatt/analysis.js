@@ -546,11 +546,14 @@ function deute(v, fern) {
 
 // ---------------------------------------------------------------- Integral (Giac)
 // ∫ f(x) dx · ∫_0^3 x^2 dx · integral von 0 bis 3 von x^2 dx · Stammfunktion von f · ∫ f
-export function istIntegral(z) { return /^\s*(?:∫|(?:das\s+)?(?:bestimmte\s+|unbestimmte\s+)?(?:integral|integriere|integrate|int|stammfunktion)\b)/i.test(z); }
+const VORFAKTOR = /^\s*(π|pi|\d+(?:[.,]\d+)?)\s*[*·]?\s*(?=∫)/; // π∫_a^b (f(x))² dx (Rotationskörper)
+export function istIntegral(z) { return /^\s*(?:(?:π|pi|\d+(?:[.,]\d+)?)\s*[*·]?\s*∫|∫|(?:das\s+)?(?:bestimmte\s+|unbestimmte\s+)?(?:integral|integriere|integrate|int|stammfunktion)\b)/i.test(z); }
 export function liesIntegral(zeile, U) {
   let s = String(zeile).trim().replace(/\\int/g, '∫').replace(/[−–]/g, '-');
   let umdeutung = false;
   s = s.replace(/^(?:das\s+)?(?:bestimmte\s+|unbestimmte\s+)?(?:integral|integriere|integrate|int|stammfunktion)\b\s*/i, (w) => { if (!/integral/i.test(w)) umdeutung = true; return '∫'; });
+  let faktor = null;
+  s = s.replace(VORFAKTOR, (w, f) => { faktor = f.replace(',', '.'); return ''; });
   s = s.replace(/^∫\s*/, '');
   let a = null, b = null, m;
   if ((m = /^_\s*\{?\s*([^}^\s]+?)\s*\}?\s*\^\s*\{?\s*([^}\s]+?)\s*\}?\s+/.exec(s)) || (m = /^_\s*\{?\s*([^}^\s]+?)\s*\}?\s*\^\s*\{([^}]+)\}\s*/.exec(s))) { a = m[1]; b = m[2]; s = s.slice(m[0].length); }
@@ -561,7 +564,7 @@ export function liesIntegral(zeile, U) {
   if ((m = /^(.+?)\s*(?:\*|·)?\s*d\s*([a-z])\s*$/.exec(s)) && !/^[a-z]$/.test(m[1])) { term = m[1]; v = m[2]; }
   else umdeutung = true;
   if (/^[a-z](?:_[a-z0-9.]+)?$/.test(term.trim()) && U.get(term.trim()[0])?.art === 'funktion') { term = `${term.trim()}(x)`; umdeutung = true; }
-  const baum = lies(term, kontextAus(U));
+  const baum = lies(faktor ? `${faktor}*(${term})` : term, kontextAus(U));
   for (const auf of baumAufrufe(baum)) if (!U.get(auf.f) || U.get(auf.f).art !== 'funktion') throw new Error(`${auf.f} ist keine Funktion.`);
   const grenze = (t) => (t === null ? null : /^-?(∞|inf|unendlich)$/i.test(t) ? (t.startsWith('-') ? -Infinity : Infinity) : lies(t, kontextAus(U)));
   const ga = grenze(a), gb = grenze(b);
@@ -570,6 +573,29 @@ export function liesIntegral(zeile, U) {
   if (fremd.length) { const e = new Error(`„${fremd[0]}“ ist noch nicht festgelegt.`); e.fehlt = fremd[0]; throw e; }
   const text = a === null ? `∫ ${term.trim()} d${v}` : `∫_${a}^${b} ${term.trim()} d${v}`;
   return { art: 'integral', baum, v, a: ga, b: gb, umdeutung: umdeutung ? text : null };
+}
+
+// Uneigentliches Integral als Grenzwert (Andreas 06.12.): lim b→∞ ∫_a^b … dx, lim a→-∞ ∫_a^b …, lim u→0+ ∫_u^1 … (2. Art).
+// Die Grenzvariable muss eine der Integrationsgrenzen sein; gerechnet wird mit der Grenze selbst (Giac kennt uneigentliche Integrale).
+export function istUneigentlich(z) { return istGrenzwert(z) && /∫|\\int/.test(z); }
+export function liesUneigentlich(zeile, U) {
+  let s = String(zeile).replace(/\\to|-->|->|→|\bgegen\b/g, '→').replace(/[−–]/g, '-').replace(/⁻/g, '-').replace(/⁺/g, '+').replace(/\\infty|∞|\bunendlich\b|\binf\b/gi, '∞').replace(/\\limits|\\lim/g, 'lim').replace(/\\int/g, '∫');
+  s = s.replace(/^\s*(?:lim|limes|grenzwert)\s*/i, '');
+  const m = /^_?\s*[({]?\s*([a-z])\s*→\s*([+-]?\s*∞|[+-]?[\d./]+)\s*(\^?\s*[+-](?![\d(a-z]))?\s*[)}]?\s*(∫.*)$/i.exec(s);
+  const beispiel = 'Schreibe das uneigentliche Integral so: lim b→∞ ∫_1^b 1/x^2 dx oder lim u→0+ ∫_u^1 1/sqrt(x) dx.';
+  if (!m) throw new Error(beispiel);
+  const [, v, ziel0, zeichen, rest] = m;
+  const ziel = ziel0.replace(/\s/g, '');
+  const g = /^∫\s*_\s*(\{[^}]*\}|\S+?)\s*\^\s*(\{[^}]*\}|\S+)\s/.exec(rest);
+  if (!g) throw new Error(beispiel);
+  const ohne = (x) => x.replace(/^\{|\}$/g, '').trim();
+  const a = ohne(g[1]), b = ohne(g[2]);
+  if (a !== v && b !== v) throw new Error(`Die Grenzvariable ${v} muss eine Grenze des Integrals sein, z. B. lim ${v}→∞ ∫_1^${v} … dx.`);
+  if (a === v && b === v) throw new Error('Nur eine Grenze darf die Grenzvariable sein.');
+  const unten = a === v;
+  const o = liesIntegral(`∫_${unten ? ziel : a}^${unten ? b : ziel} ${rest.slice(g[0].length)}`, U);
+  const seite = zeichen ? (/-/.test(zeichen) ? -1 : 1) : 0;
+  return { ...o, umdeutung: null, uneigentlich: { v, ziel, seite, unten, art: /∞/.test(ziel) ? 1 : 2 } };
 }
 
 function integral(o, U, werte) {

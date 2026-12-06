@@ -414,7 +414,7 @@ export default {
         if (!lgsEbenen.has(o.name) || o.fehler || !o.loesung || !o.loesung.zeilen) continue;
         o.loesung.zeilen.forEach((z, k) => {
           const n = ['x1', 'x2', 'x3'].map((u) => z.k[u].zahl());
-          if (n.some((x) => x !== 0)) obj.push({ art: 'ebene', n, d: -z.c.zahl(), name: ['I', 'II', 'III', 'IV', 'V'][k] || '', farbe: EF[k % EF.length] });
+          if (n.some((x) => x !== 0)) obj.push({ art: 'ebene', n, d: -z.c.zahl(), name: ['E₁', 'E₂', 'E₃', 'E₄', 'E₅'][k] || '', farbe: EF[k % EF.length] });
         });
         const l = o.loesung;
         if (l.art === 'eindeutig') obj.push({ art: 'punkt', p: ['x1', 'x2', 'x3'].map((u) => l.werte[u].zahl()), name: 'L', farbe: '#151915' });
@@ -450,7 +450,7 @@ export default {
         case 'wert': return 'Funktionswert';
         case 'ungleichung': return 'Ungleichung';
         case 'mengelogik': return 'Mengen oder Logik';
-        case 'integral': return o.a === null ? 'unbestimmtes Integral (Stammfunktion)' : 'bestimmtes Integral';
+        case 'integral': return o.uneigentlich ? `uneigentliches Integral ${o.uneigentlich.art}. Art` : o.a === null ? 'unbestimmtes Integral (Stammfunktion)' : 'bestimmtes Integral';
         case 'grenzwert': return o.seite ? `Grenzwert von ${o.seite < 0 ? 'links' : 'rechts'}` : 'Grenzwert';
         case 'strecke': return 'Strecke';
         case 'vieleck': return `${({ 3: 'Dreieck', 4: 'Viereck' })[o.punkte.length] || 'Vieleck'} ${o.name}`;
@@ -476,11 +476,20 @@ export default {
       clearTimeout(pause);
       const gleich = (a) => a.replace(/[\s·*]/g, '');
       if (t.includes('…')) return '<span class="muster">Ersetze noch jedes „…“ durch eine Zahl oder einen Namen.</span>';
-      const mu = (muster(t) || []).filter((x) => gleich(x) !== gleich(t));
-      if (mu.length) return `<span class="muster">So geht es weiter: ${mu.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}" title="antippen, um zu übernehmen">${formelText(x, true)}</button>`).join(' oder ')}</span>`;
+      const mu = (muster(t, { belegt: belegteParameter() }) || []).filter((x) => gleich(x) !== gleich(t));
+      // Auto-Ausfüllen (Andreas 06.12.): erkanntes Muster als Vorschlag, der erste ist mit Tab übernehmbar
+      if (mu.length) return `<span class="muster vorschlag-zeile">Vorschlag: ${mu.map((x, k) => `<button type="button" class="muster-knopf${k ? '' : ' erster'}" data-muster="${esc(x)}" title="antippen${k ? '' : ' oder Tab'}, um zu übernehmen">${formelText(x, true)}</button>`).join(' oder ')}</span>`;
       pause = setTimeout(() => { const v = $('[data-verstehe]'); if ($('[data-eingabe]').value.trim() === t) v.innerHTML = `<span class="nein">${esc(fehler)}</span>`; }, 1200);
       return '';
     }
+    const belegteParameter = () => objekte.filter((o) => o && o.art === 'gerade' && o.parameter).map((o) => o.parameter);
+    // Tab übernimmt den ersten Vorschlag
+    panel.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || e.shiftKey) return;
+      const k = $('[data-verstehe] .muster-knopf.erster');
+      if (!k || $('[data-eingabe]').value.includes('…')) return;
+      e.preventDefault(); e.stopPropagation(); k.click();
+    }, true);
     function meldung(t) { $('[data-meldung]').textContent = t; if (t) setTimeout(() => { if ($('[data-meldung]').textContent === t) $('[data-meldung]').textContent = ''; }, 4000); }
 
     $('[data-form]').addEventListener('submit', (e) => {
@@ -489,7 +498,7 @@ export default {
       if (!t) return;
       const r = ergaenze(zeilen, t);
       if (r.fehler && t.includes('…')) { $('[data-verstehe]').innerHTML = '<span class="nein deutlich">Ersetze noch jedes „…“ durch eine Zahl oder einen Namen.</span>'; return; }
-      if (r.fehler) { clearTimeout(pause); const mu = muster(t); $('[data-verstehe]').innerHTML = `<span class="nein deutlich">${esc(r.fehler)}</span>${mu ? ` <span class="muster">Zum Beispiel: ${mu.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}">${formelText(x, true)}</button>`).join(' oder ')}</span>` : ''}`; return; }
+      if (r.fehler) { clearTimeout(pause); const mu = muster(t, { belegt: belegteParameter() }); $('[data-verstehe]').innerHTML = `<span class="nein deutlich">${esc(r.fehler)}</span>${mu ? ` <span class="muster">Zum Beispiel: ${mu.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}">${formelText(x, true)}</button>`).join(' oder ')}</span>` : ''}`; return; }
       aendern([...zeilen, ...r.zeilen]);
       $('[data-eingabe]').value = '';
       if (formel) formel.leeren();

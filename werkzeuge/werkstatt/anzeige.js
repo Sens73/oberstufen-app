@@ -110,17 +110,16 @@ export function loesungHTML(o) {
   }
 }
 
-// Gleichungssysteme (mehr als eine Gleichung): eigene Ansicht wie im Heft, Marken I, II, III
-const ROEM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+// Gleichungssysteme (mehr als eine Gleichung): eigene Ansicht wie im Heft, ohne Zeilennummern
 export function systemeHTML(objekte, ausdruckML, optionen = { ebenen: new Set() }) {
   const gesehen = new Set(), bloecke = [];
   for (const o of objekte) {
     if (o.art !== 'gleichung' || o.fehler || !o.loesung || !o.loesung.gruppe || o.loesung.gruppe.length < 2 || gesehen.has(o.loesung.gruppe[0])) continue;
     const gr = o.loesung.gruppe;
     gesehen.add(gr[0]);
-    const zeilen = gr.map((g, i) => (g.typ === 'vektor'
-      ? { marke: ROEM[i] || String(i + 1), links: ausdruckML(g.links), rechts: ausdruckML(g.rechts) }
-      : { marke: ROEM[i] || String(i + 1), links: baumML(g.L), rechts: baumML(g.R) }));
+    const zeilen = gr.map((g) => (g.typ === 'vektor'
+      ? { links: ausdruckML(g.links), rechts: ausdruckML(g.rechts) }
+      : { links: baumML(g.L), rechts: baumML(g.R) }));
     const raum = o.loesung.zeilen && o.loesung.zeilen.length === gr.length && (o.loesung.unbekannte || []).join() === 'x1,x2,x3';
     const haken = raum ? `<label class="haken"><input type="checkbox" data-lgs-ebenen="${esc(o.name)}" ${optionen.ebenen.has(o.name) ? 'checked' : ''}> als Ebenen im Raum zeigen</label>` : '';
     bloecke.push(`<li>${blockHTML({ art: 'gleichungen', zeilen })}<p class="lgs-loesung">${loesungHTML(o)}</p>${haken}</li>`);
@@ -189,8 +188,11 @@ function mtextKurz(n) {
 export function integralHTML(o, rechenwerkStatus) {
   const e = o.ergebnis || {};
   const grenze = (g) => (g === null ? '' : typeof g === 'number' ? row(g < 0 ? mo('−') : '', mi('∞')) : baumML(g));
-  const zeichen = o.a === null ? mo('∫') : `<msubsup>${mo('∫')}${grenze(o.a)}${grenze(o.b)}</msubsup>`;
-  const links = row(zeichen, baumML(o.baum), '<mspace width="0.2em"/>', mi('d'), mi(o.v));
+  const u = o.uneigentlich;
+  const zeichen = o.a === null ? mo('∫') : `<msubsup>${mo('∫')}${u && u.unten ? mi(u.v) : grenze(o.a)}${u && !u.unten ? mi(u.v) : grenze(o.b)}</msubsup>`;
+  // uneigentlich: lim davor, Grenze als Variable (Andreas 06.12.)
+  const lim = u ? `<munder>${mo('lim')}${row(mi(u.v), mo('→'), u.ziel.includes('∞') ? row(u.ziel.startsWith('-') ? mo('−') : '', mi('∞')) : u.seite ? `<msup>${mn(u.ziel.replace('.', ','))}${mo(u.seite < 0 ? '−' : '+')}</msup>` : mn(u.ziel.replace('.', ',')))}</munder>` : '';
+  const links = row(lim, zeichen, baumML(o.baum), '<mspace width="0.2em"/>', mi('d'), mi(o.v));
   if (e.fehler) return `${m(links)} <span class="grau">${esc(e.fehler)}</span>`;
   if (e.offen) return `${m(links)} <span class="grau">${e.offen.map(esc).join(', ')} noch offen</span>`;
   if (e.rechnet) return `${m(links)} <span class="grau">${rechenwerkStatus === 'fehler' ? 'Das Rechenwerk konnte nicht geladen werden.' : 'wird berechnet …'}</span>`;

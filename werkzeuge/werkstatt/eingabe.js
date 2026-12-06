@@ -12,7 +12,7 @@
 import { Bruch, NULL, lies as liesZahl } from '../../kern/bruch.js';
 import * as V from '../../kern/vektor.js';
 import { ebeneParameter, ebeneKoordinaten } from './geometrie.js';
-import { istFunktionszeile, liesFunktion, liesGleichung, liesWert, istGrenzwert, liesGrenzwert, istIntegral, liesIntegral, istUngleichung, liesUngleichung, istMengeLogik, loesen, VARIABLE } from './analysis.js';
+import { istFunktionszeile, liesFunktion, liesGleichung, liesWert, istGrenzwert, liesGrenzwert, istUneigentlich, liesUneigentlich, istIntegral, liesIntegral, istUngleichung, liesUngleichung, istMengeLogik, loesen, VARIABLE } from './analysis.js';
 
 const NAME_P = "[A-Z][0-9]?'?";           // Punkt, Ebene
 const NAME_K = '[a-z][0-9]?';             // Vektor, Zahl, Gerade
@@ -204,6 +204,7 @@ export function zeileLesen(zeile, U) {
   const ueber = alltag(roh, U);
   if (ueber) return { ...zeileLesen(ueber, U), umdeutung: ueber };
   // Bausteine der Analysis und Gleichungen (vor den Vektoren, weil sie anders gelesen werden)
+  if (istUneigentlich(roh)) { try { return liesUneigentlich(roh, U); } catch (e) { return fehlt(e); } }
   if (istGrenzwert(roh)) return liesGrenzwert(roh, U);
   if (istIntegral(roh)) { try { return liesIntegral(roh, U); } catch (e) { return fehlt(e); } }
   if (istMengeLogik(roh) && !istFunktionszeile(roh)) return { art: 'mengelogik', text: roh.replace(/\s+/g, ' ') };
