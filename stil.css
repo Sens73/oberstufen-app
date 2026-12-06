@@ -58,7 +58,9 @@ nav a[aria-current="page"] { background: var(--tinte); color: #fff; }
 .fehler { color: var(--h); background: #fdecea; padding: .5rem .7rem; border-radius: 8px; }
 
 /* Rechenweg in der Form der Musterlösungen */
-.rechenweg { color: var(--blau); font-size: 1.05rem; line-height: 1.5; }
+.rechenweg { --blau: #095ae8; --gruen: #23653d; --gruen-hell: #f2f8ee; --orange: #d36f0a; --grau: #737773; color: var(--blau); font-size: 1.05rem; line-height: 1.5; } /* Farben wie osskript.cls (Andreas 6.12.), unabhängig von den App-Farben */
+.rechenweg .schritt { color: var(--blau); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+.hinweis { color: var(--grau); margin: .35rem 0; font-size: .95em; }
 .rechenweg math { font-size: 1.1em; }
 .rw-gruppe { animation: ein .35s ease-out; }
 @keyframes ein { from { opacity: 0; transform: translateY(6px); } }
@@ -69,12 +71,21 @@ nav a[aria-current="page"] { background: var(--tinte); color: #fff; }
 .formel { margin: .5rem 0; overflow-x: auto; }
 .formel math { display: block; text-align: left; }
 .formel math[display="block"] { margin-left: 0; }
-.gleichungen { border-collapse: collapse; margin: .4rem 0 .4rem .5rem; }
+.gleichungen { border-collapse: collapse; margin: .4rem 0 .4rem .5rem; display: block; max-width: calc(100% - .5rem); overflow-x: auto; }
 .gleichungen td { padding: .12rem .25rem; white-space: nowrap; }
-.gleichungen .marke { color: var(--tinte); font-family: "Times New Roman", serif; padding-right: .6rem; }
+.gleichungen .punkt { color: inherit; padding-right: .45rem; text-align: center; min-width: 1.1em; }
 .gleichungen .links { text-align: right; }
-.gleichungen .rechts { text-align: left; }
-.gleichungen .rand { padding-left: 1.4rem; color: var(--blau); }
+.gleichungen .term { padding-left: .15rem; padding-right: .15rem; }
+.gleichungen .unter { border-bottom: 1.5px solid currentColor; }
+.gleichungen td.bogen { position: relative; width: 2.4rem; padding: 0; }
+.gleichungen:has(td.bogen) td { padding-top: .22rem; padding-bottom: .22rem; }
+.gleichungen tr.neu td { padding-top: .55rem; }
+.gleichungen .arc { position: absolute; left: .15rem; width: .9rem; min-height: .8rem; border: 1.6px solid var(--blau); border-left: 0; border-radius: 0 .7rem .7rem 0; }
+.gleichungen .arc .spitze { position: absolute; left: -.15rem; bottom: -.36rem; width: 0; height: 0; border: .3rem solid transparent; border-right: .42rem solid var(--blau); border-left: 0; }
+.gleichungen .arc.hoch .spitze { bottom: auto; top: -.36rem; }
+.gleichungen .arc .plus { position: absolute; left: 1.15rem; bottom: -.55rem; color: var(--blau); font-weight: 600; line-height: 1; }
+.gleichungen .arc.hoch .plus { bottom: auto; top: -.55rem; }
+.gleichungen .rand { padding-left: 1.4rem; padding-right: .3rem; color: var(--blau); }
 .ergebnis { display: inline-block; margin: 1rem 0 .4rem; padding: .45rem .9rem; color: var(--gruen); background: var(--gruen-hell); border: 1px solid var(--gruen); border-radius: 8px; }
 
 .bewegen { margin-top: 1.4rem; border-top: 1px solid var(--linie); padding-top: .8rem; }
@@ -170,6 +181,7 @@ body.ohne-raum .raum-bereich { display: none; }
 .verstehe .muster { color: var(--muted2, #5d7680); }
 .verstehe .muster-knopf { font: inherit; font-family: ui-monospace, Menlo, monospace; font-size: .9em; color: #6b817a; background: #f2f6f4; border: 1px dashed #c4d4cc; border-radius: 8px; padding: .05rem .4rem; cursor: pointer; }
 .verstehe .muster-knopf:hover { border-color: var(--green, #176b4d); color: var(--green, #176b4d); }
+.verstehe .muster-knopf.erster { color: var(--green, #176b4d); border-style: solid; border-color: var(--green, #176b4d); background: #eef7f1; }
 .verstehe .nein.deutlich { color: #c4610f; font-weight: 600; }
 .obj .ja { color: var(--gruen); font-weight: 600; margin-left: .4rem; }
 .obj .nein { font-weight: 600; margin-left: .4rem; }
