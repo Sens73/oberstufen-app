@@ -3,12 +3,11 @@ import { NULL } from '../../../kern/bruch.js';
 import * as V from '../../../kern/vektor.js';
 import { Weg } from '../../../kern/weg.js';
 import { loeseLGS } from '../../../kern/lgs.js';
-import { math, row, mi, mo, mn, zahl, spalte, vielfaches, pfeil, punkt, linear } from '../../../kern/mathml.js';
+import { sp, math, row, mi, mo, mn, zahl, spalte, vielfaches, pfeil, punkt, linear } from '../../../kern/mathml.js';
 import { punktprobe } from './lage.js';
 import { skalar } from '../geometrie.js';
 
 const m = (x) => math(x);
-const R = ['I', 'II', 'III'];
 const koordML = (E) => row(linear(E.n.map((k, i) => [k, `x${'₁₂₃'[i]}`])), mo('='), zahl(E.d));
 
 // Punktprobe: liefert { liegt, bloecke }
@@ -34,13 +33,12 @@ export function probeWeg(Pname, q, ziel) {
   }
   const [r, s] = ziel.parameter || ['r', 's'];
   w.schritt(`Liegt ${Pname} in ${ziel.name}? Ansatz`);
-  w.text(`${m(OP)} für ${m(pfeil('x'))} in die Ebenengleichung einsetzen:`);
-  w.formel(row(spalte(q), mo('='), spalte(ziel.stuetz), mo('+'), vielfaches(mi(r), ziel.u), mo('+'), vielfaches(mi(s), ziel.v)));
-  const zeilen = [0, 1, 2].map((i) => ({ k: [ziel.u[i], ziel.v[i]], c: q[i].minus(ziel.stuetz[i]) }));
-  w.schritt('Als Gleichungssystem (Zahlen nach rechts)');
-  w.gleichungen(zeilen.map((z, i) => ({ marke: R[i], links: linear([[z.k[0], r], [z.k[1], s]]), rechts: zahl(z.c) })));
-  w.schritt('Gleichungssystem lösen');
-  const l = loeseLGS(w, zeilen, [r, s]);
+  w.hinweis(`${m(OP)} für ${m(pfeil('x'))} in die Ebenengleichung einsetzen und den Stützvektor abziehen:`);
+  w.formel(row(spalte(q), mo('='), spalte(ziel.stuetz), mo('+'), vielfaches(mi(r), ziel.u), mo('+'), vielfaches(mi(s), ziel.v), sp, mo('|'), mo('−'), spalte(ziel.stuetz)));
+  const d = q.map((x, i) => x.minus(ziel.stuetz[i]));
+  w.formel(row(vielfaches(mi(r), ziel.u), mo('+'), vielfaches(mi(s), ziel.v), mo('='), spalte(d)));
+  w.schritt('Gleichungssystem lösen (Additionsverfahren)');
+  const l = loeseLGS(w, [0, 1, 2].map((i) => ({ k: [ziel.u[i], ziel.v[i]], c: d[i] })), [r, s]);
   const liegt = l.art !== 'keine';
   w.ergebnis(liegt ? `${Pname} liegt in ${ziel.name}${l.werte ? ` (${m(row(mi(r), mo('='), zahl(l.werte[r])))}, ${m(row(mi(s), mo('='), zahl(l.werte[s])))})` : ''}.` : `${Pname} liegt nicht in ${ziel.name}.`);
   return { liegt, bloecke: w.bloecke };
@@ -59,7 +57,7 @@ export function schnittGEWeg(g, E) {
     w.gleichungen([{ links: linear([[a, t], [b, null]]), rechts: zahl(E.d), rand: a.null ? '' : row(mo('⇒'), mi(t), mo('='), zahl(E.d.minus(b).durch(a))) }]);
     if (a.null) { w.ergebnis(b.gleich(E.d) ? `Die Gleichung ist immer erfüllt: ${g.name} liegt in ${E.name}.` : `Die Gleichung ist nie erfüllt: ${g.name} ist echt parallel zu ${E.name}.`); return w.bloecke; }
     const tw = E.d.minus(b).durch(a), S = V.plus(g.stuetz, V.mal(tw, g.richtung));
-    w.formel(row(pfeil('OS', null, true), mo('='), spalte(g.stuetz), mo('+'), vielfaches(tw, g.richtung), mo('='), spalte(S)));
+    w.formel(row(pfeil('OS', null, true), mo('='), spalte(g.stuetz), mo('+'), vielfaches(tw, g.richtung), mo('='), spalte(S), sp, mo('⇒'), punkt('S', S)));
     w.ergebnis(`${g.name} schneidet ${E.name} im Punkt ${m(punkt('S', S))}.`);
     return w.bloecke;
   }
@@ -67,12 +65,13 @@ export function schnittGEWeg(g, E) {
   w.schritt(`Schnitt von ${g.name} und ${E.name}: gleichsetzen`);
   w.formel(row(spalte(g.stuetz), mo('+'), vielfaches(mi(t), g.richtung), mo('='), spalte(E.stuetz), mo('+'), vielfaches(mi(r), E.u), mo('+'), vielfaches(mi(s), E.v)));
   const zeilen = [0, 1, 2].map((i) => ({ k: [g.richtung[i], E.u[i].neg(), E.v[i].neg()], c: E.stuetz[i].minus(g.stuetz[i]) }));
-  w.text('Geordnet als Gleichungssystem:');
-  w.gleichungen(zeilen.map((z, i) => ({ marke: R[i], links: linear([[z.k[0], t], [z.k[1], r], [z.k[2], s]]), rechts: zahl(z.c) })));
+  w.hinweis('Auf Vektorebene umstellen, die Unbekannten nach links:');
+  w.formel(row(vielfaches(mi(t), g.richtung), mo('−'), vielfaches(mi(r), E.u), mo('−'), vielfaches(mi(s), E.v), mo('='), spalte(zeilen.map((z) => z.c))));
+  w.hinweis('Gleichungssystem mit dem Additionsverfahren lösen:');
   const l = loeseLGS(w, zeilen, [t, r, s]);
   if (l.art === 'eindeutig') {
     const S = V.plus(g.stuetz, V.mal(l.werte[t], g.richtung));
-    w.formel(row(pfeil('OS', null, true), mo('='), spalte(g.stuetz), mo('+'), vielfaches(l.werte[t], g.richtung), mo('='), spalte(S)));
+    w.formel(row(pfeil('OS', null, true), mo('='), spalte(g.stuetz), mo('+'), vielfaches(l.werte[t], g.richtung), mo('='), spalte(S), sp, mo('⇒'), punkt('S', S)));
     w.ergebnis(`${g.name} schneidet ${E.name} im Punkt ${m(punkt('S', S))}.`);
   } else w.ergebnis(l.art === 'keine' ? `${g.name} ist echt parallel zu ${E.name}.` : `${g.name} liegt in ${E.name}.`);
   return w.bloecke;

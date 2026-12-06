@@ -6,9 +6,10 @@ import { Polynom, polynomML, polynomMLgeklammert } from '../../../kern/polynom.j
 import { Weg } from '../../../kern/weg.js';
 import { math, row, mi, mo, mn, mtext, zahl, linear, pfeil, punkt } from '../../../kern/mathml.js';
 import { lagebeziehung } from './lage.js';
+import { randMal as mal } from '../../../kern/lgs.js';
 
 const m = (x) => math(x);
-const R = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const R = ['1. Zeile', '2. Zeile', '3. Zeile', 'neue Zeile', 'neue Zeile', 'neue Zeile'];
 const spalteP = (v) => row(mo('('), `<mtable rowspacing="0.15em">${v.map((p) => `<mtr><mtd>${polynomML(p)}</mtd></mtr>`).join('')}</mtable>`, mo(')'));
 const gerML = (g) => row(mi(g.name), mo(':'), pfeil('x'), mo('='), spalteP(g.stuetz), mo('+'), mi(g.parameter), mo('·'), spalteP(g.richtung));
 const istA = (v) => (w) => row(mi(v), mo('='), zahl(w));
@@ -51,10 +52,10 @@ export function lagebeziehungSchar(g, h, v = 'a') {
   if (j >= 0 || jg >= 0) {
     const [A, B, nA, nB] = j >= 0 ? [ug, uh, g.name, h.name] : [uh, ug, h.name, g.name];
     const jj = j >= 0 ? j : jg;
-    w.text(`Ansatz ${m(row(pfeil('u', nA), mo('='), mi('k'), mo('·'), pfeil('u', nB)))}. Aus der ${jj + 1}. Koordinate folgt:`);
+    w.text(`Ansatz ${m(row(pfeil('u', nA), mo('='), mi('c'), mo('·'), pfeil('u', nB)))}. Aus der ${jj + 1}. Koordinate folgt:`);
     const c = B[jj].wert0;
     const k = A[jj].mal(Bruch.von(1).durch(c));
-    w.gleichungen([{ marke: R[jj], links: polynomML(A[jj]), rechts: row(mi('k'), mo('·'), zahl(c, true)), rand: row(mo('⇒'), mi('k'), mo('='), polynomML(k)) }]);
+    w.gleichungen([{ marke: R[jj], links: polynomML(A[jj]), rechts: row(mi('c'), mo('·'), zahl(c, true)), rand: row(mo('⇒'), mi('c'), mo('='), polynomML(k)) }]);
     w.text('Einsetzen in die anderen Koordinaten:');
     K = { alle: true, werte: [] };
     for (let i = 0; i < 3; i++) {
@@ -98,16 +99,19 @@ export function lagebeziehungSchar(g, h, v = 'a') {
         const L = kgvGanz(z.a, piv.a), f1 = L.durch(z.a.betrag()), f2 = f1.mal(z.a).durch(piv.a);
         const n = { a: NULL, b: z.b.mal(f1).minus(piv.b.mal(f2)), c: z.c.mal(f1).minus(piv.c.mal(f2)), marke: R[nr++] };
         rest.push(n);
-        anzeige.push({ marke: n.marke, links: linear([[n.b, q]]), rechts: polynomML(n.c), rand: mtext(`${f1.eins ? '' : f1.text() + '·'}${z.marke} ${f2.negativ ? '+' : '−'} ${f2.betrag().eins ? '' : f2.betrag().text() + '·'}${piv.marke}`) });
+        anzeige.push([[
+          { links: linear([[piv.a, p], [piv.b, q]]), rechts: polynomML(piv.c), rand: mal(f2.neg()) },
+          { links: linear([[z.a, p], [z.b, q]]), rechts: polynomML(z.c), rand: f1.eins ? '' : mal(f1) },
+        ], { links: linear([[n.b, q]]), rechts: polynomML(n.c) }]);
       }
-      if (anzeige.length) { w.text(`${p} eliminieren (mit ${piv.marke}):`); w.gleichungen(anzeige); }
+      if (anzeige.length) { w.text(`${p} eliminieren (Additionsverfahren):`); anzeige.forEach(([paar, ergebnis]) => { w.gleichungen(paar, { von: 0, nach: 1 }); w.gleichungen([ergebnis]); }); }
       const qWerte = [];
       let bedingung = null;
       for (const z of rest) {
         if (z.b.null) { bedingung = { p: z.c, marke: z.marke }; continue; }
         qWerte.push({ marke: z.marke, wert: z.c.mal(Bruch.von(1).durch(z.b)) });
       }
-      qWerte.forEach((x) => w.text(`Aus ${x.marke}: ${m(row(mi(q), mo('='), polynomML(x.wert)))}`));
+      qWerte.forEach((x) => w.text(`Daraus: ${m(row(mi(q), mo('='), polynomML(x.wert)))}`));
       if (!bedingung && qWerte.length >= 2) {
         w.text(`Beide Werte für ${q} müssen übereinstimmen:`);
         w.gleichungen([{ marke: '', links: polynomML(qWerte[0].wert), rechts: polynomML(qWerte[1].wert) }]);
@@ -126,9 +130,9 @@ export function lagebeziehungSchar(g, h, v = 'a') {
       const Dp = zeilen[i].c.mal(zeilen[k].b).minus(zeilen[k].c.mal(zeilen[i].b));
       const Dq = zeilen[i].a.mal(zeilen[k].c).minus(zeilen[k].a.mal(zeilen[i].c));
       const bruch = (z, n) => `<mfrac>${polynomML(z)}${polynomML(n)}</mfrac>`;
-      w.text(`Aus ${R[i]} und ${R[k]} (Additionsverfahren bzw. Determinanten) folgt für ${m(row(polynomML(D), mo('≠'), mn('0')))}:`);
+      w.text(`Aus der ${R[i]} und der ${R[k]} (Additionsverfahren bzw. Determinanten) folgt für ${m(row(polynomML(D), mo('≠'), mn('0')))}:`);
       w.formel(row(mi(p), mo('='), bruch(Dp, D), mo(','), '<mspace width="1em"/>', mi(q), mo('='), bruch(Dq, D)));
-      w.text(`Einsetzen in ${R[l]} und mit ${m(polynomML(D))} multiplizieren:`);
+      w.text(`Einsetzen in die ${R[l]} und mit ${m(polynomML(D))} multiplizieren:`);
       const bed = zeilen[l].a.mal(Dp).plus(zeilen[l].b.mal(Dq)).minus(zeilen[l].c.mal(D));
       R0 = loese(w, bed, v, R[l]);
       D.nullstellen().werte.forEach((x) => sonder.add(x.text()));
@@ -149,7 +153,7 @@ export function lagebeziehungSchar(g, h, v = 'a') {
         w.gleichungen([{ marke: R[i], links: polynomML(h.stuetz[i]), rechts: row(polynomML(g.stuetz[i]), mo('+'), zahl(u.wert0, true), mi(p)), rand: row(mo('⇒'), mi(p), mo('='), polynomML(pi)) }]);
       });
       for (let k = 1; k < werte.length; k++) {
-        w.text(`Die Werte für ${p} aus ${R[werte[0].i]} und ${R[werte[k].i]} müssen übereinstimmen:`);
+        w.text(`Die Werte für ${p} aus der ${R[werte[0].i]} und der ${R[werte[k].i]} müssen übereinstimmen:`);
         R0 = schnitt(R0, loese(w, werte[0].pi.minus(werte[k].pi), v, '⇔'));
       }
     } else {
