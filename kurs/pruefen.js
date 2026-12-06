@@ -13,8 +13,10 @@
 import * as A from './anmeldung.js';
 import * as G from '../rechenwerk/rechenwerk.js';
 
-// Testphase (Andreas, 04.12.2026): Lernweg erst nur mit Lehrkraft-Anmeldung sichtbar; für alle: false.
-const NUR_LEHRKRAFT = true;
+// Lernweg (Prüfen, Musterlösungen) für alle erst ab der Freischaltung je Serie (Andreas, 06.12.2026: Serie 8 am
+// Montag, 07.12.2026, 21 Uhr); vorher und für alle anderen Serien nur mit Lehrkraft-Anmeldung. Weitere Serie: Eintrag hier.
+const FREI_AB = { 8: Date.parse('2026-12-07T21:00:00+01:00') };
+const lernwegSichtbar = (nr) => A.rolle() === 'lehrer' || Date.now() >= (FREI_AB[nr] ?? Infinity);
 const FUNKTION = 'https://mgkfxffktcemlwayqzbn.supabase.co/functions/v1/pruefen';
 const HILFEN = [['gespraech', 'Prüfgespräch'], ['anstoss', 'Anstöße'], ['eigene_ki', 'Eigene KI'], ['musterloesung', 'Musterlösung'], ['nichts', 'Nichts davon']];
 const KATEGORIE = { fluechtig: 'Flüchtigkeit', denkfehler: 'Denkfehler', luecke: 'Lücke', operator: 'Operator' };
@@ -118,9 +120,9 @@ document.addEventListener('click', (e) => {
 export const platz = (schritt) => /^s\d+-/.test(schritt) ? `<section class="m-lernweg" data-lernweg="${esc(schritt)}" hidden></section>` : '';
 
 export function montieren(wurzel) {
-  if (NUR_LEHRKRAFT && A.rolle() !== 'lehrer') return;
   for (const el of wurzel.querySelectorAll('[data-lernweg]')) {
     const schritt = el.dataset.lernweg, nr = Number(schritt.match(/^s(\d+)-/)[1]);
+    if (!lernwegSichtbar(nr)) continue;
     loesungen(nr).then((d) => {
       const auf = d?.aufgaben?.filter((a) => a.schritt === schritt) || [];
       if (!auf.length || !el.isConnected) return;

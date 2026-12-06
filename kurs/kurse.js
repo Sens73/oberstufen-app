@@ -5,7 +5,8 @@
 //   Inhalte und Einstieg (Einführung, Leitfrage) setzt die App selbst; das Einstiegsbild ist das Foto der Serienkarte.
 //   verweis   Aufgaben aus Lehrbuch oder Abitur: nur ein Hinweis (Fremdmaterial bleibt bis zur Anmeldung offline)
 // Plätze für Videos, Lösungen und Hilfen folgen; leere Plätze zeigt die App nicht an.
-import { SERIEN } from './serien/serien.js';
+import { SERIEN as BISHER } from './serien/serien.js';
+import { NEU } from './serien/neu/serien.js';
 import { rolle } from './anmeldung.js';
 
 const THEMEN = [
@@ -37,14 +38,20 @@ const SERIENBILD = {
   1: '1567563549378-81212b9631e4', 2: '1606901900840-f3dba75bcd47', 3: '1794520284562-4fcca5a877d1',
   4: '1436902773985-52c1040b6100', 5: '1588947130823-db168fa854ac', 6: '1604285861770-54cb117a3f5a', 7: '1688880733698-47eb42a96f88', 8: '1777872642124-537c3795db62' };
 
+// Neufassungen (serien_einlesen.py --vorschau → serien/neu/): die Lehrkraft sieht sie sofort, alle anderen ab NEU_AB
+// (Andreas 06.12.2026: Serie 8 freigegeben, neue „Weiter mit“-Texte und Skizzenfarben aller Serien ab Montag, 07.12.2026, 21 Uhr).
+const NEU_AB = Date.parse('2026-12-07T21:00:00+01:00');
+const neuSichtbar = () => rolle() === 'lehrer' || Date.now() >= NEU_AB;
+const serie = (nr) => (neuSichtbar() && NEU[nr]) || BISHER[nr];
+
 // Serien im Test: nur unter der Lehreranmeldung sichtbar, bis Andreas sie freigibt (dann Nummer hier entfernen).
 const NUR_LEHRKRAFT = [9];
-const sichtbar = (nr) => SERIEN[nr] && (!NUR_LEHRKRAFT.includes(nr) || rolle() === 'lehrer');
+const sichtbar = (nr) => serie(nr) && (!NUR_LEHRKRAFT.includes(nr) || rolle() === 'lehrer');
 
 // serien und bald als Getter: die Anmeldung kann nach dem Laden der Seite noch kommen.
 export const KURSE = THEMEN.map((t) => {
   const k = { ...t };
-  Object.defineProperty(k, 'serien', { enumerable: true, get: () => t.serien.filter(sichtbar).map((nr) => ({ ...SERIEN[nr], bild: SERIENBILD[nr] || null })) });
+  Object.defineProperty(k, 'serien', { enumerable: true, get: () => t.serien.filter(sichtbar).map((nr) => ({ ...serie(nr), bild: SERIENBILD[nr] || null })) });
   Object.defineProperty(k, 'bald', { enumerable: true, get: () => (t.bald || []).filter((b) => !(b.titel === 'Skalarprodukt' && sichtbar(9))) });
   return k;
 });
