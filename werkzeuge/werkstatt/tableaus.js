@@ -25,5 +25,6 @@ export const TABLEAUS = [
   { id: 'ea-s8-b4a', titel: 'Serie 8 · Beispiel 4a: Lagebeziehung', zeilen: ['g: x = (1|2|3) + r·(2|4|1)', 'h: x = (3|6|4) + t·(4|8|2)'], auswahl: ['g', 'h'] },
   { id: 'ea-s8-b4b', titel: 'Serie 8 · Beispiel 4b: Lagebeziehung', zeilen: ['g: x = (7|-2|2) + r·(2|3|1)', 'h: x = (4|-6|-1) + t·(1|1|2)'], auswahl: ['g', 'h'] },
   { id: 'ea-s8-b4c', titel: 'Serie 8 · Beispiel 4c: Lagebeziehung', zeilen: ['g: x = (3|6|4) + r·(4|8|2)', 'h: x = (1|0|3) + t·(-4|-6|2)'], auswahl: ['g', 'h'] },
+  { id: 'ea-s8-b5', titel: 'Serie 8 · Beispiel 5: Spurpunkte einer Geraden', zeilen: ['g: x = (2|2|1) + t·(1|2|-1)', 'h: x = (2|2|3) + s·(2|-1|0)', 'E: x3 = 0', 'F: x2 = 0', 'G: x1 = 0'], auswahl: ['g', 'E'], hinweis: 'E, F und G sind die Koordinatenebenen (x₃ = 0, x₂ = 0, x₁ = 0); ihre Schnittpunkte mit g und h sind die Spurpunkte S₁₂, S₁₃ und S₂₃. Wähle nacheinander g oder h mit E, F oder G. Warum hat h keinen Schnittpunkt mit E?' },
   { id: 'ea-s8-a4', titel: 'Serie 8 · Aufgabe 4: Geradenschar (Regler a statt t)', zeilen: ['a = 1', 'g: x = (-a|1|-2) + r·(-1|4|2)', 'h: x = (2|6|4a) + s·(1|-1|-2)'], auswahl: ['g', 'h'], hinweis: 'Bewege den Regler für a und untersuche jeweils die Lage. Für welches a schneiden sich die Geraden? Die vollständige Fallunterscheidung zeigt das Register „Lagebeziehung“ (Aufgabe 4).' },
 ];
