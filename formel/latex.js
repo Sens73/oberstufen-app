@@ -80,7 +80,12 @@ function umwandeln(s) {
       } else if (k === 'mathrm' || k === 'differentialD') out += 'd';
       else if (GRIECHISCH[k]) out += GRIECHISCH[k];
       else if (ZEICHEN[k] !== undefined) out += ZEICHEN[k];
-      else if (FUNKTIONEN.includes(k)) out += k;
+      else if (FUNKTIONEN.includes(k)) {
+        const inv = /^\s*\^\s*\{\s*-\s*1\s*\}/.exec(s.slice(i));
+        if (inv && ['sin', 'cos', 'tan'].includes(k)) { out += `arc${k}`; i += inv[0].length; } // sin⁻¹ → arcsin
+        else if (k === 'log' && s[i] === '_') { const [b, j] = gruppe(s, i + 1); i = j; out += `log_${klammer(umwandeln(b))}`; } // log_b
+        else out += k;
+      }
       else if (k === ',' || k === ';' || k === ':' || k === ' ' || k === '!' || k === 'quad' || k === 'qquad') out += ' ';
       else if (k === '{' || k === '}') out += k;
       else if (k === '|') out += '|';
@@ -115,7 +120,7 @@ function aufraeumen(t) {
 
 // Textschreibweise der Werkstatt → LaTeX (für Vorlagen, Muster, Hilfe-Beispiele und das Bearbeiten einer Zeile)
 const WOERTER_TEXT = ['für', 'auf', 'in', 'durch', 'und', 'Strecke', 'Gerade', 'Ebene', 'Punkt', 'von', 'bis', 'sonst', 'wenn', 'zu', 'zwischen', 'Winkel', 'winkel', 'Schnittwinkel', 'schnittwinkel', 'normalenvektor', 'Normalenvektor', 'Skalarprodukt', 'skalarprodukt', 'orthogonal', 'sind', 'ist'];
-const FUNKTIONEN_LATEX = { sin: '\\sin', cos: '\\cos', tan: '\\tan', ln: '\\ln', exp: '\\exp' };
+const FUNKTIONEN_LATEX = { sin: '\\sin', cos: '\\cos', tan: '\\tan', ln: '\\ln', exp: '\\exp', arcsin: '\\sin^{-1}', arccos: '\\cos^{-1}', arctan: '\\tan^{-1}', log: '\\log' };
 export function textZuLatex(text) {
   let t = String(text).trim().replace(/binom\(([^;()]*);([^;()]*)\)/g, (m, a, b) => `\\binom{${a}}{${b}}`);
   // Grenzwert vorne: lim x→1- … → \lim_{x\to 1^{-}}
@@ -147,6 +152,7 @@ export function textZuLatex(text) {
     if ((m = /^sqrt\(([^()]*)\)/.exec(rest))) { out += `\\sqrt{${textZuLatex(m[1])}}`; i += m[0].length; continue; }
     if ((m = /^\^\(([^()]*)\)/.exec(rest)) || (m = /^\^(-?[\w.]+)/.exec(rest))) { out += `^{${m[1]}}`; i += m[0].length; continue; }
     if ((m = /^_\(?([a-z0-9.\-]+)\)?/.exec(rest))) { out += `_{${m[1]}}`; i += m[0].length; continue; }
+    if ((m = /^log_\(?([a-z0-9.]+)\)?/.exec(rest))) { out += `\\log_{${m[1]}}`; i += m[0].length; continue; }
     if ((m = /^[A-Za-zäöüÄÖÜß]{2,}/.exec(rest))) {
       const w = m[0];
       if (WOERTER_TEXT.includes(w)) { out += `\\text{ ${w} }`; i += w.length; continue; }

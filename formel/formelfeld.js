@@ -23,36 +23,46 @@ const XVEK = F('\\overrightarrow{x}', { tooltip: 'Ortsvektor x⃗ (für Geraden 
 // rechts eine feste Steuerspalte (zwei Spalten breit). Ziffernblock wie beim Taschenrechner (7-8-9 oben).
 // Steuerspalte rechts, auf jeder Seite gleich: ⌫ / ← → / ↑ ↓ / ↵ (↑ ↓ wechseln z. B. die Koordinate im Spaltenvektor)
 const HALB = (label) => ({ label, width: 1 });
+// Taste mit Gruppe: langer Druck öffnet weitere Tasten (oranger Punkt unten rechts)
+const G = (taste, varianten) => ({ ...taste, class: `${taste.class || 'small'} gruppe`, variants: varianten });
+// Betrag: Kasten mittig zwischen den Strichen
+const BETRAG = '<span style="display:inline-flex;align-items:center;gap:2px;font-size:20px;line-height:1"><span>|</span><span style="font-size:15px">□</span><span>|</span></span>';
 
+// Potenz: Beschriftung xⁿ statt □^□ (Andreas 06.12.), eingefügt wird mit Auswahl
+const POTENZ = F('#@^{#?}', { latex: 'x^n', tooltip: 'Potenz' });
+// Uneigentliches Integral, allgemein: Grenzvariable, Ziel und Grenzen frei (1. und 2. Art, Andreas 06.12.)
+const LIMINT = F('\\lim_{#?\\to#?}\\int_{#?}^{#?}#?\\,\\mathrm{d}x', { latex: '\\lim_{\\square\\to\\square}\\int_\\square^\\square', tooltip: 'uneigentliches Integral' });
 const STEUER = [[ZURUECK], [HALB('[left]'), HALB('[right]')], [HALB('[up]'), HALB('[down]')], [ENTER]];
 const raster = (zeilen) => zeilen.map((z, k) => [...z, ...STEUER[k]]);
 const L1 = (x) => ({ latex: x });
 const REITER = {
   zahlen: {
-    label: '123', tooltip: 'Zahlen und Rechenzeichen',
+    label: '123', tooltip: 'Zahlen, Terme und Rechenzeichen',
     rows: raster([
-      ['x', F('#@^{#?}', { tooltip: 'Potenz' }), F('\\sqrt{#0}', { tooltip: 'Wurzel' }), L1('\\pi'), '7', '8', '9', F('\\frac{#@}{#?}', { tooltip: 'Bruch' })],
-      ['(', ')', F('#@!', { tooltip: 'Fakultät' }), F('\\binom{#0}{#?}', { tooltip: 'Binomialkoeffizient' }), '4', '5', '6', T('\\cdot', '·')],
-      [T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), ';', 'e', F('\\left|#0\\right|', { tooltip: 'Betrag' }), '1', '2', '3', '-'],
-      ['<', '>', '=', F('\\infty'), '0', '.', ',', '+'],
+      ['x', 't', L1('\\pi'), 'e', '7', '8', '9', F('\\frac{#@}{#?}', { tooltip: 'Bruch' })],
+      [F('#@^{2}', { latex: 'x^2', tooltip: 'Quadrat' }), POTENZ, G(F('\\sqrt{#0}', { tooltip: 'Wurzel' }), [F('\\sqrt[#?]{#0}', { tooltip: 'n-te Wurzel' })]), F('\\left|#0\\right|', { label: BETRAG, tooltip: 'Betrag' }), '4', '5', '6', T('\\cdot', '·')],
+      ['(', ')', T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), ';', '1', '2', '3', '-'],
+      ['<', '>', F('\\le'), F('\\ge'), '0', T('{,}', ','), '=', '+'],
     ]),
   },
   funktionen: {
-    label: 'Funktionen', tooltip: 'Funktionen, Ableitung, Integral, Grenzwert',
+    label: 'f(x)', tooltip: 'Funktionen, Ableitung, Integral, Grenzwert',
+    // nach Themen (Andreas 06.12.): links oben Analysis (Funktion, Ableitungen / Integral, Grenzwert, ∞), daneben Termbausteine,
+    // Reihe 3 trigonometrische Funktionen mit Umkehrfunktionen, Logarithmen; Reihe 4 Vergleiche und Rechenzeichen
     rows: raster([
-      [F('f(x)='), F("f'(x)"), F('f_{t}(x)=', { latex: 'f_t(x)', tooltip: 'Funktionenschar' }), 'x', F('\\int_{#?}^{#?}#?\\,\\mathrm{d}x', { latex: '\\int_a^b', tooltip: 'bestimmtes Integral' }), F('\\int #?\\,\\mathrm{d}x', { latex: '\\int\\!\\mathrm{d}x', tooltip: 'Stammfunktion' }), F('\\lim_{x\\to#?}', { tooltip: 'Grenzwert' }), F('\\infty')],
-      [F('\\frac{#@}{#?}'), F('#@^{#?}'), F('\\sqrt{#0}'), F('e^{#0}'), T('\\ln(#0)', 'ln'), T('\\sin(#0)', 'sin'), T('\\cos(#0)', 'cos'), F('\\left|#0\\right|', { tooltip: 'Betrag' })],
-      [T('\\text{ für }', 'für'), '<', F('\\le'), '>', F('\\ge'), F('\\ne'), ';', '='],
-      ['(', ')', '+', '-', T('\\cdot', '·'), 't', 'a', 'k'],
+      [G(F('f(x)='), [F('f_{t}(x)=', { latex: 'f_t(x)=' }), F("f_{t}'(x)", { latex: "f_t'(x)" }), F('g(x)='), F('f(x)=\\begin{cases}#0 & \\text{für } #?\\\\ #? & \\text{für } #?\\end{cases}', { latex: 'f(x)=\\begin{cases}\\square\\\\ \\square\\end{cases}', tooltip: 'abschnittsweise' })]), F("f'(x)"), G(F("f''(x)"), [F("f'''(x)")]), 'x', 't', F('\\pi'), T('\\text{ für }', 'für'), F('\\left(#@\\right)', { latex: '(\\square)', tooltip: 'Klammerpaar' })],
+      [G(F('\\int_{#?}^{#?}#?\\,\\mathrm{d}x', { latex: '\\int_a^b', tooltip: 'bestimmtes Integral' }), [F('\\int #?\\,\\mathrm{d}x', { latex: '\\int\\square\\,\\mathrm{d}x', tooltip: 'unbestimmtes Integral' }), LIMINT, F('\\pi\\int_{#?}^{#?}\\left(#?\\right)^{2}\\,\\mathrm{d}x', { latex: '\\pi\\int_a^b(\\square)^2\\mathrm{d}x', tooltip: 'Rotationskörper' })]), G(F('\\lim_{x\\to#?}', { tooltip: 'Grenzwert' }), [LIMINT]), F('\\infty'), F('\\frac{#@}{#?}', { tooltip: 'Bruch' }), POTENZ, G(F('\\sqrt{#0}'), [F('\\sqrt[#?]{#0}', { tooltip: 'n-te Wurzel' })]), F('\\left|#0\\right|', { label: BETRAG, tooltip: 'Betrag' }), F('e^{#0}', { latex: 'e^x' })],
+      [T('\\sin(#0)', 'sin'), T('\\cos(#0)', 'cos'), T('\\tan(#0)', 'tan'), F('\\sin^{-1}(#0)', { latex: '\\sin^{-1}' }), F('\\cos^{-1}(#0)', { latex: '\\cos^{-1}' }), F('\\tan^{-1}(#0)', { latex: '\\tan^{-1}' }), T('\\ln(#0)', 'ln'), F('\\log_{#?}(#0)', { latex: '\\log_a b', tooltip: 'Logarithmus von b zur Basis a' })],
+      ['<', F('\\le'), '>', F('\\ge'), '=', '+', '-', T('\\cdot', '·')],
     ]),
   },
   vektoren: {
     label: 'Vektoren', tooltip: 'Punkte, Vektoren, Geraden, Ebenen',
     rows: raster([
-      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { tooltip: 'Vektor im Raum', label: vekLabel(3) }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { tooltip: 'Vektor in der Ebene', label: vekLabel(2) }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), XVEK, T('\\mid', '|'), T('\\cdot', '·'), '(', ')'],
-      [{ label: '[shift]', width: 1 }, B('a'), B('b'), B('c'), B('p'), B('o'), F('\\in', { tooltip: 'liegt auf / liegt in (Punktprobe)' }), '='],
-      [B('g'), B('h'), B('e'), B('r'), B('s'), B('t'), ':', '+'],
-      [B('u'), B('v'), B('w'), B('n'), B('d'), B('q'), '-', F('\\left|#0\\right|', { tooltip: 'Länge (Betrag)' })],
+      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { tooltip: 'Vektor im Raum', label: vekLabel(3) }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { tooltip: 'Vektor in der Ebene', label: vekLabel(2) }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), XVEK, '7', '8', '9', T('\\cdot', '·')],
+      ['g', 'h', 'E', ':', '4', '5', '6', '+'],
+      ['r', 's', 't', F('\\in', { tooltip: 'liegt auf (Punktprobe), s ∈ ℝ' }), '1', '2', '3', '-'],
+      [F('\\left(#@\\right)', { latex: '(\\square)', tooltip: 'Klammerpaar, z. B. A(1|2|3)' }), T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), F('\\left|#0\\right|', { label: BETRAG, tooltip: 'Länge (Betrag)' }), F('\\perp', { tooltip: 'orthogonal' }), '0', T('{,}', ','), F('\\mathbb{R}'), '='],
     ]),
   },
   logik: {
@@ -60,8 +70,18 @@ const REITER = {
     rows: raster([
       ['<', '>', F('\\le'), F('\\ge'), F('\\ne'), F('\\approx'), '=', ':'],
       [F('\\land', { tooltip: 'und' }), F('\\lor', { tooltip: 'oder' }), F('\\lnot', { tooltip: 'nicht' }), F('\\Rightarrow', { tooltip: 'daraus folgt' }), F('\\Leftrightarrow', { tooltip: 'genau dann, wenn' }), F('\\forall', { tooltip: 'für alle' }), F('\\exists', { tooltip: 'es gibt' }), T('\\mid', '|')],
-      [F('\\in'), F('\\notin'), F('\\subset'), F('\\subseteq'), F('\\cup', { tooltip: 'vereinigt' }), F('\\cap', { tooltip: 'geschnitten' }), F('\\setminus', { tooltip: 'ohne' }), F('\\emptyset')],
+      [F('\\in'), F('\\notin'), G(F('\\subset'), [F('\\subseteq')]), F('\\perp', { tooltip: 'orthogonal' }), F('\\cup', { tooltip: 'vereinigt' }), F('\\cap', { tooltip: 'geschnitten' }), F('\\setminus', { tooltip: 'ohne' }), F('\\emptyset')],
       [F('\\lbrace #0\\rbrace', { tooltip: 'Menge' }), F('\\mathbb{N}'), F('\\mathbb{Z}'), F('\\mathbb{Q}'), F('\\mathbb{R}'), '(', ')', ';'],
+    ]),
+  },
+  stochastik: {
+    label: 'P(X)', tooltip: 'Stochastik: Wahrscheinlichkeit, Binomialverteilung, Erwartungswert',
+    // Ziffernblock an derselben Stelle wie auf 123 und Vektoren
+    rows: raster([
+      [G(F('P(X=#0)', { latex: 'P(X=k)' }), [F('P(X\\le #0)', { latex: 'P(X\\le k)' }), F('P(X\\ge #0)', { latex: 'P(X\\ge k)' }), F('P(#0\\le X\\le #?)', { latex: 'P(a\\le X\\le b)' }), F('P(#0)', { latex: 'P(A)' }), F('P_{#?}(#0)', { latex: 'P_B(A)', tooltip: 'bedingte Wahrscheinlichkeit' })]), F('\\binom{#0}{#?}', { tooltip: 'Binomialkoeffizient' }), F('#@!', { latex: 'n!', tooltip: 'Fakultät' }), F('\\frac{#@}{#?}', { tooltip: 'Bruch' }), '7', '8', '9', T('\\cdot', '·')],
+      [G(F('B_{#0;#?}(#?)', { latex: 'B_{n;p}(k)', tooltip: 'Binomialverteilung' }), [F('F_{#0;#?}(#?)', { latex: 'F_{n;p}(k)', tooltip: 'kumulierte Binomialverteilung' })]), L1('\\mu'), L1('\\sigma'), F('\\sum_{#?}^{#?}#?', { latex: '\\sum', tooltip: 'Summe' }), '4', '5', '6', '+'],
+      ['X', 'n', 'p', 'k', '1', '2', '3', '-'],
+      [G(F('E(X)'), [F('V(X)'), F('\\sigma(X)')]), G(F('\\le'), [F('<')]), G(F('\\ge'), [F('>')]), '=', '0', T('{,}', ','), F('\\approx'), F('\\left(#@\\right)', { latex: '(\\square)', tooltip: 'Klammerpaar' })],
     ]),
   },
   buchstaben: {
@@ -85,7 +105,7 @@ const REITER = {
 };
 
 // Alle Tasten im selben Stil wie f(x): als Formel gesetzt, gleiche Schriftgröße (auch sin, ln, für, Ziffern)
-const ANZEIGE = { ln: '\\ln', sin: '\\sin', cos: '\\cos', 'für': '\\text{für}', '·': '\\cdot', '|': '\\mid' };
+const ANZEIGE = { ln: '\\ln', sin: '\\sin', cos: '\\cos', tan: '\\tan', 'für': '\\text{für}', '·': '\\cdot', '|': '\\mid' };
 function einheitlich(reiter) {
   const taste = (k) => {
     if (typeof k === 'string') return k.startsWith('[') ? k : { latex: k, class: 'small' };
@@ -126,7 +146,7 @@ function stil() {
     --keycap-secondary-background: #39403e; --keycap-secondary-background-hover: #46504c; --keycap-secondary-border: #39403e; --keycap-secondary-border-bottom: #262b29; --keycap-secondary-text: #e3eae7;
     --keycap-primary-background: #14958f; --keycap-primary-background-hover: #18aaa3; --keycap-primary-text: #fff;
     --keycap-shift-color: #2fb9b2; --keycap-shift-text: #2fb9b2; --keyboard-accent-color: #2fb9b2; --box-placeholder-color: #2fb9b2;`;
-  st.textContent = `:root { --keycap-small-font-size: 1em; ${hell ? '' : dunkel} } math-field::part(menu-toggle) { display: none; }${hell ? '' : ' .ML__keyboard .MLK__keycap, .ML__keyboard .MLK__keycap * { color: #f2f6f4 !important; } .ML__keyboard .MLK__keycap .MLK__shift, .ML__keyboard .MLK__keycap .MLK__shift * { color: #2fb9b2 !important; }'}`;
+  st.textContent = `:root { --keycap-small-font-size: 1em; ${hell ? '' : dunkel} } math-field::part(menu-toggle) { display: none; } body .MLK__variant-panel { width: auto !important; max-width: 94vw !important; display: flex !important; flex-wrap: wrap !important; gap: 6px !important; padding: 6px !important; } body .MLK__variant-panel .item { width: auto !important; flex: 0 0 auto !important; min-width: 64px !important; height: 46px !important; padding: 0 10px !important; margin: 0 !important; border-radius: 8px !important; display: flex !important; align-items: center !important; justify-content: center !important; background: rgba(127,127,127,.18) !important; } .ML__keyboard .MLK__keycap.gruppe { background-image: radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #d36f0a 3px, transparent 3.6px) !important; }${hell ? '' : ' .ML__keyboard .MLK__keycap, .ML__keyboard .MLK__keycap * { color: #f2f6f4 !important; } .ML__keyboard .MLK__keycap .MLK__shift, .ML__keyboard .MLK__keycap .MLK__shift * { color: #2fb9b2 !important; } .MLK__variant-panel { background: #2b2f2c !important; border: 1px solid #5b615d; } body .MLK__variant-panel .item { background: #4a504c !important; } .MLK__variant-panel * { color: #f2f6f4 !important; }'}`;
   document.head.append(st);
 }
 
@@ -180,7 +200,7 @@ export async function anbinden(textfeld, optionen) {
   // Schrägstrich: echter Bruch mit dem Davorstehenden als Zähler (3/4 → ¾ als Bruch)
   mf.keybindings = [...mf.keybindings, { key: '/', command: ['insert', '\\frac{#@}{#?}'] }, { key: '[NumpadDivide]', command: ['insert', '\\frac{#@}{#?}'] }];
   const tastatur = window.mathVirtualKeyboard;
-  const reihenfolge = (erster) => [erster, ...['zahlen', 'funktionen', 'vektoren', 'logik', 'buchstaben', 'griechisch'].filter((k) => k !== erster)].map((k) => einheitlich(REITER[k]));
+  const reihenfolge = (erster) => [erster, ...['zahlen', 'funktionen', 'vektoren', 'stochastik', 'logik', 'buchstaben', 'griechisch'].filter((k) => k !== erster)].map((k) => einheitlich(REITER[k]));
   const reiterSetzen = (r) => { if (tastatur) tastatur.layouts = reihenfolge(r || 'zahlen'); };
   reiterSetzen(optionen.reiter);
   let still = false;
@@ -218,7 +238,7 @@ export async function anbinden(textfeld, optionen) {
   return {
     element: mf,
     // Text (z. B. aus einer Vorlage) ins Formelfeld bringen
-    setzen(text) { still = true; mf.value = textZuLatex(text); still = false; textfeld.value = text; mf.focus(); },
+    setzen(text) { still = true; mf.value = textZuLatex(text); still = false; textfeld.value = text; mf.focus(); if (/\\placeholder/.test(mf.value)) { mf.position = 0; mf.executeCommand('moveToNextPlaceholder'); } },
     leeren() { still = true; mf.value = ''; still = false; textfeld.value = ''; },
     reiter: reiterSetzen,
     fokus() { mf.focus(); },
