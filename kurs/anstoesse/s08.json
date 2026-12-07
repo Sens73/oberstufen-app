@@ -1,12 +1,422 @@
 {
- "hinweis": "Kleiner Anstoß: feste Leitfragen der Lehrkraft (Andreas 07.12.2026), ohne KI. Je Aufgabe (Kennung wie in loesungen/s08.json) und Teilaufgabe höchstens zwei Fragen; \"\" = ganze Aufgabe. Mathematik zwischen $…$.",
+ "hinweis": "Kleiner Anstoß: feste Leitfragen (Andreas 07.12.2026: für die ganze Serie 8; A7–A9 von Andreas, Abitur aus den Leitfragen der Musterlösung, übrige von Claude entworfen), ohne KI. Je Aufgabe (Kennung wie in loesungen/s08.json) und Teilaufgabe höchstens zwei Fragen; \"\" = ganze Aufgabe. Mathematik zwischen $…$.",
  "serie": 8,
  "aufgaben": {
-  "a7": {"schritt": "s8-11", "teile": {"": ["Welchen Teil der Parameterdarstellung haben zwei parallele Geraden gemeinsam?"]}},
-  "a8": {"schritt": "s8-11", "teile": {
-   "a)": ["Was muss für die Richtungsvektoren gelten?", "Wie stellst du sicher, dass sich die Geraden nicht schneiden?"],
-   "b)": ["Woran erkennst du an zwei Parameterdarstellungen, ob die Geraden parallel sind?"],
-   "c)": ["Welchen Punkt von $g$ kannst du sofort angeben?"]}},
-  "a9": {"schritt": "s8-11", "teile": {"": ["Was bedeutet „$g$ und $h$ schneiden sich“ als Gleichung?", "Wie viele Gleichungen und wie viele unbekannte Parameter hat das System, und was folgt daraus für $p$?"]}}
+  "a2": {
+   "schritt": "s8-08",
+   "teile": {
+    "a)": [
+     "Welche zwei Angaben braucht eine Parameterdarstellung einer Geraden?",
+     "Welcher Vektor zeigt von $A$ nach $B$?"
+    ],
+    "b)": [
+     "Was musst du zeigen, damit die Darstellung zur Geraden durch $A$ und $B$ gehört?",
+     "Wie prüfst du, ob ein Punkt auf einer gegebenen Geraden liegt?"
+    ]
+   }
+  },
+  "a3-08": {
+   "schritt": "s8-08",
+   "teile": {
+    "a)": [
+     "Welche Punkte von $g$ kennst du schon?",
+     "Was ändert sich an der Geraden, wenn du den Richtungsvektor mit einer Zahl multiplizierst?"
+    ],
+    "b)": [
+     "Wann liegt der Punkt $O(0\\mid0\\mid0)$ auf einer Geraden?",
+     "Muss der Stützvektor dafür der Nullvektor sein?"
+    ]
+   }
+  },
+  "a4-08": {
+   "schritt": "s8-08",
+   "teile": {
+    "a)": [
+     "Welche Teile der Parameterdarstellung kannst du austauschen, ohne dass sich die Gerade ändert?"
+    ],
+    "b)": [
+     "Welche zwei Dinge musst du zeigen, damit zwei Darstellungen dieselbe Gerade beschreiben?",
+     "Wie hängen die beiden Richtungsvektoren zusammen?"
+    ]
+   }
+  },
+  "a5": {
+   "schritt": "s8-08",
+   "teile": {
+    "": [
+     "Welche Vektoren hat Jannik verändert: den Stützvektor, den Richtungsvektor oder beide?",
+     "Was beschreibt der Stützvektor, und was der Richtungsvektor?"
+    ]
+   }
+  },
+  "a6-08": {
+   "schritt": "s8-08",
+   "teile": {
+    "": [
+     "Wo legst du den Ursprung hin, damit möglichst viele Eckpunkte einfache Koordinaten haben?",
+     "Welche zwei Punkte jeder Geraden kannst du dann ablesen?"
+    ]
+   }
+  },
+  "a7-09": {
+   "schritt": "s8-09",
+   "teile": {
+    "": [
+     "Was bedeutet „$A$ liegt auf $g$“ als Gleichung?",
+     "Muss in allen drei Zeilen derselbe Wert für $k$ herauskommen?"
+    ]
+   }
+  },
+  "a9-09": {
+   "schritt": "s8-09",
+   "teile": {
+    "a)": [
+     "Welcher Vektor beschreibt den Weg eines Tages?",
+     "Wie berechnest du die Länge eines Vektors?"
+    ],
+    "b)": [
+     "Wie oft wird der Bohrkopf um $\\vec v$ verschoben?"
+    ],
+    "c)": [
+     "Welcher Wert von $k$ gehört zum Tunnelanfang, welcher zum Tunnelende?"
+    ],
+    "d)": [
+     "Welche zwei Bedingungen muss ein Punkt der Tunnelstrecke erfüllen?",
+     "Reicht es, dass der Punkt auf der Geraden liegt?"
+    ]
+   }
+  },
+  "a13": {
+   "schritt": "s8-09",
+   "teile": {
+    "a)": [
+     "Welche Koordinate beschreibt die Tiefe?",
+     "Welchen Wert muss diese Koordinate im Punkt $P$ haben?"
+    ],
+    "b)": [
+     "Der Abstand zwischen welchen beiden Punkten ist gesucht?",
+     "Wie berechnest du den Abstand zweier Punkte?"
+    ]
+   }
+  },
+  "a1-10": {
+   "schritt": "s8-10",
+   "teile": {
+    "": [
+     "Welche Lagen zweier Geraden gibt es?",
+     "Was verraten dir die Richtungsvektoren, bevor du gleichsetzt?"
+    ]
+   }
+  },
+  "a3-10": {
+   "schritt": "s8-10",
+   "teile": {
+    "": [
+     "Welche Gleichungen ergibt das Gleichsetzen, und welche davon hat Lena verwendet?",
+     "Liegt $S$ wirklich auf beiden Geraden?"
+    ]
+   }
+  },
+  "a4-10": {
+   "schritt": "s8-10",
+   "teile": {
+    "": [
+     "Was macht Fabian beim Gleichsetzen anders als in Beispiel 4?",
+     "Was bedeutet es, wenn beide Geraden denselben Parameter $k$ haben?"
+    ]
+   }
+  },
+  "a6-10": {
+   "schritt": "s8-10",
+   "teile": {
+    "a)": [
+     "Was ist der Unterschied zwischen „die Bahnen schneiden sich“ und „die Flugzeuge stoßen zusammen“?",
+     "Welche Rolle spielt die Zeit bei einer Kollision?"
+    ],
+    "b)": [
+     "Welche Strecke legt jedes Flugzeug in einer Sekunde zurück?"
+    ]
+   }
+  },
+  "a7": {
+   "schritt": "s8-11",
+   "teile": {
+    "": [
+     "Welchen Teil der Parameterdarstellung haben zwei parallele Geraden gemeinsam?"
+    ]
+   }
+  },
+  "a8": {
+   "schritt": "s8-11",
+   "teile": {
+    "a)": [
+     "Was muss für die Richtungsvektoren gelten?",
+     "Wie stellst du sicher, dass sich die Geraden nicht schneiden?"
+    ],
+    "b)": [
+     "Woran erkennst du an zwei Parameterdarstellungen, ob die Geraden parallel sind?"
+    ],
+    "c)": [
+     "Welchen Punkt von $g$ kannst du sofort angeben?"
+    ]
+   }
+  },
+  "a9": {
+   "schritt": "s8-11",
+   "teile": {
+    "": [
+     "Was bedeutet „$g$ und $h$ schneiden sich“ als Gleichung?",
+     "Wie viele Gleichungen und wie viele unbekannte Parameter hat das System, und was folgt daraus für $p$?"
+    ]
+   }
+  },
+  "a10": {
+   "schritt": "s8-12",
+   "teile": {
+    "": [
+     "Was bedeutet „genau über das Windrad“ für die $x_1$- und die $x_2$-Koordinate?",
+     "Welche Höhe hat das Flugzeug an dieser Stelle, und womit vergleichst du sie?"
+    ]
+   }
+  },
+  "a11": {
+   "schritt": "s8-12",
+   "teile": {
+    "a)": [
+     "Welcher Vektor beschreibt den Weg in einer Minute?",
+     "Wo ist das Flugzeug nach 3 Minuten, und wie geht es danach weiter?"
+    ],
+    "b)": [
+     "Wo sind die beiden Flugzeuge nach 10 Minuten?",
+     "Wie berechnest du den Abstand zweier Punkte?"
+    ],
+    "c)": [
+     "Was muss für eine Kollision gelten: nur derselbe Ort oder auch dieselbe Zeit?",
+     "Auf welchem Kurs fliegt das erste Flugzeug nach den ersten drei Minuten?"
+    ]
+   }
+  },
+  "a12": {
+   "schritt": "s8-12",
+   "teile": {
+    "a)": [
+     "Welcher Vektor führt von $M$ nach $P$?",
+     "Wie lange dauert die Fahrt, und in welcher Einheit gibst du die Geschwindigkeit an?"
+    ],
+    "b)": [
+     "Welchen Punkt und welche Richtung kennst du schon?"
+    ],
+    "c)": [
+     "Welcher Teil des Weges ist nach 30 Minuten geschafft?",
+     "Welche Parameterwerte gehören zu 30, 60, 90 und 120 Minuten?"
+    ]
+   }
+  },
+  "a1-13": {
+   "schritt": "s8-13",
+   "teile": {
+    "": [
+     "Was gilt für die Koordinaten eines Punktes, der in einer Koordinatenebene liegt?",
+     "Was bedeutet es, wenn im Richtungsvektor eine Null steht?"
+    ]
+   }
+  },
+  "a3-13": {
+   "schritt": "s8-13",
+   "teile": {
+    "": [
+     "Was bedeutet „parallel zur $x_1x_2$-Ebene“ für den Richtungsvektor?",
+     "Welche Koordinate ist in $S_{13}$ und welche in $S_{23}$ null?"
+    ]
+   }
+  },
+  "a4-13": {
+   "schritt": "s8-13",
+   "teile": {
+    "a)": [
+     "Welche zwei Angaben einer Parameterdarstellung sind schon gegeben?"
+    ],
+    "b)": [
+     "Welche Gleichung erhältst du, wenn die $x_3$-Koordinate null sein soll?",
+     "In welcher Ebene liegen alle Punkte mit $x_3=0$?"
+    ]
+   }
+  },
+  "a6-13": {
+   "schritt": "s8-13",
+   "teile": {
+    "": [
+     "Wie sieht der Richtungsvektor einer Geraden parallel zur $x_1$-Achse aus?",
+     "Welche Koordinatenebenen kann eine solche Gerade überhaupt treffen?"
+    ]
+   }
+  },
+  "a7-13": {
+   "schritt": "s8-13",
+   "teile": {
+    "": [
+     "Wovon hängt ab, ob eine Gerade eine Koordinatenebene trifft?",
+     "Welche Sonderfälle gibt es, wenn die Gerade durch eine Achse oder den Ursprung geht?"
+    ]
+   }
+  },
+  "a9-13": {
+   "schritt": "s8-13",
+   "teile": {
+    "a)": [
+     "Welcher Punkt und welche Richtung beschreiben die $x_2$-Achse?"
+    ],
+    "b)": [
+     "Wie sieht ein Richtungsvektor parallel zur $x_3$-Achse aus?"
+    ],
+    "c)": [
+     "Was folgt für den Richtungsvektor, wenn $g$ nur eine Koordinatenebene trifft?",
+     "Welchen Punkt von $g$ kennst du schon?"
+    ],
+    "d)": [
+     "Welche Koordinate ist für alle Punkte der $x_2x_3$-Ebene null?",
+     "Wie sieht ein Punkt aus, dessen 2. und 3. Koordinate gleich sind?"
+    ],
+    "e)": [
+     "Welche $x_3$-Koordinate haben alle Punkte von $g$?",
+     "Welchen Punkt der $x_3$-Achse trifft $g$ dann?"
+    ],
+    "f)": [
+     "Welchen Punkt und welche Richtung kennst du schon?"
+    ]
+   }
+  },
+  "leitfrage-wie-nah-kommen-sich-zwei-flugzeuge": {
+   "schritt": "s8-14",
+   "teile": {
+    "a)": [
+     "Was bedeutet „die Bahnen schneiden sich“ als Gleichung?",
+     "Was sagt dir die dritte Zeile?"
+    ],
+    "b)": [
+     "Wo ist jedes Flugzeug zum Zeitpunkt $t$?",
+     "Wie berechnest du den Abstand zweier Punkte?"
+    ],
+    "c)": [
+     "Welcher Teil von $d(t)$ entscheidet, wann der Abstand am kleinsten ist?",
+     "Wie findest du den Tiefpunkt einer quadratischen Funktion?"
+    ],
+    "d)": [
+     "Welche Koordinaten bestimmen den waagerechten, welche den senkrechten Abstand?",
+     "Reicht es, wenn eine der beiden Bedingungen erfüllt ist?"
+    ]
+   }
+  },
+  "entdecken-1": {
+   "schritt": "s8-15",
+   "teile": {
+    "": [
+     "Wie findest du zwei Punkte, die auf $g$ liegen?",
+     "Welche Variable kannst du frei wählen?"
+    ]
+   }
+  },
+  "entdecken-2": {
+   "schritt": "s8-15",
+   "teile": {
+    "": [
+     "Welche zwei Gleichungen stehen in der Parametergleichung für $x_1$ und $x_2$?",
+     "Wie wirst du den Parameter $t$ los?"
+    ]
+   }
+  },
+  "entdecken-3": {
+   "schritt": "s8-15",
+   "teile": {
+    "": [
+     "Was verrät der Richtungsvektor über die Steigung?",
+     "Welcher Punkt von $g$ hat die $x_1$-Koordinate null?"
+    ]
+   }
+  },
+  "entdecken-4": {
+   "schritt": "s8-15",
+   "teile": {
+    "": [
+     "Was gilt für die Richtungsvektoren von $g_t$ und $h_t$, und welche Lagen bleiben damit möglich?",
+     "Welche Aufgabe dieser Serie ist ganz ähnlich aufgebaut?"
+    ]
+   }
+  },
+  "entdecken-5": {
+   "schritt": "s8-15",
+   "teile": {
+    "": [
+     "Was sagt die Zahl der Lösungen des Gleichungssystems über die Lage aus?",
+     "Wann sind die Richtungsvektoren kollinear?"
+    ]
+   }
+  },
+  "entdecken-6": {
+   "schritt": "s8-15",
+   "teile": {
+    "a)": [
+     "Wo stehen die Schiffe zu Beginn und nach einer Stunde?"
+    ],
+    "b)": [
+     "Welcher Vektor beschreibt den Weg jedes Schiffs in einer Stunde?",
+     "Wie hängt der Abstand der Schiffe von der Zeit ab?"
+    ]
+   }
+  },
+  "abi1": {
+   "schritt": "s8-16",
+   "teile": {
+    "a)": [
+     "Was bedeutet „Punkt liegt auf $g_k$“ als Gleichung?",
+     "Welche der drei Zeilen liefert $r$ sofort?"
+    ],
+    "b)": [
+     "Alle $g_k$ haben denselben Richtungsvektor. Was muss dann noch gelten, damit sie identisch sind?"
+    ]
+   }
+  },
+  "abi2": {
+   "schritt": "s8-16",
+   "teile": {
+    "": [
+     "Welche zwei Dinge muss man für „windschief“ zeigen?",
+     "An welcher Stelle steckt $a$, und kann es dort die Rechnung retten?"
+    ]
+   }
+  },
+  "abi3": {
+   "schritt": "s8-16",
+   "teile": {
+    "a)": [
+     "Wie hängt der Abstand 12 mit dem Abstand 6 zusammen?",
+     "In wie viele Richtungen kann man von $A$ aus auf $g$ gehen?"
+    ],
+    "b)": [
+     "Welcher Ecke liegt der neue Punkt gegenüber, und welche Seite wird parallel verschoben?"
+    ]
+   }
+  },
+  "abi4": {
+   "schritt": "s8-16",
+   "teile": {
+    "a)": [
+     "Wo liegt der Ursprung, und in welche Richtung zeigt die $x_3$-Achse, wenn $D$ unter $H$ liegt?"
+    ],
+    "b)": [
+     "Wie beschreibt man einen Punkt auf der Kante $FB$ mit einem Parameter?",
+     "Was bedeutet „Abstand 3 von $H$“, wenn $H$ der Ursprung ist?"
+    ]
+   }
+  },
+  "abi5": {
+   "schritt": "s8-16",
+   "teile": {
+    "": [
+     "Was bedeutet Spiegeln an $h$ für die beiden Winkel bei $P$?",
+     "Welche Eigenschaft muss ein Richtungsvektor von $h$ deshalb haben?"
+    ]
+   }
+  }
  }
 }
