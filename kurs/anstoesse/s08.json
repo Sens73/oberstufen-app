@@ -24,7 +24,7 @@
     ],
     "b)": [
      "Wann liegt der Punkt $O(0\\mid0\\mid0)$ auf einer Geraden?",
-     "Muss der Stützvektor dafür der Nullvektor sein?"
+     "Welchen Wert müsste der Parameter dafür haben?"
     ]
    }
   },
@@ -63,7 +63,7 @@
    "teile": {
     "": [
      "Was bedeutet „$A$ liegt auf $g$“ als Gleichung?",
-     "Muss in allen drei Zeilen derselbe Wert für $k$ herauskommen?"
+     "Was erhältst du aus jeder der drei Zeilen?"
     ]
    }
   },
@@ -113,7 +113,7 @@
    "teile": {
     "": [
      "Welche Gleichungen ergibt das Gleichsetzen, und welche davon hat Lena verwendet?",
-     "Liegt $S$ wirklich auf beiden Geraden?"
+     "Wie kannst du Lenas Ergebnis überprüfen?"
     ]
    }
   },
@@ -122,7 +122,7 @@
    "teile": {
     "": [
      "Was macht Fabian beim Gleichsetzen anders als in Beispiel 4?",
-     "Was bedeutet es, wenn beide Geraden denselben Parameter $k$ haben?"
+     "Welche Parameter verwendet Fabian für $g$ und welche für $h$?"
     ]
    }
   },
@@ -208,7 +208,7 @@
     ],
     "c)": [
      "Welcher Teil des Weges ist nach 30 Minuten geschafft?",
-     "Welche Parameterwerte gehören zu 30, 60, 90 und 120 Minuten?"
+     "Welchem Bruchteil der gesamten Fahrzeit entsprechen 30 Minuten?"
     ]
    }
   },
@@ -291,7 +291,7 @@
    "teile": {
     "a)": [
      "Was bedeutet „die Bahnen schneiden sich“ als Gleichung?",
-     "Was sagt dir die dritte Zeile?"
+     "Was ergibt sich aus den drei Zeilen?"
     ],
     "b)": [
      "Wo ist jedes Flugzeug zum Zeitpunkt $t$?",
