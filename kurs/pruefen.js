@@ -8,6 +8,10 @@
 // „Eigene KI“: ein fertiger Prompt für ChatGPT & Co. (Andreas will beobachten, welche Hilfe am meisten bringt;
 // gezählt wird nur, dass er kopiert wurde). Lehrkraft: „Auswertung“ (anonym, dauerhaft).
 // Musterlösungen: kurs/loesungen/sNN.json und Bilder, berechnet von loesungen_einlesen.py aus der .tex.
+// Kleiner Anstoß (Andreas 07.12.2026): feste Leitfragen der Lehrkraft aus kurs/anstoesse/sNN.json, ohne KI und ohne
+// Tagesgrenze; je Teilaufgabe höchstens zwei, die zweite erst auf „Noch ein Anstoß“; darunter 👍/👎. Gezeigt und
+// bewertet wird als Ereignis „hilfe“ gemeldet (Text anstoss:…, anstoss-ja:…, anstoss-nein:…), anonym wie die übrigen.
+// Aufgaben ohne Leitfragen haben keinen Anstoß-Knopf. (Die Serveraktion „anstoss“ ohne Gespräch ruft die App nicht mehr.)
 // Der Kurs zeichnet sich bei jedem Klick neu; deshalb liegt der Zustand hier je Schritt und wird nach jedem
 // Zeichnen wieder eingehängt (montieren).
 import * as A from './anmeldung.js';
@@ -34,7 +38,8 @@ const STEINE = 'oberstufen-stolpersteine';
 
 function loesungen(nr) {
   if (!serien.has(nr)) {
-    serien.set(nr, fetch(`kurs/loesungen/s${String(nr).padStart(2, '0')}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+    const holen = (ordner) => fetch(`kurs/${ordner}/s${String(nr).padStart(2, '0')}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    serien.set(nr, Promise.all([holen('loesungen'), holen('anstoesse')]).then(([d, f]) => d && { ...d, anstoesse: f?.aufgaben || {} }));
   }
   return serien.get(nr);
 }
@@ -154,19 +159,15 @@ function zeichnen(el, nr, auf, daten) {
   const an = A.angemeldet() && A.moeglich();
   const gs = lesen(gKey(nr, a.id));
   const stufe = z.offen === 'loesung' ? 4 : gs || z.offen === 'pruefen' ? 3 : z.anstoss || z.offen === 'anstoss' ? 2 : 1;
+  const fest = daten.anstoesse?.[a.id]; // feste Leitfragen; ohne sie kein Anstoß-Knopf und kein Schritt „Kleiner Anstoß“
   const schrittListe = ['Selbst rechnen', 'Kleiner Anstoß', 'Lösung prüfen lassen', 'Musterlösung vergleichen']
-    .map((t, i) => `<li class="${i + 1 === stufe ? 'jetzt' : i + 1 < stufe ? 'war' : ''}"><span>${i + 1}</span>${t}</li>`).join('');
+    .map((t, i) => [t, i + 1]).filter(([, k]) => fest || k !== 2)
+    .map(([t, k], i) => `<li class="${k === stufe ? 'jetzt' : k < stufe ? 'war' : ''}"><span>${i + 1}</span>${t}</li>`).join('');
   const wahl = auf.length > 1 ? `<div class="m-lw-wahl" role="tablist">${auf.map((x) => `<button type="button" role="tab" aria-selected="${x.id === a.id}" data-lw-aufgabe="${x.id}">${esc(x.titel.split('·')[0].trim())}${lesen(gKey(nr, x.id)) ? ' •' : ''}</button>`).join('')}</div>` : '';
   const steine = lesen(STEINE, []).filter((s) => s.serie === nr && s.aufgabe === a.id);
   const stolper = steine.length ? `<div class="m-lw-stolperstein"><b>Mein Stolperstein</b>${steine.map((s) => `<p>${esc(s.text)} <button type="button" class="m-lw-klein" data-lw-stein="${esc(s.tag)}" aria-label="Notiz entfernen">×</button></p>`).join('')}</div>` : '';
   let unten = '';
-  if (z.offen === 'anstoss') {
-    unten = !an ? hinweisAnmelden()
-      : z.laeuft ? '<p class="m-lw-warte">Einen Moment …</p>'
-      : z.anstoss ? `<div class="m-lw-anstoss"><b>Kleiner Anstoß</b><p>${setzen(z.anstoss)}</p></div>`
-      : `<p class="m-lw-info">Du bekommst eine einzige Frage, die dich weiterbringen soll, ohne die Lösung zu verraten. Hast du schon gerechnet, nimm lieber „Meine Lösung prüfen“: Dort gibt es Anstöße zu genau deinen Stellen.</p>
-         <button type="button" class="m-knopf" data-lw-los="anstoss">Anstoß holen</button>`;
-  }
+  if (z.offen === 'anstoss' && fest) unten = anstossFeld(z, fest);
   if (z.offen === 'pruefen') unten = !an ? hinweisAnmelden() : gespraechFeld(z, a, gs);
   if (z.offen === 'ki') unten = eigeneKi(z, a, daten);
   if (z.offen === 'auswertung') unten = auswertungFeld(z, a, auf, daten);
@@ -180,14 +181,29 @@ function zeichnen(el, nr, auf, daten) {
     ${wahl}
     ${stolper}
     <div class="m-lw-knoepfe">
-      ${knopf('anstoss', 'Kleiner Anstoß')}${knopf('pruefen', gs ? 'Prüfgespräch' : 'Meine Lösung prüfen')}${knopf('loesung', 'Musterlösung')}${knopf('ki', 'Eigene KI')}
+      ${fest ? knopf('anstoss', 'Kleiner Anstoß') : ''}${knopf('pruefen', gs ? 'Prüfgespräch' : 'Meine Lösung prüfen')}${knopf('loesung', 'Musterlösung')}${knopf('ki', 'Eigene KI')}
       ${A.rolle() === 'lehrer' ? knopf('auswertung', 'Auswertung') : ''}
     </div>
     ${unten ? `<div class="m-lw-unten">${unten}</div>` : ''}`;
   el.querySelector('.m-lw-verlauf')?.lastElementChild?.scrollIntoView?.({ block: 'nearest' });
 }
 
-const hinweisAnmelden = () => `<p class="m-lw-info">Anstoß und Prüfung gibt es nach der Anmeldung (oben rechts „Anmelden“). Die Musterlösung kannst du jederzeit ansehen.</p>`;
+const hinweisAnmelden = () => `<p class="m-lw-info">Die Prüfung gibt es nach der Anmeldung (oben rechts „Anmelden“). Anstoß und Musterlösung kannst du jederzeit ansehen.</p>`;
+
+// Feste Leitfragen: Teil wählen (falls mehrere), dann Frage für Frage
+function anstossFeld(z, fest) {
+  const teile = Object.keys(fest.teile);
+  const teil = teile.includes(z.aTeil) ? z.aTeil : teile[0];
+  const fragen = fest.teile[teil];
+  const bis = Math.min(z.aBis?.[teil] || 1, fragen.length);
+  const wahl = teile.length > 1 ? `<div class="m-lw-wahl" role="tablist">${teile.map((t) => `<button type="button" role="tab" aria-selected="${t === teil}" data-lw-ateil="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : '';
+  const karten = fragen.slice(0, bis).map((f, i) => {
+    const k = `${teil}${i + 1}`;
+    return `<div class="m-lw-anstoss"><b>Kleiner Anstoß${fragen.length > 1 ? ` · ${i + 1}` : ''}</b><p>${setzen(f)}</p>
+      <p class="m-lw-daumen">${z.daumen?.[k] ? 'Danke!' : `Hat dir das geholfen? <button type="button" class="m-lw-klein" data-lw-daumen="ja" data-k="${esc(k)}" aria-label="Ja">👍</button><button type="button" class="m-lw-klein" data-lw-daumen="nein" data-k="${esc(k)}" aria-label="Nein">👎</button>`}</p></div>`;
+  }).join('');
+  return wahl + karten + (bis < fragen.length ? '<button type="button" class="m-knopf hell" data-lw-noch>Noch ein Anstoß</button>' : '');
+}
 
 function eingabeFeld(z) {
   return `<div class="m-lw-einfuegen" tabindex="0" data-lw-ablage>
@@ -290,6 +306,7 @@ function auswertungFeld(z, a, auf, daten) {
   const n = (aufg, art, stufe, feld = 'n') => w.arten.filter((x) => x.aufgabe === aufg && x.art === art && (stufe == null || x.stufe === stufe)).reduce((s, x) => s + x[feld], 0);
   const erg = (aufg, text, kat) => w.ergebnisse.filter((x) => x.aufgabe === aufg && (!text || x.text === text) && (!kat || x.kategorie === kat));
   const alle = daten.aufgaben;
+  const hz = (aufg, anfang) => w.hilfe.filter((x) => x.aufgabe === aufg && String(x.text).startsWith(anfang)).reduce((s, x) => s + x.n, 0);
   const zeilen = alle.map((x) => {
     const erste = erg(x.id, 'pruefen');
     const anzahl = erste.reduce((s, y) => s + y.n, 0);
@@ -298,7 +315,7 @@ function auswertungFeld(z, a, auf, daten) {
     const mitStellen = anzahl - richtig;
     return `<tr class="${x.id === a.id ? 'jetzt' : ''}"><th>${esc(x.titel.split('·')[0].trim())}</th><td>${anzahl}</td><td>${richtig}</td><td>${mitStellen ? (schnitt / mitStellen).toFixed(1) : '–'}</td>
       <td>${n(x.id, 'anstoss', 1)} / ${n(x.id, 'anstoss', 2)}</td><td>${n(x.id, 'nicht_verstanden')}</td><td>${n(x.id, 'frage')}</td><td>${erg(x.id, 'neu').reduce((s, y) => s + y.n, 0)}</td>
-      <td>${n(x.id, 'widerspruch')}</td><td>${n(x.id, 'erledigt')}</td><td>${n(x.id, 'frueh_anstoss')}</td><td>${n(x.id, 'prompt')}</td><td>${n(x.id, 'musterloesung')}</td></tr>`;
+      <td>${n(x.id, 'widerspruch')}</td><td>${n(x.id, 'erledigt')}</td><td>${n(x.id, 'frueh_anstoss') + hz(x.id, 'anstoss:')}</td><td>${hz(x.id, 'anstoss-ja:')} / ${hz(x.id, 'anstoss-nein:')}</td><td>${n(x.id, 'prompt')}</td><td>${n(x.id, 'musterloesung')}</td></tr>`;
   }).join('');
   const fehl = w.fehl.filter((x) => z.alleAufgaben || x.aufgabe === a.id);
   const titel = (id) => esc(alle.find((x) => x.id === id)?.titel.split('·')[0].trim() || id);
@@ -309,7 +326,7 @@ function auswertungFeld(z, a, auf, daten) {
       <label class="m-lw-teil"><input type="checkbox" data-lw-alle ${z.alleAufgaben ? 'checked' : ''}> Details für alle Aufgaben</label>
       <button type="button" class="m-knopf hell" data-lw-neu-laden>Neu laden</button></div>
     <div class="m-lw-tabelle"><table>
-      <thead><tr><th>Aufgabe</th><th title="Erste Prüfungen">Geprüft</th><th title="Beim ersten Prüfen richtig">gleich richtig</th><th title="Durchschnittliche Zahl der Stellen, wenn nicht richtig">Ø Stellen</th><th title="Anstöße Stufe 1 (wo) / Stufe 2 (was)">Anstoß wo/was</th><th title="Ich verstehe den Hinweis nicht">nicht verstanden</th><th>Fragen</th><th>Neue Fassung</th><th title="Das stimmt nicht">Widerspruch</th><th>Erledigt</th><th title="Kleiner Anstoß vor einem eigenen Versuch">früher Anstoß</th><th title="Prompt für die eigene KI kopiert">Eigene KI</th><th title="Musterlösung geöffnet">Muster­lösung</th></tr></thead>
+      <thead><tr><th>Aufgabe</th><th title="Erste Prüfungen">Geprüft</th><th title="Beim ersten Prüfen richtig">gleich richtig</th><th title="Durchschnittliche Zahl der Stellen, wenn nicht richtig">Ø Stellen</th><th title="Anstöße Stufe 1 (wo) / Stufe 2 (was)">Anstoß wo/was</th><th title="Ich verstehe den Hinweis nicht">nicht verstanden</th><th>Fragen</th><th>Neue Fassung</th><th title="Das stimmt nicht">Widerspruch</th><th>Erledigt</th><th title="Kleiner Anstoß (Leitfrage) gezeigt">Kleiner Anstoß</th><th title="Hat der Anstoß geholfen? ja / nein">👍 / 👎</th><th title="Prompt für die eigene KI kopiert">Eigene KI</th><th title="Musterlösung geöffnet">Muster­lösung</th></tr></thead>
       <tbody>${zeilen}</tbody></table></div>
     <h4 class="m-lw-h">Häufigste Fehler${z.alleAufgaben ? '' : ` bei ${titel(a.id)}`}</h4>
     ${fehl.length ? `<ol class="m-lw-liste">${fehl.map((x) => `<li><b>${esc(x.fehlvorstellung)}</b> <span class="m-lw-marke">${KATEGORIE[x.kategorie] || esc(x.kategorie)}</span>${z.alleAufgaben ? ` <span class="m-lw-info">${titel(x.aufgabe)}</span>` : ''}<br><span class="m-lw-info klein">in ${x.gespraeche} Gespräch${x.gespraeche === 1 ? '' : 'en'} · ${x.anstoesse} Anstöße · ${x.unklar}× nicht verstanden</span></li>`).join('')}</ol>` : '<p class="m-lw-info">Noch keine.</p>'}
@@ -378,6 +395,15 @@ function anbinden(el, nr, auf, daten) {
   const gsLesen = () => lesen(gKey(nr, aufgabe().id));
   const gsSchreiben = (gs) => schreiben(gKey(nr, aufgabe().id), gs);
   const melden = (art, text, gespraech) => rufe('ereignis', { serie: nr, aufgabe: aufgabe().id, art, text, gespraech }).catch(() => {});
+  // Kleiner Anstoß: jede gezeigte Frage einmal je Aufgabe melden (nur angemeldet, wie die Musterlösung)
+  const festTeil = (s) => { const t = Object.keys(daten.anstoesse?.[aufgabe().id]?.teile || {}); return t.includes(s.aTeil) ? s.aTeil : t[0]; };
+  const anstossGezeigt = (s) => {
+    const t = festTeil(s);
+    if (t == null || !A.angemeldet()) return;
+    const k = `${t}${s.aBis?.[t] || 1}`;
+    if (gezaehlt.has(`${nr}${aufgabe().id}anstoss${k}`)) return;
+    gezaehlt.add(`${nr}${aufgabe().id}anstoss${k}`); melden('hilfe', `anstoss:${k}`, gsLesen()?.id);
+  };
   async function bilderDazu(dateien) {
     for (const d of dateien) {
       if ((d.type && !d.type.startsWith('image/')) || z().bilder.length >= 3) continue;
@@ -430,9 +456,12 @@ function anbinden(el, nr, auf, daten) {
     const b = e.target.closest('button');
     if (!b) return;
     const s = z();
-    if (b.dataset.lwAufgabe) { zustand.set(el.dataset.lernweg, { aufgabe: b.dataset.lwAufgabe, offen: s.offen, bilder: [], text: '', teil: '', rest: s.rest, auswertung: s.auswertung, alleAufgaben: s.alleAufgaben }); neu(); return; }
+    if (b.dataset.lwAufgabe) { zustand.set(el.dataset.lernweg, { aufgabe: b.dataset.lwAufgabe, offen: s.offen, bilder: [], text: '', teil: '', rest: s.rest, auswertung: s.auswertung, alleAufgaben: s.alleAufgaben });
+      const t = z(); if (t.offen === 'anstoss') { if (daten.anstoesse?.[t.aufgabe]) anstossGezeigt(t); else t.offen = null; }
+      neu(); return; }
     if (b.dataset.lwOffen) {
       s.offen = s.offen === b.dataset.lwOffen ? null : b.dataset.lwOffen; s.fehler = null; s.kopiert = false;
+      if (s.offen === 'anstoss') anstossGezeigt(s);
       if (s.offen === 'pruefen') G.starten(); // Giac schon laden
       if (s.offen === 'loesung' && A.angemeldet() && !gezaehlt.has(nr + aufgabe().id)) { gezaehlt.add(nr + aufgabe().id); melden('musterloesung', '', gsLesen()?.id); }
       if (s.offen === 'auswertung') ladeAuswertung(!!s.auswertung?.tests || s.auswertung == null);
@@ -452,13 +481,12 @@ function anbinden(el, nr, auf, daten) {
       return;
     }
     if (b.dataset.lwWeg != null) { s.bilder.splice(Number(b.dataset.lwWeg), 1); neu(); return; }
-    if (b.dataset.lwLos === 'anstoss') {
-      s.laeuft = 'Einen Moment …'; s.fehler = null; neu();
-      try {
-        const r = await rufe('anstoss', { serie: nr, aufgabe: aufgabe().id, text: s.text, bilder: s.bilder, teil: s.teil });
-        s.anstoss = r.frage; if (r.uebrig != null) s.rest = r.uebrig;
-      } catch (err) { s.fehler = err.message; }
-      s.laeuft = null; await mlLaden(); neu(); return;
+    if (b.dataset.lwAteil != null) { s.aTeil = b.dataset.lwAteil; anstossGezeigt(s); neu(); return; }
+    if (b.matches('[data-lw-noch]')) { const t = festTeil(s); s.aBis = { ...s.aBis, [t]: (s.aBis?.[t] || 1) + 1 }; anstossGezeigt(s); neu(); return; }
+    if (b.dataset.lwDaumen) {
+      s.daumen = { ...s.daumen, [b.dataset.k]: b.dataset.lwDaumen };
+      if (A.angemeldet()) melden('hilfe', `anstoss-${b.dataset.lwDaumen}:${b.dataset.k}`, gsLesen()?.id);
+      neu(); return;
     }
     if (b.dataset.lwLos === 'pruefen') { zug('pruefen'); return; }
     if (b.dataset.lwSenden) { zug(b.dataset.lwSenden); return; }

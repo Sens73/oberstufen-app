@@ -282,6 +282,10 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-lw-anstoss b, .m-lw-ergebnis b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); }
 .m-lw-anstoss p, .m-lw-ergebnis p { margin: .3rem 0; font-size: 1.02rem; }
 .m-lw-anstoss { background: var(--orange-soft); } .m-lw-anstoss b { color: var(--orange); }
+.m-lw-anstoss + .m-lw-anstoss { margin-top: .5rem; }
+.m-lw-anstoss p.m-lw-daumen { margin: .15rem 0 0; font-size: .85rem; color: var(--muted); }
+.m-lw-daumen .m-lw-klein { font-size: 1.15rem; padding: 0 .35rem; }
+.m-lw-anstoss ~ [data-lw-noch] { margin-top: .6rem; }
 .m-lw-ergebnis.art-richtig { background: var(--green-soft); } .m-lw-ergebnis.art-richtig b { color: var(--green); }
 .m-lw-ergebnis.art-fehler, .m-lw-ergebnis.art-luecke { background: var(--gold-soft); } .m-lw-ergebnis.art-fehler b, .m-lw-ergebnis.art-luecke b { color: #8a6210; }
 .m-lw-ergebnis small { display: block; margin-top: .3rem; color: var(--muted); font-size: .76rem; }
