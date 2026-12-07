@@ -3,6 +3,190 @@
  "serie": 8,
  "aufgaben": [
   {
+   "id": "a2",
+   "titel": "Aufgabe 2",
+   "schritt": "s8-08",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "a) Gegeben sind die Punkte $A$ und $B$. Bestimmen Sie eine Parameterdarstellung für die Gerade durch $A$ und $B$.\\par\n(1) $A(-3\\mid6\\mid12)$, $B(5\\mid0\\mid1)$\\qquad (2) $A(-5\\mid7\\mid4)$, $B(1\\mid-4\\mid6)$\\qquad\n(3) $A(9\\mid0\\mid-5)$, $B(0\\mid0\\mid0)$\\qquad (4) $A(0\\mid0\\mid0)$, $B(7\\mid7\\mid8)$\\par\nb) Zeigen Sie, dass die Parameterdarstellung \\(\\ov{OX}=\\vek{1\\\\10\\\\-5}+k\\cdot\\vek{-8\\\\-6\\\\8}\\) mit $k\\in\\mathbb R$\ndie Gerade durch $A(-7\\mid4\\mid3)$ und $B(1\\mid10\\mid-5)$ beschreibt.",
+   "loesung": "\\teil{a)}\n\\nebeneinander{\n\\idee{Stützvektor: Ortsvektor von $A$.\\\\ Richtungsvektor: Verbindungsvektor von $A$ nach $B$.}\n\\ansatz{g(A,B)\\colon\\ \\vec x=\\ov{OA}+t\\cdot\\ov{AB}}\n}{\n[Skizze]}\n\\zweispaltig{\n\\ue{(1)}\n\\rechnung{\\ov{AB}&=\\vek{5-(-3)\\\\0-6\\\\1-12}=\\vek{8\\\\-6\\\\-11}}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{-3\\\\6\\\\12}+t\\cdot\\vek{8\\\\-6\\\\-11},\\ t\\in\\mathbb R}\n\\ue{(2)}\n\\rechnung{\\ov{AB}&=\\vek{1-(-5)\\\\-4-7\\\\6-4}=\\vek{6\\\\-11\\\\2}}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{-5\\\\7\\\\4}+t\\cdot\\vek{6\\\\-11\\\\2},\\ t\\in\\mathbb R}\n}{\n\\ue{(3)}\n\\rechnung{\\ov{AB}&=\\vek{0-9\\\\0-0\\\\0-(-5)}=\\vek{-9\\\\0\\\\5}}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{9\\\\0\\\\-5}+t\\cdot\\vek{-9\\\\0\\\\5},\\ t\\in\\mathbb R}\n\\ue{(4)}\n\\rechnung{\\ov{AB}&=\\vek{7-0\\\\7-0\\\\8-0}=\\vek{7\\\\7\\\\8}}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{0\\\\0\\\\0}+t\\cdot\\vek{7\\\\7\\\\8},\\ t\\in\\mathbb R}\n}\n\\lehrtext{(3) und (4) sind Ursprungsgeraden; in (4) kann man den Nullvektor als Stützvektor auch weglassen.}\n\\teil{b)}\n\\idee{Zwei verschiedene Punkte bestimmen eine Gerade eindeutig.\\\\\nEs genügt zu zeigen: $A$ und $B$ liegen auf der angegebenen Geraden.}\n\\zweispaltig{\n\\ue{$B\\in g$\\,?}\n\\rechnung{\\ov{OB}=\\vek{1\\\\10\\\\-5}&=\\vek{1\\\\10\\\\-5}+k\\cdot\\vek{-8\\\\-6\\\\8}\\\\\n&\\Rightarrow\\quad\\text{für }k=0\\text{ erfüllt}}\n}{\n\\ue{$A\\in g$\\,?}\n\\rechnung{\\ov{OA}=\\vek{-7\\\\4\\\\3}&=\\vek{1\\\\10\\\\-5}+k\\cdot\\vek{-8\\\\-6\\\\8}\\op{b1}{-\\vek{1\\\\10\\\\-5}}\\\\\n\\vek{-8\\\\-6\\\\8}&=k\\cdot\\vek{-8\\\\-6\\\\8}\\\\\n&\\Rightarrow\\quad\\text{für }k=1\\text{ erfüllt}}\n}\n\\antwort{$A$ und $B$ liegen auf der Geraden. Die Parameterdarstellung beschreibt die Gerade durch $A$ und $B$.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a2.svg",
+    "b": 1596,
+    "h": 3146
+   }
+  },
+  {
+   "id": "a3-08",
+   "titel": "Aufgabe 3",
+   "schritt": "s8-08",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "a) Eine Gerade $g$ geht durch den Koordinatenursprung $O$ und den Punkt $A(3\\mid-2\\mid4)$.\nGeben Sie drei verschiedene Parameterdarstellungen dieser Geraden an.\\par\nb) Eine Gerade durch den Koordinatenursprung heißt \\textit{Ursprungsgerade}. Erläutern Sie, wie man an der\nParameterdarstellung einer Geraden feststellen kann, ob es sich um eine Ursprungsgerade handelt.",
+   "loesung": "\\teil{a)}\n\\nebeneinander{\n\\rechnung{g\\colon\\ \\vec x&=\\vek{0\\\\0\\\\0}+t\\cdot\\vek{3\\\\-2\\\\4},\\ t\\in\\mathbb R\\\\\ng\\colon\\ \\vec x&=\\vek{3\\\\-2\\\\4}+r\\cdot\\vek{3\\\\-2\\\\4},\\ r\\in\\mathbb R\\\\\ng\\colon\\ \\vec x&=\\vek{0\\\\0\\\\0}+s\\cdot\\vek{-6\\\\4\\\\-8},\\ s\\in\\mathbb R}\n}{\n[Skizze]}\n\\lehrtext{\\textbf{Begründung} Stützpunkt $O$ oder $A$, Richtungsvektor $\\ov{OA}$ oder ein Vielfaches davon (hier $-2\\cdot\\ov{OA}$).\\\\\n\\textbf{Stützpunkt} heißt der Punkt, zu dem der Stützvektor gehört: Der Stützvektor ist sein Ortsvektor.}\n\\teil{b)}\n\\idee{Ursprungsgerade heißt: $O$ liegt auf $g$, also gibt es ein $t$ mit $\\vec s+t\\cdot\\vec u=\\vec 0$.}\n\\rechnung{\\vec s+t\\cdot\\vec u&=\\vec 0\\quad\\Leftrightarrow\\quad\\vec s=-t\\cdot\\vec u}\n\\antwort{Eine Gerade $g\\colon\\vec x=\\vec s+t\\cdot\\vec u$ ist genau dann eine Ursprungsgerade, wenn der Stützvektor $\\vec s$\nein Vielfaches des Richtungsvektors $\\vec u$ ist, zum Beispiel der Nullvektor. Das prüft man mit der Punktprobe für $O$.}\n\\lehrtext{\\textbf{Beispiel} Zweite Gleichung aus a), für $r=-1$:}\n\\rechnung[Orange]{\\vek{3\\\\-2\\\\4}+(-1)\\cdot\\vek{3\\\\-2\\\\4}&=\\vek{0\\\\0\\\\0}}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a3-08.svg",
+    "b": 1596,
+    "h": 2054
+   }
+  },
+  {
+   "id": "a4-08",
+   "titel": "Aufgabe 4",
+   "schritt": "s8-08",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Eine Gerade $g$ ist gegeben durch \\(g\\colon\\vec x=\\vek{-5\\\\3\\\\1}+k\\cdot\\vek{2\\\\1\\\\-4}\\).\\par\na) Geben Sie eine zweite Parameterdarstellung von $g$ an.\\par\nb) Zeigen Sie, dass auch \\(\\vec x=\\vek{29\\\\20\\\\-67}+r\\cdot\\vek{-10\\\\-5\\\\20}\\) eine Parameterdarstellung von $g$ ist.",
+   "loesung": "\\teil{a)}\n\\nebeneinander{\n\\rechnung{g\\colon\\ \\vec x&=\\vek{-3\\\\4\\\\-3}+r\\cdot\\vek{4\\\\2\\\\-8},\\ r\\in\\mathbb R}\n\\lehrtext{\\textbf{Begründung} Neuer Stützpunkt: der Punkt von $g$ für $k=1$:}\n\\rechnung[Orange]{\\vek{-5\\\\3\\\\1}+1\\cdot\\vek{2\\\\1\\\\-4}&=\\vek{-3\\\\4\\\\-3}}\n\\lehrtext{Neuer Richtungsvektor: das Doppelte des alten.}\n}{\n[Skizze]}\n\\teil{b)}\n\\idee{Gleiche Gerade: Die Richtungsvektoren sind kollinear und der Stützpunkt der neuen Gleichung liegt auf $g$.}\n\\ue{1) Richtungsvektoren kollinear\\,?}\n\\rechnung{\\vek{-10\\\\-5\\\\20}&=c\\cdot\\vek{2\\\\1\\\\-4}\\quad\\Rightarrow\\quad\\text{für }c=-5\\text{ erfüllt}}\n\\ue{2) Stützpunkt $P(29\\mid20\\mid-67)$ auf $g$\\,?}\n\\rechnung{\\ov{OP}=\\vek{29\\\\20\\\\-67}&=\\vek{-5\\\\3\\\\1}+k\\cdot\\vek{2\\\\1\\\\-4}\\op{a4}{-\\vek{-5\\\\3\\\\1}}\\\\\n\\vek{34\\\\17\\\\-68}&=k\\cdot\\vek{2\\\\1\\\\-4}\\quad\\Rightarrow\\quad\\text{für }k=17\\text{ erfüllt}}\n\\antwort{Die Richtungsvektoren sind kollinear, und der Stützpunkt liegt auf $g$. Die Gleichung ist also eine\nParameterdarstellung von $g$.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a4-08.svg",
+    "b": 1596,
+    "h": 2506
+   }
+  },
+  {
+   "id": "a5",
+   "titel": "Aufgabe 5",
+   "schritt": "s8-08",
+   "teile": [],
+   "aufgabe": "Gegeben ist eine Gerade \\(g\\colon\\vec x=\\vek{6\\\\3\\\\-12}+k\\cdot\\vek{-4\\\\-2\\\\-6}\\).\\par\nFehlerdetektiv: Jannik erklärt: „Bei einer Parameterdarstellung einer Geraden kommt es nur auf die Richtung, nicht aber auf die Länge\nder Vektoren an. Die Parameterdarstellung von $g$ kann man also z.\\,B. auch so schreiben:\n\\(g\\colon\\vec x=\\vek{2\\\\1\\\\-4}+r\\cdot\\vek{2\\\\1\\\\3}\\).“\\par\nNehmen Sie zu Janniks Behauptung Stellung.",
+   "loesung": "\\idee{Janniks neue Gleichung beschreibt $g$ nur, wenn die Richtungsvektoren kollinear sind\\\\\nund der neue Stützpunkt auf $g$ liegt.}\n\\ue{1) Richtungsvektoren kollinear\\,?}\n\\rechnung{\\vek{2\\\\1\\\\3}&=c\\cdot\\vek{-4\\\\-2\\\\-6}\\quad\\Rightarrow\\quad\\text{für }c=-\\tfrac12\\text{ erfüllt}}\n\\ue{2) Stützpunkt $J(2\\mid1\\mid-4)$ auf $g$\\,?}\n\\nebeneinander{\n\\rechnung{\\ov{OJ}=\\vek{2\\\\1\\\\-4}&=\\vek{6\\\\3\\\\-12}+k\\cdot\\vek{-4\\\\-2\\\\-6}\\op{a5}{-\\vek{6\\\\3\\\\-12}}\\\\\n\\vek{-4\\\\-2\\\\8}&=k\\cdot\\vek{-4\\\\-2\\\\-6}}\n\\lgs{lrcrl}{\n\\cdot\\ \\ &-4&=&-4k&\\um{:(-4)}\\quad\\Leftrightarrow\\quad k=1\\\\\n\\Pm\\ \\ &-2&=&-2k&\\\\\n\\Pm\\ \\ &8&=&-6k&}\n\\(\\Pm\\ \\ -2=-2\\cdot1\\)\\wA\\par\n\\(\\Pm\\ \\ 8=-6\\cdot1=-6\\)\\fA\\(\\quad\\Rightarrow\\quad J\\notin g\\)\\par\n}{\n[Skizze]}\n\\antwort{Jannik hat nur teilweise recht. Beim Richtungsvektor kommt es nur auf die Richtung an, sein neuer Richtungsvektor ist erlaubt.\nDer Stützvektor ist aber ein Ortsvektor: Er darf nicht verkürzt werden. Der Punkt $J(2\\mid1\\mid-4)$ liegt nicht auf $g$,\nJanniks Gleichung beschreibt eine zu $g$ echt parallele Gerade.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a5.svg",
+    "b": 1596,
+    "h": 2261
+   }
+  },
+  {
+   "id": "a6-08",
+   "titel": "Aufgabe 6",
+   "schritt": "s8-08",
+   "teile": [],
+   "aufgabe": "Quader mit den Kantenlängen $6\\,\\mathrm{cm}$, $4\\,\\mathrm{cm}$ und $3\\,\\mathrm{cm}$ (Abbildung in der Serie).\nDie Punkte $P$, $Q$ und $R$ sind Mittelpunkte von Seitenkanten. Legen Sie ein geeignetes Koordinatensystem fest und bestimmen Sie\nfür die eingezeichneten Geraden $g$, $h$, $i$ und $k$ jeweils eine Parameterdarstellung.",
+   "loesung": "\\nebeneinander[.5]{\n\\idee{Ursprung in eine Ecke, Achsen entlang der Kanten (1 LE = 1 cm).\\\\\nDann die Eckpunkte und Kantenmitten ablesen\\\\\nund jede Gerade durch zwei ihrer Punkte legen.}\n\\hilfe{Hier: Ursprung hinten links unten, $x_1$ nach vorne, $x_2$ nach rechts, $x_3$ nach oben.}\n\\rechnung{&A(4\\mid0\\mid0),\\quad B(4\\mid6\\mid0),\\quad C(0\\mid6\\mid3)\\\\\n&P(0\\mid3\\mid3),\\quad Q(2\\mid6\\mid0),\\quad R(2\\mid0\\mid3)}\n}{\n[Skizze]}\n\\lehrtext{$A$, $B$ und $C$ sind die Eckpunkte, durch die $g$ und $k$ gehen.}\n\\rechnung{g(A,C)\\colon\\ \\vec x&=\\vek{4\\\\0\\\\0}+r\\cdot\\vek{-4\\\\6\\\\3},\\ r\\in\\mathbb R\\qquad&&\\hilfe{\\ov{AC}=\\vek{0-4\\\\6-0\\\\3-0}}\\\\\nh(R,Q)\\colon\\ \\vec x&=\\vek{2\\\\0\\\\3}+s\\cdot\\vek{0\\\\6\\\\-3},\\ s\\in\\mathbb R&&\\hilfe{\\ov{RQ}=\\vek{2-2\\\\6-0\\\\0-3}}\\\\\ni(P,Q)\\colon\\ \\vec x&=\\vek{0\\\\3\\\\3}+t\\cdot\\vek{2\\\\3\\\\-3},\\ t\\in\\mathbb R&&\\hilfe{\\ov{PQ}=\\vek{2-0\\\\6-3\\\\0-3}}\\\\\nk(P,B)\\colon\\ \\vec x&=\\vek{0\\\\3\\\\3}+v\\cdot\\vek{4\\\\3\\\\-3},\\ v\\in\\mathbb R&&\\hilfe{\\ov{PB}=\\vek{4-0\\\\6-3\\\\0-3}}}\n\\lehrtext{Mit einem anderen Koordinatensystem erhält man andere, ebenso richtige Gleichungen.}\n\n\\Needspace{80mm}",
+   "bild": {
+    "datei": "loesungen/s08/a6-08.svg",
+    "b": 1596,
+    "h": 1828
+   }
+  },
+  {
+   "id": "a7-09",
+   "titel": "Aufgabe 7",
+   "schritt": "s8-09",
+   "teile": [],
+   "aufgabe": "Untersuchen Sie, ob die Punkte $A$, $B$ und $C$ auf der Geraden $g$ liegen.\\par\n\\(g\\colon\\vec x=\\vek{0\\\\3\\\\1}+k\\cdot\\vek{2\\\\1\\\\-2}\\),\\qquad $A(-4\\mid1\\mid5)$, $B(2\\mid4\\mid2)$, $C(10\\mid8\\mid-9)$",
+   "loesung": "\\nebeneinander{\n\\idee{Punktprobe: Gibt es ein $k$, das alle drei Zeilen erfüllt?\\\\\nZuerst den Stützvektor abziehen.}\n}{\n[Skizze]}\n\\ue{$A\\in g$\\,?}\n\\rechnung{\\ov{OA}=\\vek{-4\\\\1\\\\5}&=\\vek{0\\\\3\\\\1}+k\\cdot\\vek{2\\\\1\\\\-2}\\op{p7a}{-\\vek{0\\\\3\\\\1}}\\\\\n\\vek{-4\\\\-2\\\\4}&=k\\cdot\\vek{2\\\\1\\\\-2}\\quad\\Rightarrow\\quad\\text{für }k=-2\\text{ erfüllt}\\quad\\Rightarrow\\quad A\\in g}\n\\ue{$B\\in g$\\,?}\n\\rechnung{\\ov{OB}=\\vek{2\\\\4\\\\2}&=\\vek{0\\\\3\\\\1}+k\\cdot\\vek{2\\\\1\\\\-2}\\op{p7b}{-\\vek{0\\\\3\\\\1}}\\\\\n\\vek{2\\\\1\\\\1}&=k\\cdot\\vek{2\\\\1\\\\-2}}\n\\lgs{lrcrl}{\n\\Pm\\ \\ &2&=&2k&\\\\\n\\cdot\\ \\ &1&=&k&\\\\\n\\Pm\\ \\ &1&=&-2k&}\n\\hilfe{Die 2. Zeile liefert sofort $k=1$. Probe von oben nach unten:}\n\\(\\Pm\\ \\ 2=2\\cdot1\\)\\wA\\par\n\\(\\Pm\\ \\ 1=-2\\cdot1=-2\\)\\fA\\(\\quad\\Rightarrow\\quad B\\notin g\\)\\par\n\\ue{$C\\in g$\\,?}\n\\rechnung{\\ov{OC}=\\vek{10\\\\8\\\\-9}&=\\vek{0\\\\3\\\\1}+k\\cdot\\vek{2\\\\1\\\\-2}\\op{p7c}{-\\vek{0\\\\3\\\\1}}\\\\\n\\vek{10\\\\5\\\\-10}&=k\\cdot\\vek{2\\\\1\\\\-2}\\quad\\Rightarrow\\quad\\text{für }k=5\\text{ erfüllt}\\quad\\Rightarrow\\quad C\\in g}\n\\antwort{$A$ und $C$ liegen auf $g$, $B$ liegt nicht auf $g$.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a7-09.svg",
+    "b": 1596,
+    "h": 2750
+   }
+  },
+  {
+   "id": "a9-09",
+   "titel": "Aufgabe 9",
+   "schritt": "s8-09",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)"
+   ],
+   "aufgabe": "In einem Koordinatensystem mit der Einheit Meter liegt der Tunnelanfang bei $A(250\\mid780\\mid1\\,030)$. Der Bohrkopf der\nTunnelbohrmaschine wird täglich um den Vektor $\\vec v$ vorangetrieben:\\quad \\(\\vec v=\\vek{4\\\\4\\\\-2}\\)\\par\na) Wie viel Meter schafft die Bohrmaschine pro Tag?\\par\nb) Die Bohrung endet nach 10 Tagen. Geben Sie die Koordinaten des Tunnelendes an.\\par\nc) Warum beschreibt diese Parameterdarstellung die Strecke des Bohrkopfs?\\par\n\\hspace*{8mm}\\(\\ov{OX}=\\vek{250\\\\780\\\\1\\,030}+k\\cdot\\vek{4\\\\4\\\\-2},\\ k\\in\\mathbb R,\\ 0\\le k\\le10\\)\\par\nGeben Sie auch drei Punkte an, die auf dieser Strecke liegen.\\par\nd) Untersuchen Sie, ob die folgenden Punkte auf der Tunnelstrecke liegen:\n$E(270\\mid800\\mid1\\,020)$, $F(300\\mid820\\mid1\\,010)$, $G(310\\mid840\\mid1\\,000)$.",
+   "loesung": "\\teil{a)}\n\\idee{Weg pro Tag = Länge des Vektors $\\vec v$.}\n\\rechnung{|\\vec v|&=\\sqrt{4^2+4^2+(-2)^2}=\\sqrt{36}=6\\ \\text{(m)}}\n\\antwort{Die Bohrmaschine schafft 6 Meter pro Tag.}\n\\teil{b)}\n\\rechnung{\\ergebnis{T(290\\mid820\\mid1\\,010)}}\n\\nebeneinander{\n\\rechnung[Orange]{\\ov{OT}&=\\ov{OA}+10\\cdot\\vec v\\\\\n&=\\vek{250\\\\780\\\\1\\,030}+10\\cdot\\vek{4\\\\4\\\\-2}=\\vek{290\\\\820\\\\1\\,010}}\n}{\n[Skizze]}\n\\teil{c)}\n\\idee{$k$ zählt die Tage seit Beginn der Bohrung.}\n\\antwort{Für $k=0$ erhält man den Tunnelanfang $A$, für $k=10$ das Tunnelende $T$. Für $0\\le k\\le10$ liegen die Punkte\ndazwischen, also genau auf dem Weg, den der Bohrkopf in den 10 Tagen zurücklegt.}\n\n\\rechnung{k=1\\colon\\ (254\\mid784\\mid1\\,028),\\qquad k=5\\colon\\ (270\\mid800\\mid1\\,020),\\qquad k=10\\colon\\ (290\\mid820\\mid1\\,010)}\n\\lehrtext{\\textbf{Begründung} Parameter einsetzen, zum Beispiel für $k=5$:}\n\\rechnung[Orange]{\\vek{250\\\\780\\\\1\\,030}+5\\cdot\\vek{4\\\\4\\\\-2}&=\\vek{270\\\\800\\\\1\\,020}}\n\\teil{d)}\n\\idee{Punktprobe, und der Parameter muss zwischen 0 und 10 liegen.}\n\\ue{$E$}\n\\rechnung{\\ov{OE}=\\vek{270\\\\800\\\\1\\,020}&=\\vek{250\\\\780\\\\1\\,030}+k\\cdot\\vek{4\\\\4\\\\-2}\\op{p9e}{-\\vek{250\\\\780\\\\1\\,030}}\\\\\n\\vek{20\\\\20\\\\-10}&=k\\cdot\\vek{4\\\\4\\\\-2}\\quad\\Rightarrow\\quad\\text{für }k=5\\text{ erfüllt},\\ 0\\le5\\le10}\n\\ue{$F$}\n\\rechnung{\\ov{OF}=\\vek{300\\\\820\\\\1\\,010}&=\\vek{250\\\\780\\\\1\\,030}+k\\cdot\\vek{4\\\\4\\\\-2}\\op{p9f}{-\\vek{250\\\\780\\\\1\\,030}}\\\\\n\\vek{50\\\\40\\\\-20}&=k\\cdot\\vek{4\\\\4\\\\-2}}\n\\lgs{lrcrl}{\n\\Pm\\ \\ &50&=&4k&\\\\\n\\cdot\\ \\ &40&=&4k&\\um{:4}\\quad\\Leftrightarrow\\quad k=10\\\\\n\\Pm\\ \\ &-20&=&-2k&}\n\\(\\Pm\\ \\ 50=4\\cdot10=40\\)\\fA\\(\\quad\\Rightarrow\\quad F\\notin g\\)\\par\n\\hilfe{Die erste Probe ist schon falsch, die zweite ist nicht mehr nötig.}\n\\Needspace{70mm}\\ue{$G$}\n\\rechnung{\\ov{OG}=\\vek{310\\\\840\\\\1\\,000}&=\\vek{250\\\\780\\\\1\\,030}+k\\cdot\\vek{4\\\\4\\\\-2}\\op{p9g}{-\\vek{250\\\\780\\\\1\\,030}}\\\\\n\\vek{60\\\\60\\\\-30}&=k\\cdot\\vek{4\\\\4\\\\-2}\\quad\\Rightarrow\\quad\\text{für }k=15\\text{ erfüllt, aber }15>10}\n\\antwort{Nur $E$ liegt auf der Tunnelstrecke (nach 5 Tagen). $F$ liegt nicht auf der Geraden. $G$ liegt zwar auf der Geraden,\naber hinter dem Tunnelende.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a9-09.svg",
+    "b": 1596,
+    "h": 4644
+   }
+  },
+  {
+   "id": "a13",
+   "titel": "Aufgabe 13",
+   "schritt": "s8-09",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "In einem Koordinatensystem mit der Einheit Meter befindet sich ein Tauchboot im Punkt $A(-6\\,713\\mid4\\,378\\mid-236)$ und fährt\nauf einem Kurs in Richtung des Vektors $\\vec u$. Es sucht nach einem Wrack in etwa $500\\,\\mathrm m$ Tiefe.\\quad \\(\\vec u=\\vek{63\\\\-71\\\\-8}\\)\\par\na) In welchem Punkt $P$ erreicht das Tauchboot diese Tiefe, wenn es seinen Kurs beibehält?\\par\nb) Der Suchscheinwerfer des Tauchboots kann Objekte in circa $100\\,\\mathrm m$ Entfernung gerade noch sichtbar machen.\nKann die Crew im Punkt $P$ das Wrack sehen, das sich im Punkt $W(-4\\,565\\mid2\\,115\\mid-508)$ befindet? Begründen Sie durch eine Rechnung.",
+   "loesung": "\\teil{a)}\n\\nebeneinander{\n\\idee{500 m Tiefe heißt $x_3=-500$.\\\\\nDritte Zeile der Kursgeraden nach $t$ auflösen.}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{-6\\,713\\\\4\\,378\\\\-236}+t\\cdot\\vek{63\\\\-71\\\\-8},\\ t\\in\\mathbb R}\n}{\n[Skizze]}\n\\hilfe{3. Zeile von $g$:}\n\\rechnung{-500&=-236-8t\\op{t1}{+236}\\\\\n-264&=-8t\\op{t2}{:(-8)}\\\\\nt&=33}\n\\rechnung{\\ov{OP}&=\\vek{-6\\,713\\\\4\\,378\\\\-236}+33\\cdot\\vek{63\\\\-71\\\\-8}=\\vek{-4\\,634\\\\2\\,035\\\\-500}\\quad\\Rightarrow\\quad\\ergebnis{P(-4\\,634\\mid2\\,035\\mid-500)}}\n\\antwort{Das Tauchboot erreicht die Tiefe von 500 m im Punkt $P(-4\\,634\\mid2\\,035\\mid-500)$.}\n\\teil{b)}\n\\idee{Entfernung von $P$ zum Wrack: Länge von $\\ov{PW}$.}\n\\rechnung{\\ov{PW}&=\\vek{-4\\,565-(-4\\,634)\\\\2\\,115-2\\,035\\\\-508-(-500)}=\\vek{69\\\\80\\\\-8}\\\\\n\\betrag{\\ov{PW}}&=\\sqrt{69^2+80^2+(-8)^2}=\\sqrt{11\\,225}\\approx106\\ \\text{(m)}}\n\\antwort{Das Wrack ist etwa 106 m entfernt, also knapp weiter als 100 m. Die Crew kann es von $P$ aus nicht sehen.}\n\n\\Needspace{80mm}",
+   "bild": {
+    "datei": "loesungen/s08/a13.svg",
+    "b": 1596,
+    "h": 2360
+   }
+  },
+  {
+   "id": "a1-10",
+   "titel": "Aufgabe 1",
+   "schritt": "s8-10",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)",
+    "e)",
+    "f)",
+    "g)",
+    "h)"
+   ],
+   "aufgabe": "Untersuchen Sie die gegenseitige Lage der Geraden $g$ und $h$. Geben Sie gegebenenfalls die Koordinaten ihres Schnittpunktes an.\n(Die Geraden a) bis h) stehen bei den Teilaufgaben.)",
+   "loesung": "\\idee{Weg 1 aus dem Wissen: Erst prüfen, ob die Richtungsvektoren kollinear sind.\\\\\nJa: Punktprobe mit dem Stützpunkt von $g$ (identisch oder echt parallel).\\\\\nNein: gleichsetzen (schneiden sich oder windschief).}\n\n\\teil{a)}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{-1\\\\3\\\\2}+r\\cdot\\vek{2\\\\1\\\\-1},\\quad h\\colon\\ \\vec x=\\vek{-2\\\\1\\\\7}+s\\cdot\\vek{1\\\\0\\\\1},\\quad r,s\\in\\mathbb R}\n\\ue{1) $g\\parallel h$\\,?}\n\\rechnung{\\vek{2\\\\1\\\\-1}&=c\\cdot\\vek{1\\\\0\\\\1}\\qquad\\text{1. Zeile: }c=2,\\quad\\text{2. Zeile: }1=2\\cdot0\\fA\\quad\\Rightarrow\\quad g\\nparallel h}\n\\ue{2) $g=h$}\n\\nebeneinander{\n\\rechnung{\\vek{-1\\\\3\\\\2}+r\\cdot\\vek{2\\\\1\\\\-1}&=\\vek{-2\\\\1\\\\7}+s\\cdot\\vek{1\\\\0\\\\1}\\\\\nr\\cdot\\vek{2\\\\1\\\\-1}-s\\cdot\\vek{1\\\\0\\\\1}&=\\vek{-1\\\\-2\\\\5}}}{\\lageskizze{schneiden}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2r&-&s&=&-1&\\\\\n\\cdot\\ \\ &r&&&=&-2&\\\\\n\\Pm\\ \\ &-r&-&s&=&5&}\n\\hilfe{2. Zeile in die 1. Zeile einsetzen:}\\par\n\\(2\\cdot(-2)-s=-1\\ \\Leftrightarrow\\ s=-3\\)\\par\n\\(\\Pm\\ \\ -(-2)-(-3)=5\\)\\wA\\quad $\\Rightarrow$ $g$ und $h$ schneiden sich.\n\n\\rechnung{\\ov{OS}&=\\vek{-1\\\\3\\\\2}+(-2)\\cdot\\vek{2\\\\1\\\\-1}=\\vek{-5\\\\1\\\\4}\\quad\\Rightarrow\\quad\\ergebnis{S(-5\\mid1\\mid4)},\\quad g\\cap h=\\{S\\}}\n\\lehrtext{\\textbf{Schreibweise} $g\\cap h=\\{S\\}$, gelesen „$g$ geschnitten $h$ ist die Menge aus $S$“: Die gemeinsamen Punkte von $g$ und $h$\nbilden eine Menge, und sie enthält nur den Punkt $S$. Haben $g$ und $h$ keinen gemeinsamen Punkt, ist die Menge leer: $g\\cap h=\\emptyset$.}\n\\antwort{$g$ und $h$ schneiden sich im Punkt $S(-5\\mid1\\mid4)$.}\n\n\\teil{b)}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{-5\\\\1\\\\2}+r\\cdot\\vek{-2\\\\3\\\\-1},\\quad h\\colon\\ \\vec x=\\vek{2\\\\5\\\\3}+s\\cdot\\vek{4\\\\-6\\\\2},\\quad r,s\\in\\mathbb R}\n\\ue{1) $g\\parallel h$\\,?}\n\\rechnung{\\vek{-2\\\\3\\\\-1}&=c\\cdot\\vek{4\\\\-6\\\\2}\\quad\\Rightarrow\\quad\\text{für }c=-\\tfrac12\\text{ erfüllt}\\quad\\Rightarrow\\quad g\\parallel h}\n\\ue{2) $g$, $h$ auch identisch\\,? Stützpunkt $A(-5\\mid1\\mid2)$ von $g$ auf $h$\\,?}\n\\nebeneinander{\n\\rechnung{\\ov{OA}=\\vek{-5\\\\1\\\\2}&=\\vek{2\\\\5\\\\3}+s\\cdot\\vek{4\\\\-6\\\\2}\\op{l1b}{-\\vek{2\\\\5\\\\3}}\\\\\n\\vek{-7\\\\-4\\\\-1}&=s\\cdot\\vek{4\\\\-6\\\\2}}}{\\lageskizze{parallel}}\n\\lgs{lrcrl}{\n\\cdot\\ \\ &-7&=&4s&\\um{:4}\\quad\\Leftrightarrow\\quad s=-\\tfrac74\\\\\n\\Pm\\ \\ &-4&=&-6s&\\\\\n\\Pm\\ \\ &-1&=&2s&}\n\\(\\Pm\\ \\ -4=-6\\cdot\\left(-\\tfrac74\\right)=\\tfrac{21}2\\)\\fA\\(\\quad\\Rightarrow\\quad A\\notin h,\\quad g\\cap h=\\emptyset\\)\\par\n\\hilfe{Die erste Probe ist schon falsch, die zweite ist nicht mehr nötig.}\n\n\\antwort{$g$ und $h$ sind echt parallel.}\n\n\\teil{c)}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{4\\\\1\\\\-2}+r\\cdot\\vek{1\\\\-3\\\\2},\\quad h\\colon\\ \\vec x=\\vek{17\\\\-38\\\\24}+s\\cdot\\vek{-5\\\\15\\\\-10},\\quad r,s\\in\\mathbb R}\n\\ue{1) $g\\parallel h$\\,?}\n\\rechnung{\\vek{1\\\\-3\\\\2}&=c\\cdot\\vek{-5\\\\15\\\\-10}\\quad\\Rightarrow\\quad\\text{für }c=-\\tfrac15\\text{ erfüllt}\\quad\\Rightarrow\\quad g\\parallel h}\n\\ue{2) $g$, $h$ auch identisch\\,? Stützpunkt $A(4\\mid1\\mid-2)$ von $g$ auf $h$\\,?}\n\\nebeneinander{\n\\rechnung{\\ov{OA}=\\vek{4\\\\1\\\\-2}&=\\vek{17\\\\-38\\\\24}+s\\cdot\\vek{-5\\\\15\\\\-10}\\op{l1c}{-\\vek{17\\\\-38\\\\24}}\\\\\n\\vek{-13\\\\39\\\\-26}&=s\\cdot\\vek{-5\\\\15\\\\-10}\\quad\\Rightarrow\\quad\\text{für }s=\\tfrac{13}5\\text{ erfüllt}}}{\\lageskizze{identisch}}\n$\\Rightarrow$\\quad $A\\in h$\n\n\\antwort{$g$ und $h$ sind identisch.}\n\n\\teil{d)}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{-5\\\\1\\\\0}+r\\cdot\\vek{0\\\\0\\\\-4},\\quad h\\colon\\ \\vec x=\\vek{-10\\\\11\\\\5}+s\\cdot\\vek{-1\\\\2\\\\1},\\quad r,s\\in\\mathbb R}\n\\ue{1) $g\\parallel h$\\,?}\n\\rechnung{\\vek{0\\\\0\\\\-4}&=c\\cdot\\vek{-1\\\\2\\\\1}\\qquad\\text{1. Zeile: }c=0,\\quad\\text{3. Zeile: }-4=0\\cdot1\\fA\\quad\\Rightarrow\\quad g\\nparallel h}\n\\ue{2) $g=h$}\n\\nebeneinander{\n\\rechnung{\\vek{-5\\\\1\\\\0}+r\\cdot\\vek{0\\\\0\\\\-4}&=\\vek{-10\\\\11\\\\5}+s\\cdot\\vek{-1\\\\2\\\\1}\\\\\nr\\cdot\\vek{0\\\\0\\\\-4}-s\\cdot\\vek{-1\\\\2\\\\1}&=\\vek{-5\\\\10\\\\5}}}{\\lageskizze{schneiden}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &&&s&=&-5&\\\\\n\\Pm\\ \\ &&-&2s&=&10&\\\\\n\\cdot\\ \\ &-4r&-&s&=&5&}\n\\hilfe{1. Zeile in die 3. Zeile einsetzen:}\\par\n\\(-4r-(-5)=5\\ \\Leftrightarrow\\ r=0\\)\\par\n\\(\\Pm\\ \\ -2\\cdot(-5)=10\\)\\wA\\quad $\\Rightarrow$ $g$ und $h$ schneiden sich.\n\n\\rechnung{\\ov{OS}&=\\vek{-5\\\\1\\\\0}+0\\cdot\\vek{0\\\\0\\\\-4}=\\vek{-5\\\\1\\\\0}\\quad\\Rightarrow\\quad\\ergebnis{S(-5\\mid1\\mid0)},\\quad g\\cap h=\\{S\\}}\n\\antwort{$g$ und $h$ schneiden sich im Punkt $S(-5\\mid1\\mid0)$, dem Stützpunkt von $g$.}\n\n\\teil{e)}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{5\\\\0\\\\3}+r\\cdot\\vek{1\\\\2\\\\-1},\\quad h\\colon\\ \\vec x=\\vek{-1\\\\-2\\\\6}+s\\cdot\\vek{4\\\\-2\\\\-1},\\quad r,s\\in\\mathbb R}\n\\ue{1) $g\\parallel h$\\,?}\n\\rechnung{\\vek{1\\\\2\\\\-1}&=c\\cdot\\vek{4\\\\-2\\\\-1}\\qquad\\text{1. Zeile: }c=\\tfrac14,\\quad\\text{2. Zeile: }2=\\tfrac14\\cdot(-2)\\fA\\quad\\Rightarrow\\quad g\\nparallel h}\n\\ue{2) $g=h$}\n\\nebeneinander{\n\\rechnung{\\vek{5\\\\0\\\\3}+r\\cdot\\vek{1\\\\2\\\\-1}&=\\vek{-1\\\\-2\\\\6}+s\\cdot\\vek{4\\\\-2\\\\-1}\\\\\nr\\cdot\\vek{1\\\\2\\\\-1}-s\\cdot\\vek{4\\\\-2\\\\-1}&=\\vek{-6\\\\-2\\\\3}}}{\\lageskizze{schneiden}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &r&-&4s&=&-6&\\op{e1}{\\cdot 1}\\\\\n\\Pm\\ \\ &2r&+&2s&=&-2&\\\\\n\\cdot\\ \\ &-r&+&s&=&3&\\ziel{e1}\\zpfeil{e1}}\n\\rechnung{-3s&=-3\\op{e2}{:(-3)}\\\\ s&=1,\\qquad r-4\\cdot1=-6\\ \\Leftrightarrow\\ r=-2}\n\\(\\Pm\\ \\ 2\\cdot(-2)+2\\cdot1=-2\\)\\wA\\quad $\\Rightarrow$ $g$ und $h$ schneiden sich.\n\n\\rechnung{\\ov{OS}&=\\vek{5\\\\0\\\\3}+(-2)\\cdot\\vek{1\\\\2\\\\-1}=\\vek{3\\\\-4\\\\5}\\quad\\Rightarrow\\quad\\ergebnis{S(3\\mid-4\\mid5)},\\quad g\\cap h=\\{S\\}}\n\\antwort{$g$ und $h$ schneiden sich im Punkt $S(3\\mid-4\\mid5)$.}\n\n\\teil{f)}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{3\\\\6\\\\4}+r\\cdot\\vek{2\\\\4\\\\1},\\quad h\\colon\\ \\vec x=\\vek{1\\\\0\\\\3}+s\\cdot\\vek{2\\\\3\\\\-1},\\quad r,s\\in\\mathbb R}\n\\ue{1) $g\\parallel h$\\,?}\n\\rechnung{\\vek{2\\\\4\\\\1}&=c\\cdot\\vek{2\\\\3\\\\-1}\\qquad\\text{1. Zeile: }c=1,\\quad\\text{2. Zeile: }4=1\\cdot3\\fA\\quad\\Rightarrow\\quad g\\nparallel h}\n\\ue{2) $g=h$}\n\\nebeneinander{\n\\rechnung{\\vek{3\\\\6\\\\4}+r\\cdot\\vek{2\\\\4\\\\1}&=\\vek{1\\\\0\\\\3}+s\\cdot\\vek{2\\\\3\\\\-1}\\\\\nr\\cdot\\vek{2\\\\4\\\\1}-s\\cdot\\vek{2\\\\3\\\\-1}&=\\vek{-2\\\\-6\\\\-1}}}{\\lageskizze{windschief}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2r&-&2s&=&-2&\\op{f1}{\\cdot\\left(-\\tfrac12\\right)}\\\\\n\\Pm\\ \\ &4r&-&3s&=&-6&\\\\\n\\cdot\\ \\ &r&+&s&=&-1&\\ziel{f1}\\zpfeil{f1}}\n\\rechnung{2s&=0\\op{f2}{:2}\\\\ s&=0,\\qquad r+0=-1\\ \\Leftrightarrow\\ r=-1}\n\\(\\Pm\\ \\ 4\\cdot(-1)-3\\cdot0=-4\\ne-6\\)\\fA\\quad $\\Rightarrow$ kein gemeinsamer Punkt, $g\\cap h=\\emptyset$.\n\n\\antwort{$g$ und $h$ sind nicht parallel und haben keinen gemeinsamen Punkt: Sie sind windschief.}\n\n\\teil{g)}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{1\\\\0\\\\2}+r\\cdot\\vek{1\\\\-1\\\\1},\\quad h\\colon\\ \\vec x=\\vek{3\\\\-2\\\\4}+s\\cdot\\vek{4\\\\6\\\\0},\\quad r,s\\in\\mathbb R}\n\\ue{1) $g\\parallel h$\\,?}\n\\rechnung{\\vek{1\\\\-1\\\\1}&=c\\cdot\\vek{4\\\\6\\\\0}\\qquad\\text{3. Zeile: }1=c\\cdot0\\fA\\quad\\Rightarrow\\quad g\\nparallel h}\n\\ue{2) $g=h$}\n\\nebeneinander{\n\\rechnung{\\vek{1\\\\0\\\\2}+r\\cdot\\vek{1\\\\-1\\\\1}&=\\vek{3\\\\-2\\\\4}+s\\cdot\\vek{4\\\\6\\\\0}\\\\\nr\\cdot\\vek{1\\\\-1\\\\1}-s\\cdot\\vek{4\\\\6\\\\0}&=\\vek{2\\\\-2\\\\2}}}{\\lageskizze{schneiden}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &r&-&4s&=&2&\\\\\n\\Pm\\ \\ &-r&-&6s&=&-2&\\\\\n\\cdot\\ \\ &r&&&=&2&}\n\\hilfe{3. Zeile in die 1. Zeile einsetzen:}\\par\n\\(2-4s=2\\ \\Leftrightarrow\\ s=0\\)\\par\n\\(\\Pm\\ \\ -2-6\\cdot0=-2\\)\\wA\\quad $\\Rightarrow$ $g$ und $h$ schneiden sich.\n\n\\rechnung{\\ov{OS}&=\\vek{1\\\\0\\\\2}+2\\cdot\\vek{1\\\\-1\\\\1}=\\vek{3\\\\-2\\\\4}\\quad\\Rightarrow\\quad\\ergebnis{S(3\\mid-2\\mid4)},\\quad g\\cap h=\\{S\\}}\n\\antwort{$g$ und $h$ schneiden sich im Punkt $S(3\\mid-2\\mid4)$, dem Stützpunkt von $h$.}\n\n\\teil{h)}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{-2\\\\3\\\\-3}+r\\cdot\\vek{-3\\\\1\\\\-1},\\quad h\\colon\\ \\vec x=\\vek{-14\\\\0\\\\-5}+s\\cdot\\vek{-4\\\\-1\\\\-1},\\quad r,s\\in\\mathbb R}\n\\ue{1) $g\\parallel h$\\,?}\n\\rechnung{\\vek{-3\\\\1\\\\-1}&=c\\cdot\\vek{-4\\\\-1\\\\-1}\\qquad\\text{1. Zeile: }c=\\tfrac34,\\quad\\text{2. Zeile: }1=\\tfrac34\\cdot(-1)\\fA\\quad\\Rightarrow\\quad g\\nparallel h}\n\\ue{2) $g=h$}\n\\nebeneinander{\n\\rechnung{\\vek{-2\\\\3\\\\-3}+r\\cdot\\vek{-3\\\\1\\\\-1}&=\\vek{-14\\\\0\\\\-5}+s\\cdot\\vek{-4\\\\-1\\\\-1}\\\\\nr\\cdot\\vek{-3\\\\1\\\\-1}-s\\cdot\\vek{-4\\\\-1\\\\-1}&=\\vek{-12\\\\-3\\\\-2}}}{\\lageskizze{windschief}}\n\\lgs{lrcrcrl}{\n\\Pm\\ \\ &-3r&+&4s&=&-12&\\\\\n\\cdot\\ \\ &r&+&s&=&-3&\\op{h1}{\\cdot 1}\\\\\n\\cdot\\ \\ &-r&+&s&=&-2&\\ziel{h1}\\zpfeil{h1}}\n\\rechnung{2s&=-5\\op{h2}{:2}\\\\ s&=-\\tfrac52,\\qquad r+\\left(-\\tfrac52\\right)=-3\\ \\Leftrightarrow\\ r=-\\tfrac12}\n\\(\\Pm\\ \\ -3\\cdot\\left(-\\tfrac12\\right)+4\\cdot\\left(-\\tfrac52\\right)=-\\tfrac{17}2\\ne-12\\)\\fA\\quad $\\Rightarrow$ kein gemeinsamer Punkt, $g\\cap h=\\emptyset$.\n\n\\antwort{$g$ und $h$ sind nicht parallel und haben keinen gemeinsamen Punkt: Sie sind windschief.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a1-10.svg",
+    "b": 1596,
+    "h": 14674
+   }
+  },
+  {
+   "id": "a3-10",
+   "titel": "Aufgabe 3",
+   "schritt": "s8-10",
+   "teile": [],
+   "aufgabe": "Fehlerdetektiv: Lena hat den Schnittpunkt $S$ der beiden Geraden $g$ und $h$ berechnet. Was hat sie dabei falsch gemacht?\\par\n\\(g\\colon\\vec x=\\vek{3\\\\3\\\\1}+t\\cdot\\vek{2\\\\3\\\\1},\\qquad h\\colon\\vec x=\\vek{3\\\\0\\\\1}+k\\cdot\\vek{1\\\\3\\\\1}\\)\\par\nLena: Aus $3+2t=3+k$ erhalte ich $k=2t$. Dies setze ich in $3+3t=3k$ ein und erhalte $t=1$. Mit $t=1$ in $g$\nerhalte ich den Schnittpunkt $S(5\\mid6\\mid2)$.",
+   "loesung": "\\idee{Drei Gleichungen, zwei Unbekannte: Lena hat nur zwei Gleichungen benutzt.\\\\\nDie dritte Gleichung muss zur Probe erfüllt sein.}\n\\nebeneinander{\n\\lgs{lrcrl}{\n\\cdot\\ \\ &3+2t&=&3+k&\\\\\n\\cdot\\ \\ &3+3t&=&3k&\\\\\n\\Pm\\ \\ &1+t&=&1+k&}\n\\hilfe{Lenas Werte:} \\(t=1,\\ k=2\\)\\par\n\\(\\Pm\\ \\ 1+1=1+2\\), also \\(2=3\\)\\fA\n}{\\lageskizze{windschief}}\n\\lehrtext{\\textbf{Kontrolle} $t=1$ in $g$ ergibt $(5\\mid6\\mid2)$, $k=2$ in $h$ ergibt aber $(5\\mid6\\mid3)$: zwei verschiedene Punkte.}\n\\antwort{Lena hat die Probe mit der dritten Gleichung vergessen. Sie ist nicht erfüllt, das LGS hat keine Lösung:\n$g$ und $h$ haben keinen gemeinsamen Punkt, $S(5\\mid6\\mid2)$ ist kein Schnittpunkt.}\n\\vertiefung{Die Richtungsvektoren sind nicht kollinear, also sind $g$ und $h$ windschief:}\n\\rechnung[Orange]{\\vek{2\\\\3\\\\1}&=c\\cdot\\vek{1\\\\3\\\\1}\\qquad\\text{1. Zeile: }c=2,\\quad\\text{2. Zeile: }3=2\\cdot3\\fA}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a3-10.svg",
+    "b": 1596,
+    "h": 1520
+   }
+  },
+  {
+   "id": "a4-10",
+   "titel": "Aufgabe 4",
+   "schritt": "s8-10",
+   "teile": [],
+   "aufgabe": "Gegeben sind zwei Geraden $g$ und $h$ durch\\par\n\\(g\\colon\\vec x=\\vek{-2\\\\6\\\\-3}+k\\cdot\\vek{3\\\\-2\\\\2},\\qquad h\\colon\\vec x=\\vek{7\\\\4\\\\-4}+k\\cdot\\vek{1\\\\-2\\\\3}\\).\\par\nFehlerdetektiv: Fabian hat die Lagebeziehung bestimmt: (1) Die Richtungsvektoren sind keine Vielfachen, also $g\\nparallel h$.\n(2) Gleichsetzen mit $k$ in beiden Geraden führt auf $0=-2$, also seien $g$ und $h$ windschief.\nUntersuchen Sie seine Lösung auf Fehler und korrigieren Sie diese gegebenenfalls.",
+   "loesung": "\\idee{Schritt (1) ist richtig. In (2) hat Fabian für beide Geraden denselben Parameter $k$ benutzt.\\\\\nDamit sucht er nur Punkte, die beide Geraden beim selben Parameterwert erreichen.\\\\\nRichtig: $g$ mit $r$, $h$ mit $s$.}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{-2\\\\6\\\\-3}+r\\cdot\\vek{3\\\\-2\\\\2},\\quad h\\colon\\ \\vec x=\\vek{7\\\\4\\\\-4}+s\\cdot\\vek{1\\\\-2\\\\3},\\quad r,s\\in\\mathbb R}\n\\ue{$g=h$}\n\\nebeneinander{\n\\rechnung{\\vek{-2\\\\6\\\\-3}+r\\cdot\\vek{3\\\\-2\\\\2}&=\\vek{7\\\\4\\\\-4}+s\\cdot\\vek{1\\\\-2\\\\3}\\\\\nr\\cdot\\vek{3\\\\-2\\\\2}-s\\cdot\\vek{1\\\\-2\\\\3}&=\\vek{9\\\\-2\\\\-1}}}{\\lageskizze{schneiden}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &3r&-&s&=&9&\\op{f4}{\\cdot 2}\\\\\n\\cdot\\ \\ &-2r&+&2s&=&-2&\\ziel{f4}\\zpfeil{f4}\\\\\n\\Pm\\ \\ &2r&-&3s&=&-1&}\n\\rechnung{4r&=16\\op{f5}{:4}\\\\ r&=4,\\qquad 3\\cdot4-s=9\\ \\Leftrightarrow\\ s=3}\n\n\\(\\Pm\\ \\ 2\\cdot4-3\\cdot3=-1\\)\\wA\\quad $\\Rightarrow$ $g$ und $h$ schneiden sich.\n\\rechnung{\\ov{OS}&=\\vek{-2\\\\6\\\\-3}+4\\cdot\\vek{3\\\\-2\\\\2}=\\vek{10\\\\-2\\\\5}\\quad\\Rightarrow\\quad\\ergebnis{S(10\\mid-2\\mid5)},\\quad g\\cap h=\\{S\\}}\n\\antwort{Fabians Fehler: derselbe Parameter für beide Geraden. Richtig gerechnet schneiden sich $g$ und $h$ im Punkt $S(10\\mid-2\\mid5)$;\n$g$ erreicht $S$ für $r=4$, $h$ für $s=3$.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a4-10.svg",
+    "b": 1596,
+    "h": 2352
+   }
+  },
+  {
+   "id": "a6-10",
+   "titel": "Aufgabe 6",
+   "schritt": "s8-10",
+   "teile": [
+    "b)"
+   ],
+   "aufgabe": "Positionen von Flugzeugen im Luftraum (Einheit Kilometer, Erdoberfläche in der $x_1x_2$-Ebene). Ein Passagierflugzeug bewegt sich\nauf geradlinigem Kurs von $P(8{,}5\\mid-28\\mid7{,}5)$ pro Sekunde um den ersten Vektor. Zum gleichen Zeitpunkt fliegt ein zweites\nFlugzeug von $Q(22\\mid15{,}5\\mid7{,}3)$ aus geradlinig so weiter, dass es sich pro Sekunde um den zweiten Vektor bewegt.\\par\n\\hspace*{8mm}\\(\\vek{-0{,}12\\\\0{,}175\\\\0},\\qquad\\vek{0{,}1\\\\-0{,}05\\\\0{,}001}\\)\\par\na) Untersuchen Sie, ob sich die beiden Flugbahnen schneiden. Kommt es zu einer Kollision?\\par\nb) Geben Sie die Geschwindigkeiten der beiden Flugzeuge an.",
+   "loesung": "\\noindent{\\color{Blue}a)}\\par\\nobreak\n\\idee{Gefragt ist nur, ob sich die Bahnen schneiden: direkt gleichsetzen.\\\\\nFür eine Kollision müssten beide Flugzeuge außerdem zur selben Zeit dort sein.}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{8{,}5\\\\-28\\\\7{,}5}+r\\cdot\\vek{-0{,}12\\\\0{,}175\\\\0},\\quad h\\colon\\ \\vec x=\\vek{22\\\\15{,}5\\\\7{,}3}+s\\cdot\\vek{0{,}1\\\\-0{,}05\\\\0{,}001},\\quad r,s\\in\\mathbb R}\n\\ue{$g=h$}\n\\nebeneinander{\n\\rechnung{r\\cdot\\vek{-0{,}12\\\\0{,}175\\\\0}-s\\cdot\\vek{0{,}1\\\\-0{,}05\\\\0{,}001}&=\\vek{13{,}5\\\\43{,}5\\\\-0{,}2}}}{\\lageskizze{windschief}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &-0{,}12r&-&0{,}1s&=&13{,}5&\\\\\n\\Pm\\ \\ &0{,}175r&+&0{,}05s&=&43{,}5&\\\\\n\\cdot\\ \\ &&-&0{,}001s&=&-0{,}2&}\n\n\\hilfe{3. Zeile:} \\(s=200\\);\\quad \\hilfe{in die 1. Zeile:} \\(-0{,}12r-20=13{,}5\\ \\Leftrightarrow\\ r\\approx-279{,}2\\)\\par\n\\(\\Pm\\ \\ 0{,}175\\cdot(-279{,}2)+0{,}05\\cdot200\\approx-38{,}9\\ne43{,}5\\)\\fA\\par\n\\antwort{Die Flugbahnen haben keinen gemeinsamen Punkt, sie schneiden sich nicht. Es kommt also nicht zu einer Kollision.}\n\\teil{b)}\n\\rechnung{v_1\\approx764\\ \\text{(km/h)},\\qquad v_2\\approx403\\ \\text{(km/h)}}\n\\lehrtext{\\textbf{Begründung} Länge des Vektors = Weg pro Sekunde, dann mit 3600 malnehmen ($1\\,\\mathrm s=\\tfrac1{3600}\\,\\mathrm h$):}\n\\rechnung[Orange]{\\betrag*{\\vek{-0{,}12\\\\0{,}175\\\\0}}&=\\sqrt{(-0{,}12)^2+0{,}175^2+0^2}\\approx0{,}2122\\ \\text{(km)},&\\quad 0{,}2122\\cdot3600&\\approx764\\\\\n\\betrag*{\\vek{0{,}1\\\\-0{,}05\\\\0{,}001}}&=\\sqrt{0{,}1^2+(-0{,}05)^2+0{,}001^2}\\approx0{,}1118\\ \\text{(km)},&\\quad 0{,}1118\\cdot3600&\\approx403}\n\n\\Needspace{80mm}",
+   "bild": {
+    "datei": "loesungen/s08/a6-10.svg",
+    "b": 1596,
+    "h": 2613
+   }
+  },
+  {
    "id": "a7",
    "titel": "Aufgabe 7",
    "schritt": "s8-11",
@@ -28,7 +212,7 @@
     "c)"
    ],
    "aufgabe": "Gegeben ist die Gerade \\(g\\colon\\vec x=\\vek{1\\\\1\\\\0}+t\\cdot\\vek{4\\\\2\\\\1}\\).\nGeben Sie eine Parameterdarstellung einer Geraden an, die a) zu $g$ windschief ist;\\ b) zu $g$ parallel ist;\\ c) $g$ schneidet.",
-   "loesung": "\\idee{Stützpunkt und Richtungsvektor so wählen, dass die verlangte Lage entsteht.}\n\\nebeneinander{\n\\teil{a)}\n\\rechnung{h_a\\colon\\ \\vec x&=\\vek{0\\\\0\\\\1}+s\\cdot\\vek{1\\\\0\\\\0},\\ s\\in\\mathbb R}\n\\teil{b)}\n\\rechnung{h_b\\colon\\ \\vec x&=\\vek{0\\\\0\\\\0}+s\\cdot\\vek{4\\\\2\\\\1},\\ s\\in\\mathbb R}\n\\teil{c)}\n\\rechnung{h_c\\colon\\ \\vec x&=\\vek{1\\\\1\\\\0}+s\\cdot\\vek{1\\\\0\\\\0},\\ s\\in\\mathbb R}\n}{\n[Skizze]}\n\n\\lehrtext{\\textbf{Begründung a)} Nicht parallel: \\(\\vek{1\\\\0\\\\0}=c\\cdot\\vek{4\\\\2\\\\1}\\) liefert $c=\\frac14$ und $0=\\frac12$\\fA; gemeinsamer Punkt?}\n\\rechnung[Orange]{\\vek{1\\\\1\\\\0}+t\\cdot\\vek{4\\\\2\\\\1}&=\\vek{0\\\\0\\\\1}+s\\cdot\\vek{1\\\\0\\\\0}}\n\\lgs[Orange]{lrcrcr}{\n& 1+4t&=&s&&\\\\\n\\cdot\\ \\ & 1+2t&=&0&\\quad\\Leftrightarrow\\quad& t=-\\tfrac12\\\\\n\\Pm\\ \\ & t&=&1&&}\n\\lehrtext{P: \\(-\\tfrac12=1\\)\\fA\\ $\\Rightarrow$ kein gemeinsamer Punkt $\\Rightarrow$ $g$ und $h_a$ sind windschief.}\n\n\\lehrtext{\\textbf{Begründung b)} Gleicher Richtungsvektor $\\Rightarrow$ $h_b\\parallel g$. Identisch? Stützpunkt $O\\in g$\\,?}\n\\rechnung[Orange]{0&=1+4t\\ \\Leftrightarrow\\ t=-\\tfrac14,\\qquad 0=1+2\\cdot\\left(-\\tfrac14\\right)=\\tfrac12\\fA}\n\\lehrtext{$\\Rightarrow$ $O\\notin g$ $\\Rightarrow$ $h_b$ und $g$ sind echt parallel.}\n\n\\lehrtext{\\textbf{Begründung c)} Stützpunkt $(1\\mid1\\mid0)$ von $g$ liegt auf $h_c$; die Richtungsvektoren sind wie bei a) nicht kollinear\n$\\Rightarrow$ $h_c$ schneidet $g$ in $(1\\mid1\\mid0)$.}\n\n\\naechste",
+   "loesung": "\\idee{Stützpunkt und Richtungsvektor so wählen, dass die verlangte Lage entsteht.}\n\\nebeneinander{\n\\teil{a)}\n\\rechnung{h_a\\colon\\ \\vec x&=\\vek{0\\\\0\\\\1}+s\\cdot\\vek{1\\\\0\\\\0},\\ s\\in\\mathbb R}\n\\teil{b)}\n\\rechnung{h_b\\colon\\ \\vec x&=\\vek{0\\\\0\\\\0}+s\\cdot\\vek{4\\\\2\\\\1},\\ s\\in\\mathbb R}\n\\teil{c)}\n\\rechnung{h_c\\colon\\ \\vec x&=\\vek{1\\\\1\\\\0}+s\\cdot\\vek{1\\\\0\\\\0},\\ s\\in\\mathbb R}\n}{\n[Skizze]}\n\n\\lehrtext{\\textbf{Begründung a)} Nicht parallel: \\(\\vek{1\\\\0\\\\0}=c\\cdot\\vek{4\\\\2\\\\1}\\) liefert $c=\\frac14$ und $0=\\frac12$\\fA; gemeinsamer Punkt?}\n\\rechnung[Orange]{\\vek{1\\\\1\\\\0}+t\\cdot\\vek{4\\\\2\\\\1}&=\\vek{0\\\\0\\\\1}+s\\cdot\\vek{1\\\\0\\\\0}}\n\\lgs[Orange]{lrcrcr}{\n& 1+4t&=&s&&\\\\\n\\cdot\\ \\ & 1+2t&=&0&\\quad\\Leftrightarrow\\quad& t=-\\tfrac12\\\\\n\\Pm\\ \\ & t&=&1&&}\n\\lehrtext{\\(\\Pm\\ \\ -\\tfrac12=1\\)\\fA\\ $\\Rightarrow$ kein gemeinsamer Punkt $\\Rightarrow$ $g$ und $h_a$ sind windschief.}\n\n\\lehrtext{\\textbf{Begründung b)} Gleicher Richtungsvektor $\\Rightarrow$ $h_b\\parallel g$. Identisch? Stützpunkt $O\\in g$\\,?}\n\\rechnung[Orange]{0&=1+4t\\ \\Leftrightarrow\\ t=-\\tfrac14,\\qquad 0=1+2\\cdot\\left(-\\tfrac14\\right)=\\tfrac12\\fA}\n\\lehrtext{$\\Rightarrow$ $O\\notin g$ $\\Rightarrow$ $h_b$ und $g$ sind echt parallel.}\n\n\\lehrtext{\\textbf{Begründung c)} Stützpunkt $(1\\mid1\\mid0)$ von $g$ liegt auf $h_c$; die Richtungsvektoren sind wie bei a) nicht kollinear\n$\\Rightarrow$ $h_c$ schneidet $g$ in $(1\\mid1\\mid0)$.}\n\n\\naechste",
    "bild": {
     "datei": "loesungen/s08/a8.svg",
     "b": 1596,
@@ -41,11 +225,11 @@
    "schritt": "s8-11",
    "teile": [],
    "aufgabe": "Bestimmen Sie den Parameter $p$ so, dass sich die Geraden $g$ und $h$ schneiden.\\par\n\\(g\\colon\\vec x=\\vek{-p\\\\1\\\\-2}+t\\cdot\\vek{2\\\\-8\\\\-4},\\qquad h\\colon\\vec x=\\vek{2\\\\6\\\\4p}+s\\cdot\\vek{2\\\\-2\\\\-4}\\)",
-   "loesung": "\\nebeneinander{\n\\idee{Gefragt ist nur nach dem Schnitt: direkt gleichsetzen.}\n\\ue{1) $g=h$}\n\\rechnung{\\vek{-p\\\\1\\\\-2}+t\\cdot\\vek{2\\\\-8\\\\-4}&=\\vek{2\\\\6\\\\4p}+s\\cdot\\vek{2\\\\-2\\\\-4}\\\\\nt\\cdot\\vek{2\\\\-8\\\\-4}-s\\cdot\\vek{2\\\\-2\\\\-4}&=\\vek{2+p\\\\5\\\\4p+2}}\n}{\n[Skizze]}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2t&-&2s&=&2+p&\\op{a}{\\cdot 2}\\\\\n&-8t&+&2s&=&5&\\\\\n\\cdot\\ \\ &-4t&+&4s&=&4p+2&\\ziel{a}\\zpfeil{a}}\n\\rechnung{0&=6p+6\\op{b}{-6}\\\\\n-6&=6p\\op{c}{:6}\\\\\n&\\ergebnis{p=-1}}\nFür $p\\ne-1$ ist die Gleichung $0=6p+6$ falsch $\\Rightarrow$ kein Schnittpunkt.\n\\ue{2) Schnittpunkt für $p=-1$}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2t&-&2s&=&1&\\op{d}{\\cdot 1}\\\\\n\\cdot\\ \\ &-8t&+&2s&=&5&\\ziel{d}\\\\\n\\Pm\\ \\ &-4t&+&4s&=&-2&\\zpfeil{d}}\n\\rechnung{-6t&=6\\op{e}{:(-6)}\\\\\n&\\ergebnis{t=-1},\\qquad 2\\cdot(-1)-2s=1\\ \\Leftrightarrow\\ \\ergebnis{s=-\\tfrac32}}\nP: \\(-4\\cdot(-1)+4\\cdot\\left(-\\tfrac32\\right)=-2\\)\\wA\n\\rechnung{\\ov{OS}&=\\vek{1\\\\1\\\\-2}+(-1)\\cdot\\vek{2\\\\-8\\\\-4}=\\vek{-1\\\\9\\\\2}\\quad\\Rightarrow\\quad \\ergebnis{S(-1\\mid9\\mid2)}}\n\\antwort{Nur für $p=-1$ schneiden sich $g$ und $h$, und zwar in $S(-1\\mid9\\mid2)$: $g\\cap h=\\{S\\}$.}\n\\vertiefung{Die Richtungsvektoren hängen nicht von $p$ ab und sind nicht kollinear. Für $p\\ne-1$ sind $g$ und $h$ deshalb windschief.}\n\n\\Needspace{80mm}",
+   "loesung": "\\nebeneinander{\n\\idee{Gefragt ist nur nach dem Schnitt: direkt gleichsetzen.}\n\\ue{1) $g=h$}\n\\rechnung{\\vek{-p\\\\1\\\\-2}+t\\cdot\\vek{2\\\\-8\\\\-4}&=\\vek{2\\\\6\\\\4p}+s\\cdot\\vek{2\\\\-2\\\\-4}\\\\\nt\\cdot\\vek{2\\\\-8\\\\-4}-s\\cdot\\vek{2\\\\-2\\\\-4}&=\\vek{2+p\\\\5\\\\4p+2}}\n}{\n[Skizze]}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2t&-&2s&=&2+p&\\op{a}{\\cdot 2}\\\\\n&-8t&+&2s&=&5&\\\\\n\\cdot\\ \\ &-4t&+&4s&=&4p+2&\\ziel{a}\\zpfeil{a}}\n\\rechnung{0&=6p+6\\op{b}{-6}\\\\\n-6&=6p\\op{c}{:6}\\\\\n&\\ergebnis{p=-1}}\nFür $p\\ne-1$ ist die Gleichung $0=6p+6$ falsch $\\Rightarrow$ kein Schnittpunkt.\n\\ue{2) Schnittpunkt für $p=-1$}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2t&-&2s&=&1&\\op{d}{\\cdot 1}\\\\\n\\cdot\\ \\ &-8t&+&2s&=&5&\\ziel{d}\\\\\n\\Pm\\ \\ &-4t&+&4s&=&-2&\\zpfeil{d}}\n\\rechnung{-6t&=6\\op{e}{:(-6)}\\\\\n&\\ergebnis{t=-1},\\qquad 2\\cdot(-1)-2s=1\\ \\Leftrightarrow\\ \\ergebnis{s=-\\tfrac32}}\n\\(\\Pm\\ \\ -4\\cdot(-1)+4\\cdot\\left(-\\tfrac32\\right)=-2\\)\\wA\n\\rechnung{\\ov{OS}&=\\vek{1\\\\1\\\\-2}+(-1)\\cdot\\vek{2\\\\-8\\\\-4}=\\vek{-1\\\\9\\\\2}\\quad\\Rightarrow\\quad \\ergebnis{S(-1\\mid9\\mid2)}}\n\\antwort{Nur für $p=-1$ schneiden sich $g$ und $h$, und zwar in $S(-1\\mid9\\mid2)$: $g\\cap h=\\{S\\}$.}\n\\vertiefung{Die Richtungsvektoren hängen nicht von $p$ ab und sind nicht kollinear. Für $p\\ne-1$ sind $g$ und $h$ deshalb windschief.}\n\n\\Needspace{80mm}",
    "bild": {
     "datei": "loesungen/s08/a9.svg",
     "b": 1596,
-    "h": 2605
+    "h": 2631
    }
   },
   {
@@ -54,11 +238,11 @@
    "schritt": "s8-12",
    "teile": [],
    "aufgabe": "Flugroute \\(g\\colon\\vec x=\\vek{420\\\\-630\\\\120}+r\\cdot\\vek{40\\\\50\\\\11}\\) (Einheit Meter). Fußpunkt des Windrads $P(1\\,380\\mid570\\mid0)$,\nhöchster Punkt der Rotorblätter $170\\,\\mathrm m$ über dem Boden. Untersuchen Sie, ob das Flugzeug bei gleichbleibendem Kurs genau über\ndas Windrad hinwegfliegt, und berechnen Sie gegebenenfalls den Abstand, in dem es das Windrad überfliegt.",
-   "loesung": "\\nebeneinander{\n\\idee{Genau über dem Windrad: Punkt $Q$ von $g$ mit denselben $x_1$- und $x_2$-Koordinaten wie $P$.\\\\\nAbstand: Höhe von $Q$ minus Höhe der Rotorspitze $T(1\\,380\\mid570\\mid170)$.}\n\\ansatz{\\ov{OQ}=\\vek{1\\,380\\\\570\\\\q}=\\vek{420\\\\-630\\\\120}+r\\cdot\\vek{40\\\\50\\\\11}}\n}{\n[Skizze]}\n\\lgs{lrcrcl}{\n\\cdot\\ \\ &1\\,380&=&420&+&40r\\\\\n\\Pm\\ \\ &570&=&-630&+&50r\\\\\n&q&=&120&+&11r}\n\\rechnung{960&=40r\\op{r1}{:40}\\\\ &\\ergebnis{r=24}}\nP: \\(570=-630+50\\cdot24\\)\\wA\\ $\\Rightarrow$ Das Flugzeug fliegt genau über das Windrad.\n\\rechnung{q&=120+11\\cdot24=384\\quad\\Rightarrow\\quad \\ergebnis{Q(1\\,380\\mid570\\mid384)}\\\\\nd&=384-170=214\\ \\text{(m)}}\n\\antwort{Das Flugzeug überfliegt die höchste Stelle der Rotorblätter in $214\\,\\mathrm m$ Abstand.}\n\n\\naechste",
+   "loesung": "\\nebeneinander{\n\\idee{Genau über dem Windrad: Punkt $Q$ von $g$ mit denselben $x_1$- und $x_2$-Koordinaten wie $P$.\\\\\nAbstand: Höhe von $Q$ minus Höhe der Rotorspitze $T(1\\,380\\mid570\\mid170)$.}\n\\ansatz{\\ov{OQ}=\\vek{1\\,380\\\\570\\\\q}=\\vek{420\\\\-630\\\\120}+r\\cdot\\vek{40\\\\50\\\\11}}\n}{\n[Skizze]}\n\\lgs{lrcrcl}{\n\\cdot\\ \\ &1\\,380&=&420&+&40r\\\\\n\\Pm\\ \\ &570&=&-630&+&50r\\\\\n&q&=&120&+&11r}\n\\rechnung{960&=40r\\op{r1}{:40}\\\\ &\\ergebnis{r=24}}\n\\(\\Pm\\ \\ 570=-630+50\\cdot24\\)\\wA\\ $\\Rightarrow$ Das Flugzeug fliegt genau über das Windrad.\n\\rechnung{q&=120+11\\cdot24=384\\quad\\Rightarrow\\quad \\ergebnis{Q(1\\,380\\mid570\\mid384)}\\\\\nd&=384-170=214\\ \\text{(m)}}\n\\antwort{Das Flugzeug überfliegt die höchste Stelle der Rotorblätter in $214\\,\\mathrm m$ Abstand.}\n\n\\naechste",
    "bild": {
     "datei": "loesungen/s08/a10.svg",
     "b": 1596,
-    "h": 1731
+    "h": 1757
    }
   },
   {
@@ -71,11 +255,11 @@
     "c)"
    ],
    "aufgabe": "Ein Flugzeug hebt im Punkt $A(0{,}4\\mid0{,}1\\mid0)$ von einem Flugplatz in der $x_1x_2$-Ebene ab (Einheit Kilometer). In den ersten drei Minuten\nbeschreibt \\(g\\colon\\vec x=\\vek{0{,}4\\\\0{,}1\\\\0}+r\\cdot\\vek{1{,}8\\\\1{,}4\\\\0{,}3}\\) annähernd seinen Kurs, $r$ ist die Zeit in Minuten seit dem Abheben.\nDanach fliegt es 20 Minuten lang pro Minute um \\(\\vec u=\\vek{2{,}2\\\\1{,}9\\\\0{,}12}\\) weiter.\\par\na) Bestimmen Sie die Geschwindigkeit beim Abheben sowie den Ort und die Geschwindigkeit des Flugzeugs 10 Minuten später.\nb) Ein Sportflugzeug befindet sich beim Abheben des ersten Flugzeugs in $B(22\\mid-18\\mid3{,}2)$ und bewegt sich pro Minute um \\(\\vec v=\\vek{1{,}4\\\\2{,}5\\\\0}\\).\nBerechnen Sie den Abstand der beiden Flugzeuge 10 Minuten nach dem Abheben.\nc) Untersuchen Sie, ob es zu einer Kollision kommen könnte, wenn die beiden Flugzeuge ihren Kurs beibehalten.",
-   "loesung": "\\teil{a)}\n\\idee{Richtungsvektor = Weg pro Minute\\\\\nseine Länge = Geschwindigkeit}\n\\rechnung{\\betrag*{\\vek{1{,}8\\\\1{,}4\\\\0{,}3}}&=\\sqrt{1{,}8^2+1{,}4^2+0{,}3^2}=\\sqrt{5{,}29}=2{,}3\\ \\text{(km)}}\n\\rechnung{2{,}3\\,\\tfrac{\\mathrm{km}}{\\mathrm{min}}&=2{,}3\\,\\mathrm{km}:\\tfrac1{60}\\,\\mathrm h=2{,}3\\cdot60\\,\\tfrac{\\mathrm{km}}{\\mathrm h}=138\\,\\tfrac{\\mathrm{km}}{\\mathrm h}}\n\\antwort{Beim Abheben fliegt das Flugzeug $138\\,\\tfrac{\\mathrm{km}}{\\mathrm h}$ schnell.}\n\n\\nebeneinander{\n\\idee{Ort nach 10 Minuten: 3 Minuten auf $g$ bis $C$, dann 7 Minuten mit $\\vec u$ bis $D$.\\\\\nKurz: $\\vec w$ = Richtungsvektor von $g$.}\n\\ansatz{\\ov{OD}=\\ov{OA}+3\\cdot\\vec w+7\\cdot\\vec u}\n}{\n[Skizze]}\n\\rechnung{\\ov{OC}&=\\vek{0{,}4\\\\0{,}1\\\\0}+3\\cdot\\vek{1{,}8\\\\1{,}4\\\\0{,}3}=\\vek{5{,}8\\\\4{,}3\\\\0{,}9}\\\\\n\\ov{OD}&=\\vek{5{,}8\\\\4{,}3\\\\0{,}9}+7\\cdot\\vek{2{,}2\\\\1{,}9\\\\0{,}12}=\\vek{21{,}2\\\\17{,}6\\\\1{,}74}}\n$\\Rightarrow$ $\\ergebnis{D(21{,}2\\mid17{,}6\\mid1{,}74)}$\n\\rechnung{|\\vec u|&=\\sqrt{2{,}2^2+1{,}9^2+0{,}12^2}=\\sqrt{8{,}4644}\\approx2{,}91\\ \\text{(km)}\\\\\n2{,}91\\,\\tfrac{\\mathrm{km}}{\\mathrm{min}}&=2{,}91\\,\\mathrm{km}:\\tfrac1{60}\\,\\mathrm h=2{,}91\\cdot60\\,\\tfrac{\\mathrm{km}}{\\mathrm h}\\approx175\\,\\tfrac{\\mathrm{km}}{\\mathrm h}}\n\\antwort{Nach 10 Minuten ist das Flugzeug in $D(21{,}2\\mid17{,}6\\mid1{,}74)$ und fliegt etwa $175\\,\\tfrac{\\mathrm{km}}{\\mathrm h}$ schnell.}\n\\teil{b)}\n\\nebeneinander{\n\\idee{Erst den Ort $B_{10}$ des Sportflugzeugs, dann der Abstand zu $D$.}\n\\ansatz{\\ov{OB_{10}}=\\ov{OB}+10\\cdot\\vec v}\n}{\n[Skizze]}\n\\rechnung{\\ov{OB_{10}}&=\\vek{22\\\\-18\\\\3{,}2}+10\\cdot\\vek{1{,}4\\\\2{,}5\\\\0}=\\vek{36\\\\7\\\\3{,}2}\\\\\n\\ov{DB_{10}}&=\\vek{36-21{,}2\\\\7-17{,}6\\\\3{,}2-1{,}74}=\\vek{14{,}8\\\\-10{,}6\\\\1{,}46}\\\\\n\\betrag{\\ov{DB_{10}}}&=\\sqrt{14{,}8^2+(-10{,}6)^2+1{,}46^2}=\\sqrt{333{,}5316}\\approx18{,}26\\ \\text{(km)}}\n\\antwort{Die Flugzeuge sind etwa $18{,}3\\,\\mathrm{km}$ voneinander entfernt.}\n\\teil{c)}\n\\idee{Kollision nur, wenn die Flugbahnen einen gemeinsamen Punkt haben: gleichsetzen.\\\\\nDas Sportflugzeug fliegt in $3{,}2\\,\\mathrm{km}$ Höhe, auf $g$ steigt das erste nur bis $0{,}9\\,\\mathrm{km}$: zu untersuchen ist $h$.}\n\\rechnung{h\\colon\\ \\vec x&=\\vek{5{,}8\\\\4{,}3\\\\0{,}9}+s\\cdot\\vek{2{,}2\\\\1{,}9\\\\0{,}12},\\qquad k\\colon\\ \\vec x=\\vek{22\\\\-18\\\\3{,}2}+t\\cdot\\vek{1{,}4\\\\2{,}5\\\\0},\\qquad s,t\\in\\mathbb R}\n\\idee{$s$ zählt die Minuten ab dem Kurswechsel, $t$ die Minuten ab dem Abheben. Für die Frage, ob sich die Bahnen schneiden, spielt das keine Rolle.}\n\\ue{$h=k$}\n\\rechnung{s\\cdot\\vek{2{,}2\\\\1{,}9\\\\0{,}12}-t\\cdot\\vek{1{,}4\\\\2{,}5\\\\0}&=\\vek{16{,}2\\\\-22{,}3\\\\2{,}3}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2{,}2s&-&1{,}4t&=&16{,}2&\\\\\n\\Pm\\ \\ &1{,}9s&-&2{,}5t&=&-22{,}3&\\\\\n\\cdot\\ \\ &0{,}12s&&&=&2{,}3&\\qquad\\vert\\;:0{,}12\\quad\\Leftrightarrow\\quad\\ergebnis{s=\\tfrac{115}{6}\\approx19{,}17}}\n\\rechnung{2{,}2\\cdot\\tfrac{115}{6}-1{,}4t&=16{,}2\\quad\\Leftrightarrow\\quad \\ergebnis{t=\\tfrac{779}{42}\\approx18{,}55}}\nP: \\(1{,}9\\cdot19{,}17-2{,}5\\cdot18{,}55\\approx-9{,}95\\ne-22{,}3\\)\\fA\\par\n\\antwort{Das Gleichungssystem hat keine Lösung, die Flugbahnen haben keinen gemeinsamen Punkt. Es kann nicht zu einer Kollision kommen.}\n\n\\naechste",
+   "loesung": "\\teil{a)}\n\\idee{Richtungsvektor = Weg pro Minute\\\\\nseine Länge = Geschwindigkeit}\n\\rechnung{\\betrag*{\\vek{1{,}8\\\\1{,}4\\\\0{,}3}}&=\\sqrt{1{,}8^2+1{,}4^2+0{,}3^2}=\\sqrt{5{,}29}=2{,}3\\ \\text{(km)}}\n\\rechnung{2{,}3\\,\\tfrac{\\mathrm{km}}{\\mathrm{min}}&=2{,}3\\,\\mathrm{km}:\\tfrac1{60}\\,\\mathrm h=2{,}3\\cdot60\\,\\tfrac{\\mathrm{km}}{\\mathrm h}=138\\,\\tfrac{\\mathrm{km}}{\\mathrm h}}\n\\antwort{Beim Abheben fliegt das Flugzeug $138\\,\\tfrac{\\mathrm{km}}{\\mathrm h}$ schnell.}\n\n\\nebeneinander{\n\\idee{Ort nach 10 Minuten: 3 Minuten auf $g$ bis $C$, dann 7 Minuten mit $\\vec u$ bis $D$.\\\\\nKurz: $\\vec w$ = Richtungsvektor von $g$.}\n\\ansatz{\\ov{OD}=\\ov{OA}+3\\cdot\\vec w+7\\cdot\\vec u}\n}{\n[Skizze]}\n\\rechnung{\\ov{OC}&=\\vek{0{,}4\\\\0{,}1\\\\0}+3\\cdot\\vek{1{,}8\\\\1{,}4\\\\0{,}3}=\\vek{5{,}8\\\\4{,}3\\\\0{,}9}\\\\\n\\ov{OD}&=\\vek{5{,}8\\\\4{,}3\\\\0{,}9}+7\\cdot\\vek{2{,}2\\\\1{,}9\\\\0{,}12}=\\vek{21{,}2\\\\17{,}6\\\\1{,}74}}\n$\\Rightarrow$ $\\ergebnis{D(21{,}2\\mid17{,}6\\mid1{,}74)}$\n\\rechnung{|\\vec u|&=\\sqrt{2{,}2^2+1{,}9^2+0{,}12^2}=\\sqrt{8{,}4644}\\approx2{,}91\\ \\text{(km)}\\\\\n2{,}91\\,\\tfrac{\\mathrm{km}}{\\mathrm{min}}&=2{,}91\\,\\mathrm{km}:\\tfrac1{60}\\,\\mathrm h=2{,}91\\cdot60\\,\\tfrac{\\mathrm{km}}{\\mathrm h}\\approx175\\,\\tfrac{\\mathrm{km}}{\\mathrm h}}\n\\antwort{Nach 10 Minuten ist das Flugzeug in $D(21{,}2\\mid17{,}6\\mid1{,}74)$ und fliegt etwa $175\\,\\tfrac{\\mathrm{km}}{\\mathrm h}$ schnell.}\n\\teil{b)}\n\\nebeneinander{\n\\idee{Erst den Ort $B_{10}$ des Sportflugzeugs, dann der Abstand zu $D$.}\n\\ansatz{\\ov{OB_{10}}=\\ov{OB}+10\\cdot\\vec v}\n}{\n[Skizze]}\n\\rechnung{\\ov{OB_{10}}&=\\vek{22\\\\-18\\\\3{,}2}+10\\cdot\\vek{1{,}4\\\\2{,}5\\\\0}=\\vek{36\\\\7\\\\3{,}2}\\\\\n\\ov{DB_{10}}&=\\vek{36-21{,}2\\\\7-17{,}6\\\\3{,}2-1{,}74}=\\vek{14{,}8\\\\-10{,}6\\\\1{,}46}\\\\\n\\betrag{\\ov{DB_{10}}}&=\\sqrt{14{,}8^2+(-10{,}6)^2+1{,}46^2}=\\sqrt{333{,}5316}\\approx18{,}26\\ \\text{(km)}}\n\\antwort{Die Flugzeuge sind etwa $18{,}3\\,\\mathrm{km}$ voneinander entfernt.}\n\\teil{c)}\n\\idee{Kollision nur, wenn die Flugbahnen einen gemeinsamen Punkt haben: gleichsetzen.\\\\\nDas Sportflugzeug fliegt in $3{,}2\\,\\mathrm{km}$ Höhe, auf $g$ steigt das erste nur bis $0{,}9\\,\\mathrm{km}$: zu untersuchen ist $h$.}\n\\rechnung{h\\colon\\ \\vec x&=\\vek{5{,}8\\\\4{,}3\\\\0{,}9}+s\\cdot\\vek{2{,}2\\\\1{,}9\\\\0{,}12},\\qquad k\\colon\\ \\vec x=\\vek{22\\\\-18\\\\3{,}2}+t\\cdot\\vek{1{,}4\\\\2{,}5\\\\0},\\qquad s,t\\in\\mathbb R}\n\\idee{$s$ zählt die Minuten ab dem Kurswechsel, $t$ die Minuten ab dem Abheben. Für die Frage, ob sich die Bahnen schneiden, spielt das keine Rolle.}\n\\ue{$h=k$}\n\\rechnung{s\\cdot\\vek{2{,}2\\\\1{,}9\\\\0{,}12}-t\\cdot\\vek{1{,}4\\\\2{,}5\\\\0}&=\\vek{16{,}2\\\\-22{,}3\\\\2{,}3}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &2{,}2s&-&1{,}4t&=&16{,}2&\\\\\n\\Pm\\ \\ &1{,}9s&-&2{,}5t&=&-22{,}3&\\\\\n\\cdot\\ \\ &0{,}12s&&&=&2{,}3&\\um{:0{,}12}\\quad\\Leftrightarrow\\quad\\ergebnis{s=\\tfrac{115}{6}\\approx19{,}17}}\n\\rechnung{2{,}2\\cdot\\tfrac{115}{6}-1{,}4t&=16{,}2\\quad\\Leftrightarrow\\quad \\ergebnis{t=\\tfrac{779}{42}\\approx18{,}55}}\n\\(\\Pm\\ \\ 1{,}9\\cdot19{,}17-2{,}5\\cdot18{,}55\\approx-9{,}95\\ne-22{,}3\\)\\fA\\par\n\\antwort{Das Gleichungssystem hat keine Lösung, die Flugbahnen haben keinen gemeinsamen Punkt. Es kann nicht zu einer Kollision kommen.}\n\n\\naechste",
    "bild": {
     "datei": "loesungen/s08/a11.svg",
     "b": 1596,
-    "h": 5143
+    "h": 5247
    }
   },
   {
@@ -88,11 +272,215 @@
     "c)"
    ],
    "aufgabe": "Das Mutterschiff eines Forschungs-U-Boots befindet sich nahe dem Marianengraben bei $M(-1\\,000\\mid3\\,000\\mid0)$; die Koordinaten sind in Metern\nangegeben. Das U-Boot soll in zwei Stunden mit gleichbleibender Geschwindigkeit zum Punkt $P(8\\,000\\mid1\\,000\\mid-11\\,000)$ tauchen.\\par\na) Berechnen Sie die Entfernung zum Ziel und die dafür benötigte Geschwindigkeit.\nb) Geben Sie eine Parameterdarstellung der Geraden $g$ an, auf der das U-Boot taucht.\nc) Nach jeweils 30 Minuten erhebt das U-Boot Daten. Bestimmen Sie die Punkte, in denen es sich dabei befindet.",
-   "loesung": "\\teil{a)}\n\\rechnung{\\ov{MP}&=\\vek{8\\,000-(-1\\,000)\\\\1\\,000-3\\,000\\\\-11\\,000-0}=\\vek{9\\,000\\\\-2\\,000\\\\-11\\,000}\\\\\n\\betrag{\\ov{MP}}&=\\sqrt{9\\,000^2+(-2\\,000)^2+(-11\\,000)^2}=\\sqrt{206\\,000\\,000}\\approx14\\,353\\ \\text{(m)}}\n\\rechnung{14\\,353\\,\\mathrm m&\\approx14{,}35\\,\\mathrm{km}\\\\\nv&=14{,}35:2\\approx7{,}18\\ \\text{(km/h)}}\n\\antwort{Das Ziel ist etwa $14{,}35\\,\\mathrm{km}$ entfernt; das U-Boot muss etwa $7{,}2\\,\\tfrac{\\mathrm{km}}{\\mathrm h}$ schnell sein.}\n\\teil{b)}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{-1\\,000\\\\3\\,000\\\\0}+t\\cdot\\vek{9\\,000\\\\-2\\,000\\\\-11\\,000},\\qquad t\\in\\mathbb R}\n\\lehrtext{\\textbf{Begründung} Stützvektor $\\ov{OM}$, Richtungsvektor $\\ov{MP}$: \\(g\\colon\\ \\vec x=\\ov{OM}+t\\cdot\\ov{MP}\\).\nDer Tauchweg selbst ist die Strecke mit $0\\le t\\le1$; $t=1$ entspricht 2 Stunden.}\n\\teil{c)}\n\\nebeneinander{\n\\idee{30 Minuten sind ein Viertel der Zeit, also ein Viertel der Strecke: $t=\\tfrac14,\\ \\tfrac12,\\ \\tfrac34$.}\n\\ansatz{\\ov{OQ_1}=\\ov{OM}+\\tfrac14\\cdot\\ov{MP}}\n}{\n[Skizze]}\n\\rechnung{\\ov{OQ_1}&=\\vek{-1\\,000\\\\3\\,000\\\\0}+\\tfrac14\\cdot\\vek{9\\,000\\\\-2\\,000\\\\-11\\,000}=\\vek{1\\,250\\\\2\\,500\\\\-2\\,750}\\quad\\Rightarrow\\quad \\ergebnis{Q_1(1\\,250\\mid2\\,500\\mid-2\\,750)}\\\\\n\\ov{OQ_2}&=\\vek{-1\\,000\\\\3\\,000\\\\0}+\\tfrac12\\cdot\\vek{9\\,000\\\\-2\\,000\\\\-11\\,000}=\\vek{3\\,500\\\\2\\,000\\\\-5\\,500}\\quad\\Rightarrow\\quad \\ergebnis{Q_2(3\\,500\\mid2\\,000\\mid-5\\,500)}\\\\\n\\ov{OQ_3}&=\\vek{-1\\,000\\\\3\\,000\\\\0}+\\tfrac34\\cdot\\vek{9\\,000\\\\-2\\,000\\\\-11\\,000}=\\vek{5\\,750\\\\1\\,500\\\\-8\\,250}\\quad\\Rightarrow\\quad \\ergebnis{Q_3(5\\,750\\mid1\\,500\\mid-8\\,250)}}\n\\antwort{Nach 30, 60 und 90 Minuten ist das U-Boot in $Q_1$, $Q_2$, $Q_3$, nach 120 Minuten am Ziel $P$.}\n\n\\neu",
+   "loesung": "\\teil{a)}\n\\rechnung{\\ov{MP}&=\\vek{8\\,000-(-1\\,000)\\\\1\\,000-3\\,000\\\\-11\\,000-0}=\\vek{9\\,000\\\\-2\\,000\\\\-11\\,000}\\\\\n\\betrag{\\ov{MP}}&=\\sqrt{9\\,000^2+(-2\\,000)^2+(-11\\,000)^2}=\\sqrt{206\\,000\\,000}\\approx14\\,353\\ \\text{(m)}}\n\\rechnung{14\\,353\\,\\mathrm m&\\approx14{,}35\\,\\mathrm{km}\\\\\nv&=14{,}35:2\\approx7{,}18\\ \\text{(km/h)}}\n\\antwort{Das Ziel ist etwa $14{,}35\\,\\mathrm{km}$ entfernt; das U-Boot muss etwa $7{,}2\\,\\tfrac{\\mathrm{km}}{\\mathrm h}$ schnell sein.}\n\\teil{b)}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{-1\\,000\\\\3\\,000\\\\0}+t\\cdot\\vek{9\\,000\\\\-2\\,000\\\\-11\\,000},\\qquad t\\in\\mathbb R}\n\\lehrtext{\\textbf{Begründung} Stützvektor $\\ov{OM}$, Richtungsvektor $\\ov{MP}$: \\(g\\colon\\ \\vec x=\\ov{OM}+t\\cdot\\ov{MP}\\).\nDer Tauchweg selbst ist die Strecke mit $0\\le t\\le1$; $t=1$ entspricht 2 Stunden.}\n\\teil{c)}\n\\nebeneinander{\n\\idee{30 Minuten sind ein Viertel der Zeit, also ein Viertel der Strecke: $t=\\tfrac14,\\ \\tfrac12,\\ \\tfrac34$.}\n\\ansatz{\\ov{OQ_1}=\\ov{OM}+\\tfrac14\\cdot\\ov{MP}}\n}{\n[Skizze]}\n\\rechnung{\\ov{OQ_1}&=\\vek{-1\\,000\\\\3\\,000\\\\0}+\\tfrac14\\cdot\\vek{9\\,000\\\\-2\\,000\\\\-11\\,000}=\\vek{1\\,250\\\\2\\,500\\\\-2\\,750}\\quad\\Rightarrow\\quad \\ergebnis{Q_1(1\\,250\\mid2\\,500\\mid-2\\,750)}\\\\\n\\ov{OQ_2}&=\\vek{-1\\,000\\\\3\\,000\\\\0}+\\tfrac12\\cdot\\vek{9\\,000\\\\-2\\,000\\\\-11\\,000}=\\vek{3\\,500\\\\2\\,000\\\\-5\\,500}\\quad\\Rightarrow\\quad \\ergebnis{Q_2(3\\,500\\mid2\\,000\\mid-5\\,500)}\\\\\n\\ov{OQ_3}&=\\vek{-1\\,000\\\\3\\,000\\\\0}+\\tfrac34\\cdot\\vek{9\\,000\\\\-2\\,000\\\\-11\\,000}=\\vek{5\\,750\\\\1\\,500\\\\-8\\,250}\\quad\\Rightarrow\\quad \\ergebnis{Q_3(5\\,750\\mid1\\,500\\mid-8\\,250)}}\n\\antwort{Nach 30, 60 und 90 Minuten ist das U-Boot in $Q_1$, $Q_2$, $Q_3$, nach 120 Minuten am Ziel $P$.}\n\n\\Needspace{80mm}",
    "bild": {
     "datei": "loesungen/s08/a12.svg",
     "b": 1596,
-    "h": 2709
+    "h": 2848
+   }
+  },
+  {
+   "id": "a1-13",
+   "titel": "Aufgabe 1",
+   "schritt": "s8-13",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "Ermitteln Sie die Spurpunkte der Geraden $g$ und zeichnen Sie damit die Gerade in ein Koordinatensystem. Beschreiben Sie die Lage der Geraden.\\par\na) \\(g\\colon\\vec x=\\vek{-4\\\\8\\\\9}+r\\cdot\\vek{-2\\\\3\\\\3}\\)\\qquad\nb) \\(g\\colon\\vec x=\\vek{10\\\\-4\\\\9}+s\\cdot\\vek{0\\\\2\\\\-3}\\)\\qquad\nc) \\(g\\colon\\vec x=\\vek{5\\\\-2\\\\4}+t\\cdot\\vek{1\\\\0\\\\0}\\)",
+   "loesung": "\\idee{Spurpunkt: eine Koordinate null setzen, nach dem Parameter auflösen, einsetzen.\\\\\nJede Null im Richtungsvektor kostet einen Spurpunkt.}\n\n\\teil{a)}\n\\lehrtext{Im Richtungsvektor steht keine Null: $g$ trifft alle drei Koordinatenebenen.}\n\\spur{$S_{12}$: $x_3=0$}{\n\\hilfe{3. Zeile von $g$:}\\par\n$0=9+3r$\\par\n$r=-3$}{\n\\rechnung{\\ov{OS_{12}}&=\\vek{-4\\\\8\\\\9}+(-3)\\cdot\\vek{-2\\\\3\\\\3}=\\vek{2\\\\-1\\\\0}\\ \\Rightarrow\\ \\ergebnis{S_{12}(2\\mid-1\\mid0)}}}\n\\spur{$S_{13}$: $x_2=0$}{\n\\hilfe{2. Zeile von $g$:}\\par\n$0=8+3r$\\par\n$r=-\\tfrac83$}{\n\\rechnung{\\ov{OS_{13}}&=\\vek{-4\\\\8\\\\9}+\\left(-\\tfrac83\\right)\\cdot\\vek{-2\\\\3\\\\3}=\\vek{\\frac43\\\\0\\\\1}\\ \\Rightarrow\\ \\ergebnis{S_{13}\\left(\\tfrac43\\,\\middle|\\,0\\,\\middle|\\,1\\right)}}}\n\\spur{$S_{23}$: $x_1=0$}{\n\\hilfe{1. Zeile von $g$:}\\par\n$0=-4-2r$\\par\n$r=-2$}{\n\\rechnung{\\ov{OS_{23}}&=\\vek{-4\\\\8\\\\9}+(-2)\\cdot\\vek{-2\\\\3\\\\3}=\\vek{0\\\\2\\\\3}\\ \\Rightarrow\\ \\ergebnis{S_{23}(0\\mid2\\mid3)}}}\n\\nebeneinander[.5]{\n\\hilfe{Parameterwerte der Größe nach:}\n\\rechnung{r&=-3\\ (S_{12}),\\quad r=-\\tfrac83\\ (S_{13}),\\quad r=-2\\ (S_{23})}\n\\antwort{\\raggedright Die Gerade $g$ kommt von unten, denn $x_3=9+3r$ wird mit wachsendem $r$ größer. Sie durchstößt zuerst in $S_{12}(2\\mid-1\\mid0)$ die $x_1x_2$-Ebene, dann in $S_{13}\\left(\\tfrac43\\,\\middle|\\,0\\,\\middle|\\,1\\right)$ die $x_1x_3$-Ebene und zuletzt in $S_{23}(0\\mid2\\mid3)$ die $x_2x_3$-Ebene.}\n}{\n[Skizze]}\n\n\\teil{b)}\n\\lehrtext{Im Richtungsvektor ist die erste Koordinate null. Für jedes $s$ gilt $x_1=10$:\\\\\n$g$ verläuft parallel zur $x_2x_3$-Ebene. Erwartung: kein Spurpunkt $S_{23}$.}\n\\spur{$S_{12}$: $x_3=0$}{\n\\hilfe{3. Zeile von $g$:}\\par\n$0=9-3s$\\par\n$s=3$}{\n\\rechnung{\\ov{OS_{12}}&=\\vek{10\\\\-4\\\\9}+3\\cdot\\vek{0\\\\2\\\\-3}=\\vek{10\\\\2\\\\0}\\ \\Rightarrow\\ \\ergebnis{S_{12}(10\\mid2\\mid0)}}}\n\\spur{$S_{13}$: $x_2=0$}{\n\\hilfe{2. Zeile von $g$:}\\par\n$0=-4+2s$\\par\n$s=2$}{\n\\rechnung{\\ov{OS_{13}}&=\\vek{10\\\\-4\\\\9}+2\\cdot\\vek{0\\\\2\\\\-3}=\\vek{10\\\\0\\\\3}\\ \\Rightarrow\\ \\ergebnis{S_{13}(10\\mid0\\mid3)}}}\n\\spur{$S_{23}$: $x_1=0$}{\n\\hilfe{1. Zeile von $g$:}\\par\n$0=10+s\\cdot0=10$\\fA}{\n\\par\\noindent\\hspace*{8mm}$\\Rightarrow\\ \\ergebnis{\\text{kein Spurpunkt }S_{23}}$}\n\\nebeneinander[.5]{\n\\hilfe{Parameterwerte der Größe nach:}\n\\rechnung{s&=2\\ (S_{13}),\\quad s=3\\ (S_{12})}\n\\antwort{\\raggedright Die Gerade $g$ verläuft im Abstand 10 parallel zur $x_2x_3$-Ebene. Sie kommt von oben, denn $x_3=9-3s$ wird kleiner. Sie durchstößt zuerst in $S_{13}(10\\mid0\\mid3)$ die $x_1x_3$-Ebene und dann in $S_{12}(10\\mid2\\mid0)$ die $x_1x_2$-Ebene.}\n}{\n[Skizze]}\n\n\\teil{c)}\n\\lehrtext{Im Richtungsvektor sind zwei Koordinaten null: $x_2=-2$ und $x_3=4$ für jedes $t$.\\\\\n$g$ verläuft parallel zur $x_1$-Achse. Erwartung: nur der Spurpunkt $S_{23}$.}\n\\spur{$S_{12}$: $x_3=0$}{\n\\hilfe{3. Zeile von $g$:}\\par\n$0=4+t\\cdot0=4$\\fA}{\n\\par\\noindent\\hspace*{8mm}$\\Rightarrow\\ \\ergebnis{\\text{kein Spurpunkt }S_{12}}$}\n\\spur{$S_{13}$: $x_2=0$}{\n\\hilfe{2. Zeile von $g$:}\\par\n$0=-2+t\\cdot0=-2$\\fA}{\n\\par\\noindent\\hspace*{8mm}$\\Rightarrow\\ \\ergebnis{\\text{kein Spurpunkt }S_{13}}$}\n\\spur{$S_{23}$: $x_1=0$}{\n\\hilfe{1. Zeile von $g$:}\\par\n$0=5+t$\\par\n$t=-5$}{\n\\rechnung{\\ov{OS_{23}}&=\\vek{5\\\\-2\\\\4}+(-5)\\cdot\\vek{1\\\\0\\\\0}=\\vek{0\\\\-2\\\\4}\\ \\Rightarrow\\ \\ergebnis{S_{23}(0\\mid-2\\mid4)}}}\n\\nebeneinander[.5]{\n\\antwort{\\raggedright Die Gerade $g$ verläuft parallel zur $x_1$-Achse (in der Höhe $x_3=4$, bei $x_2=-2$). Sie durchstößt nur die $x_2x_3$-Ebene, und zwar in $S_{23}(0\\mid-2\\mid4)$.}\n}{\n[Skizze]}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a1-13.svg",
+    "b": 1596,
+    "h": 4496
+   }
+  },
+  {
+   "id": "a3-13",
+   "titel": "Aufgabe 3",
+   "schritt": "s8-13",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Die Gerade $g$ verläuft parallel zur $x_1x_2$-Ebene. Bestimmen Sie eine Parameterdarstellung der Geraden $g$ und geben Sie die\nKoordinaten der Spurpunkte an.\\par\na) Abbildung mit $P\\left(1\\,\\middle|\\,\\tfrac32\\,\\middle|\\,3\\right)$ und den Spurpunkten $S_{13}$, $S_{23}$\\qquad\nb) Abbildung mit $P(2\\mid4\\mid3)$ und dem Spurpunkt $S_{13}$",
+   "loesung": "\\idee{Parallel zur $x_1x_2$-Ebene heißt: $x_3$ ist fest, hier $x_3=3$ wie bei $P$.\\\\\nDie dritte Koordinate des Richtungsvektors ist null, es gibt keinen Spurpunkt $S_{12}$.}\n\\teil{a)}\n\\hilfe{Abgelesen: $S_{23}$ liegt in der $x_2x_3$-Ebene bei $x_2=2$, $x_3=3$.}\n\\rechnung{&S_{23}(0\\mid2\\mid3),\\qquad P\\left(1\\,\\middle|\\,\\tfrac32\\,\\middle|\\,3\\right)\\\\\n\\ov{S_{23}P}&=\\vek{1-0\\\\\\frac32-2\\\\3-3}=\\vek{1\\\\-\\frac12\\\\0}=\\tfrac12\\cdot\\vek{2\\\\-1\\\\0}}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{0\\\\2\\\\3}+t\\cdot\\vek{2\\\\-1\\\\0},\\ t\\in\\mathbb R}\n\\rechnung{S_{12}\\colon\\ \\text{keiner},\\qquad S_{13}(4\\mid0\\mid3),\\qquad S_{23}(0\\mid2\\mid3)}\n\\lehrtext{\\textbf{Begründung} $S_{12}$: $0=3+t\\cdot0$\\fA.\\quad $S_{13}$: $0=2-t\\Leftrightarrow t=2$:}\n\\rechnung[Orange]{\\ov{OS_{13}}&=\\vek{0\\\\2\\\\3}+2\\cdot\\vek{2\\\\-1\\\\0}=\\vek{4\\\\0\\\\3}}\n\\teil{b)}\n\\hilfe{Abgelesen: $g$ verläuft im Bild waagerecht, also in $x_2$-Richtung; $S_{13}$ liegt bei $x_1=2$, $x_3=3$.}\n\\rechnung{&S_{13}(2\\mid0\\mid3),\\qquad P(2\\mid4\\mid3)\\\\\n\\ov{S_{13}P}&=\\vek{2-2\\\\4-0\\\\3-3}=\\vek{0\\\\4\\\\0}=4\\cdot\\vek{0\\\\1\\\\0}}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{2\\\\4\\\\3}+t\\cdot\\vek{0\\\\1\\\\0},\\ t\\in\\mathbb R}\n\\rechnung{S_{12}\\colon\\ \\text{keiner},\\qquad S_{13}(2\\mid0\\mid3),\\qquad S_{23}\\colon\\ \\text{keiner}}\n\\lehrtext{\\textbf{Begründung} Zwei Nullen im Richtungsvektor: $x_1=2$ und $x_3=3$ für jedes $t$, $g$ ist parallel zur $x_2$-Achse.\n$S_{13}$: $0=4+t\\Leftrightarrow t=-4$.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a3-13.svg",
+    "b": 1596,
+    "h": 2482
+   }
+  },
+  {
+   "id": "a4-13",
+   "titel": "Aufgabe 4",
+   "schritt": "s8-13",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "a) Geben Sie eine Parameterdarstellung der Geraden $g$ durch den Punkt $A$ mit dem Richtungsvektor $\\vec v$ an.\nZeichnen Sie die Gerade in ein Koordinatensystem.\\quad $A(4\\mid2\\mid3)$,\\ \\(\\vec v=\\vek{-2\\\\3\\\\-4}\\)\\par\nb) Bestimmen Sie den Punkt auf $g$, dessen $x_3$-Koordinate null beträgt. Welche geometrische Bedeutung hat dieser Punkt?",
+   "loesung": "\\teil{a)}\n\\nebeneinander[.5]{\n\\rechnung{g\\colon\\ \\vec x&=\\vek{4\\\\2\\\\3}+t\\cdot\\vek{-2\\\\3\\\\-4},\\ t\\in\\mathbb R}\n\\lehrtext{\\textbf{Zum Zeichnen} zwei Punkte: $A(4\\mid2\\mid3)$ und für $t=1$ der Punkt $B(2\\mid5\\mid-1)$.}\n}{\n[Skizze]}\n\\teil{b)}\n\\nebeneinander[.5]{\n\\hilfe{3. Zeile von $g$:}\n\\rechnung{0&=3-4t\\op{t4a}{-3}\\\\\n-3&=-4t\\op{t4b}{:(-4)}\\\\\nt&=\\tfrac34}\n}{\n\\rechnung{\\ov{OS_{12}}&=\\vek{4\\\\2\\\\3}+\\tfrac34\\cdot\\vek{-2\\\\3\\\\-4}=\\vek{\\frac52\\\\\\frac{17}4\\\\0}}\n$\\Rightarrow\\ \\ergebnis{S_{12}\\left(\\tfrac52\\,\\middle|\\,\\tfrac{17}4\\,\\middle|\\,0\\right)}$\n}\n\\antwort{Der Punkt $S_{12}\\left(\\tfrac52\\,\\middle|\\,\\tfrac{17}4\\,\\middle|\\,0\\right)$ ist der Spurpunkt von $g$ in der $x_1x_2$-Ebene:\nDort durchstößt $g$ die $x_1x_2$-Ebene.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a4-13.svg",
+    "b": 1596,
+    "h": 1698
+   }
+  },
+  {
+   "id": "a6-13",
+   "titel": "Aufgabe 6",
+   "schritt": "s8-13",
+   "teile": [],
+   "aufgabe": "Max behauptet: „Eine Gerade, die parallel zur $x_1$-Achse verläuft, hat nur einen Spurpunkt mit der $x_2x_3$-Ebene.“\\par\nEmma entgegnet: „Das ist falsch. Sie kann auch 2 oder 3 Koordinatenebenen treffen.“\\par\nEntscheiden Sie, wer Recht hat.",
+   "loesung": "\\idee{Parallel zur $x_1$-Achse: Im Richtungsvektor sind die 2. und 3. Koordinate null,\\\\ also sind $x_2=s_2$ und $x_3=s_3$ fest.}\n\\rechnung{g\\colon\\ \\vec x&=\\vek{s_1\\\\s_2\\\\s_3}+t\\cdot\\vek{1\\\\0\\\\0},\\ t\\in\\mathbb R}\n\\nebeneinander[.6]{\n\\ue{$S_{23}$: $x_1=0$}\n\\hilfe{1. Zeile:} \\(0=s_1+t\\ \\Leftrightarrow\\ t=-s_1\\): genau ein Punkt $S_{23}(0\\mid s_2\\mid s_3)$.\n\\ue{$S_{13}$: $x_2=0$}\n\\hilfe{2. Zeile:} \\(0=s_2\\): Für $s_2\\ne0$ falsche Aussage, kein Punkt.\nFür $s_2=0$ gilt die Gleichung für jedes $t$: $g$ liegt ganz in der $x_1x_3$-Ebene, es gibt keinen einzelnen Schnittpunkt.\n\\ue{$S_{12}$: $x_3=0$}\n\\hilfe{3. Zeile:} \\(0=s_3\\): ebenso, kein Punkt oder $g$ liegt in der $x_1x_2$-Ebene.\n}{\n[Skizze]}\n\\antwort{Max hat recht: Eine Gerade parallel zur $x_1$-Achse hat genau einen Spurpunkt, $S_{23}$. Emmas Fall gibt es nur, wenn die Gerade\nin einer Koordinatenebene liegt (z.\\,B. die $x_1$-Achse selbst). Dann hat sie mit dieser Ebene unendlich viele Punkte gemeinsam,\ndas sind keine Spurpunkte.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a6-13.svg",
+    "b": 1596,
+    "h": 1420
+   }
+  },
+  {
+   "id": "a7-13",
+   "titel": "Aufgabe 7",
+   "schritt": "s8-13",
+   "teile": [],
+   "aufgabe": "Untersuchen Sie, wie viele Spurpunkte eine Gerade besitzen kann. Schreiben Sie eine Zusammenfassung dazu, in der Sie die verschiedenen\nMöglichkeiten durch Skizzen verdeutlichen.",
+   "loesung": "\\idee{Die Zahl der Nullen im Richtungsvektor $\\vec u$ entscheidet.\\\\\nIst $u_i\\ne0$, so hat die Gleichung $x_i=s_i+t\\cdot u_i=0$ genau eine Lösung $t=-\\frac{s_i}{u_i}$: ein Spurpunkt.\\\\\nIst $u_i=0$, so ist $x_i=s_i$ fest: kein Spurpunkt (oder die Gerade liegt in der Ebene).\\\\\nDrei Nullen gibt es nicht, denn $\\vec u\\ne\\vec 0$.}\n\n\\noindent\\begin{minipage}[t]{.32\\linewidth}\\centering\n\\textbf{3 Spurpunkte}\\\\ keine Null in $\\vec u$\n[Skizze]\\par\n\\small $\\vec x=\\vek{2\\\\2\\\\1}+t\\cdot\\vek{1\\\\2\\\\-1}$\n\\end{minipage}\\hfill\n\\begin{minipage}[t]{.32\\linewidth}\\centering\n\\textbf{2 Spurpunkte}\\\\ eine Null in $\\vec u$\n[Skizze]\\par\n\\small $\\vec x=\\vek{2\\\\2\\\\3}+s\\cdot\\vek{2\\\\-1\\\\0}$\n\\end{minipage}\\hfill\n\\begin{minipage}[t]{.32\\linewidth}\\centering\n\\textbf{1 Spurpunkt}\\\\ zwei Nullen in $\\vec u$\n[Skizze]\\par\n\\small $\\vec x=\\vek{2\\\\3\\\\1}+r\\cdot\\vek{0\\\\0\\\\1}$\n\\end{minipage}\n\n\\antwort{Eine Gerade hat 1, 2 oder 3 Spurpunkte, nie keinen: Jede Null im Richtungsvektor kostet einen Spurpunkt,\nund mindestens eine Koordinate des Richtungsvektors ist nicht null.}\n\\lehrtext{\\textbf{Sonderfälle} Liegt die Gerade in einer Koordinatenebene, hat sie mit dieser Ebene unendlich viele Punkte gemeinsam\n(kein Spurpunkt). Geht die Gerade durch eine Koordinatenachse, fallen zwei Spurpunkte zusammen; durch den Ursprung sogar alle drei\n(dann ist $S_{12}=S_{13}=S_{23}=O$).}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/a7-13.svg",
+    "b": 1596,
+    "h": 1421
+   }
+  },
+  {
+   "id": "a9-13",
+   "titel": "Aufgabe 9",
+   "schritt": "s8-13",
+   "teile": [
+    "c)",
+    "d)",
+    "e)",
+    "f)"
+   ],
+   "aufgabe": "Bestimmen Sie eine Parameterdarstellung der Geraden $g$ mit den angegebenen Eigenschaften.\\par\na) $g$ liegt auf der $x_2$-Achse.\\quad\nb) $g$ verläuft parallel zur $x_3$-Achse durch den Punkt $A(7\\mid4\\mid6)$.\\quad\nc) $g$ hat nur einen Spurpunkt $S_{13}(1\\mid0\\mid1)$.\\quad\nd) $g$ liegt in der $x_2x_3$-Ebene und die 2. und 3. Koordinate aller Punkte auf $g$ sind gleich.\\quad\ne) $g$ verläuft parallel im Abstand 3 zur $x_1x_2$-Ebene, schneidet die $x_3$-Achse und verläuft durch den Punkt $P(3\\mid3\\mid3)$.\\quad\nf) $g$ schneidet die $x_2x_3$-Ebene im Punkt $P(0\\mid5\\mid-2)$ und verläuft parallel zur $x_1$-Achse.",
+   "loesung": "\\idee{Aus den Eigenschaften einen Punkt der Geraden (Stützpunkt) und eine Richtung ablesen.}\n\\zweispaltig{\n\\noindent{\\color{Blue}a)}\\par\n\\lehrtext{Durch $O$, Richtung der $x_2$-Achse.}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{0\\\\0\\\\0}+t\\cdot\\vek{0\\\\1\\\\0},\\ t\\in\\mathbb R}\n}{\n\\noindent{\\color{Blue}b)}\\par\n\\lehrtext{Durch $A$, Richtung der $x_3$-Achse.}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{7\\\\4\\\\6}+t\\cdot\\vek{0\\\\0\\\\1},\\ t\\in\\mathbb R}\n}\n\\zweispaltig{\n\\teil{c)}\n\\lehrtext{Nur ein Spurpunkt: zwei Nullen\\\\ im Richtungsvektor. $g$ soll die\\\\ $x_1x_3$-Ebene ($x_2=0$) treffen, also\\\\\n$u_2\\ne0$: Richtung der $x_2$-Achse,\\\\ Stützpunkt $S_{13}$.}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{1\\\\0\\\\1}+t\\cdot\\vek{0\\\\1\\\\0},\\ t\\in\\mathbb R}\n\\lehrtext{\\textbf{Kontrolle} $x_1=1$, $x_3=1$ für jedes $t$:\\\\ kein $S_{23}$, kein $S_{12}$.}\n}{\n\\teil{d)}\n\\lehrtext{In der $x_2x_3$-Ebene: $x_1=0$ für alle\\\\ Punkte. Gleiche 2. und 3. Koordinate:\\\\\nPunkte $(0\\mid a\\mid a)$, z.\\,B. $O$ und $(0\\mid1\\mid1)$.}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{0\\\\0\\\\0}+t\\cdot\\vek{0\\\\1\\\\1},\\ t\\in\\mathbb R}\n}\n\\zweispaltig{\n\\teil{e)}\n\\lehrtext{Abstand 3 zur $x_1x_2$-Ebene und\\\\ $P(3\\mid3\\mid3)$ auf $g$: $x_3=3$ für alle\\\\ Punkte. Schnitt mit der $x_3$-Achse\\\\\nalso in $Q(0\\mid0\\mid3)$. Richtung $\\ov{QP}$:}\n\\rechnung[Orange]{\\ov{QP}&=\\vek{3\\\\3\\\\0}=3\\cdot\\vek{1\\\\1\\\\0}}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{0\\\\0\\\\3}+t\\cdot\\vek{1\\\\1\\\\0},\\ t\\in\\mathbb R}\n}{\n\\teil{f)}\n\\lehrtext{Stützpunkt $P$, Richtung der $x_1$-Achse.}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{0\\\\5\\\\-2}+t\\cdot\\vek{1\\\\0\\\\0},\\ t\\in\\mathbb R}\n}\n\\lehrtext{Andere Stützpunkte und Vielfache der Richtungsvektoren sind ebenso richtig.}\n\n\\neu",
+   "bild": {
+    "datei": "loesungen/s08/a9-13.svg",
+    "b": 1596,
+    "h": 2326
+   }
+  },
+  {
+   "id": "leitfrage-wie-nah-kommen-sich-zwei-flugzeuge",
+   "titel": "Leitfrage · Wie nah kommen sich zwei Flugzeuge?",
+   "schritt": "s8-14",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)"
+   ],
+   "aufgabe": "Zwei Flugzeuge fliegen auf den Bahnen \\(A\\colon\\ \\vec x=\\vek{-30\\\\0\\\\10}+t\\cdot\\vek{10\\\\0\\\\0}\\) und\n\\(B\\colon\\ \\vec x=\\vek{0\\\\-40\\\\10{,}5}+t\\cdot\\vek{0\\\\10\\\\0}\\) ($t$ in Minuten, Koordinaten in Kilometern), beide zur Zeit $t=0$ am Anfang ihrer Bahn.\\par\na) Zeigen Sie, dass sich die beiden Flugbahnen nicht schneiden.\\par\nb) Geben Sie den Abstand $d(t)$ der beiden Flugzeuge zum Zeitpunkt $t$ an.\\par\nc) Wann sind sich die Flugzeuge am nächsten, und wie nah?\\par\nd) Zwei Flugzeuge müssen waagerecht mindestens 5 nautische Meilen (etwa $9{,}3\\,\\mathrm{km}$) \\emph{oder} senkrecht mindestens\n$300\\,\\mathrm m$ voneinander entfernt sein. Wird das hier eingehalten?",
+   "loesung": "\\teil{a)}\n\\nebeneinander{\n\\idee{Für die Bahnen zählt nur der Ort, nicht die Zeit:\\\\\nzwei verschiedene Parameter, $r$ für $A$ und $s$ für $B$.}\n\\ue{$A=B$}\n\\rechnung{\\vek{-30\\\\0\\\\10}+r\\cdot\\vek{10\\\\0\\\\0}&=\\vek{0\\\\-40\\\\10{,}5}+s\\cdot\\vek{0\\\\10\\\\0}}\n\\hilfe{3. Zeile:} \\(10+r\\cdot0=10{,}5+s\\cdot0\\), also \\(10=10{,}5\\)\\fA\n}{\n[Skizze]}\n\\antwort{Die Gleichung hat keine Lösung: $A$ fliegt immer in 10 km Höhe, $B$ immer in 10,5 km Höhe. Die Flugbahnen schneiden sich nicht.}\n\\teil{b)}\n\\rechnung{d(t)&=\\sqrt{(30-10t)^2+(10t-40)^2+0{,}5^2}}\n\\lehrtext{\\textbf{Begründung} Abstand = Länge des Verbindungsvektors der beiden Orte zur selben Zeit $t$:}\n\\rechnung[Orange]{\\vek{0\\\\-40+10t\\\\10{,}5}-\\vek{-30+10t\\\\0\\\\10}&=\\vek{30-10t\\\\10t-40\\\\0{,}5}}\n\\teil{c)}\n\\idee{$d(t)$ ist am kleinsten, wo $f(t)=\\bigl(d(t)\\bigr)^2$ am kleinsten ist (die Wurzel wächst mit).}\n\\rechnung{f(t)&=(30-10t)^2+(10t-40)^2+0{,}25\\\\\n&=200t^2-1\\,400t+2\\,500{,}25\\\\\nf'(t)&=400t-1\\,400}\n\\rechnung{f'(t)&=0\\\\\n400t-1\\,400&=0\\op{c1}{+1\\,400}\\\\\n400t&=1\\,400\\op{c2}{:400}\\\\\nt&=3{,}5}\n\\hilfe{$f''(t)=400>0$: Minimum.}\n\\rechnung{d(3{,}5)&=\\sqrt{(30-35)^2+(35-40)^2+0{,}25}=\\sqrt{50{,}25}\\approx7{,}09\\ \\text{(km)}}\n\\antwort{Nach 3,5 Minuten sind sich die Flugzeuge am nächsten, ihr Abstand beträgt dann etwa 7,09 km.}\n\\teil{d)}\n\\idee{Waagerechter Abstand: nur $x_1$ und $x_2$; senkrechter Abstand: nur $x_3$.}\n\\rechnung{\\text{waagerecht bei }t=3{,}5\\colon&\\ \\sqrt{(-5)^2+(-5)^2}=\\sqrt{50}\\approx7{,}07\\ \\text{(km)}<9{,}3\\ \\text{(km)}\\\\\n\\text{senkrecht (immer)}\\colon&\\ 10{,}5-10=0{,}5\\ \\text{(km)}=500\\ \\text{(m)}\\ge300\\ \\text{(m)}}\n\\antwort{Waagerecht kommen sich die Flugzeuge mit etwa 7,07 km zu nahe, senkrecht sind sie aber immer 500 m voneinander entfernt.\nDa eine der beiden Bedingungen genügt, wird die Staffelung eingehalten.}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/leitfrage-wie-nah-kommen-sich-zwei-flugzeuge.svg",
+    "b": 1596,
+    "h": 3276
+   }
+  },
+  {
+   "id": "entdecken-1",
+   "titel": "Entdecken 1",
+   "schritt": "s8-15",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "Die Lösungsmenge einer Gleichung der Form $g\\colon ax_1+bx_2=c$ mit $(a,b)\\ne(0,0)$ beschreibt eine Gerade in der Ebene.\nBestimmen Sie für die gegebenen Geraden jeweils eine Gleichung in Parameterform.\\par\na) $g\\colon 2x_1+x_2=1$\\qquad b) $g\\colon x_2=3$\\qquad c) $g\\colon x_1+x_2=0$",
+   "loesung": "\\nebeneinander{\n\\idee{Eine Variable frei wählen ($x_1=t$), die andere damit ausdrücken.\\\\\nOder zwei Punkte ablesen und die Gerade durch sie legen.}\n}{\n[Skizze]}\n\\teil{a)}\n\\rechnung{x_1&=t\\\\ 2t+x_2&=1\\quad\\Leftrightarrow\\quad x_2=1-2t}\n\\rechnung{\\vek{x_1\\\\x_2}&=\\vek{t\\\\1-2t}=\\vek{0\\\\1}+t\\cdot\\vek{1\\\\-2}}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{0\\\\1}+t\\cdot\\vek{1\\\\-2},\\ t\\in\\mathbb R}\n\\teil{b)}\n\\rechnung{x_1&=t,\\qquad x_2=3}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{0\\\\3}+t\\cdot\\vek{1\\\\0},\\ t\\in\\mathbb R}\n\\teil{c)}\n\\rechnung{x_1&=t,\\qquad x_2=-t}\n\\ergebnis{g\\colon\\ \\vec x=\\vek{0\\\\0}+t\\cdot\\vek{1\\\\-1},\\ t\\in\\mathbb R}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/entdecken-1.svg",
+    "b": 1596,
+    "h": 2149
+   }
+  },
+  {
+   "id": "entdecken-2",
+   "titel": "Entdecken 2",
+   "schritt": "s8-15",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Ermitteln Sie zu jeder Parametergleichung eine Gleichung der Form $g\\colon ax_1+bx_2=c$ mit $(a,b)\\ne(0,0)$.\\par\na) \\(g\\colon\\vec x=\\vek{1\\\\2}+t\\cdot\\vek{3\\\\1}\\)\\qquad b) \\(g\\colon\\vec x=\\vek{2\\\\5}+t\\cdot\\vek{-1\\\\5}\\)",
+   "loesung": "\\idee{Zeilenweise aufschreiben und $t$ mit dem Additionsverfahren beseitigen.}\n\\teil{a)}\n\\lgs{lrcrcrl}{\n&x_2&=&2&+&t&\\op{a2}{\\cdot(-3)}\\\\\n&x_1&=&1&+&3t&\\ziel{a2}\\zpfeil{a2}}\n\\rechnung{x_1-3x_2&=1-6}\n\\ergebnis{g\\colon\\ x_1-3x_2=-5}\n\\lehrtext{\\textbf{Kontrolle} Stützpunkt $(1\\mid2)$: $1-3\\cdot2=-5$\\wA}\n\\teil{b)}\n\\lgs{lrcrcrl}{\n&x_1&=&2&-&t&\\op{b2}{\\cdot 5}\\\\\n&x_2&=&5&+&5t&\\ziel{b2}\\zpfeil{b2}}\n\\rechnung{5x_1+x_2&=10+5}\n\\ergebnis{g\\colon\\ 5x_1+x_2=15}\n\\lehrtext{\\textbf{Kontrolle} Stützpunkt $(2\\mid5)$: $5\\cdot2+5=15$\\wA}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/entdecken-2.svg",
+    "b": 1596,
+    "h": 1485
+   }
+  },
+  {
+   "id": "entdecken-3",
+   "titel": "Entdecken 3",
+   "schritt": "s8-15",
+   "teile": [],
+   "aufgabe": "Zeigen Sie am Beispiel von \\(g\\colon\\vec x=\\vek{3\\\\2}+t\\cdot\\vek{4\\\\1}\\), wie man aus einer Parametergleichung einer Geraden die\nSteigung und den $x_2$-Achsenabschnitt von $g$ bestimmen kann.",
+   "loesung": "\\nebeneinander{\n\\idee{Steigung: Der Richtungsvektor geht 4 nach rechts und 1 nach oben (Steigungsdreieck).\\\\\n$x_2$-Achsenabschnitt: der Geradenpunkt mit $x_1=0$.}\n\\rechnung{m&=\\frac{u_2}{u_1}=\\frac14}\n\\hilfe{1. Zeile:} \\(0=3+4t\\ \\Leftrightarrow\\ t=-\\tfrac34\\)\n\\rechnung{x_2&=2+\\left(-\\tfrac34\\right)\\cdot1=\\tfrac54}\n}{\n[Skizze]}\n\\antwort{Die Steigung ist der Quotient der Koordinaten des Richtungsvektors, $m=\\frac{u_2}{u_1}=\\frac14$ (für $u_1\\ne0$).\nDen $x_2$-Achsenabschnitt erhält man mit $x_1=0$: $\\frac54$. Also $g\\colon\\ x_2=\\frac14x_1+\\frac54$.}\n\\lehrtext{\\textbf{Kontrolle} $(3\\mid2)$: $\\frac14\\cdot3+\\frac54=2$\\wA}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/entdecken-3.svg",
+    "b": 1596,
+    "h": 1115
+   }
+  },
+  {
+   "id": "entdecken-4",
+   "titel": "Entdecken 4",
+   "schritt": "s8-15",
+   "teile": [],
+   "aufgabe": "Untersuchen Sie, für welche $t\\in\\mathbb R$ sich die Geraden $g_t$ und $h_t$ schneiden und für welche sie windschief sind.\\par\n\\(g_t\\colon\\vec x=\\vek{-t\\\\1\\\\-2}+r\\cdot\\vek{-1\\\\4\\\\2},\\qquad h_t\\colon\\vec x=\\vek{2\\\\6\\\\4t}+s\\cdot\\vek{1\\\\-1\\\\-2}\\)",
+   "loesung": "\\idee{Gleichsetzen: Für welches $t$ hat das LGS eine Lösung?\\\\\nDanach prüfen, ob die Geraden auch parallel sein können.}\n\\ue{1) $g_t=h_t$}\n\\nebeneinander{\n\\rechnung{\\vek{-t\\\\1\\\\-2}+r\\cdot\\vek{-1\\\\4\\\\2}&=\\vek{2\\\\6\\\\4t}+s\\cdot\\vek{1\\\\-1\\\\-2}\\\\\nr\\cdot\\vek{-1\\\\4\\\\2}-s\\cdot\\vek{1\\\\-1\\\\-2}&=\\vek{2+t\\\\5\\\\2+4t}}\n}{\\lageskizze{schneiden}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &-r&-&s&=&2+t&\\op{d1}{\\cdot 2}\\\\\n\\cdot\\ \\ &4r&+&s&=&5&\\\\\n\\cdot\\ \\ &2r&+&2s&=&2+4t&\\ziel{d1}\\zpfeil{d1}}\n\\rechnung{0&=6+6t\\op{d2}{-6}\\\\\n-6&=6t\\op{d3}{:6}\\\\\nt&=-1}\n\\lehrtext{Für $t\\ne-1$ ist $0=6+6t$ falsch: kein gemeinsamer Punkt.}\n\\ue{Schnittpunkt für $t=-1$}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &-r&-&s&=&1&\\op{d4}{\\cdot 1}\\\\\n\\cdot\\ \\ &4r&+&s&=&5&\\ziel{d4}\\zpfeil{d4}\\\\\n\\Pm\\ \\ &2r&+&2s&=&-2&}\n\\rechnung{3r&=6\\op{d5}{:3}\\\\ r&=2,\\qquad -2-s=1\\ \\Leftrightarrow\\ s=-3}\n\\(\\Pm\\ \\ 2\\cdot2+2\\cdot(-3)=-2\\)\\wA\n\\rechnung{\\ov{OS}&=\\vek{1\\\\1\\\\-2}+2\\cdot\\vek{-1\\\\4\\\\2}=\\vek{-1\\\\9\\\\2}\\quad\\Rightarrow\\quad\\ergebnis{S(-1\\mid9\\mid2)}}\n\\ue{2) $g_t\\parallel h_t$\\,?}\n\\rechnung{\\vek{-1\\\\4\\\\2}&=c\\cdot\\vek{1\\\\-1\\\\-2}\\qquad\\text{1. Zeile: }c=-1,\\quad\\text{2. Zeile: }4=(-1)\\cdot(-1)\\fA}\n$\\Rightarrow$ Die Geraden sind für kein $t$ parallel.\n\\antwort{Für $t=-1$ schneiden sich $g_t$ und $h_t$ im Punkt $S(-1\\mid9\\mid2)$, für $t\\ne-1$ sind sie windschief.}\n\\lehrtext{Probe mit GeoGebra ($t=-1$):\\\\ \\texttt{Gerade((1,1,-2),Vektor((-1,4,2)))}\\\\ \\texttt{Gerade((2,6,-4),Vektor((1,-1,-2)))}}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/entdecken-4.svg",
+    "b": 1596,
+    "h": 3023
+   }
+  },
+  {
+   "id": "entdecken-5",
+   "titel": "Entdecken 5",
+   "schritt": "s8-15",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)"
+   ],
+   "aufgabe": "Untersuchen Sie für jede der folgenden Lagebeziehungen, ob sich $a$, $b$, $c$ und $d$ so wählen lassen, dass die Geraden $g$ und $h$\ndiese Lagebeziehung haben.\\par\n\\(g\\colon\\vec x=\\vek{1\\\\a\\\\2}+r\\cdot\\vek{b\\\\3\\\\4},\\qquad h\\colon\\vec x=\\vek{c\\\\0\\\\3}+t\\cdot\\vek{3\\\\1\\\\d}\\)\\par\na) identisch\\qquad b) parallel und verschieden\\qquad c) sich schneidend\\qquad d) windschief",
+   "loesung": "\\idee{Ein einziger Ansatz genügt: $g$ und $h$ gleichsetzen. Jede Lösung gehört zu einem gemeinsamen Punkt.\\\\\nDie Zahl der Lösungen zeigt die Lage: unendlich viele $\\to$ identisch, genau eine $\\to$ schneidend,\\\\\nkeine $\\to$ echt parallel oder windschief (je nachdem, ob die Richtungsvektoren kollinear sind).}\n\\ue{$g=h$}\n\\rechnung{\\vek{1\\\\a\\\\2}+r\\cdot\\vek{b\\\\3\\\\4}&=\\vek{c\\\\0\\\\3}+t\\cdot\\vek{3\\\\1\\\\d}}\n\\lgs{lrcrl}{\n&1+br&=&c+3t&\\\\\n\\cdot\\ \\ &a+3r&=&t&\\\\\n&2+4r&=&3+dt&}\n\\hilfe{Die 2. Zeile ist schon nach $t$ aufgelöst: $t=a+3r$ in die 1. und 3. Zeile einsetzen und ordnen:}\n\\rechnung{1+br&=c+3a+9r&\\quad&\\Leftrightarrow\\quad (b-9)\\cdot r=c+3a-1\\qquad\\text{(I)}\\\\\n2+4r&=3+da+3dr&&\\Leftrightarrow\\quad (4-3d)\\cdot r=1+da\\qquad\\text{(II)}}\n\\lehrtext{Jetzt hängt alles nur noch an $r$: Jedes $r$, das (I) und (II) erfüllt, liefert einen gemeinsamen Punkt.\\\\\nEntscheidend sind die Faktoren vor $r$: $b-9$ und $4-3d$ sind genau dann beide null,\\\\ wenn die Richtungsvektoren kollinear sind:}\n\\rechnung[Orange]{\\vek{b\\\\3\\\\4}&=3\\cdot\\vek{3\\\\1\\\\d}\\quad\\text{genau für }b=9\\text{ und }d=\\tfrac43\\qquad\\text{(2. Zeile: Faktor }3\\text{)}}\n\\ue{Fall 1: $b=9$ und $d=\\tfrac43$ (parallel)}\n\\rechnung{\\text{(I)}\\colon\\ 0&=c+3a-1,\\qquad\\text{(II)}\\colon\\ 0=1+\\tfrac43a\\quad\\Leftrightarrow\\quad a=-\\tfrac34,\\quad c=1-3\\cdot\\left(-\\tfrac34\\right)=\\tfrac{13}4}\n\\lehrtext{Gelten beide Gleichungen, passt jedes $r$: unendlich viele gemeinsame Punkte, also identisch.\\\\\nIst eine der beiden falsch, passt kein $r$: kein gemeinsamer Punkt, also echt parallel.}\n\\ue{Fall 2: $b\\ne9$ oder $d\\ne\\tfrac43$ (nicht parallel)}\n\\lehrtext{Ist zum Beispiel $b\\ne9$, liefert (I) genau ein $r$. Dieses $r$ muss auch (II) erfüllen:}\n\\rechnung{r&=\\frac{c+3a-1}{b-9}\\quad\\text{in (II):}\\quad (4-3d)\\cdot\\frac{c+3a-1}{b-9}=1+da\\op{e5}{\\cdot(b-9)}\\\\\n&(4-3d)(c+3a-1)=(1+da)(b-9)}\n\\lehrtext{Gilt diese Gleichung, gibt es genau einen gemeinsamen Punkt: $g$ und $h$ schneiden sich.\\\\\nGilt sie nicht, sind $g$ und $h$ windschief.\\\\\nFür $b=9$ und $d\\ne\\tfrac43$ liefert (II) das $r$, und (I) verlangt $c+3a-1=0$: Das ist dieselbe Bedingung.}\n\\ue{Übersicht}\n\\antwort{\\renewcommand{\\arraystretch}{1.5}\\begin{tabular}{@{}l@{\\qquad}l@{}}\nidentisch & $b=9,\\ d=\\tfrac43,\\ a=-\\tfrac34,\\ c=\\tfrac{13}4$\\\\\necht parallel & $b=9,\\ d=\\tfrac43$, aber $a\\ne-\\tfrac34$ oder $c\\ne\\tfrac{13}4$\\\\\nschneidend & $b\\ne9$ oder $d\\ne\\tfrac43$, und $(4-3d)(c+3a-1)=(1+da)(b-9)$\\\\\nwindschief & $b\\ne9$ oder $d\\ne\\tfrac43$, und $(4-3d)(c+3a-1)\\ne(1+da)(b-9)$\n\\end{tabular}}\n\\lehrtext{Damit lassen sich alle vier Lagen herstellen. Beispiele (Werte einsetzen und mit der Übersicht prüfen):}\n\\teil{a)}\n\\antwort{Ja, identisch genau für $a=-\\tfrac34$, $b=9$, $c=\\tfrac{13}4$ und $d=\\tfrac43$.}\n\\teil{b)}\n\\antwort{Ja, zum Beispiel für $a=0$, $b=9$, $c=0$ und $d=\\tfrac43$.}\n\\teil{c)}\n\\hilfe{Wähle $a=0$, $b=10$, $d=0$; die Bedingung $4\\cdot(c-1)=1\\cdot1$ liefert $c=\\tfrac54$.}\n\\antwort{Ja, zum Beispiel für $a=0$, $b=10$, $c=\\tfrac54$ und $d=0$ (Schnittpunkt $\\left(\\tfrac72\\,\\middle|\\,\\tfrac34\\,\\middle|\\,3\\right)$).}\n\\teil{d)}\n\\hilfe{Wähle $a=0$, $b=10$, $c=0$, $d=0$: $\\ 4\\cdot(-1)=-4\\ne1\\cdot1$.}\n\\antwort{Ja, zum Beispiel für $a=0$, $b=10$, $c=0$ und $d=0$.}\n\\lehrtext{\\textbf{Zum Ausprobieren} Setze eigene Werte für $a$, $b$, $c$ und $d$ ein und prüfe die Lage in der Werkstatt.\nPasst sie zur Übersicht?}\n\n\\naechste",
+   "bild": {
+    "datei": "loesungen/s08/entdecken-5.svg",
+    "b": 1596,
+    "h": 3994
+   }
+  },
+  {
+   "id": "entdecken-6",
+   "titel": "Entdecken 6",
+   "schritt": "s8-15",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Zwei Schiffe $S_1$ und $S_2$ fahren mit konstanter Geschwindigkeit auf geradlinigen Kursen. Zu Beginn der Beobachtung befindet sich $S_1$\nauf Position $A(-3\\mid1)$ und fährt mit $15\\,\\mathrm{km/h}$ in Richtung $\\vec r_1$. Zur gleichen Zeit befindet sich $S_2$\nauf Position $B(2\\mid3)$ und fährt mit $20\\,\\mathrm{km/h}$ in Richtung $\\vec r_2$. Alle Koordinaten in Kilometern.\n\\quad \\(\\vec r_1=\\vek{4\\\\3},\\quad\\vec r_2=\\vek{-1\\\\0}\\)\\par\na) Fertigen Sie eine aussagekräftige Skizze an.\\par\nb) Bestimmen Sie, nach wie vielen Minuten ab Beobachtungsbeginn sich die Schiffe am nächsten kommen. Ermitteln Sie auch, wo sie sich\ndann befinden und wie groß ihr kleinster Abstand ist.",
+   "loesung": "\\teil{a)}\n\\nebeneinander[.42]{\n\\idee{Startpunkte, Kurse und die Orte nach 6 und 12 Minuten einzeichnen:\\\\\nSo sieht man, dass die Schiffe aneinander vorbeifahren.}\n\\hilfe{$S_1$ legt in 6 Minuten 1,5 km zurück, $S_2$ 2 km.}\n}{\n[Skizze]}\n\\teil{b)}\n\\idee{Geschwindigkeit als Vektor: Richtungsvektor auf die Länge der Geschwindigkeit bringen.\\\\\nDann die Orte zur Zeit $t$ (in Stunden) und ihren Abstand $d(t)$ aufstellen.}\n\\rechnung{|\\vec r_1|&=\\sqrt{4^2+3^2}=5\\quad\\Rightarrow\\quad \\vec v_1=3\\cdot\\vek{4\\\\3}=\\vek{12\\\\9},\\qquad \\vec v_2=20\\cdot\\vek{-1\\\\0}=\\vek{-20\\\\0}}\n\\rechnung{\\ov{OS_1}(t)&=\\vek{-3\\\\1}+t\\cdot\\vek{12\\\\9},\\qquad \\ov{OS_2}(t)=\\vek{2\\\\3}+t\\cdot\\vek{-20\\\\0}\\\\\n\\ov{S_1S_2}(t)&=\\vek{2-20t-(-3+12t)\\\\3-(1+9t)}=\\vek{5-32t\\\\2-9t}}\n\\hilfe{$d$ ist am kleinsten, wo $f(t)=\\bigl(d(t)\\bigr)^2$ am kleinsten ist:}\n\\rechnung{f(t)&=(5-32t)^2+(2-9t)^2=1\\,105t^2-356t+29\\\\\nf'(t)&=2\\,210t-356=0\\quad\\Leftrightarrow\\quad t=\\tfrac{178}{1\\,105}\\approx0{,}1611\\ \\text{(h)}}\n\\hilfe{$f''(t)=2\\,210>0$: Minimum.}\\quad \\(0{,}1611\\,\\mathrm h=0{,}1611\\cdot60\\,\\mathrm{min}\\approx9{,}7\\,\\mathrm{min}\\)\n\\rechnung{\\ov{OS_1}&\\approx\\vek{-3\\\\1}+0{,}1611\\cdot\\vek{12\\\\9}\\approx\\vek{-1{,}07\\\\2{,}45},\\qquad\n\\ov{OS_2}\\approx\\vek{2\\\\3}+0{,}1611\\cdot\\vek{-20\\\\0}\\approx\\vek{-1{,}22\\\\3}\\\\\nd&=\\sqrt{f\\left(\\tfrac{178}{1\\,105}\\right)}=\\sqrt{\\tfrac{361}{1\\,105}}\\approx0{,}57\\ \\text{(km)}}\n\\antwort{Nach etwa 9,7 Minuten kommen sich die Schiffe am nächsten. $S_1$ ist dann bei etwa $(-1{,}07\\mid2{,}45)$, $S_2$ bei etwa\n$(-1{,}22\\mid3)$; ihr kleinster Abstand beträgt etwa 0,57 km, also rund 570 m.}\n\n\\neu",
+   "bild": {
+    "datei": "loesungen/s08/entdecken-6.svg",
+    "b": 1596,
+    "h": 2529
    }
   },
   {
@@ -104,11 +492,11 @@
     "b)"
    ],
    "aufgabe": "Für jede reelle Zahl $k$ wird die Gerade \\(g_k\\colon \\vec x=\\vek{5-6k\\\\3k\\\\4-9k}+r\\cdot\\vek{2\\\\-1\\\\3}\\) betrachtet.\na) Zeigen Sie, dass für keinen Wert von $k$ der Punkt $(0\\mid0\\mid0)$ auf $g_k$ liegt. [2 BE]\nb) Beurteilen Sie die Aussage: \\emph{Alle Geraden $g_k$ sind identisch.} [3 BE]",
-   "loesung": "\\leitfragen{\\lf{Was bedeutet „Punkt liegt auf $g_k$“ als Gleichung?}\n\\lf{Welche der drei Zeilen liefert $r$ sofort?}\n\\lf{b) Alle $g_k$ haben denselben Richtungsvektor. Was muss dann noch gelten, damit sie identisch sind?}}\n\\teil{a)}\n\\nebeneinander{\n\\idee{Punktprobe mit $O$; sie muss für jedes $k$ scheitern.}\n}{\n[Skizze]}\n\\rechnung{\\vek{0\\\\0\\\\0}&=\\vek{5-6k\\\\3k\\\\4-9k}+r\\cdot\\vek{2\\\\-1\\\\3}\\op{s1}{-\\vek{5-6k\\\\3k\\\\4-9k}}\\\\\n\\vek{-5+6k\\\\-3k\\\\-4+9k}&=r\\cdot\\vek{2\\\\-1\\\\3}}\n\\lgs{lrcrl}{\n\\Pm\\ \\ &-5+6k&=&2r&\\\\\n\\cdot\\ \\ &-3k&=&-r&\\qquad\\vert\\cdot(-1)\\quad\\Leftrightarrow\\quad\\ergebnis{r=3k}\\\\\n&-4+9k&=&3r&}\nP: \\(-5+6k=2\\cdot3k\\ \\Leftrightarrow\\ -5=0\\)\\fA\\ für jedes $k$.\\par\n\\antwort{Der Punkt $(0\\mid0\\mid0)$ liegt für keinen Wert von $k$ auf $g_k$.}\n\\teil{b)}\n\\idee{Alle $g_k$ haben denselben Richtungsvektor, sind also parallel.\\\\\nIdentisch, wenn jeder Stützpunkt auf $g_0$ liegt.}\n\\rechnung{g_0\\colon\\ \\vec x&=\\vek{5\\\\0\\\\4}+s\\cdot\\vek{2\\\\-1\\\\3},\\ s\\in\\mathbb R}\n\\ue{Punktprobe}\n\\rechnung{\\vek{5-6k\\\\3k\\\\4-9k}&=\\vek{5\\\\0\\\\4}+s\\cdot\\vek{2\\\\-1\\\\3}\\op{pp}{-\\vek{5\\\\0\\\\4}}\\\\\n\\vek{-6k\\\\3k\\\\-9k}&=s\\cdot\\vek{2\\\\-1\\\\3}\\quad\\Rightarrow\\quad\\text{für }s=-3k\\text{ erfüllt}}\n\\antwort{Jeder Stützpunkt liegt auf $g_0$. Die Aussage ist wahr: Alle Geraden $g_k$ sind identisch.}\n\\vertiefung{Kürzer geht es, wenn man den Stützvektor zerlegt:}\n\\rechnung[Orange]{\\vek{5-6k\\\\3k\\\\4-9k}&=\\vek{5\\\\0\\\\4}-3k\\cdot\\vek{2\\\\-1\\\\3}}\n\\lehrtext{Mit $r'=r-3k$ beschreibt dann jedes $g_k$ dieselbe Gerade wie $g_0$.}\n\n\\naechste",
+   "loesung": "\\leitfragen{\\lf{Was bedeutet „Punkt liegt auf $g_k$“ als Gleichung?}\n\\lf{Welche der drei Zeilen liefert $r$ sofort?}\n\\lf{b) Alle $g_k$ haben denselben Richtungsvektor. Was muss dann noch gelten, damit sie identisch sind?}}\n\\teil{a)}\n\\nebeneinander{\n\\idee{Punktprobe mit $O$; sie muss für jedes $k$ scheitern.}\n}{\n[Skizze]}\n\\rechnung{\\vek{0\\\\0\\\\0}&=\\vek{5-6k\\\\3k\\\\4-9k}+r\\cdot\\vek{2\\\\-1\\\\3}\\op{s1}{-\\vek{5-6k\\\\3k\\\\4-9k}}\\\\\n\\vek{-5+6k\\\\-3k\\\\-4+9k}&=r\\cdot\\vek{2\\\\-1\\\\3}}\n\\lgs{lrcrl}{\n\\Pm\\ \\ &-5+6k&=&2r&\\\\\n\\cdot\\ \\ &-3k&=&-r&\\um{\\cdot(-1)}\\quad\\Leftrightarrow\\quad\\ergebnis{r=3k}\\\\\n\\Pm\\ \\ &-4+9k&=&3r&}\n\\(\\Pm\\ \\ -5+6k=2\\cdot3k\\ \\Leftrightarrow\\ -5=0\\)\\fA\\ für jedes $k$.\\par\n\\hilfe{Die erste Probe ist schon falsch, die zweite ist nicht mehr nötig.}\n\\antwort{Der Punkt $(0\\mid0\\mid0)$ liegt für keinen Wert von $k$ auf $g_k$.}\n\\teil{b)}\n\\idee{Alle $g_k$ haben denselben Richtungsvektor, sind also parallel.\\\\\nIdentisch, wenn jeder Stützpunkt auf $g_0$ liegt.}\n\\rechnung{g_0\\colon\\ \\vec x&=\\vek{5\\\\0\\\\4}+s\\cdot\\vek{2\\\\-1\\\\3},\\ s\\in\\mathbb R}\n\\ue{Punktprobe mit dem Stützpunkt $P_k$ von $g_k$}\n\\rechnung{\\ov{OP_k}=\\vek{5-6k\\\\3k\\\\4-9k}&=\\vek{5\\\\0\\\\4}+s\\cdot\\vek{2\\\\-1\\\\3}\\op{pp}{-\\vek{5\\\\0\\\\4}}\\\\\n\\vek{-6k\\\\3k\\\\-9k}&=s\\cdot\\vek{2\\\\-1\\\\3}\\quad\\Rightarrow\\quad\\text{für }s=-3k\\text{ erfüllt}}\n\\antwort{Jeder Stützpunkt liegt auf $g_0$. Die Aussage ist wahr: Alle Geraden $g_k$ sind identisch.}\n\\vertiefung{Kürzer geht es, wenn man den Stützvektor zerlegt:}\n\\rechnung[Orange]{\\vek{5-6k\\\\3k\\\\4-9k}&=\\vek{5\\\\0\\\\4}-3k\\cdot\\vek{2\\\\-1\\\\3}}\n\\lehrtext{Mit $r'=r-3k$ beschreibt dann jedes $g_k$ dieselbe Gerade wie $g_0$.}\n\n\\naechste",
    "bild": {
     "datei": "loesungen/s08/abi1.svg",
     "b": 1596,
-    "h": 3146
+    "h": 3244
    }
   },
   {
@@ -117,11 +505,11 @@
    "schritt": "s8-16",
    "teile": [],
    "aufgabe": "\\(g\\colon \\vec x=\\vek{0\\\\1\\\\1}+s\\cdot\\vek{1\\\\0\\\\-1}\\),\\quad \\(h_a\\colon \\vec x=\\vek{0\\\\0\\\\1}+t\\cdot\\vek{1\\\\a\\\\0}\\) mit $a\\in\\mathbb R$.\nWeisen Sie nach, dass $g$ und $h_a$ für jeden Wert von $a$ windschief sind. [3 BE]",
-   "loesung": "\\leitfragen{\\lf{Welche zwei Dinge muss man für „windschief“ zeigen?}\n\\lf{An welcher Stelle steckt $a$, und kann es dort die Rechnung retten?}}\n\\nebeneinander{\n\\idee{Windschief: nicht parallel und kein gemeinsamer Punkt, beides für jedes $a$.}\n\\ue{1) $g\\parallel h_a$ ?}\n\\rechnung{\\vek{1\\\\0\\\\-1}&=c\\cdot\\vek{1\\\\a\\\\0}\\qquad c=1,\\quad -1=1\\cdot0\\fA}\n$\\Rightarrow$ für kein $a$ parallel.\n}{\n[Skizze]}\n\\ue{2) $g=h_a$}\n\\rechnung{\\vek{0\\\\1\\\\1}+s\\cdot\\vek{1\\\\0\\\\-1}&=\\vek{0\\\\0\\\\1}+t\\cdot\\vek{1\\\\a\\\\0}\\\\\ns\\cdot\\vek{1\\\\0\\\\-1}-t\\cdot\\vek{1\\\\a\\\\0}&=\\vek{0\\\\-1\\\\0}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &s&-&t&=&0&\\\\\n\\Pm\\ \\ &&-&at&=&-1&\\\\\n\\cdot\\ \\ &-s&&&=&0&\\qquad\\vert\\cdot(-1)\\quad\\Leftrightarrow\\quad\\ergebnis{s=0}}\n\\rechnung{0-t&=0\\quad\\Leftrightarrow\\quad\\ergebnis{t=0}}\nP: \\(-a\\cdot0=-1\\), also \\(0=-1\\)\\fA\\ für jedes $a$.\\par\n\\antwort{$g$ und $h_a$ sind nie parallel und haben nie einen gemeinsamen Punkt: für jedes $a$ windschief.}\n\n\\naechste",
+   "loesung": "\\leitfragen{\\lf{Welche zwei Dinge muss man für „windschief“ zeigen?}\n\\lf{An welcher Stelle steckt $a$, und kann es dort die Rechnung retten?}}\n\\nebeneinander{\n\\idee{Windschief: nicht parallel und kein gemeinsamer Punkt, beides für jedes $a$.}\n\\ue{1) $g\\parallel h_a$ ?}\n\\rechnung{\\vek{1\\\\0\\\\-1}&=c\\cdot\\vek{1\\\\a\\\\0}\\qquad c=1,\\quad -1=1\\cdot0\\fA}\n$\\Rightarrow$ für kein $a$ parallel.\n}{\n[Skizze]}\n\\ue{2) $g=h_a$}\n\\rechnung{\\vek{0\\\\1\\\\1}+s\\cdot\\vek{1\\\\0\\\\-1}&=\\vek{0\\\\0\\\\1}+t\\cdot\\vek{1\\\\a\\\\0}\\\\\ns\\cdot\\vek{1\\\\0\\\\-1}-t\\cdot\\vek{1\\\\a\\\\0}&=\\vek{0\\\\-1\\\\0}}\n\\lgs{lrcrcrl}{\n\\cdot\\ \\ &s&-&t&=&0&\\\\\n\\Pm\\ \\ &&-&at&=&-1&\\\\\n\\cdot\\ \\ &-s&&&=&0&\\um{\\cdot(-1)}\\quad\\Leftrightarrow\\quad\\ergebnis{s=0}}\n\\rechnung{0-t&=0\\quad\\Leftrightarrow\\quad\\ergebnis{t=0}}\n\\(\\Pm\\ \\ -a\\cdot0=-1\\), also \\(0=-1\\)\\fA\\ für jedes $a$.\\par\n\\antwort{$g$ und $h_a$ sind nie parallel und haben nie einen gemeinsamen Punkt: für jedes $a$ windschief.}\n\n\\naechste",
    "bild": {
     "datei": "loesungen/s08/abi2.svg",
     "b": 1596,
-    "h": 2060
+    "h": 2087
    }
   },
   {
@@ -137,7 +525,7 @@
    "bild": {
     "datei": "loesungen/s08/abi3.svg",
     "b": 1596,
-    "h": 2979
+    "h": 3005
    }
   },
   {
@@ -153,7 +541,7 @@
    "bild": {
     "datei": "loesungen/s08/abi4.svg",
     "b": 1596,
-    "h": 2719
+    "h": 2745
    }
   },
   {
