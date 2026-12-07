@@ -1,0 +1,12 @@
+{
+ "hinweis": "Kleiner Anstoß: feste Leitfragen der Lehrkraft (Andreas 07.12.2026), ohne KI. Je Aufgabe (Kennung wie in loesungen/s08.json) und Teilaufgabe höchstens zwei Fragen; \"\" = ganze Aufgabe. Mathematik zwischen $…$.",
+ "serie": 8,
+ "aufgaben": {
+  "a7": {"schritt": "s8-11", "teile": {"": ["Welchen Teil der Parameterdarstellung haben zwei parallele Geraden gemeinsam?"]}},
+  "a8": {"schritt": "s8-11", "teile": {
+   "a)": ["Was muss für die Richtungsvektoren gelten?", "Wie stellst du sicher, dass sich die Geraden nicht schneiden?"],
+   "b)": ["Woran erkennst du an zwei Parameterdarstellungen, ob die Geraden parallel sind?"],
+   "c)": ["Welchen Punkt von $g$ kannst du sofort angeben?"]}},
+  "a9": {"schritt": "s8-11", "teile": {"": ["Was bedeutet „$g$ und $h$ schneiden sich“ als Gleichung?", "Wie viele Gleichungen und wie viele unbekannte Parameter hat das System, und was folgt daraus für $p$?"]}}
+ }
+}
