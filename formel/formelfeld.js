@@ -18,6 +18,10 @@ const B = (k) => ({ latex: k, shift: { latex: k.toUpperCase(), class: 'small' },
 const ZURUECK = { label: '[backspace]', width: 2 };
 const ENTER = { label: '[return]', width: 2 };
 
+// Dezimalkomma und Malzeichen deutlich verschieden (Andreas 08.12.2026): das Komma rechnet die Werkstatt als
+// Dezimalkomma; das Malzeichen steht als großer, mittiger Punkt auf der Taste (eingefügt wird \\cdot)
+const KOMMA = { insert: '{,}', label: ',', tooltip: 'Dezimalkomma, z. B. 1,5' };
+const MAL = { insert: '\\cdot', latex: '\\bullet', class: 'small', tooltip: 'mal' };
 const XVEK = F('\\overrightarrow{x}', { tooltip: 'Ortsvektor x⃗ (für Geraden und Ebenen)' });
 // Festes Raster auf allen Seiten (wie bei GeoGebra, Desmos und MathLive): 8 gleich breite Spalten,
 // rechts eine feste Steuerspalte (zwei Spalten breit). Ziffernblock wie beim Taschenrechner (7-8-9 oben).
@@ -41,9 +45,9 @@ const REITER = {
     label: '123', tooltip: 'Zahlen, Terme und Rechenzeichen',
     rows: raster([
       ['x', 't', L1('\\pi'), 'e', '7', '8', '9', F('\\frac{#@}{#?}', { tooltip: 'Bruch' })],
-      [F('#@^{2}', { latex: 'x^2', tooltip: 'Quadrat' }), POTENZ, G(F('\\sqrt{#0}', { tooltip: 'Wurzel' }), [F('\\sqrt[#?]{#0}', { tooltip: 'n-te Wurzel' })]), F('\\left|#0\\right|', { label: BETRAG, tooltip: 'Betrag' }), '4', '5', '6', T('\\cdot', '·')],
+      [F('#@^{2}', { latex: 'x^2', tooltip: 'Quadrat' }), POTENZ, G(F('\\sqrt{#0}', { tooltip: 'Wurzel' }), [F('\\sqrt[#?]{#0}', { tooltip: 'n-te Wurzel' })]), F('\\left|#0\\right|', { label: BETRAG, tooltip: 'Betrag' }), '4', '5', '6', MAL],
       ['(', ')', T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), ';', '1', '2', '3', '-'],
-      ['<', '>', F('\\le'), F('\\ge'), '0', T('{,}', ','), '=', '+'],
+      ['<', '>', F('\\le'), F('\\ge'), '0', KOMMA, '=', '+'],
     ]),
   },
   funktionen: {
@@ -54,16 +58,16 @@ const REITER = {
       [G(F('f(x)='), [F('f_{t}(x)=', { latex: 'f_t(x)=' }), F("f_{t}'(x)", { latex: "f_t'(x)" }), F('g(x)='), F('f(x)=\\begin{cases}#0 & \\text{für } #?\\\\ #? & \\text{für } #?\\end{cases}', { latex: 'f(x)=\\begin{cases}\\square\\\\ \\square\\end{cases}', tooltip: 'abschnittsweise, zwei Teile' }), F('f(x)=\\begin{cases}#0 & \\text{für } #?\\\\ #? & \\text{für } #?\\\\ #? & \\text{für } #?\\end{cases}', { latex: 'f(x)=\\begin{cases}\\square\\\\ \\square\\\\ \\square\\end{cases}', tooltip: 'abschnittsweise, drei Teile' })]), F("f'(x)"), G(F("f''(x)"), [F("f'''(x)")]), 'x', 't', F('\\pi'), T('\\text{ für }', 'für'), F('\\left(#@\\right)', { latex: '(\\square)', tooltip: 'Klammerpaar' })],
       [G(F('\\int_{#?}^{#?}#?\\,\\mathrm{d}x', { latex: '\\int_a^b', tooltip: 'bestimmtes Integral' }), [F('\\int #?\\,\\mathrm{d}x', { latex: '\\int\\square\\,\\mathrm{d}x', tooltip: 'unbestimmtes Integral' }), LIMINT, F('\\pi\\int_{#?}^{#?}\\left(#?\\right)^{2}\\,\\mathrm{d}x', { latex: '\\pi\\int_a^b(\\square)^2\\mathrm{d}x', tooltip: 'Rotationskörper' })]), G(F('\\lim_{x\\to#?}', { tooltip: 'Grenzwert' }), [LIMINT]), F('\\infty'), F('\\frac{#@}{#?}', { tooltip: 'Bruch' }), POTENZ, G(F('\\sqrt{#0}'), [F('\\sqrt[#?]{#0}', { tooltip: 'n-te Wurzel' })]), F('\\left|#0\\right|', { label: BETRAG, tooltip: 'Betrag' }), F('e^{#0}', { latex: 'e^x' })],
       [T('\\sin(#0)', 'sin'), T('\\cos(#0)', 'cos'), T('\\tan(#0)', 'tan'), F('\\sin^{-1}(#0)', { latex: '\\sin^{-1}' }), F('\\cos^{-1}(#0)', { latex: '\\cos^{-1}' }), F('\\tan^{-1}(#0)', { latex: '\\tan^{-1}' }), T('\\ln(#0)', 'ln'), F('\\log_{#?}(#0)', { latex: '\\log_a b', tooltip: 'Logarithmus von b zur Basis a' })],
-      ['<', F('\\le'), '>', F('\\ge'), '=', '+', '-', T('\\cdot', '·')],
+      ['<', F('\\le'), '>', F('\\ge'), '=', '+', '-', MAL],
     ]),
   },
   vektoren: {
     label: 'Vektoren', tooltip: 'Punkte, Vektoren, Geraden, Ebenen',
     rows: raster([
-      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { tooltip: 'Vektor im Raum', label: vekLabel(3) }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { tooltip: 'Vektor in der Ebene', label: vekLabel(2) }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), XVEK, '7', '8', '9', T('\\cdot', '·')],
+      [F('\\begin{pmatrix}#0\\\\#?\\\\#?\\end{pmatrix}', { tooltip: 'Vektor im Raum', label: vekLabel(3) }), F('\\begin{pmatrix}#0\\\\#?\\end{pmatrix}', { tooltip: 'Vektor in der Ebene', label: vekLabel(2) }), F('\\overrightarrow{#0}', { tooltip: 'Vektor mit Pfeil' }), XVEK, '7', '8', '9', MAL],
       ['g', 'h', 'E', ':', '4', '5', '6', '+'],
       ['r', 's', 't', F('\\in', { tooltip: 'liegt auf (Punktprobe), s ∈ ℝ' }), '1', '2', '3', '-'],
-      [F('\\left(#@\\right)', { latex: '(\\square)', tooltip: 'Klammerpaar, z. B. A(1|2|3)' }), T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), F('\\left|#0\\right|', { label: BETRAG, tooltip: 'Länge (Betrag)' }), F('\\perp', { tooltip: 'orthogonal' }), '0', T('{,}', ','), F('\\mathbb{R}'), '='],
+      [F('\\left(#@\\right)', { latex: '(\\square)', tooltip: 'Klammerpaar, z. B. A(1|2|3)' }), T('\\mid', '|', { tooltip: 'Koordinaten trennen' }), F('\\left|#0\\right|', { label: BETRAG, tooltip: 'Länge (Betrag)' }), F('\\perp', { tooltip: 'orthogonal' }), '0', KOMMA, F('\\mathbb{R}'), '='],
     ]),
   },
   logik: {
@@ -79,10 +83,10 @@ const REITER = {
     label: 'P(X)', tooltip: 'Stochastik: Wahrscheinlichkeit, Binomialverteilung, Erwartungswert',
     // Ziffernblock an derselben Stelle wie auf 123 und Vektoren
     rows: raster([
-      [G(F('P(X=#0)', { latex: 'P(X=k)' }), [F('P(X\\le #0)', { latex: 'P(X\\le k)' }), F('P(X\\ge #0)', { latex: 'P(X\\ge k)' }), F('P(#0\\le X\\le #?)', { latex: 'P(a\\le X\\le b)' }), F('P(#0)', { latex: 'P(A)' }), F('P_{#?}(#0)', { latex: 'P_B(A)', tooltip: 'bedingte Wahrscheinlichkeit' })]), F('\\binom{#0}{#?}', { tooltip: 'Binomialkoeffizient' }), F('#@!', { latex: 'n!', tooltip: 'Fakultät' }), F('\\frac{#@}{#?}', { tooltip: 'Bruch' }), '7', '8', '9', T('\\cdot', '·')],
+      [G(F('P(X=#0)', { latex: 'P(X=k)' }), [F('P(X\\le #0)', { latex: 'P(X\\le k)' }), F('P(X\\ge #0)', { latex: 'P(X\\ge k)' }), F('P(#0\\le X\\le #?)', { latex: 'P(a\\le X\\le b)' }), F('P(#0)', { latex: 'P(A)' }), F('P_{#?}(#0)', { latex: 'P_B(A)', tooltip: 'bedingte Wahrscheinlichkeit' })]), F('\\binom{#0}{#?}', { tooltip: 'Binomialkoeffizient' }), F('#@!', { latex: 'n!', tooltip: 'Fakultät' }), F('\\frac{#@}{#?}', { tooltip: 'Bruch' }), '7', '8', '9', MAL],
       [G(F('B_{#0;#?}(#?)', { latex: 'B_{n;p}(k)', tooltip: 'Binomialverteilung' }), [F('F_{#0;#?}(#?)', { latex: 'F_{n;p}(k)', tooltip: 'kumulierte Binomialverteilung' })]), L1('\\mu'), L1('\\sigma'), F('\\sum_{#?}^{#?}#?', { latex: '\\sum', tooltip: 'Summe' }), '4', '5', '6', '+'],
       ['X', 'n', 'p', 'k', '1', '2', '3', '-'],
-      [G(F('E(X)'), [F('V(X)'), F('\\sigma(X)')]), G(F('\\le'), [F('<')]), G(F('\\ge'), [F('>')]), '=', '0', T('{,}', ','), F('\\approx'), F('\\left(#@\\right)', { latex: '(\\square)', tooltip: 'Klammerpaar' })],
+      [G(F('E(X)'), [F('V(X)'), F('\\sigma(X)')]), G(F('\\le'), [F('<')]), G(F('\\ge'), [F('>')]), '=', '0', KOMMA, F('\\approx'), F('\\left(#@\\right)', { latex: '(\\square)', tooltip: 'Klammerpaar' })],
     ]),
   },
   buchstaben: {
@@ -100,7 +104,7 @@ const REITER = {
       ['\\alpha', '\\beta', '\\gamma', '\\delta', '\\varepsilon', '\\zeta', '\\eta', '\\theta'].map(L1),
       ['\\lambda', '\\mu', '\\nu', '\\xi', '\\pi', '\\rho', '\\sigma', '\\tau'].map(L1),
       ['\\varphi', '\\chi', '\\psi', '\\omega', '\\Gamma', '\\Delta', '\\Sigma', '\\Omega'].map(L1),
-      ['+', '-', T('\\cdot', '·'), '=', '(', ')', ';', ','],
+      ['+', '-', MAL, '=', '(', ')', ';', ','],
     ]),
   },
 };
