@@ -12,6 +12,11 @@
 // Tagesgrenze; je Teilaufgabe höchstens zwei, die zweite erst auf „Noch ein Anstoß“; darunter 👍/👎. Gezeigt und
 // bewertet wird als Ereignis „hilfe“ gemeldet (Text anstoss:…, anstoss-ja:…, anstoss-nein:…), anonym wie die übrigen.
 // Aufgaben ohne Leitfragen haben keinen Anstoß-Knopf. (Die Serveraktion „anstoss“ ohne Gespräch ruft die App nicht mehr.)
+// Mentor-Prinzip (Andreas 08.12.2026, nach dem Kurstest): Der Befund zeigt sofort alle Stellen mit Aufgabenteil,
+// Art des Fehlers, Zitat und Hinweis; je Stelle „Darüber sprechen“ öffnet das Mentorgespräch (Schreiben, Neue Fassung,
+// Das stimmt nicht, Erledigt). Anstoß wo/was und „Ich verstehe den Hinweis nicht“ gibt es nur noch in Gesprächen nach
+// dem alten Verfahren (art 'polya', später Talentförderung). Unter dem Kleinen Anstoß: „Nachfragen“, ein Mentorgespräch
+// zum Ansatz (eigener Verlauf im Gerät, Schlüssel oberstufen-nachfragen-…).
 // Der Kurs zeichnet sich bei jedem Klick neu; deshalb liegt der Zustand hier je Schritt und wird nach jedem
 // Zeichnen wieder eingehängt (montieren).
 import * as A from './anmeldung.js';
@@ -34,6 +39,7 @@ const gezaehlt = new Set(); // Musterlösung je Aufgabe nur einmal melden
 const lesen = (k, n = null) => { try { return JSON.parse(localStorage.getItem(k)) ?? n; } catch { return n; } };
 const schreiben = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* egal */ } };
 const gKey = (nr, id) => `oberstufen-gespraech-${nr}-${id}`;
+const nKey = (nr, id) => `oberstufen-nachfragen-${nr}-${id}`;
 const STEINE = 'oberstufen-stolpersteine';
 
 function loesungen(nr) {
@@ -167,7 +173,7 @@ function zeichnen(el, nr, auf, daten) {
   const steine = lesen(STEINE, []).filter((s) => s.serie === nr && s.aufgabe === a.id);
   const stolper = steine.length ? `<div class="m-lw-stolperstein"><b>Mein Stolperstein</b>${steine.map((s) => `<p>${esc(s.text)} <button type="button" class="m-lw-klein" data-lw-stein="${esc(s.tag)}" aria-label="Notiz entfernen">×</button></p>`).join('')}</div>` : '';
   let unten = '';
-  if (z.offen === 'anstoss' && fest) unten = anstossFeld(z, fest);
+  if (z.offen === 'anstoss' && fest) unten = anstossFeld(z, fest) + nachfragenFeld(z, lesen(nKey(nr, a.id)), an);
   if (z.offen === 'pruefen') unten = !an ? hinweisAnmelden() : gespraechFeld(z, a, gs);
   if (z.offen === 'ki') unten = eigeneKi(z, a, daten);
   if (z.offen === 'auswertung') unten = auswertungFeld(z, a, auf, daten);
@@ -189,6 +195,20 @@ function zeichnen(el, nr, auf, daten) {
 }
 
 const hinweisAnmelden = () => `<p class="m-lw-info">Die Prüfung gibt es nach der Anmeldung (oben rechts „Anmelden“). Anstoß und Musterlösung kannst du jederzeit ansehen.</p>`;
+
+// Nachfragen (Andreas 08.12.2026): Mentorgespräch für alle, die noch keinen Ansatz haben; Ziel ist ein eigener Ansatz
+function nachfragenFeld(z, ng, an) {
+  if (!an) return '<p class="m-lw-info klein">Nach der Anmeldung kannst du hier nachfragen.</p>';
+  const verlauf = ng?.verlauf?.length ? `<div class="m-lw-verlauf" aria-live="polite">${ng.verlauf.map((v) => blase(v)).join('')}</div>` : '';
+  if (!ng && !z.nachfragenOffen) return '<div class="m-lw-knoepfe"><button type="button" class="m-knopf hell" data-lw-nachfragen-auf>Nachfragen</button></div>';
+  if (z.laeuft) return `${verlauf}<p class="m-lw-warte">${esc(z.laeuft)}</p>`;
+  const bilder = z.bilder.length ? `<div class="m-lw-bilder">${z.bilder.map((b, i) => `<span><img src="data:${b.typ};base64,${b.daten}" alt="Bild ${i + 1}"><button type="button" data-lw-weg="${i}" aria-label="Bild entfernen">×</button></span>`).join('')}</div>` : '';
+  return `<div class="m-lw-nachfragen"><b>Nachfragen</b>${ng ? '' : '<p class="m-lw-info klein">Schreib, wo du hängst oder was du schon weißt. Eine Zeichnung kannst du als Foto mitschicken.</p>'}
+    ${verlauf}
+    <textarea class="m-lw-text" rows="2" maxlength="1000" placeholder="${ng ? 'Deine Antwort oder Frage' : 'z. B. „Ich weiß nicht, wie ich anfangen soll.“'}" data-lw-entwurf>${esc(z.entwurf || '')}</textarea>
+    ${bilder}
+    <div class="m-lw-knoepfe"><button type="button" class="m-knopf" data-lw-nachfragen>Senden</button><label class="m-knopf hell m-lw-datei">Zeichnung als Foto<input type="file" accept="image/*" data-lw-datei hidden></label>${ng ? '<button type="button" class="m-knopf hell" data-lw-nachfragen-neu>Neu beginnen</button>' : ''}${restText(z)}</div></div>`;
+}
 
 // Feste Leitfragen: Teil wählen (falls mehrere), dann Frage für Frage
 function anstossFeld(z, fest) {
@@ -215,7 +235,16 @@ function eingabeFeld(z) {
     <textarea class="m-lw-text" rows="3" maxlength="6000" placeholder="… oder hier tippen (oder ergänzen)" data-lw-text>${esc(z.text)}</textarea>`;
 }
 
-const blase = (v) => {
+// Befundliste (Mentor): je Stelle Teil, Art, Zitat, Hinweis; Knopf „Darüber sprechen“ nur an der jüngsten Liste
+const befundListe = (v, knoepfe) => `<ol class="m-lw-stellen">${v.stellen.map((x, i) => `<li><b>${x.teil ? `${esc(x.teil)} · ` : ''}${esc(x.art)}</b>
+    <p>„${setzen(x.zitat)}“</p>${x.hinweis ? `<p class="m-lw-info">${setzen(x.hinweis)}</p>` : ''}
+    ${knoepfe ? `<button type="button" class="m-knopf hell klein" data-lw-stelle="${i + 1}">Darüber sprechen</button>` : ''}</li>`).join('')}</ol>`;
+const blase = (v, knoepfe = false) => {
+  if (v.stellen?.length || v.tipps?.length || v.rueckfrage) {
+    return `<div class="m-lw-blase ki art-${esc(v.art)}"><p>${setzen(v.text)}</p>${v.stellen?.length ? befundListe(v, knoepfe) : ''}
+      ${(v.tipps || []).map((t) => `<p class="m-lw-info"><b>Tipp:</b> ${setzen(t)}</p>`).join('')}${v.rueckfrage ? `<p><b>Rückfrage:</b> ${setzen(v.rueckfrage)}</p>` : ''}
+      ${v.frage && knoepfe ? `<p>${esc(v.frage)}</p>` : ''}</div>`;
+  }
   if (v.von === 'ich') return `<div class="m-lw-blase ich"><p>${v.bilder ? `<span class="m-lw-marke">${v.bilder === 1 ? 'Foto' : `${v.bilder} Fotos`}</span> ` : ''}${esc(v.text)}</p></div>`;
   const titel = v.art === 'anstoss' && v.stelle ? `<b>Anstoß · Stelle ${v.stelle} · ${v.stufe === 1 ? 'wo' : 'was'}</b>` : v.art === 'nicht_verstanden' ? '<b>Erklärung</b>' : '';
   return `<div class="m-lw-blase ki art-${esc(v.art)}">${titel}<p>${setzen(v.text)}</p></div>`;
@@ -231,15 +260,23 @@ function gespraechFeld(z, a, gs) {
       <div class="m-lw-knoepfe">${teile}<button type="button" class="m-knopf" data-lw-los="pruefen">Prüfen</button>${restText(z)}</div>${hinweis}`;
   }
   const letzte = gs.verlauf.at(-1);
+  const mentor = (gs.art || 'polya') !== 'polya';
   let aktion = '';
   if (z.laeuft) aktion = `<p class="m-lw-warte">${esc(z.laeuft)}</p>`;
   else if (z.eingabe === 'neu') {
     aktion = `${eingabeFeld(z)}<p class="m-lw-info klein">Ganze Lösung, ein Ausschnitt oder nur die geänderte Zeile.</p>
       <div class="m-lw-knoepfe"><button type="button" class="m-knopf" data-lw-senden="neu">Neue Fassung prüfen</button><button type="button" class="m-knopf hell" data-lw-abbrechen>Abbrechen</button>${restText(z)}</div>`;
   } else if (z.eingabe === 'frage' || z.eingabe === 'widerspruch') {
-    const ph = z.eingabe === 'frage' ? 'Deine Frage, z. B. „Warum darf ich nicht zweimal t nehmen?“' : 'Was stimmt nicht? z. B. „Da steht −4t.“';
+    const ph = z.eingabe === 'widerspruch' ? 'Was stimmt nicht? z. B. „Da steht −4t.“' : mentor ? 'Deine Antwort oder Frage' : 'Deine Frage, z. B. „Warum darf ich nicht zweimal t nehmen?“';
     aktion = `<textarea class="m-lw-text" rows="2" maxlength="1000" placeholder="${esc(ph)}" data-lw-entwurf>${esc(z.entwurf || '')}</textarea>
       <div class="m-lw-knoepfe"><button type="button" class="m-knopf" data-lw-senden="${z.eingabe}">Senden</button><button type="button" class="m-knopf hell" data-lw-abbrechen>Abbrechen</button>${restText(z)}</div>`;
+  } else if (mentor) {
+    aktion = `<div class="m-lw-aktionen">
+        <button type="button" class="m-knopf${gs.offen > 0 && letzte?.stellen ? ' hell' : ''}" data-lw-zug="frage">Schreiben</button>
+        <button type="button" class="m-knopf hell" data-lw-zug="neu">Neue Fassung</button>
+        <button type="button" class="m-knopf hell" data-lw-zug="widerspruch">Das stimmt nicht</button>
+        <button type="button" class="m-knopf hell" data-lw-zug="erledigt">Erledigt</button>
+      </div>`;
   } else {
     const unklar = letzte?.von === 'ki' && letzte.art === 'anstoss' && letzte.stelle ? '<button type="button" class="m-lw-link" data-lw-senden="nicht_verstanden">Ich verstehe den Hinweis nicht</button>' : '';
     aktion = `${unklar}<div class="m-lw-aktionen">
@@ -250,7 +287,8 @@ function gespraechFeld(z, a, gs) {
         <button type="button" class="m-knopf hell" data-lw-zug="erledigt">Erledigt</button>
       </div>`;
   }
-  return `<div class="m-lw-verlauf" aria-live="polite">${gs.verlauf.map(blase).join('')}</div>${aktion}${hinweis}`;
+  const juengste = gs.verlauf.map((v) => !!v.stellen).lastIndexOf(true);
+  return `<div class="m-lw-verlauf" aria-live="polite">${gs.verlauf.map((v, i) => blase(v, i === juengste && gs.offen > 0 && !z.laeuft)).join('')}</div>${aktion}${hinweis}`;
 }
 const restText = (z) => (z.rest != null && z.rest <= 5 ? `<span class="m-lw-info">Heute noch ${z.rest} Nachrichten</span>` : '');
 
@@ -315,7 +353,7 @@ function auswertungFeld(z, a, auf, daten) {
     const mitStellen = anzahl - richtig;
     return `<tr class="${x.id === a.id ? 'jetzt' : ''}"><th>${esc(x.titel.split('·')[0].trim())}</th><td>${anzahl}</td><td>${richtig}</td><td>${mitStellen ? (schnitt / mitStellen).toFixed(1) : '–'}</td>
       <td>${n(x.id, 'anstoss', 1)} / ${n(x.id, 'anstoss', 2)}</td><td>${n(x.id, 'nicht_verstanden')}</td><td>${n(x.id, 'frage')}</td><td>${erg(x.id, 'neu').reduce((s, y) => s + y.n, 0)}</td>
-      <td>${n(x.id, 'widerspruch')}</td><td>${n(x.id, 'erledigt')}</td><td>${n(x.id, 'frueh_anstoss') + hz(x.id, 'anstoss:')}</td><td>${hz(x.id, 'anstoss-ja:')} / ${hz(x.id, 'anstoss-nein:')}</td><td>${n(x.id, 'prompt')}</td><td>${n(x.id, 'musterloesung')}</td></tr>`;
+      <td>${n(x.id, 'widerspruch')}</td><td>${n(x.id, 'erledigt')}</td><td>${n(x.id, 'stelle_gespraech')}</td><td>${n(x.id, 'nachfragen')}</td><td>${n(x.id, 'frueh_anstoss') + hz(x.id, 'anstoss:')}</td><td>${hz(x.id, 'anstoss-ja:')} / ${hz(x.id, 'anstoss-nein:')}</td><td>${n(x.id, 'prompt')}</td><td>${n(x.id, 'musterloesung')}</td></tr>`;
   }).join('');
   const fehl = w.fehl.filter((x) => z.alleAufgaben || x.aufgabe === a.id);
   const titel = (id) => esc(alle.find((x) => x.id === id)?.titel.split('·')[0].trim() || id);
@@ -326,7 +364,7 @@ function auswertungFeld(z, a, auf, daten) {
       <label class="m-lw-teil"><input type="checkbox" data-lw-alle ${z.alleAufgaben ? 'checked' : ''}> Details für alle Aufgaben</label>
       <button type="button" class="m-knopf hell" data-lw-neu-laden>Neu laden</button></div>
     <div class="m-lw-tabelle"><table>
-      <thead><tr><th>Aufgabe</th><th title="Erste Prüfungen">Geprüft</th><th title="Beim ersten Prüfen richtig">gleich richtig</th><th title="Durchschnittliche Zahl der Stellen, wenn nicht richtig">Ø Stellen</th><th title="Anstöße Stufe 1 (wo) / Stufe 2 (was)">Anstoß wo/was</th><th title="Ich verstehe den Hinweis nicht">nicht verstanden</th><th>Fragen</th><th>Neue Fassung</th><th title="Das stimmt nicht">Widerspruch</th><th>Erledigt</th><th title="Kleiner Anstoß (Leitfrage) gezeigt">Kleiner Anstoß</th><th title="Hat der Anstoß geholfen? ja / nein">👍 / 👎</th><th title="Prompt für die eigene KI kopiert">Eigene KI</th><th title="Musterlösung geöffnet">Muster­lösung</th></tr></thead>
+      <thead><tr><th>Aufgabe</th><th title="Erste Prüfungen">Geprüft</th><th title="Beim ersten Prüfen richtig">gleich richtig</th><th title="Durchschnittliche Zahl der Stellen, wenn nicht richtig">Ø Stellen</th><th title="Anstöße Stufe 1 (wo) / Stufe 2 (was)">Anstoß wo/was</th><th title="Ich verstehe den Hinweis nicht">nicht verstanden</th><th>Fragen</th><th>Neue Fassung</th><th title="Das stimmt nicht">Widerspruch</th><th>Erledigt</th><th title="Gespräch zu einer Stelle begonnen (Darüber sprechen)">Besprochen</th><th title="Nachfragen zum Kleinen Anstoß (Nachrichten)">Nachfragen</th><th title="Kleiner Anstoß (Leitfrage) gezeigt">Kleiner Anstoß</th><th title="Hat der Anstoß geholfen? ja / nein">👍 / 👎</th><th title="Prompt für die eigene KI kopiert">Eigene KI</th><th title="Musterlösung geöffnet">Muster­lösung</th></tr></thead>
       <tbody>${zeilen}</tbody></table></div>
     <h4 class="m-lw-h">Häufigste Fehler${z.alleAufgaben ? '' : ` bei ${titel(a.id)}`}</h4>
     ${fehl.length ? `<ol class="m-lw-liste">${fehl.map((x) => `<li><b>${esc(x.fehlvorstellung)}</b> <span class="m-lw-marke">${KATEGORIE[x.kategorie] || esc(x.kategorie)}</span>${z.alleAufgaben ? ` <span class="m-lw-info">${titel(x.aufgabe)}</span>` : ''}<br><span class="m-lw-info klein">in ${x.gespraeche} Gespräch${x.gespraeche === 1 ? '' : 'en'} · ${x.anstoesse} Anstöße · ${x.unklar}× nicht verstanden</span></li>`).join('')}</ol>` : '<p class="m-lw-info">Noch keine.</p>'}
@@ -426,28 +464,52 @@ function anbinden(el, nr, auf, daten) {
   }
   async function zug(aktion) {
     const s = z(), gs = gsLesen(), a = aufgabe();
-    const ich = aktion === 'nicht_verstanden' ? 'Ich verstehe den Hinweis nicht.'
+    if (aktion === 'nachfragen') return nachfragen();
+    const ich = aktion === 'stelle' ? `Über Stelle ${s.stelle} sprechen` : aktion === 'nicht_verstanden' ? 'Ich verstehe den Hinweis nicht.'
       : aktion === 'neu' ? (s.text.trim() || 'Neue Fassung') : aktion === 'pruefen' ? (s.text.trim() || 'Meine Lösung') : (s.entwurf || '').trim();
     if ((aktion === 'frage' || aktion === 'widerspruch') && !ich) { s.fehler = 'Schreib zuerst etwas.'; neu(); return; }
     if ((aktion === 'neu' || aktion === 'pruefen') && !s.bilder.length && !s.text.trim()) { s.fehler = 'Füge zuerst ein Bild ein oder tippe deine Lösung.'; neu(); return; }
     const verlauf = gs?.verlauf || [];
     verlauf.push({ von: 'ich', text: ich, bilder: (aktion === 'neu' || aktion === 'pruefen') ? s.bilder.length : 0 });
-    s.fehler = null; s.laeuft = aktion === 'frage' || aktion === 'nicht_verstanden' ? 'Die KI denkt nach …' : 'Die KI liest deine Lösung …';
+    s.fehler = null; s.laeuft = ['frage', 'nicht_verstanden', 'stelle'].includes(aktion) ? 'Die KI denkt nach …' : 'Die KI liest deine Lösung …';
     if (gs) gsSchreiben({ ...gs, verlauf });
     neu();
     try {
       // Ist das Gespräch auf dem Server abgelaufen (24 Stunden), startet eine neue Fassung ein neues
       let start = aktion === 'pruefen' || (aktion === 'neu' && gs?.abgelaufen);
-      const daten = { serie: nr, aufgabe: a.id, teil: s.teil, text: aktion === 'neu' || aktion === 'pruefen' ? s.text : s.entwurf, bilder: s.bilder };
+      const daten = { serie: nr, aufgabe: a.id, teil: s.teil, text: aktion === 'neu' || aktion === 'pruefen' ? s.text : aktion === 'stelle' ? '' : s.entwurf, bilder: s.bilder, stelle: s.stelle };
       const r = await bisFertig(await rufe(start ? 'pruefen' : aktion, start ? daten : { ...daten, gespraech: gs.id }));
       verlauf.push({ von: 'ki', ...r.nachricht });
-      gsSchreiben({ id: r.gespraech, verlauf, offen: r.offen ?? 0, zeit: Date.now() });
+      gsSchreiben({ id: r.gespraech, verlauf, offen: r.offen ?? 0, zeit: Date.now(), art: r.art || gs?.art });
       s.bilder = []; s.text = ''; s.entwurf = ''; s.eingabe = null;
     } catch (err) {
       verlauf.pop();
       if (gs) gsSchreiben({ ...gs, verlauf, ...(err instanceof Abgelaufen ? { abgelaufen: true } : {}) });
       s.fehler = err.message;
       if (err instanceof Abgelaufen) s.eingabe = 'neu';
+    }
+    s.laeuft = null; neu();
+  }
+
+  // Nachfragen zum Kleinen Anstoß: eigener Verlauf im Gerät; Leitfragen, die gezeigt wurden, gehen mit
+  async function nachfragen() {
+    const s = z(), a = aufgabe(), ng = lesen(nKey(nr, a.id));
+    const text = (s.entwurf || '').trim();
+    if (!text && !s.bilder.length) { s.fehler = 'Schreib zuerst deine Frage.'; neu(); return; }
+    const fest = daten.anstoesse?.[a.id], teil = festTeil(s);
+    const leitfragen = fest && teil != null ? fest.teile[teil].slice(0, s.aBis?.[teil] || 1) : [];
+    const verlauf = [...(ng?.verlauf || []), { von: 'ich', text: text || 'Zeichnung', bilder: s.bilder.length }];
+    schreiben(nKey(nr, a.id), { ...(ng || {}), verlauf });
+    s.fehler = null; s.laeuft = 'Die KI denkt nach …'; neu();
+    try {
+      const r = await bisFertig(await rufe('nachfragen', { serie: nr, aufgabe: a.id, teil: teil || '', text, bilder: s.bilder, leitfragen, ...(ng?.id ? { gespraech: ng.id } : {}) }));
+      verlauf.push({ von: 'ki', ...r.nachricht });
+      schreiben(nKey(nr, a.id), { id: r.gespraech, verlauf, zeit: Date.now() });
+      s.entwurf = ''; s.bilder = [];
+    } catch (err) {
+      verlauf.pop();
+      schreiben(nKey(nr, a.id), err instanceof Abgelaufen ? (verlauf.length ? { verlauf } : null) : { ...(ng || {}), verlauf });
+      s.fehler = err instanceof Abgelaufen ? 'Das Gespräch war abgelaufen. Schick deine Frage noch einmal.' : err.message;
     }
     s.laeuft = null; neu();
   }
@@ -489,6 +551,10 @@ function anbinden(el, nr, auf, daten) {
       neu(); return;
     }
     if (b.dataset.lwLos === 'pruefen') { zug('pruefen'); return; }
+    if (b.matches('[data-lw-nachfragen-auf]')) { s.nachfragenOffen = true; s.entwurf = ''; G.starten(); neu(); el.querySelector('[data-lw-entwurf]')?.focus(); return; }
+    if (b.matches('[data-lw-nachfragen]')) { nachfragen(); return; }
+    if (b.matches('[data-lw-nachfragen-neu]')) { schreiben(nKey(nr, aufgabe().id), null); s.nachfragenOffen = true; s.entwurf = ''; neu(); return; }
+    if (b.dataset.lwStelle) { s.stelle = Number(b.dataset.lwStelle); zug('stelle'); return; }
     if (b.dataset.lwSenden) { zug(b.dataset.lwSenden); return; }
     if (b.matches('[data-lw-abbrechen]')) { s.eingabe = null; s.fehler = null; neu(); return; }
     if (b.dataset.lwZug) {

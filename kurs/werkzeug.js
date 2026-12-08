@@ -81,7 +81,7 @@ export default {
     let waehlen = !phase || (phase === 'Q' && !niveau);
     const kursId = params.get('k');
     let offen = params.get('s');
-    const serieNr = params.get('n'); // zuletzt gezeigte Serie, damit Zuklappen nicht in eine andere Serie springt
+    let serieNr = params.get('n'); // zuletzt gezeigte Serie, damit Zuklappen nicht in eine andere Serie springt
     const hilfenGezeigt = {};
     let gefeiert = null;
     if (params.get('lehrer') !== null) R.setzeLehrer(params.get('lehrer') === '1');
@@ -279,9 +279,13 @@ export default {
       F.setze(k.id, id, b.dataset.fertig ? true : !F.erledigt(k.id, id));
       if (!vorher && serie.schritte.every((x) => F.erledigt(k.id, x.id))) gefeiert = serie.nr;
       if (b.dataset.fertig) {
-        const n = schritteVon(k).find((s) => !F.erledigt(k.id, s.id));
-        offen = n ? n.id : null;
-        history.replaceState(null, '', `#kurs?k=${k.id}${n ? '&s=' + n.id : ''}`);
+        // Nächster offener Schritt nach diesem (nicht der erste offene des ganzen Kurses: sonst Sprung in Serie 1, Kurstest 08.12.)
+        const alle = schritteVon(k), i = alle.findIndex((s) => s.id === id);
+        const offenNach = (von, bis) => alle.slice(von, bis).find((s) => !F.erledigt(k.id, s.id));
+        const n = offenNach(i + 1) || serie.schritte.find((s) => !F.erledigt(k.id, s.id)) || null;
+        const ns = n ? k.serien.find((s) => s.schritte.includes(n)) : serie;
+        offen = n ? n.id : null; serieNr = String(ns.nr);
+        history.replaceState(null, '', `#kurs?k=${k.id}${n ? '&s=' + n.id : ''}&n=${ns.nr}`);
       }
       zeichne();
     });

@@ -283,6 +283,14 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-lw-anstoss p, .m-lw-ergebnis p { margin: .3rem 0; font-size: 1.02rem; }
 .m-lw-anstoss { background: var(--orange-soft); } .m-lw-anstoss b { color: var(--orange); }
 .m-lw-anstoss + .m-lw-anstoss { margin-top: .5rem; }
+/* Mentor-Befund (08.12.2026): Stellen als Liste mit Knopf „Darüber sprechen“; Nachfragen unter dem Anstoß */
+.m-lw-stellen { margin: .4rem 0 0; padding-left: 1.3rem; }
+.m-lw-stellen li { margin: .5rem 0; }
+.m-lw-stellen li b { font-size: .8rem; letter-spacing: .02em; }
+.m-lw-stellen li p { margin: .15rem 0; }
+.m-knopf.klein { padding: .25rem .7rem; font-size: .85rem; margin-top: .2rem; }
+.m-lw-nachfragen { margin-top: .7rem; padding: .7rem .9rem; border-radius: 14px; border: 1px solid var(--orange-soft); }
+.m-lw-nachfragen > b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--orange); }
 .m-lw-anstoss p.m-lw-daumen { margin: .15rem 0 0; font-size: .85rem; color: var(--muted); }
 .m-lw-daumen .m-lw-klein { font-size: 1.15rem; padding: 0 .35rem; }
 .m-lw-anstoss ~ [data-lw-noch] { margin-top: .6rem; }
