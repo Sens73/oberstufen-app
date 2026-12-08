@@ -28,7 +28,7 @@ const FREI_AB = { 8: Date.parse('2026-12-07T21:00:00+01:00') };
 const lernwegSichtbar = (nr) => A.rolle() === 'lehrer' || Date.now() >= (FREI_AB[nr] ?? Infinity);
 const FUNKTION = 'https://mgkfxffktcemlwayqzbn.supabase.co/functions/v1/pruefen';
 const HILFEN = [['gespraech', 'Prüfgespräch'], ['anstoss', 'Anstöße'], ['eigene_ki', 'Eigene KI'], ['musterloesung', 'Musterlösung'], ['nichts', 'Nichts davon']];
-const KATEGORIE = { fluechtig: 'Flüchtigkeit', denkfehler: 'Denkfehler', luecke: 'Lücke', operator: 'Operator' };
+const KATEGORIE = { fluechtig: 'Flüchtigkeit', denkfehler: 'Denkfehler', luecke: 'Lücke', operator: 'Operator', schreibweise: 'Schreibweise' };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const serien = new Map(); // Nummer → Promise der Musterlösungen (oder null)
@@ -239,10 +239,12 @@ function eingabeFeld(z) {
 const befundListe = (v, knoepfe) => `<ol class="m-lw-stellen">${v.stellen.map((x, i) => `<li><b>${x.teil ? `${esc(x.teil)} · ` : ''}${esc(x.art)}</b>
     <p>„${setzen(x.zitat)}“</p>${x.hinweis ? `<p class="m-lw-info">${setzen(x.hinweis)}</p>` : ''}
     ${knoepfe ? `<button type="button" class="m-knopf hell klein" data-lw-stelle="${i + 1}">Darüber sprechen</button>` : ''}</li>`).join('')}</ol>`;
+// Schreibweise (Andreas 08.12.2026): zweite Priorität, unter dem Inhalt; nur Pflicht laut Notationskatalog
+const schreibListe = (v) => `<div class="m-lw-schreib"><b>Zur Schreibweise (kostet in der Klausur Punkte)</b><ul>${v.schreibweise.map((x) => `<li>„${setzen(x.zitat)}“${x.hinweis ? ` <span class="m-lw-info">${setzen(x.hinweis)}</span>` : ''}</li>`).join('')}</ul></div>`;
 const blase = (v, knoepfe = false) => {
-  if (v.stellen?.length || v.tipps?.length || v.rueckfrage) {
+  if (v.stellen?.length || v.tipps?.length || v.rueckfrage || v.schreibweise?.length) {
     return `<div class="m-lw-blase ki art-${esc(v.art)}"><p>${setzen(v.text)}</p>${v.stellen?.length ? befundListe(v, knoepfe) : ''}
-      ${(v.tipps || []).map((t) => `<p class="m-lw-info"><b>Tipp:</b> ${setzen(t)}</p>`).join('')}${v.rueckfrage ? `<p><b>Rückfrage:</b> ${setzen(v.rueckfrage)}</p>` : ''}
+      ${(v.tipps || []).map((t) => `<p class="m-lw-info"><b>Tipp:</b> ${setzen(t)}</p>`).join('')}${v.schreibweise?.length ? schreibListe(v) : ''}${v.rueckfrage ? `<p><b>Rückfrage:</b> ${setzen(v.rueckfrage)}</p>` : ''}
       ${v.frage && knoepfe ? `<p>${esc(v.frage)}</p>` : ''}</div>`;
   }
   if (v.von === 'ich') return `<div class="m-lw-blase ich"><p>${v.bilder ? `<span class="m-lw-marke">${v.bilder === 1 ? 'Foto' : `${v.bilder} Fotos`}</span> ` : ''}${esc(v.text)}</p></div>`;

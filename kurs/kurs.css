@@ -336,3 +336,7 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-lw-liste { margin: 0; padding-left: 1.3rem; }
 .m-lw-liste li { margin: .3rem 0; }
 .m-lw-liste.waagerecht { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; list-style: none; padding: 0; }
+.m-lw-schreib { margin-top: .6rem; padding-top: .5rem; border-top: 1px dashed var(--orange-soft); }
+.m-lw-schreib > b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--orange); }
+.m-lw-schreib ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+.m-lw-schreib li { margin: .3rem 0; }
