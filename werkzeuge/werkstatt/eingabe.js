@@ -16,7 +16,48 @@ import { istFunktionszeile, liesFunktion, liesGleichung, liesWert, istGrenzwert,
 
 const NAME_P = "[A-Z][0-9]?'?";           // Punkt, Ebene
 const NAME_K = '[a-z][0-9]?';             // Vektor, Zahl, Gerade
-const KOMMA = 'Dezimalzahlen bitte mit Punkt schreiben, z. B. 1.5. Das Komma trennt die Koordinaten.';
+const KOMMA = 'Hier ist nicht klar, welches Komma Koordinaten trennt. Trenne Koordinaten mit |, z. B. A(1,5|2|3).';
+
+// Dezimalkomma (Andreas 08.12.2026, Notationskatalog: Dezimalkomma, Punkt als Stil erlaubt): Ein Komma zwischen zwei
+// Ziffern wird zum Dezimalpunkt, wo das eindeutig ist: in Klammern mit | oder ; als Trenner, in Klammern, in denen
+// „, “ (mit Leerzeichen) trennt, und außerhalb von Klammern. (1,2,3) und (3,4) bleiben Koordinaten wie bisher.
+// Mehrdeutig, etwa (1,5,2,3): Rückfrage mit den möglichen Lesarten statt stiller Umdeutung.
+const lesarten = (innen) => {
+  const z = innen.split(',').map((x) => x.trim());
+  const out = [];
+  for (let i = 0; i < z.length - 1; i++) {
+    const t = [...z.slice(0, i), `${z[i]},${z[i + 1]}`, ...z.slice(i + 2)];
+    if (t.length === 3 || t.length === 2) out.push(`(${t.join('|')})`);
+  }
+  return out;
+};
+export function dezimal(zeile) {
+  const ersetze = (t) => t.replace(/(\d),(?=\d)/g, '$1.');
+  return String(zeile).replace(/\(([^()]*)\)/g, (m, innen) => {
+    if (!/\d,\d/.test(innen)) return m;
+    if (/[|;]/.test(innen) || /,\s/.test(innen)) return `(${ersetze(innen)})`;
+    if ((innen.match(/,/g) || []).length <= 2) return m;
+    const l = lesarten(innen);
+    throw new Error(l.length ? `Meinst du ${l.slice(0, -1).join(', ')}${l.length > 1 ? ' oder ' : ''}${l[l.length - 1]}? Trenne Koordinaten bitte mit |.` : KOMMA);
+  });
+}
+const dezimalAussen = (zeile) => {
+  // außerhalb von Klammern: „k = 2,5“; eine bloße Liste 1,2,3 bleibt
+  let tiefe = 0, out = '';
+  const s = String(zeile);
+  const liste = /^[^()]*\d,\d[^()]*,[^()]*$/.test(s) && !/,\s/.test(s);
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '(') tiefe++; else if (c === ')') tiefe--;
+    out += c === ',' && !tiefe && !liste && /\d/.test(s[i - 1] || '') && /\d/.test(s[i + 1] || '') ? '.' : c;
+  }
+  return out;
+};
+// Malzeichen statt Komma (Andreas 08.12.): 1·5 in einer Koordinate ergäbe still 5; deshalb Rückfrage
+const malStattKomma = (w) => {
+  const m = /^\s*(-?\d+)\s*[·⋅*]\s*(\d+)\s*$/.exec(w);
+  if (m) throw new Error(`Meinst du ${m[1]},${m[2]}? Der Punkt · ist das Malzeichen (${m[1]}·${m[2]} = ${Number(m[1]) * Number(m[2])}). Für eine Dezimalzahl nimm die Komma-Taste; willst du wirklich multiplizieren, schreib (${m[1]}·${m[2]}).`);
+};
 const norm = (s) => String(s)
   .replace(/\\vec\s*\{?\s*([A-Za-z]{1,2})\s*\}?/g, '$1')            // \vec{x}
   .replace(/\b(?:vektor|vec)\s+(?=[A-Za-z])/gi, '')                      // „Vektor AB“, „vec x“
@@ -99,7 +140,7 @@ export function wert(text, U, params = null, skalar = false) {
       if (t.t === 'spalte') {
         if (t.werte.length !== 3 && t.werte.length !== 2) throw new Error('Ein Vektor hat zwei Koordinaten (in der Ebene) oder drei (im Raum), z. B. (1|2|3).');
         if (vektor) throw new Error('Zwei Vektoren kann man so nicht multiplizieren.');
-        vektor = t.werte.map((w) => { const r = wert(w, U, null, true); if (!r.zahl) throw new Error(`„${w}“ ist keine Zahl.`); ref.push(...r.ref); return r.zahl; });
+        vektor = t.werte.map((w) => { malStattKomma(w); const r = wert(w, U, null, true); if (!r.zahl) throw new Error(`„${w}“ ist keine Zahl.`); ref.push(...r.ref); return r.zahl; });
         continue;
       }
       if (t.t === 'gruppe') {
@@ -144,7 +185,7 @@ const punktKoord = (teile, U) => {
   if (teile.length > 1 && teile.some((t) => /\d,\d/.test(t))) throw new Error(KOMMA);
   if (teile.length === 1 && [1, 2].includes((teile[0].match(/,/g) || []).length)) teile = teile[0].split(',');
   if (teile.length !== 3 && teile.length !== 2) throw new Error('Ein Punkt hat zwei Koordinaten (in der Ebene) oder drei (im Raum), z. B. A(1|2|3).');
-  return teile.map((t) => { const r = wert(t, U, null, true); if (!r.zahl) throw new Error(`„${t}“ ist keine Zahl.`); return r.zahl; });
+  return teile.map((t) => { malStattKomma(t); const r = wert(t, U, null, true); if (!r.zahl) throw new Error(`„${t}“ ist keine Zahl.`); return r.zahl; });
 };
 const vergeben = (U) => new Set([...U.values()].flatMap((o) => (o.art === 'gerade' ? [o.parameter] : o.art === 'ebene' && o.parameter ? [].concat(o.parameter) : [])));
 const freierParameter = (U) => { const v = vergeben(U); return ['t', 's', 'r', 'p', 'q', 'λ', 'μ'].find((p) => !v.has(p) && !U.has(p)) || 't'; };
@@ -447,7 +488,7 @@ export function auswerten(zeilen) {
   const objekte = zeilen.map((zeile, i) => {
     if (!zeile.trim()) return { zeile, leer: true, index: i };
     try {
-      const o = zeileLesen(zeile, U);
+      const o = zeileLesen(dezimalAussen(dezimal(zeile)), U);
       if (['gleichung', 'wert', 'grenzwert', 'integral', 'ungleichung', 'mengelogik', 'skalarprodukt', 'winkel', 'schnittwinkel', 'orthogonal', 'normale'].includes(o.art)) o.name = `#${i}`;
       if (o.name === 'O') throw new Error('O ist der Koordinatenursprung.');
       if (U.has(o.name)) throw new Error(o.art === 'probe' ? 'Diese Punktprobe steht schon in der Liste.' : `Den Namen ${o.name} gibt es schon.`);

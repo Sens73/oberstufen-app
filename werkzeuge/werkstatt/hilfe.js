@@ -109,7 +109,7 @@ export const HILFE = [
   },
 ];
 
-export const REGELN = 'Koordinaten trennst du mit | oder Komma, Dezimalzahlen schreibst du mit Punkt (1.5), Potenzen mit ^ (x^2). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile in der Liste antippen, um sie zu ändern. Tasten mit orangem Punkt bieten bei langem Druck weitere Formen an. Erkennt die Werkstatt, was du schreibst (z. B. g:), schlägt sie die ganze Form vor: antippen oder Tab.';
+export const REGELN = 'Koordinaten trennst du mit |, Dezimalzahlen schreibst du mit Komma (1,5) oder Punkt (1.5), Potenzen mit ^ (x^2). Mit Enter oder „Hinzufügen“ übernehmen; eine Zeile in der Liste antippen, um sie zu ändern. Tasten mit orangem Punkt bieten bei langem Druck weitere Formen an. Erkennt die Werkstatt, was du schreibst (z. B. g:), schlägt sie die ganze Form vor: antippen oder Tab.';
 
 export const alleEintraege = () => HILFE.flatMap((b) => b.gruppen.flatMap((g) => g.eintraege));
 
