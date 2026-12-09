@@ -3,6 +3,7 @@ import { Raum } from './raum/raum.js';
 import { WERKZEUGE } from './werkzeuge/verzeichnis.js';
 import * as A from './kurs/anmeldung.js';
 import * as F from './kurs/fortschritt.js';
+import { NEUESTE, GESEHEN } from './kurs/neu.js';
 
 const nav = document.querySelector('[data-werkzeuge]');
 let panel = document.querySelector('[data-panel]');
@@ -17,8 +18,11 @@ const SYMBOLE = {
   vektoren: '<path d="M4 18L18 6M18 6h-6M18 6v6"/>',
   gerade: '<path d="M3 19L21 5"/><circle cx="9" cy="14.3" r="2"/>',
   lagebeziehung: '<path d="M3 18L21 6M3 6l18 12"/><circle cx="12" cy="12" r="2"/>',
+  neu: '<path d="M5 5h14v11H9l-4 4z"/><path d="M9 9h6M9 12h4"/>',
 };
 nav.innerHTML = WERKZEUGE.map((w) => `<a href="#${w.id}" data-id="${w.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${SYMBOLE[w.id] || ''}</svg><span>${w.titel}</span></a>`).join('');
+// News: Punkt am Reiter, solange die neueste Meldung auf diesem Gerät noch nicht geöffnet wurde
+try { if (NEUESTE && localStorage.getItem(GESEHEN) !== NEUESTE) nav.querySelector('[data-id="neu"]')?.classList.add('hat-neues'); } catch { /* egal */ }
 
 document.querySelectorAll('[data-ansicht]').forEach((b) => b.addEventListener('click', () => raum.ansicht(b.dataset.ansicht)));
 document.querySelector('[data-gitter]').addEventListener('change', (e) => { raum.gitter = e.target.checked; raum.zeige(raum.objekte); });

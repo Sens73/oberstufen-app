@@ -137,7 +137,7 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 
 /* Handy: Leiste unten wie in der MO-Ni-App */
 @media (max-width: 760px) {
-  .kopf nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: #fff; border-top: 1px solid var(--line2); padding: 8px 8px max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .kopf nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: #fff; border-top: 1px solid var(--line2); padding: 8px 8px max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .kopf nav a { flex-direction: column; gap: 3px; font-size: .72rem; padding: .5rem 0; justify-content: center; }
   .kopf nav a svg { width: 22px; height: 22px; }
   body { padding-bottom: 84px; }
@@ -340,3 +340,27 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-lw-schreib > b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--orange); }
 .m-lw-schreib ul { margin: .3rem 0 0; padding-left: 1.2rem; }
 .m-lw-schreib li { margin: .3rem 0; }
+
+/* Rückmeldung bei der Aufgabe (09.12.2026) */
+.m-rm { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: .8rem; padding-top: .6rem; border-top: 1px dashed var(--line2); }
+.m-rm.offen { flex-direction: column; align-items: stretch; }
+.m-rm-frage { font-size: .88rem; font-weight: 600; color: var(--muted); margin-right: .2rem; }
+.m-rm-danke { font-size: .88rem; color: var(--green); font-weight: 600; }
+.m-rm .m-knopf.klein { margin-top: 0; }
+.m-rm .m-knopf[disabled] { opacity: .65; cursor: default; }
+.m-lw-chips button[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green); color: var(--green-dark); font-weight: 600; }
+
+/* News (09.12.2026): aufklappbare Kästen, groß genug für den Beamer */
+.m-news { display: grid; gap: 1.4rem; max-width: 900px; }
+.m-news-kopf { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .6rem; }
+.m-news-kopf h2 { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--green-dark); }
+.m-news-punkt { margin: 0 0 .7rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line2); box-shadow: var(--shadow-s); }
+.m-news-punkt summary { display: flex; align-items: center; gap: .8rem; padding: .9rem 1.1rem; font-size: 1.2rem; font-weight: 600; color: var(--ink); cursor: pointer; list-style: none; }
+.m-news-punkt summary::-webkit-details-marker { display: none; }
+.m-news-punkt summary::after { content: '+'; margin-left: auto; font-size: 1.4rem; color: var(--teal); }
+.m-news-punkt[open] summary::after { content: '–'; }
+.m-news-nr { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; background: var(--orange-soft); color: var(--orange); font-size: 1rem; }
+.m-news-punkt ul { margin: 0; padding: 0 1.3rem 1rem 3.9rem; display: grid; gap: .55rem; font-size: 1.05rem; line-height: 1.45; }
+.m-news-punkt li b { color: var(--green-dark); font-weight: 600; }
+nav a.hat-neues { position: relative; }
+nav a.hat-neues::after { content: ''; position: absolute; top: .35rem; right: .45rem; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }

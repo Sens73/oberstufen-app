@@ -17,6 +17,10 @@
 // Das stimmt nicht, Erledigt). Anstoß wo/was und „Ich verstehe den Hinweis nicht“ gibt es nur noch in Gesprächen nach
 // dem alten Verfahren (art 'polya', später Talentförderung). Unter dem Kleinen Anstoß: „Nachfragen“, ein Mentorgespräch
 // zum Ansatz (eigener Verlauf im Gerät, Schlüssel oberstufen-nachfragen-…).
+// Rückmeldung bei der Aufgabe (Andreas 09.12.2026, statt Forum, vorerst nur Serie 8 = wo der Lernweg sichtbar ist):
+// unter jeder Aufgabe 👍 oder ein kurzer Satz mit Art (Fehler, Lücke, Dokumentation, Hilfreich, Sonstiges). Anonym als
+// Ereignis „hilfe“ mit Text rm-gut bzw. rm:<art>:<text> (Server kürzt auf 200 Zeichen); die Lehrkraft sieht alles
+// unter „Auswertung“ ganz oben. Im Gerät wird nur gemerkt, dass schon ein 👍 gegeben wurde.
 // Der Kurs zeichnet sich bei jedem Klick neu; deshalb liegt der Zustand hier je Schritt und wird nach jedem
 // Zeichnen wieder eingehängt (montieren).
 import * as A from './anmeldung.js';
@@ -41,6 +45,9 @@ const schreiben = (k, v) => { try { v == null ? localStorage.removeItem(k) : loc
 const gKey = (nr, id) => `oberstufen-gespraech-${nr}-${id}`;
 const nKey = (nr, id) => `oberstufen-nachfragen-${nr}-${id}`;
 const STEINE = 'oberstufen-stolpersteine';
+const RM_KEY = 'oberstufen-rueckmeldung';
+const RM_ARTEN = [['fehler', 'Fehler'], ['luecke', 'Lücke / Schritt fehlt'], ['doku', 'Dokumentation'], ['hilfreich', 'Hilfreich'], ['sonst', 'Sonstiges']];
+const RM_NAME = Object.fromEntries(RM_ARTEN);
 
 function loesungen(nr) {
   if (!serien.has(nr)) {
@@ -190,8 +197,24 @@ function zeichnen(el, nr, auf, daten) {
       ${fest ? knopf('anstoss', 'Kleiner Anstoß') : ''}${knopf('pruefen', gs ? 'Prüfgespräch' : 'Meine Lösung prüfen')}${knopf('loesung', 'Musterlösung')}${knopf('ki', 'Eigene KI')}
       ${A.rolle() === 'lehrer' ? knopf('auswertung', 'Auswertung') : ''}
     </div>
-    ${unten ? `<div class="m-lw-unten">${unten}</div>` : ''}`;
+    ${unten ? `<div class="m-lw-unten">${unten}</div>` : ''}
+    ${rueckmeldungFeld(z, nr, a, an)}`;
   el.querySelector('.m-lw-verlauf')?.lastElementChild?.scrollIntoView?.({ block: 'nearest' });
+}
+
+function rueckmeldungFeld(z, nr, a, an) {
+  const r = z.rm || {};
+  const gut = lesen(RM_KEY, {})[`${nr}-${a.id}`];
+  if (!an) return `<div class="m-rm"><span class="m-rm-frage">Deine Rückmeldung zu dieser Aufgabe</span><span class="m-lw-info klein">Nach der Anmeldung (oben rechts) kannst du hier mit einem Tipp rückmelden.</span></div>`;
+  const danke = r.danke ? `<span class="m-rm-danke">${esc(r.danke)}</span>` : '';
+  if (!r.offen) return `<div class="m-rm"><span class="m-rm-frage">Deine Rückmeldung zu dieser Aufgabe</span>
+    <button type="button" class="m-knopf hell klein" data-rm-gut ${gut ? 'aria-pressed="true" disabled' : ''}>👍 Passt</button>
+    <button type="button" class="m-knopf hell klein" data-rm-auf>✏️ Mir ist etwas aufgefallen</button>${danke}</div>`;
+  return `<div class="m-rm offen"><span class="m-rm-frage">Was ist dir aufgefallen?</span>
+    <div class="m-lw-chips">${RM_ARTEN.map(([k, t]) => `<button type="button" data-rm-art="${k}" aria-pressed="${r.art === k}">${t}</button>`).join('')}</div>
+    <textarea class="m-lw-text" rows="2" maxlength="170" data-rm-text placeholder="z. B. Musterlösung b): Warum wird hier gleichgesetzt? Da fehlt mir ein Satz.">${esc(r.text || '')}</textarea>
+    <div class="m-lw-knoepfe"><button type="button" class="m-knopf klein" data-rm-senden ${r.laeuft ? 'disabled' : ''}>${r.laeuft ? 'Wird gesendet …' : 'Senden'}</button><button type="button" class="m-knopf hell klein" data-rm-zu>Abbrechen</button>
+    <span class="m-lw-info klein">anonym, nur deine Lehrkraft liest es</span></div>${r.fehler ? `<p class="m-lw-fehler">${esc(r.fehler)}</p>` : ''}</div>`;
 }
 
 const hinweisAnmelden = () => `<p class="m-lw-info">Die Prüfung gibt es nach der Anmeldung (oben rechts „Anmelden“). Anstoß und Musterlösung kannst du jederzeit ansehen.</p>`;
@@ -361,7 +384,25 @@ function auswertungFeld(z, a, auf, daten) {
   const titel = (id) => esc(alle.find((x) => x.id === id)?.titel.split('·')[0].trim() || id);
   const fragen = w.fragen.filter((x) => z.alleAufgaben || x.aufgabe === a.id);
   const hilfe = HILFEN.map(([k, t]) => `<li>${t}: <b>${w.hilfe.filter((x) => x.text === k && (z.alleAufgaben || x.aufgabe === a.id)).reduce((s, x) => s + x.n, 0)}</b></li>`).join('');
-  return `<p class="m-lw-info">Anonym und dauerhaft, ohne Namen. Gespräche und Fotos selbst sind nach „Erledigt“ oder 24 Stunden gelöscht. Bisher ${w.anzahl.schueler} Ereignisse von Schülern, ${w.anzahl.tests} aus deinen Tests.</p>
+  // Aufgabentitel sind je Abschnitt doppelt (Aufgabe 3 …): Titel des Schritts aus der Seite dazunehmen
+  const rmTitel = (id) => {
+    const x = alle.find((y) => y.id === id), t = document.querySelector(`[data-schritt="${x?.schritt}"] .m-schritt-titel`);
+    const bereich = t ? [...t.childNodes].filter((n) => n.nodeName !== 'SMALL').map((n) => n.textContent).join('').trim() : '';
+    return titel(id) + (bereich ? ` · ${esc(bereich)}` : '');
+  };
+  const rmGut = (aufg) => w.hilfe.filter((x) => (aufg == null || x.aufgabe === aufg) && x.text === 'rm-gut').reduce((s, x) => s + x.n, 0);
+  const rmTexte = w.hilfe.filter((x) => String(x.text).startsWith('rm:'));
+  const rmZahl = (aufg) => rmTexte.filter((x) => x.aufgabe === aufg).reduce((s, x) => s + x.n, 0);
+  const rmListe = alle.map((x) => rmTexte.filter((y) => y.aufgabe === x.id).map((y) => {
+    const [, art, ...rest] = String(y.text).split(':');
+    return `<li><span class="m-lw-marke">${esc(RM_NAME[art] || art)}</span> ${esc(rest.join(':'))}${y.n > 1 ? ` (${y.n}×)` : ''} <span class="m-lw-info klein">${rmTitel(x.id)}</span></li>`;
+  }).join('')).join('');
+  const rmTabelle = alle.filter((x) => rmGut(x.id) || rmZahl(x.id)).map((x) => `<li>${rmTitel(x.id)}: 👍 ${rmGut(x.id)} · ✏️ ${rmZahl(x.id)}</li>`).join('');
+  return `<h4 class="m-lw-h">Rückmeldungen der Schüler zu Serie ${daten.serie ?? ''}</h4>
+    <p class="m-lw-info">Insgesamt 👍 <b>${rmGut()}</b> · ✏️ <b>${rmTexte.reduce((s, x) => s + x.n, 0)}</b> Sätze${w.tests ? ' (mit deinen Tests)' : ''}</p>
+    ${rmListe ? `<ul class="m-lw-liste">${rmListe}</ul>` : '<p class="m-lw-info">Noch keine Sätze.</p>'}
+    ${rmTabelle ? `<details><summary class="m-lw-info">Je Aufgabe</summary><ul class="m-lw-liste">${rmTabelle}</ul></details>` : ''}
+    <p class="m-lw-info">Anonym und dauerhaft, ohne Namen. Gespräche und Fotos selbst sind nach „Erledigt“ oder 24 Stunden gelöscht. Bisher ${w.anzahl.schueler} Ereignisse von Schülern, ${w.anzahl.tests} aus deinen Tests.</p>
     <div class="m-lw-knoepfe"><label class="m-lw-teil"><input type="checkbox" data-lw-tests ${w.tests ? 'checked' : ''}> Meine Tests einbeziehen</label>
       <label class="m-lw-teil"><input type="checkbox" data-lw-alle ${z.alleAufgaben ? 'checked' : ''}> Details für alle Aufgaben</label>
       <button type="button" class="m-knopf hell" data-lw-neu-laden>Neu laden</button></div>
@@ -597,6 +638,21 @@ function anbinden(el, nr, auf, daten) {
       if (s.kopiert && A.angemeldet()) melden('prompt', '', gsLesen()?.id);
       neu(); return;
     }
+    if (b.matches('[data-rm-auf]')) { s.rm = { offen: true }; neu(); el.querySelector('[data-rm-text]')?.focus(); return; }
+    if (b.matches('[data-rm-zu]')) { s.rm = {}; neu(); return; }
+    if (b.dataset.rmArt) { s.rm = { ...s.rm, art: b.dataset.rmArt, text: el.querySelector('[data-rm-text]')?.value ?? s.rm.text }; neu(); return; }
+    if (b.matches('[data-rm-gut]') || b.matches('[data-rm-senden]')) {
+      const gutTipp = b.matches('[data-rm-gut]'), a = aufgabe();
+      const text = gutTipp ? 'rm-gut' : `rm:${s.rm?.art || 'sonst'}:${(el.querySelector('[data-rm-text]')?.value || '').trim().slice(0, 170)}`;
+      if (!gutTipp && !(s.rm?.text || el.querySelector('[data-rm-text]')?.value || '').trim()) { s.rm = { ...s.rm, fehler: 'Schreib bitte kurz, was dir aufgefallen ist.' }; neu(); return; }
+      s.rm = { ...s.rm, laeuft: true, fehler: null }; neu();
+      try {
+        await rufe('ereignis', { serie: nr, aufgabe: a.id, art: 'hilfe', text });
+        if (gutTipp) schreiben(RM_KEY, { ...lesen(RM_KEY, {}), [`${nr}-${a.id}`]: 1 });
+        s.rm = { danke: gutTipp ? 'Danke für dein 👍!' : 'Danke! Deine Rückmeldung ist angekommen.' };
+      } catch (err) { s.rm = gutTipp ? { danke: 'Hat nicht geklappt. Bitte gleich noch einmal.' } : { ...s.rm, laeuft: false, fehler: err.message }; }
+      neu(); return;
+    }
     if (b.matches('[data-lw-neu-laden]')) { ladeAuswertung(!!s.auswertung?.tests); return; }
   });
   async function ladeAuswertung(tests) {
@@ -607,6 +663,7 @@ function anbinden(el, nr, auf, daten) {
   el.addEventListener('input', (e) => {
     if (e.target.matches('[data-lw-text]')) z().text = e.target.value;
     if (e.target.matches('[data-lw-entwurf]')) z().entwurf = e.target.value;
+    if (e.target.matches('[data-rm-text]')) z().rm = { ...z().rm, text: e.target.value };
   });
   el.addEventListener('change', (e) => {
     if (e.target.matches('[data-lw-teil]')) z().teil = e.target.value;
