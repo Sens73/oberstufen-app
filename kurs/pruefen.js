@@ -19,7 +19,7 @@
 // zum Ansatz (eigener Verlauf im Gerät, Schlüssel oberstufen-nachfragen-…).
 // Rückmeldung bei der Aufgabe (Andreas 09.12.2026, statt Forum, vorerst nur Serie 8 = wo der Lernweg sichtbar ist):
 // unter jeder Aufgabe 👍 oder ein kurzer Satz mit Art (Fehler, Lücke, Dokumentation, Hilfreich, Sonstiges). Anonym als
-// Ereignis „hilfe“ mit Text rm-gut bzw. rm:<art>:<text> (Server kürzt auf 200 Zeichen); die Lehrkraft sieht alles
+// Ereignis „rueckmeldung“ mit Text gut bzw. <art>:<Satz> (seit 09.12. abends; vorher „hilfe“ mit rm-gut/rm:…); die Lehrkraft sieht alles
 // unter „Auswertung“ ganz oben. Im Gerät wird nur gemerkt, dass schon ein 👍 gegeben wurde.
 // Der Kurs zeichnet sich bei jedem Klick neu; deshalb liegt der Zustand hier je Schritt und wird nach jedem
 // Zeichnen wieder eingehängt (montieren).
@@ -214,7 +214,7 @@ function rueckmeldungFeld(z, nr, a, an) {
     <button type="button" class="m-knopf hell klein" data-rm-auf>✏️ Mir ist etwas aufgefallen</button>${danke}</div>`;
   return `<div class="m-rm offen"><span class="m-rm-frage">Was ist dir aufgefallen?</span>
     <div class="m-lw-chips">${RM_ARTEN.map(([k, t]) => `<button type="button" data-rm-art="${k}" aria-pressed="${r.art === k}">${t}</button>`).join('')}</div>
-    <textarea class="m-lw-text" rows="2" maxlength="170" data-rm-text placeholder="z. B. Musterlösung b): Warum wird hier gleichgesetzt? Da fehlt mir ein Satz.">${esc(r.text || '')}</textarea>
+    <textarea class="m-lw-text" rows="2" maxlength="500" data-rm-text placeholder="z. B. Musterlösung b): Warum wird hier gleichgesetzt? Da fehlt mir ein Satz.">${esc(r.text || '')}</textarea>
     <div class="m-lw-knoepfe"><button type="button" class="m-knopf klein" data-rm-senden ${r.laeuft ? 'disabled' : ''}>${r.laeuft ? 'Wird gesendet …' : 'Senden'}</button><button type="button" class="m-knopf hell klein" data-rm-zu>Abbrechen</button>
     <span class="m-lw-info klein">anonym, nur deine Lehrkraft liest es</span></div>${r.fehler ? `<p class="m-lw-fehler">${esc(r.fehler)}</p>` : ''}</div>`;
 }
@@ -392,15 +392,16 @@ function auswertungFeld(z, a, auf, daten) {
     const bereich = t ? [...t.childNodes].filter((n) => n.nodeName !== 'SMALL').map((n) => n.textContent).join('').trim() : '';
     return titel(id) + (bereich ? ` · ${esc(bereich)}` : '');
   };
-  const rmGut = (aufg) => w.hilfe.filter((x) => (aufg == null || x.aufgabe === aufg) && x.text === 'rm-gut').reduce((s, x) => s + x.n, 0);
-  const rmTexte = w.hilfe.filter((x) => String(x.text).startsWith('rm:'));
+  const rmAlle = rueckmeldungen(w).filter((x) => !x.video);
+  const rmGut = (aufg) => rmAlle.filter((x) => (aufg == null || x.aufgabe === aufg) && x.gut).reduce((s, x) => s + x.n, 0);
+  const rmTexte = rmAlle.filter((x) => !x.gut);
   const rmZahl = (aufg) => rmTexte.filter((x) => x.aufgabe === aufg).reduce((s, x) => s + x.n, 0);
-  const rmListe = alle.map((x) => rmTexte.filter((y) => y.aufgabe === x.id).map((y) => {
-    const [, art, ...rest] = String(y.text).split(':');
-    return `<li><span class="m-lw-marke">${esc(RM_NAME[art] || art)}</span> ${esc(rest.join(':'))}${y.n > 1 ? ` (${y.n}×)` : ''} <span class="m-lw-info klein">${rmTitel(x.id)}</span></li>`;
-  }).join('')).join('');
+  const rmListe = rmTexte.map((y) => `<li>${y.tester ? '🧪 ' : ''}<span class="m-lw-marke">${esc(RM_NAME[y.art] || y.art)}</span> ${esc(y.satz) || '<span class="m-lw-info klein">(ohne Satz)</span>'}${y.n > 1 ? ` (${y.n}×)` : ''} <span class="m-lw-info klein">${rmTitel(y.aufgabe)}, ${tagKurz(y.tag)}</span></li>`).join('');
   const rmTabelle = alle.filter((x) => rmGut(x.id) || rmZahl(x.id)).map((x) => `<li>${rmTitel(x.id)}: 👍 ${rmGut(x.id)} · ✏️ ${rmZahl(x.id)}</li>`).join('');
-  return `<h4 class="m-lw-h">Rückmeldungen der Schüler zu Serie ${daten.serie ?? ''}</h4>
+  const heute = w.zeitraum === 'heute';
+  return `<div class="m-lw-knoepfe"><button type="button" class="m-knopf ${heute ? '' : 'hell'} klein" data-lw-zeitraum="heute">Heute</button><button type="button" class="m-knopf ${heute ? 'hell' : ''} klein" data-lw-zeitraum="gesamt">Gesamt</button>
+      <span class="m-lw-info klein">Alle Zahlen unten gelten für ${heute ? 'heute' : 'die ganze Zeit'}. 🧪 = Tester</span></div>
+    <h4 class="m-lw-h">Rückmeldungen der Schüler zu Serie ${daten.serie ?? ''}</h4>
     <p class="m-lw-info">Insgesamt 👍 <b>${rmGut()}</b> · ✏️ <b>${rmTexte.reduce((s, x) => s + x.n, 0)}</b> Sätze${w.tests ? ' (mit deinen Tests)' : ''}</p>
     ${rmListe ? `<ul class="m-lw-liste">${rmListe}</ul>` : '<p class="m-lw-info">Noch keine Sätze.</p>'}
     ${rmTabelle ? `<details><summary class="m-lw-info">Je Aufgabe</summary><ul class="m-lw-liste">${rmTabelle}</ul></details>` : ''}
@@ -424,11 +425,30 @@ function videoRm(w, daten) {
   const vids = Object.entries(VIDEOS).filter(([k]) => k.startsWith(`s${daten.serie}-`)).flatMap(([, l]) => l).filter((v) => v.youtube);
   if (!vids.length) return '';
   const art = Object.fromEntries(VRM_ARTEN);
-  const teile = w.hilfe.filter((x) => String(x.text).startsWith('rv:')).map((x) => { const [, id, sek, a, ...rest] = String(x.text).split(':'); return { id, sek, a, satz: rest.join(':'), n: x.n }; });
+  const teile = rueckmeldungen(w).filter((x) => x.video);
   return `<h4 class="m-lw-h">Rückmeldungen zu den Videos</h4>${vids.map((v) => {
-    const t = teile.filter((x) => x.id === v.youtube), gut = t.filter((x) => x.a === 'gut').reduce((s, x) => s + x.n, 0), rest = t.filter((x) => x.a !== 'gut').sort((x, y) => (Number(x.sek) || 0) - (Number(y.sek) || 0));
-    return `<p class="m-lw-info"><b>${esc(v.titel)}</b>: 👍 ${gut} · 💬 ${rest.reduce((s, x) => s + x.n, 0)}</p>${rest.length ? `<ul class="m-lw-liste">${rest.map((x) => `<li>${x.sek !== '' ? `<span class="m-lw-marke">${minute(Number(x.sek))}</span> ` : ''}<span class="m-lw-marke">${esc(art[x.a] || x.a)}</span> ${esc(x.satz) || '<span class="m-lw-info klein">(ohne Satz)</span>'}${x.n > 1 ? ` (${x.n}×)` : ''}</li>`).join('')}</ul>` : ''}`;
+    const t = teile.filter((x) => x.video === v.youtube), gut = t.filter((x) => x.gut).reduce((s, x) => s + x.n, 0), rest = t.filter((x) => !x.gut).sort((x, y) => (Number(x.sek) || 0) - (Number(y.sek) || 0));
+    return `<p class="m-lw-info"><b>${esc(v.titel)}</b>: 👍 ${gut} · 💬 ${rest.reduce((s, x) => s + x.n, 0)}</p>${rest.length ? `<ul class="m-lw-liste">${rest.map((x) => `<li>${x.tester ? '🧪 ' : ''}${x.sek !== '' && x.sek != null ? `<span class="m-lw-marke">${minute(Number(x.sek))}</span> ` : ''}<span class="m-lw-marke">${esc(art[x.art] || x.art)}</span> ${esc(x.satz) || '<span class="m-lw-info klein">(ohne Satz)</span>'}${x.n > 1 ? ` (${x.n}×)` : ''} <span class="m-lw-info klein">${tagKurz(x.tag)}</span></li>`).join('')}</ul>` : ''}`;
   }).join('')}`;
+}
+
+// Rückmeldungen einheitlich lesen: neu art 'rueckmeldung' (Aufgabe: gut | <art>:<Satz>; Video unter aufgabe 'video:<ID>':
+// gut | <sek>:<art>:<Satz>), alt (09.12. tagsüber) art 'hilfe' mit rm-gut, rm:<art>:<Satz>, rv:<ID>:<sek>:<art>:<Satz>
+const tagKurz = (t) => { const d = String(t || '').slice(0, 10).split('-'); return d.length === 3 ? `${d[2]}.${d[1]}.` : ''; };
+function rueckmeldungen(w) {
+  return (w.rueckmeldungen || []).map((x) => {
+    const t = String(x.text || ''), basis = { tag: x.tag, n: x.n, tester: x.rolle === 'tester', aufgabe: x.aufgabe };
+    if (x.art === 'rueckmeldung') {
+      const video = String(x.aufgabe).startsWith('video:') ? String(x.aufgabe).slice(6) : null;
+      if (t === 'gut') return { ...basis, video, gut: true };
+      const teile = t.split(':');
+      return video ? { ...basis, video, sek: teile[0], art: teile[1], satz: teile.slice(2).join(':') } : { ...basis, art: teile[0], satz: teile.slice(1).join(':') };
+    }
+    if (t === 'rm-gut') return { ...basis, gut: true };
+    if (t.startsWith('rm:')) { const [, a, ...r] = t.split(':'); return { ...basis, art: a, satz: r.join(':') }; }
+    const [, id, sek, a, ...r] = t.split(':');
+    return a === 'gut' ? { ...basis, video: id, gut: true } : { ...basis, video: id, sek, art: a, satz: r.join(':') };
+  });
 }
 
 // Bild verkleinern (lange Seite höchstens 1600 px), als JPEG
@@ -584,7 +604,7 @@ function anbinden(el, nr, auf, daten) {
       if (s.offen === 'anstoss') anstossGezeigt(s);
       if (s.offen === 'pruefen') G.starten(); // Giac schon laden
       if (s.offen === 'loesung' && A.angemeldet() && !gezaehlt.has(nr + aufgabe().id)) { gezaehlt.add(nr + aufgabe().id); melden('musterloesung', '', gsLesen()?.id); }
-      if (s.offen === 'auswertung') ladeAuswertung(!!s.auswertung?.tests || s.auswertung == null);
+      if (s.offen === 'auswertung') ladeAuswertung(!!s.auswertung?.tests || s.auswertung == null, s.auswertung?.zeitraum);
       if (s.offen) mlLaden().then(neu);
       neu(); return;
     }
@@ -658,23 +678,25 @@ function anbinden(el, nr, auf, daten) {
     if (b.dataset.rmArt) { s.rm = { ...s.rm, art: b.dataset.rmArt, text: el.querySelector('[data-rm-text]')?.value ?? s.rm.text }; neu(); return; }
     if (b.matches('[data-rm-gut]') || b.matches('[data-rm-senden]')) {
       const gutTipp = b.matches('[data-rm-gut]'), a = aufgabe();
-      const text = gutTipp ? 'rm-gut' : `rm:${s.rm?.art || 'sonst'}:${(el.querySelector('[data-rm-text]')?.value || '').trim().slice(0, 170)}`;
+      const text = gutTipp ? 'gut' : `${s.rm?.art || 'sonst'}:${(el.querySelector('[data-rm-text]')?.value || '').trim().replace(/\s+/g, ' ').slice(0, 500)}`;
       if (!gutTipp && !(s.rm?.text || el.querySelector('[data-rm-text]')?.value || '').trim()) { s.rm = { ...s.rm, fehler: 'Schreib bitte kurz, was dir aufgefallen ist.' }; neu(); return; }
       s.rm = { ...s.rm, laeuft: true, fehler: null }; neu();
       try {
-        await rufe('ereignis', { serie: nr, aufgabe: a.id, art: 'hilfe', text });
+        await rufe('ereignis', { serie: nr, aufgabe: a.id, art: 'rueckmeldung', text });
         if (gutTipp) schreiben(RM_KEY, { ...lesen(RM_KEY, {}), [`${nr}-${a.id}`]: 1 });
         s.rm = { danke: gutTipp ? 'Danke für dein 👍!' : 'Danke! Deine Rückmeldung ist angekommen.' };
       } catch (err) { s.rm = gutTipp ? { danke: 'Hat nicht geklappt. Bitte gleich noch einmal.' } : { ...s.rm, laeuft: false, fehler: err.message }; }
       neu(); return;
     }
-    if (b.matches('[data-lw-neu-laden]')) { ladeAuswertung(!!s.auswertung?.tests); return; }
+    if (b.matches('[data-lw-neu-laden]')) { ladeAuswertung(!!s.auswertung?.tests, s.auswertung?.zeitraum); return; }
+    if (b.dataset.lwZeitraum) { ladeAuswertung(!!s.auswertung?.tests, b.dataset.lwZeitraum); return; }
   });
-  async function ladeAuswertung(tests) {
+  async function ladeAuswertung(tests, zeitraum = 'gesamt') {
     const s = z();
-    try { s.auswertung = await rufe('auswertung', { serie: nr, tests }); if (s.auswertung.anzahl.schueler === 0 && !tests) return ladeAuswertung(true); } catch (err) { s.fehler = err.message; }
+    try { s.auswertung = await rufe('auswertung', { serie: nr, tests, zeitraum }); if (s.auswertung.anzahl.schueler === 0 && !tests && zeitraum !== 'heute') return ladeAuswertung(true, zeitraum); } catch (err) { s.fehler = err.message; }
     neu();
   }
+
   el.addEventListener('input', (e) => {
     if (e.target.matches('[data-lw-text]')) z().text = e.target.value;
     if (e.target.matches('[data-lw-entwurf]')) z().entwurf = e.target.value;
@@ -683,7 +705,7 @@ function anbinden(el, nr, auf, daten) {
   el.addEventListener('change', (e) => {
     if (e.target.matches('[data-lw-teil]')) z().teil = e.target.value;
     if (e.target.matches('[data-lw-datei]')) bilderDazu([...e.target.files]);
-    if (e.target.matches('[data-lw-tests]')) ladeAuswertung(e.target.checked);
+    if (e.target.matches('[data-lw-tests]')) ladeAuswertung(e.target.checked, z().auswertung?.zeitraum);
     if (e.target.matches('[data-lw-alle]')) { z().alleAufgaben = e.target.checked; neu(); }
   });
   // Einfügen (GoodNotes-Lasso, Screenshot) und Hineinziehen (Split View)
