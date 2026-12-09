@@ -368,8 +368,18 @@ nav a.hat-neues::after { content: ''; position: absolute; top: .35rem; right: .4
 
 /* Fahrplan (09.12.2026) */
 .m-fahrplan { display: grid; gap: .6rem; }
-.m-fahrplan-zeile { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; padding: .9rem 1.1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line2); box-shadow: var(--shadow-s); font-size: 1.1rem; line-height: 1.45; }
+.m-fahrplan-zeile { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1rem; align-items: baseline; padding: .9rem 1.1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line2); box-shadow: var(--shadow-s); font-size: 1.1rem; line-height: 1.45; }
 .m-fahrplan-zeile b { color: var(--orange); font-weight: 600; }
 .m-fahrplan-tipp { margin: 1rem 0 0; padding: .9rem 1.1rem; border-radius: var(--r-md); background: var(--green-soft); font-size: 1.05rem; line-height: 1.45; }
 .m-fahrplan-tipp b { color: var(--green-dark); font-weight: 600; }
+/* Datierter Fahrplan (09.12.2026 abends): heute hervorgehoben, Rückblick eingeklappt und grau, verschobene Daten durchgestrichen */
+.m-fahrplan-zeile.heute { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(211,111,10,.18), var(--shadow-s); }
+.m-fahrplan-heute { display: inline-block; margin-left: .3rem; padding: .05rem .45rem; border-radius: 999px; background: var(--orange); color: #fff; font-size: .75rem; font-weight: 600; vertical-align: .1em; }
+.m-fahrplan-statt { color: var(--muted); font-weight: 400; margin-left: .3rem; }
+.m-fahrplan-art { font-size: 1rem; }
+.m-fahrplan-rueck { margin-top: 1.2rem; }
+.m-fahrplan-rueck > summary { cursor: pointer; font-weight: 600; color: var(--muted); padding: .4rem 0; }
+.m-fahrplan-rueck .m-fahrplan { margin-top: .5rem; }
+.m-fahrplan-rueck .m-fahrplan-zeile { background: transparent; box-shadow: none; color: var(--muted); font-size: 1rem; }
+.m-fahrplan-rueck .m-fahrplan-zeile b { color: var(--muted); }
 @media (max-width: 600px) { .m-fahrplan-zeile { grid-template-columns: 1fr; gap: .2rem; } }
