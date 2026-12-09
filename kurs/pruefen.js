@@ -25,6 +25,8 @@
 // Zeichnen wieder eingehängt (montieren).
 import * as A from './anmeldung.js';
 import * as G from '../rechenwerk/rechenwerk.js';
+import { VIDEOS } from './videos.js';
+import { VRM_ARTEN, minute } from './videorm.js';
 
 // Lernweg (Prüfen, Musterlösungen) für alle erst ab der Freischaltung je Serie (Andreas, 06.12.2026: Serie 8 am
 // Montag, 07.12.2026, 21 Uhr); vorher und für alle anderen Serien nur mit Lehrkraft-Anmeldung. Weitere Serie: Eintrag hier.
@@ -402,6 +404,7 @@ function auswertungFeld(z, a, auf, daten) {
     <p class="m-lw-info">Insgesamt 👍 <b>${rmGut()}</b> · ✏️ <b>${rmTexte.reduce((s, x) => s + x.n, 0)}</b> Sätze${w.tests ? ' (mit deinen Tests)' : ''}</p>
     ${rmListe ? `<ul class="m-lw-liste">${rmListe}</ul>` : '<p class="m-lw-info">Noch keine Sätze.</p>'}
     ${rmTabelle ? `<details><summary class="m-lw-info">Je Aufgabe</summary><ul class="m-lw-liste">${rmTabelle}</ul></details>` : ''}
+    ${videoRm(w, daten)}
     <p class="m-lw-info">Anonym und dauerhaft, ohne Namen. Gespräche und Fotos selbst sind nach „Erledigt“ oder 24 Stunden gelöscht. Bisher ${w.anzahl.schueler} Ereignisse von Schülern, ${w.anzahl.tests} aus deinen Tests.</p>
     <div class="m-lw-knoepfe"><label class="m-lw-teil"><input type="checkbox" data-lw-tests ${w.tests ? 'checked' : ''}> Meine Tests einbeziehen</label>
       <label class="m-lw-teil"><input type="checkbox" data-lw-alle ${z.alleAufgaben ? 'checked' : ''}> Details für alle Aufgaben</label>
@@ -414,6 +417,18 @@ function auswertungFeld(z, a, auf, daten) {
     <h4 class="m-lw-h">Gestellte Fragen und Widersprüche</h4>
     ${fragen.length ? `<ul class="m-lw-liste">${fragen.map((x) => `<li>${x.art === 'widerspruch' ? '<span class="m-lw-marke">Das stimmt nicht</span> ' : ''}${esc(x.text)} <span class="m-lw-info klein">${titel(x.aufgabe)}, ${esc(String(x.tag).slice(0, 10))}</span></li>`).join('')}</ul>` : '<p class="m-lw-info">Noch keine.</p>'}
     <h4 class="m-lw-h">Was hat am meisten geholfen?</h4><ul class="m-lw-liste waagerecht">${hilfe}</ul>`;
+}
+
+// Rückmeldungen zu den Videos der Serie (Text rv:<ID>:<Sekunde>:<art>:<Satz>, siehe videorm.js)
+function videoRm(w, daten) {
+  const vids = Object.entries(VIDEOS).filter(([k]) => k.startsWith(`s${daten.serie}-`)).flatMap(([, l]) => l).filter((v) => v.youtube);
+  if (!vids.length) return '';
+  const art = Object.fromEntries(VRM_ARTEN);
+  const teile = w.hilfe.filter((x) => String(x.text).startsWith('rv:')).map((x) => { const [, id, sek, a, ...rest] = String(x.text).split(':'); return { id, sek, a, satz: rest.join(':'), n: x.n }; });
+  return `<h4 class="m-lw-h">Rückmeldungen zu den Videos</h4>${vids.map((v) => {
+    const t = teile.filter((x) => x.id === v.youtube), gut = t.filter((x) => x.a === 'gut').reduce((s, x) => s + x.n, 0), rest = t.filter((x) => x.a !== 'gut').sort((x, y) => (Number(x.sek) || 0) - (Number(y.sek) || 0));
+    return `<p class="m-lw-info"><b>${esc(v.titel)}</b>: 👍 ${gut} · 💬 ${rest.reduce((s, x) => s + x.n, 0)}</p>${rest.length ? `<ul class="m-lw-liste">${rest.map((x) => `<li>${x.sek !== '' ? `<span class="m-lw-marke">${minute(Number(x.sek))}</span> ` : ''}<span class="m-lw-marke">${esc(art[x.a] || x.a)}</span> ${esc(x.satz) || '<span class="m-lw-info klein">(ohne Satz)</span>'}${x.n > 1 ? ` (${x.n}×)` : ''}</li>`).join('')}</ul>` : ''}`;
+  }).join('')}`;
 }
 
 // Bild verkleinern (lange Seite höchstens 1600 px), als JPEG

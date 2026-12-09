@@ -13,6 +13,7 @@ import { VIDEOS } from './videos.js';
 import { rolle } from './anmeldung.js';
 const videoSichtbar = (v) => !v.ab || rolle() === 'lehrer' || Date.now() >= Date.parse(v.ab);
 import * as Z from './bausteine/index.js';
+import * as VR from './videorm.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Klartext → HTML: Vektorpfeile und „(1 | 2 | 3)ᵀ“ als Spaltenvektor (Schreibweise wie im Unterricht)
@@ -221,13 +222,13 @@ export default {
       let inhalt = '';
       if (x.art === 'video') {
         inhalt = x.youtube
-          ? `<div class="m-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(x.youtube)}" title="${esc(x.titel)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+          ? `<div class="m-video"><iframe src="${VR.playerSrc(x.youtube)}" data-vrm-player="${esc(x.youtube)}" title="${esc(x.titel)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${VR.feld(x.youtube, x.id)}`
           : '<div class="m-video-platz">▶<span>Das Video erscheint hier, sobald es auf YouTube liegt.</span></div>';
       }
       if (x.bilder) inhalt += x.bilder.map((b) => `<a class="m-blatt-link" href="kurs/${b.datei}" target="_blank" rel="noopener" title="Groß ansehen"><img class="m-blatt" src="kurs/${b.datei}" width="${b.b}" height="${b.h}" alt="${esc(x.titel)}" loading="lazy"></a>`).join('');
       for (const v of (VIDEOS[x.id] || []).filter(videoSichtbar)) {
         inhalt += `<p class="m-video-titel">▶ ${esc(v.titel)}</p>` + (v.youtube
-          ? `<div class="m-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}" title="${esc(v.titel)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+          ? `<div class="m-video"><iframe src="${VR.playerSrc(v.youtube)}" data-vrm-player="${esc(v.youtube)}" title="${esc(v.titel)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${VR.feld(v.youtube, x.id)}`
           : '<div class="m-video-platz">▶<span>Das Video erscheint hier, sobald es auf YouTube liegt.</span></div>');
       }
       if (x.art === 'verweis') inhalt += `<p class="m-auftrag">${esc(x.text)}</p>${x.themen?.length ? `<ul class="m-themen">${x.themen.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
