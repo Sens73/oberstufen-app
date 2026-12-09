@@ -361,6 +361,7 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-news-punkt[open] summary::after { content: '–'; }
 .m-news-nr { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; background: var(--orange-soft); color: var(--orange); font-size: 1rem; }
 .m-news-punkt ul { margin: 0; padding: 0 1.3rem 1rem 3.9rem; display: grid; gap: .55rem; font-size: 1.05rem; line-height: 1.45; }
+.m-news-labor { padding: 1rem 1rem .4rem; border-radius: var(--r-md); border: 2px dashed var(--teal); background: color-mix(in srgb, var(--teal) 6%, transparent); }
 .m-news-punkt li b { color: var(--green-dark); font-weight: 600; }
 nav a.hat-neues { position: relative; }
 nav a.hat-neues::after { content: ''; position: absolute; top: .35rem; right: .45rem; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }

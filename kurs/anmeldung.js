@@ -16,6 +16,10 @@ function sitzung() {
 }
 export const angemeldet = () => !!sitzung()?.token;
 export const rolle = () => sitzung()?.rolle || null;
+// Vorab-Fassungen (Serien, Videos, Lernwege vor dem Freischalttermin) sehen Lehrkraft und Tester (IServ-Gruppe „App-Tester“, Andreas 09.12.2026)
+export const vorab = () => rolle() === 'lehrer' || rolle() === 'tester';
+// Hat IServ bei der letzten Anmeldung die Testergruppe geliefert? (Kontrolle für die Lehrkraft)
+export const testerGruppe = () => !!sitzung()?.tester;
 export const moeglich = () => location.origin + location.pathname === REDIRECT;
 
 export async function rufe(aktion, daten = {}) {
@@ -56,7 +60,7 @@ export async function rueckkehr() {
   if (!u || u.state !== q.get('state')) return { fehler: 'Die Anmeldung ist abgelaufen. Bitte noch einmal versuchen.' };
   try {
     const r = await rufe('anmelden', { code: q.get('code'), verifier: u.verifier });
-    localStorage.setItem(SITZUNG, JSON.stringify({ token: r.token, rolle: r.rolle }));
+    localStorage.setItem(SITZUNG, JSON.stringify({ token: r.token, rolle: r.rolle, tester: !!r.tester }));
     return { ok: true, neu: true };
   } catch (e) {
     return { fehler: e.status === 403 ? 'Diese Anmeldung ist nur für Mitglieder des Kurses freigeschaltet.' : `Anmeldung fehlgeschlagen: ${e.message}${e.antwort?.iserv ? ` (${e.antwort.iserv}${e.antwort.grund ? `: ${e.antwort.grund}` : ''})` : ''}` };

@@ -10,8 +10,8 @@ import * as P from './pruefen.js';
 import { pfeile, math, spalte, mn } from '../kern/mathml.js';
 import { TABLEAUS } from '../werkzeuge/werkstatt/tableaus.js';
 import { VIDEOS } from './videos.js';
-import { rolle } from './anmeldung.js';
-const videoSichtbar = (v) => !v.ab || rolle() === 'lehrer' || Date.now() >= Date.parse(v.ab);
+import { vorab } from './anmeldung.js';
+const videoSichtbar = (v) => !v.ab || vorab() || Date.now() >= Date.parse(v.ab);
 import * as Z from './bausteine/index.js';
 import * as VR from './videorm.js';
 

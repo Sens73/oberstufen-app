@@ -64,8 +64,10 @@ function zeichneAnmeldung() {
   const an = A.angemeldet();
   anm.hidden = !an && !A.moeglich() && !meldung;
   anm.innerHTML = (an
-    ? `<details><summary>✓ Angemeldet${A.rolle() === 'lehrer' ? ' (Lehrkraft)' : ''}</summary><div class="anmeldung-menue">
+    ? `<details><summary>✓ Angemeldet${A.rolle() === 'lehrer' ? ' (Lehrkraft)' : A.rolle() === 'tester' ? ' (🧪 Tester)' : ''}</summary><div class="anmeldung-menue">
         <p>Deine Häkchen werden über IServ gespeichert und sind auf jedem Gerät da.</p>
+        ${A.rolle() === 'tester' ? '<p>🧪 Du bist App-Tester: Du siehst neue Serien und Funktionen vorab. Was gerade zu testen ist, steht oben in den News.</p>' : ''}
+        ${A.rolle() === 'lehrer' ? `<p>${A.testerGruppe() ? '🧪 Tester-Gruppe erkannt.' : 'Tester-Gruppe nicht erkannt. Zum Prüfen einmal ab- und wieder anmelden.'}</p>` : ''}
         ${A.rolle() === 'lehrer' ? '<button data-aktion="uebersicht">Kursstand ansehen</button>' : ''}
         <button data-aktion="abmelden">Abmelden</button>
         <button data-aktion="loeschen" class="leise">Meine gespeicherten Daten löschen</button></div></details>`

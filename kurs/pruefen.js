@@ -31,7 +31,7 @@ import { VRM_ARTEN, minute } from './videorm.js';
 // Lernweg (Prüfen, Musterlösungen) für alle erst ab der Freischaltung je Serie (Andreas, 06.12.2026: Serie 8 am
 // Montag, 07.12.2026, 21 Uhr); vorher und für alle anderen Serien nur mit Lehrkraft-Anmeldung. Weitere Serie: Eintrag hier.
 const FREI_AB = { 8: Date.parse('2026-12-07T21:00:00+01:00') };
-const lernwegSichtbar = (nr) => A.rolle() === 'lehrer' || Date.now() >= (FREI_AB[nr] ?? Infinity);
+const lernwegSichtbar = (nr) => A.vorab() || Date.now() >= (FREI_AB[nr] ?? Infinity);
 const FUNKTION = 'https://mgkfxffktcemlwayqzbn.supabase.co/functions/v1/pruefen';
 const HILFEN = [['gespraech', 'Prüfgespräch'], ['anstoss', 'Anstöße'], ['eigene_ki', 'Eigene KI'], ['musterloesung', 'Musterlösung'], ['nichts', 'Nichts davon']];
 const KATEGORIE = { fluechtig: 'Flüchtigkeit', denkfehler: 'Denkfehler', luecke: 'Lücke', operator: 'Operator', schreibweise: 'Schreibweise' };

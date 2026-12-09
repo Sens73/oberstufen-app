@@ -2,6 +2,25 @@
 // Unterricht (jeder Punkt ein aufklappbarer Kasten, am Beamer Punkt für Punkt öffnen). Neueste Meldung oben, mit Datum;
 // der aktuelle Plan steht im Reiter „Fahrplan“ (fahrplan.js). Anrede „du“.
 // Neue Meldung: oben in MELDUNGEN eintragen (datum JJJJ-MM-TT, punkte mit titel und zeilen; **fett** erlaubt).
+import { vorab } from './anmeldung.js';
+
+// Testlabor (Andreas 09.12.2026): nur für Tester und Lehrkraft, oben in den News. Was gerade vorab zu testen ist
+// und worauf geachtet werden soll; neuester Stand ersetzt den alten (datum, punkte wie bei MELDUNGEN).
+export const TESTLABOR = {
+  datum: '2026-12-09',
+  punkte: [
+    { titel: 'Willkommen im Testlabor', zeilen: [
+      'Du siehst neue Serien und Funktionen **vor allen anderen**. Hier steht immer, was gerade neu ist und worauf du achten sollst.',
+      '**Vorab heißt unfertig:** Fehler sind erlaubt, genau die suchen wir. Jeder gefundene Fehler hilft dem ganzen Kurs.',
+      '**Rückmeldung:** direkt bei der Aufgabe oder beim Video. Deine Rückmeldungen sind für deine Lehrkraft mit 🧪 markiert.',
+    ] },
+    { titel: 'Jetzt testen: Serie 9 (Skalarprodukt und Winkel)', zeilen: [
+      '**Neu:** Serie 9 ist für dich schon sichtbar, auch mit Musterlösungen.',
+      '**Achte auf:** Ist jede Aufgabe verständlich formuliert? Stimmen die Ergebnisse? Fehlt in einer Musterlösung ein Schritt?',
+      '**Bitte noch nicht weitergeben:** Für den Kurs kommt Serie 9 erst später.',
+    ] },
+  ],
+};
 export const MELDUNGEN = [
   {
     datum: '2026-12-09',
@@ -56,7 +75,13 @@ export default {
   montiere(panel) {
     try { localStorage.setItem(GESEHEN, NEUESTE); } catch { /* egal */ }
     document.querySelector('[data-id="neu"]')?.classList.remove('hat-neues');
-    panel.innerHTML = `<div class="m-news">${MELDUNGEN.map((m, i) => `
+    const labor = vorab() ? `
+      <section class="m-news-tag m-news-labor">
+        <div class="m-news-kopf"><h2>🧪 Testlabor · Stand ${esc(datum(TESTLABOR.datum))}</h2></div>
+        ${TESTLABOR.punkte.map((p, k) => `<details class="m-news-punkt"><summary><span class="m-news-nr">${k + 1}</span>${fett(p.titel)}</summary>
+          <ul>${p.zeilen.map((z) => `<li>${fett(z)}</li>`).join('')}</ul></details>`).join('')}
+      </section>` : '';
+    panel.innerHTML = `<div class="m-news">${labor}${MELDUNGEN.map((m, i) => `
       <section class="m-news-tag">
         <div class="m-news-kopf"><h2>${esc(datum(m.datum))}</h2>${i === 0 ? '<button type="button" class="m-knopf hell klein" data-news-alle>Alle aufklappen</button>' : ''}</div>
         ${m.punkte.map((p, k) => `<details class="m-news-punkt"><summary><span class="m-news-nr">${k + 1}</span>${fett(p.titel)}</summary>
@@ -64,7 +89,7 @@ export default {
       </section>`).join('')}</div>`;
     const alle = panel.querySelector('[data-news-alle]');
     alle?.addEventListener('click', () => {
-      const kaesten = [...alle.closest('.m-news-tag').querySelectorAll('details')];
+      const kaesten = [...alle.closest('.m-news-tag').querySelectorAll('details')]; // nur der neueste Tag, nicht das Testlabor
       const auf = !kaesten.every((d) => d.open);
       kaesten.forEach((d) => { d.open = auf; });
       alle.textContent = auf ? 'Alle zuklappen' : 'Alle aufklappen';

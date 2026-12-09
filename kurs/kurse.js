@@ -7,7 +7,7 @@
 // Plätze für Videos, Lösungen und Hilfen folgen; leere Plätze zeigt die App nicht an.
 import { SERIEN as BISHER } from './serien/serien.js';
 import { NEU } from './serien/neu/serien.js';
-import { rolle } from './anmeldung.js';
+import { vorab } from './anmeldung.js';
 
 const THEMEN = [
   {
@@ -41,12 +41,12 @@ const SERIENBILD = {
 // Neufassungen (serien_einlesen.py --vorschau → serien/neu/): die Lehrkraft sieht sie sofort, alle anderen ab NEU_AB
 // (Andreas 06.12.2026: Serie 8 freigegeben, neue „Weiter mit“-Texte und Skizzenfarben aller Serien ab Montag, 07.12.2026, 21 Uhr).
 const NEU_AB = Date.parse('2026-12-07T21:00:00+01:00');
-const neuSichtbar = () => rolle() === 'lehrer' || Date.now() >= NEU_AB;
+const neuSichtbar = () => vorab() || Date.now() >= NEU_AB;
 const serie = (nr) => (neuSichtbar() && NEU[nr]) || BISHER[nr];
 
-// Serien im Test: nur unter der Lehreranmeldung sichtbar, bis Andreas sie freigibt (dann Nummer hier entfernen).
+// Serien im Test: nur für Lehrkraft und Tester sichtbar, bis Andreas sie freigibt (dann Nummer hier entfernen).
 const NUR_LEHRKRAFT = [9];
-const sichtbar = (nr) => serie(nr) && (!NUR_LEHRKRAFT.includes(nr) || rolle() === 'lehrer');
+const sichtbar = (nr) => serie(nr) && (!NUR_LEHRKRAFT.includes(nr) || vorab());
 
 // Serie als PDF (Andreas 06.12.2026): die Fassung neben der Quelle, beim Hochladen nach kurs/serien/pdf/sNN.pdf gelegt.
 // Sichtbar wie die Serie; ist die Serie neu gefasst (NEU), erst ab NEU_AB, damit PDF und Schritte zusammenpassen.

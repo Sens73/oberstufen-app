@@ -17,7 +17,7 @@ function tabelle(kurs, personen) {
       const a = s.schritte.length ? n / s.schritte.length : 0;
       return `<td><span class="ue-zahl">${n}/${s.schritte.length}</span><i class="ue-balken"><b style="width:${Math.round(a * 100)}%"></b></i></td>`;
     }).join('');
-    return `<tr><th scope="row">${esc(p.name)}</th>${zellen}<td class="ue-summe">${alle ? Math.round((fertig / alle) * 100) : 0} %</td><td class="ue-datum">${datum(p.zuletzt)}</td></tr>`;
+    return `<tr><th scope="row">${esc(p.name)}${p.tester ? ' <span title="App-Tester">🧪</span>' : ''}</th>${zellen}<td class="ue-summe">${alle ? Math.round((fertig / alle) * 100) : 0} %</td><td class="ue-datum">${datum(p.zuletzt)}</td></tr>`;
   }).join('');
   return `<table class="ue-tabelle"><thead><tr><th>Name</th>${kopf}<th>gesamt</th><th>zuletzt</th></tr></thead><tbody>${zeilen || '<tr><td colspan="99">Noch niemand angemeldet.</td></tr>'}</tbody></table>`;
 }
