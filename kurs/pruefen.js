@@ -76,7 +76,22 @@ function grossansicht(src, alt) {
   const zu = document.createElement('button');
   zu.type = 'button'; zu.textContent = '✕'; zu.setAttribute('aria-label', 'Schließen');
   zu.style.cssText = 'position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.92);color:#222;font-size:22px;line-height:44px;cursor:pointer;z-index:10001';
-  ebene.append(bild, zu);
+  // „In Fotos sichern“ (Schülerhinweis 09.12.2026): iPad/iPhone legen SVG-Bilder nicht in Fotos ab. Deshalb wird das Bild
+  // schon beim Öffnen als PNG vorbereitet; der Knopf öffnet dann sofort das Teilen-Menü (Bild sichern, GoodNotes …),
+  // sonst wird die PNG-Datei heruntergeladen.
+  const sichern = document.createElement('button');
+  sichern.type = 'button'; sichern.textContent = '📷 Als Bild sichern'; sichern.disabled = true;
+  sichern.style.cssText = 'position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:22px;border:0;background:rgba(255,255,255,.92);color:#222;font:inherit;font-size:16px;cursor:pointer;z-index:10001';
+  let png = null;
+  const name = (alt || 'Bild').replace(/[^\wäöüÄÖÜß -]+/g, '').trim().replace(/\s+/g, '-').slice(0, 60) || 'Bild';
+  alsPng(src).then((b) => { png = b && new File([b], `${name}.png`, { type: 'image/png' }); sichern.disabled = !png; if (!png) sichern.remove(); });
+  sichern.addEventListener('click', () => {
+    if (!png) return;
+    if (navigator.canShare?.({ files: [png] })) { navigator.share({ files: [png] }).catch(() => {}); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(png); a.download = png.name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  });
+  ebene.append(bild, zu, sichern);
   let s = 1, x = 0, y = 0; // Zoom und Verschiebung
   const setzen = () => { bild.style.transform = `translate(${x}px,${y}px) scale(${s})`; bild.style.cursor = s > 1 ? 'grab' : 'zoom-in'; };
   const zoomUm = (neu, cx, cy) => { // cx, cy: Punkt auf dem Bildschirm, der fest bleibt
@@ -128,6 +143,22 @@ function grossansicht(src, alt) {
   try { history.pushState({ ...(history.state || {}), grossansicht: true }, '', location.href); addEventListener('popstate', zurueck); } catch { /* ohne Verlauf geht es auch */ }
   document.body.append(ebene);
   zu.focus();
+}
+// SVG → PNG auf weißem Grund, etwa 2000 Pixel breit (scharf genug zum Hineinzoomen in GoodNotes)
+function alsPng(src) {
+  return new Promise((ok) => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w0 = img.naturalWidth || 800, h0 = img.naturalHeight || 600, k = Math.min(4, Math.max(1, 2000 / w0));
+        const c = document.createElement('canvas'); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob((b) => ok(b), 'image/png');
+      } catch { ok(null); }
+    };
+    img.onerror = () => ok(null);
+    img.src = src;
+  });
 }
 document.addEventListener('click', (e) => {
   const a = e.target.closest?.('a.m-blatt-link');
@@ -199,17 +230,18 @@ function zeichnen(el, nr, auf, daten) {
       ${fest ? knopf('anstoss', 'Kleiner Anstoß') : ''}${knopf('pruefen', gs ? 'Prüfgespräch' : 'Meine Lösung prüfen')}${knopf('loesung', 'Musterlösung')}${knopf('ki', 'Eigene KI')}
       ${A.rolle() === 'lehrer' ? knopf('auswertung', 'Auswertung') : ''}
     </div>
-    ${unten ? `<div class="m-lw-unten">${unten}</div>` : ''}
-    ${rueckmeldungFeld(z, nr, a, an)}`;
+    ${unten ? `<div class="m-lw-unten">${unten}${z.offen === 'loesung' ? rueckmeldungFeld(z, nr, a, an, 'War diese Musterlösung verständlich?') : ''}</div>` : ''}
+    ${z.offen === 'loesung' ? '' : rueckmeldungFeld(z, nr, a, an)}`;
   el.querySelector('.m-lw-verlauf')?.lastElementChild?.scrollIntoView?.({ block: 'nearest' });
 }
 
-function rueckmeldungFeld(z, nr, a, an) {
+// Bei geöffneter Musterlösung steht die Rückmeldung direkt darunter (Andreas 09.12.2026 abends), sonst am Ende des Lernwegs.
+function rueckmeldungFeld(z, nr, a, an, frage = 'Deine Rückmeldung zu dieser Aufgabe') {
   const r = z.rm || {};
   const gut = lesen(RM_KEY, {})[`${nr}-${a.id}`];
-  if (!an) return `<div class="m-rm"><span class="m-rm-frage">Deine Rückmeldung zu dieser Aufgabe</span><span class="m-lw-info klein">Nach der Anmeldung (oben rechts) kannst du hier mit einem Tipp rückmelden.</span></div>`;
+  if (!an) return `<div class="m-rm"><span class="m-rm-frage">${frage}</span><span class="m-lw-info klein">Nach der Anmeldung (oben rechts) kannst du hier mit einem Tipp rückmelden.</span></div>`;
   const danke = r.danke ? `<span class="m-rm-danke">${esc(r.danke)}</span>` : '';
-  if (!r.offen) return `<div class="m-rm"><span class="m-rm-frage">Deine Rückmeldung zu dieser Aufgabe</span>
+  if (!r.offen) return `<div class="m-rm"><span class="m-rm-frage">${frage}</span>
     <button type="button" class="m-knopf hell klein" data-rm-gut ${gut ? 'aria-pressed="true" disabled' : ''}>👍 Passt</button>
     <button type="button" class="m-knopf hell klein" data-rm-auf>✏️ Mir ist etwas aufgefallen</button>${danke}</div>`;
   return `<div class="m-rm offen"><span class="m-rm-frage">Was ist dir aufgefallen?</span>
