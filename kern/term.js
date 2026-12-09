@@ -6,7 +6,7 @@
 // Klammer (Summe mit negativem oder gebrochenem Exponenten, z. B. 1/(x−1)).
 // Keine neueren Sprachmittel (läuft auf älteren iPads).
 import { Bruch, NULL, EINS } from './bruch.js';
-import { row, mi, mo, mn, zahl as zahlML } from './mathml.js';
+import { row, mi, mo, moDehnbar, mn, zahl as zahlML } from './mathml.js';
 
 const B = (x) => Bruch.von(x);
 const istGanz = (e) => e.n === 1n;
@@ -687,7 +687,7 @@ export function baumML(x) {
     }
     case 'klammer': return row(mo('('), baumML(x.a), mo(')'));
     case 'fak': return row(['zahl', 'name', 'klammer'].includes(x.a.t) ? baumML(x.a) : row(mo('('), baumML(x.a), mo(')')), mo('!'));
-    case 'binom': return row(mo('('), `<mtable rowspacing="0.1em"><mtr><mtd>${baumML(x.a)}</mtd></mtr><mtr><mtd>${baumML(x.b)}</mtd></mtr></mtable>`, mo(')'));
+    case 'binom': return row(moDehnbar('('), `<mtable rowspacing="0.1em"><mtr><mtd>${baumML(x.a)}</mtd></mtr><mtr><mtd>${baumML(x.b)}</mtd></mtr></mtable>`, moDehnbar(')'));
     case 'betrag': return row(mo('|'), baumML(x.a), mo('|'));
     case 'fn':
       if (x.f === 'sqrt') return `<msqrt>${baumML(ohneKlammer(x.a))}</msqrt>`;

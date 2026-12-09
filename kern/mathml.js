@@ -5,7 +5,11 @@ import { Bruch } from './bruch.js';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 export const mi = (s) => `<mi>${esc(s)}</mi>`;
-export const mo = (s) => `<mo>${esc(s)}</mo>`;
+// Klammern und Striche in normaler Höhe werden nicht gedehnt: Mit der TeX-Schrift setzt Chrome sonst Leerraum
+// davor und dahinter („A ( 2 | 1 )“). Klammern um eine Tabelle (Spaltenvektor) mit moDehnbar.
+const FEST = new Set(['(', ')', '|', '[', ']']);
+export const mo = (s) => (FEST.has(s) ? `<mo stretchy="false">${esc(s)}</mo>` : `<mo>${esc(s)}</mo>`);
+export const moDehnbar = (s) => `<mo>${esc(s)}</mo>`;
 export const mn = (s) => `<mn>${esc(s)}</mn>`;
 export const mtext = (s) => `<mtext>${esc(s)}</mtext>`;
 export const row = (...teile) => `<mrow>${teile.join('')}</mrow>`;
@@ -59,7 +63,7 @@ export function pfeil(n, index, lang = false) {
 // Spaltenvektor aus Brüchen oder MathML-Zeilen
 export function spalte(eintraege) {
   const zeilen = eintraege.map((e) => `<mtr><mtd>${typeof e === 'string' ? e : zahl(e)}</mtd></mtr>`).join('');
-  return row(mo('('), `<mtable rowspacing="0.15em">${zeilen}</mtable>`, mo(')'));
+  return row(moDehnbar('('), `<mtable class="vek" rowspacing="0.15em" columnalign="right">${zeilen}</mtable>`, moDehnbar(')'));
 }
 
 // Punkt in Koordinatenschreibweise: S(5 | −5 | 1)

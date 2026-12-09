@@ -4,13 +4,13 @@
 import { Bruch, NULL, kgvGanz } from '../../../kern/bruch.js';
 import { Polynom, polynomML, polynomMLgeklammert } from '../../../kern/polynom.js';
 import { Weg } from '../../../kern/weg.js';
-import { math, row, mi, mo, mn, mtext, zahl, linear, pfeil, punkt } from '../../../kern/mathml.js';
+import { math, row, mi, mo, moDehnbar, mn, mtext, zahl, linear, pfeil, punkt } from '../../../kern/mathml.js';
 import { lagebeziehung } from './lage.js';
 import { randMal as mal } from '../../../kern/lgs.js';
 
 const m = (x) => math(x);
 const R = ['1. Zeile', '2. Zeile', '3. Zeile', 'neue Zeile', 'neue Zeile', 'neue Zeile'];
-const spalteP = (v) => row(mo('('), `<mtable rowspacing="0.15em">${v.map((p) => `<mtr><mtd>${polynomML(p)}</mtd></mtr>`).join('')}</mtable>`, mo(')'));
+const spalteP = (v) => row(moDehnbar('('), `<mtable class="vek" rowspacing="0.15em" columnalign="right">${v.map((p) => `<mtr><mtd>${polynomML(p)}</mtd></mtr>`).join('')}</mtable>`, moDehnbar(')'));
 const gerML = (g) => row(mi(g.name), mo(':'), pfeil('x'), mo('='), spalteP(g.stuetz), mo('+'), mi(g.parameter), mo('·'), spalteP(g.richtung));
 const istA = (v) => (w) => row(mi(v), mo('='), zahl(w));
 

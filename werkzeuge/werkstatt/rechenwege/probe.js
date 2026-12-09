@@ -3,7 +3,7 @@ import { NULL } from '../../../kern/bruch.js';
 import * as V from '../../../kern/vektor.js';
 import { Weg } from '../../../kern/weg.js';
 import { loeseLGS } from '../../../kern/lgs.js';
-import { sp, math, row, mi, mo, mn, zahl, spalte, vielfaches, pfeil, punkt, linear } from '../../../kern/mathml.js';
+import { sp, math, row, mi, mo, moDehnbar, mn, zahl, spalte, vielfaches, pfeil, punkt, linear } from '../../../kern/mathml.js';
 import { punktprobe } from './lage.js';
 import { skalar } from '../geometrie.js';
 
@@ -34,7 +34,7 @@ export function probeWeg(Pname, q, ziel) {
   const [r, s] = ziel.parameter || ['r', 's'];
   w.schritt(`Liegt ${Pname} in ${ziel.name}? Ansatz`);
   w.hinweis(`${m(OP)} für ${m(pfeil('x'))} in die Ebenengleichung einsetzen und den Stützvektor abziehen:`);
-  w.formel(row(spalte(q), mo('='), spalte(ziel.stuetz), mo('+'), vielfaches(mi(r), ziel.u), mo('+'), vielfaches(mi(s), ziel.v), sp, mo('|'), mo('−'), spalte(ziel.stuetz)));
+  w.formel(row(spalte(q), mo('='), spalte(ziel.stuetz), mo('+'), vielfaches(mi(r), ziel.u), mo('+'), vielfaches(mi(s), ziel.v), sp, moDehnbar('|'), mo('−'), spalte(ziel.stuetz)));
   const d = q.map((x, i) => x.minus(ziel.stuetz[i]));
   w.formel(row(vielfaches(mi(r), ziel.u), mo('+'), vielfaches(mi(s), ziel.v), mo('='), spalte(d)));
   w.schritt('Gleichungssystem lösen (Additionsverfahren)');

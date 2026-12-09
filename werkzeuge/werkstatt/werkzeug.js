@@ -1,10 +1,11 @@
 // Werkstatt: frei veranschaulichen und rechnen. Eine Eingabezeile mit Vorschlägen, eine Objektliste
 // (farbiger Kreis = ein-/ausblenden), Schnitte automatisch, Lösungswege nur auf Knopfdruck.
 import { muster } from './muster.js';
-import { hilfeFiltern, REGELN } from './hilfe.js';
+import { hilfeFiltern, REGELN, vorschlagListe, katalogEintraege } from './hilfe.js';
+import { spurpunkte, spurBefunde, sML } from './rechenwege/spur.js';
 import { zeigeRechenweg } from '../../kern/darstellung.js';
 import { zahlen } from '../../kern/vektor.js';
-import { math, row, mi, mo, mn, zahl, spalte, pfeil, punkt, linear, mitDezimal } from '../../kern/mathml.js';
+import { math, row, mi, mo, mn, mtext, zahl, spalte, pfeil, punkt, linear, mitDezimal } from '../../kern/mathml.js';
 import { wurzel, wurzelML, ungefaehr } from '../../kern/wurzel.js';
 import * as W from '../../kern/winkel.js';
 import { auswerten, ergaenze } from './eingabe.js';
@@ -22,19 +23,11 @@ const SPEICHER = 'vektorraum-werkstatt-2';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const m = (x) => math(x);
 
-// Vorschläge beim Tippen: Muster, Beschreibung
-const VORLAGEN = [
-  ['A(2|1|3)', 'Punkt'], ['OA', 'Ortsvektor von A'], ['AB', 'Verbindungsvektor von A nach B'], ['u = (1|2|3)', 'Vektor mit Namen'],
-  ['k·AB', 'Vielfaches, k wird zum Regler'], ['OA + k·AB', 'Linearkombination'], ['g: x = OA + t·AB', 'Gerade in Parameterform'],
-  ['g(A,B)', 'Gerade durch zwei Punkte'], ['E: x = OA + r·AB + s·AC', 'Ebene in Parameterform'], ['E(A,B,C)', 'Ebene durch drei Punkte'],
-  ['E: 2x1 + x2 - x3 = 4', 'Ebene in Koordinatenform'], ['OP = g', 'Punktprobe: liegt P auf g?'], ['P auf E', 'Punktprobe in einer Ebene'],
-  ['|AB|', 'Länge (Betrag)'], ['a = 2', 'Zahl als Regler'],
-  ['u·v', 'Skalarprodukt'], ['u ⊥ v', 'orthogonal?'], ['winkel(u, v)', 'Winkel zwischen Vektoren'], ['winkel(g, h)', 'Schnittwinkel'], ['normalenvektor(u, v)', 'Normalenvektor'],
-  ['a = r·u + s·v', 'Gleichung: r und s werden bestimmt'], ['AB = DC', 'Vektoren vergleichen'], ['Strecke AB', 'Strecke'], ['ABCD', 'Vieleck (Dreieck, Viereck …)'],
-  ['x1 + x2 - x3 = 2', 'Gleichung, mehrere bilden ein LGS'], ['f(x) = x^2 - 4', 'Funktion'], ['f_t(x) = x^3 - 3t·x^2', 'Funktionenschar mit Regler t'],
-  ["f'(x)", 'Ableitung zeichnen'], ["f'(x) = 0", 'Gleichung lösen'], ['f(1) = 2', 'Bedingung (Ansatz mit a, b, c …)'], ['f(2)', 'Funktionswert'],
-  ['f(x) = x^2 für x < 1; 2x - 1 für x ≥ 1', 'abschnittsweise definiert'], ['lim x→1- f(x)', 'Grenzwert von links'],
-];
+// Vorschläge beim Tippen: Muster, Beschreibung, Suchwörter – aus dem Verzeichnis (hilfe.js), dem einzigen Ort der Texte
+const VORLAGEN = vorschlagListe();
+const tief = (n) => String(n).replace(/\d/g, (d) => '₀₁₂₃₄₅₆₇₈₉'[d]);
+// Aufruf einer Katalogfunktion ohne Argument, z. B. „Spurpunkte(…)“ oder „Spurpunkte“ (aus Palette, Vorschlag oder getippt)
+const katalogAufruf = (t) => katalogEintraege().find((e) => new RegExp(`^${e.was}\\s*(\\(\\s*…?\\s*\\))?$`, 'i').test(t.trim()));
 
 // Definitionstext in Schulschreibweise: Kleinbuchstaben und Großbuchstabenpaare als Vektoren
 function ausdruckML(text) {
@@ -76,7 +69,11 @@ export default {
         .obj.bearbeiten form { display: flex; gap: .4rem; align-items: center; } .obj.bearbeiten math-field { flex: 1; min-width: 0; font-size: 1.15rem; border: 1px solid var(--linie, #d8dfdb); border-radius: 8px; padding: .2rem .5rem; background: #fff; }
         .chips button math, .muster-knopf math { font-size: 1.05em; }
         .eingabezeile math-field:focus-within { outline: 2px solid var(--gruen, #176b4d); outline-offset: 1px; }
-        .ansicht-wahl button[aria-pressed="true"] { border-color: var(--gruen); color: var(--gruen); }`;
+        .ansicht-wahl button[aria-pressed="true"] { border-color: var(--gruen); color: var(--gruen); }
+        .erg-kasten { display: inline-block; padding: .1rem .5rem; color: var(--gruen, #23653d); background: var(--gruen-hell, #f2f8ee); border: 1px solid var(--gruen, #23653d); border-radius: 6px; }
+        .rw-titel { font-weight: 600; margin: .2rem 0 .3rem; }
+        .katalog-wahl { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-top: .2rem; }
+        .katalog-wahl button { border: 1px solid var(--linie, #d8dfdb); background: #fff; border-radius: 8px; padding: .3rem .6rem; cursor: pointer; }`;
       document.head.append(st);
     }
     const adresse = new URLSearchParams(location.hash.split('?')[1] || '');
@@ -101,6 +98,9 @@ export default {
       gerade: [['punkt', 'Punkt X mit Regler', true], ['stuetz', 'Stützvektor', true], ['richtung', 'Vielfaches des Richtungsvektors (angehängt)', true], ['x', 'Ortsvektor x⃗ zu X', true], ['spur', 'Spur von X', false]],
       ebene: [['punkt', 'Punkt X mit Reglern', true], ['stuetz', 'Stützvektor', true], ['richtung', 'Vielfache der Spannvektoren (angehängt)', true], ['x', 'Ortsvektor x⃗ zu X', true], ['spur', 'Spur von X', false]],
     };
+    const spurWahl = new Map(); // Spurpunkte je Gerade: { ebenen } (Koordinatenebenen an)
+    const spurOpt = (g) => { if (!spurWahl.has(g)) spurWahl.set(g, { ebenen: true }); return spurWahl.get(g); };
+    let kette = null; // laufende Vorlage einer Katalogfunktion: { rest: [Zeilen], laeuft }
     let ortslinie = null; // Objekt in der Präsentation (immer nur eines)
     let praes = {};       // gewählte Bausteine
     let spur = [];
@@ -111,8 +111,12 @@ export default {
     function wegZeigen(feld, bloecke, key) {
       const n = schritte[key] ?? 1;
       const { gezeigt, gesamt } = zeigeRechenweg(feld, bloecke, n);
+      schritte[key] = gezeigt;
+      feld.insertAdjacentHTML('afterbegin', '<p class="rw-titel">Ein möglicher Lösungsweg</p>');
       feld.querySelectorAll('.rw-gruppe').forEach((g, i) => { if (i < gezeigt - 1) g.classList.add('alt'); });
-      if (gezeigt < gesamt) feld.insertAdjacentHTML('beforeend', `<div class="knopfzeile"><button data-mehr-schritt="${key}">Nächster Schritt (${gezeigt} von ${gesamt})</button><button data-alle-schritte="${key}">Ganzen Weg zeigen</button></div>`);
+      const knoepfe = (gezeigt > 1 ? `<button data-weniger-schritt="${key}">Zurück</button>` : '')
+        + (gezeigt < gesamt ? `<button data-mehr-schritt="${key}">Nächster Schritt (${gezeigt} von ${gesamt})</button><button data-alle-schritte="${key}">Ganzen Weg zeigen</button>` : '');
+      if (knoepfe) feld.insertAdjacentHTML('beforeend', `<div class="knopfzeile">${knoepfe}</div>`);
     }
 
     panel.innerHTML = `
@@ -141,7 +145,7 @@ export default {
 
     const speichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(zeilen)); } catch { /* privat */ } };
     function aendern(neu) { verlauf.push([...zeilen]); if (verlauf.length > 60) verlauf.shift(); zeilen = neu; speichern(); alles(); }
-    function farbe(o) { if (!farben.has(o.name)) farben.set(o.name, FARBEN[farben.size % FARBEN.length]); return farben.get(o.name); }
+    function farbe(o) { if (o.art === 'spurpunkte' && objekt(o.gerade)) return farbe(objekt(o.gerade)); if (!farben.has(o.name)) farben.set(o.name, FARBEN[farben.size % FARBEN.length]); return farben.get(o.name); }
     const objekt = (n) => objekte.find((o) => o.name === n && !o.fehler);
 
     function alles() { objekte = auswerten(zeilen); werteBerechnen(); liste(); schnitte(); bild(); rechenwerkFragen(); }
@@ -182,6 +186,18 @@ export default {
           if (!P || !Z) return esc(o.name);
           const r = probeWeg(P.name, P.p, Z);
           return `${m(row(mi(P.name), mo(r.liegt ? '∈' : '∉'), mi(Z.name)))} <span class="${r.liegt ? 'ja' : 'nein'}">${r.liegt ? `${P.name} liegt ${Z.art === 'ebene' ? 'in' : 'auf'} ${Z.name}` : `${P.name} liegt nicht ${Z.art === 'ebene' ? 'in' : 'auf'} ${Z.name}`}</span>`;
+        }
+        case 'spurpunkte': {
+          const G = objekt(o.gerade);
+          if (!G) return esc(o.zeile);
+          const { befunde, punkte } = spurBefunde(G);
+          const koord = (p) => [mo('('), ...p.flatMap((x, k) => (k ? [mo('|'), zahl(x)] : [zahl(x)])), mo(')')];
+          const teile = [
+            ...punkte.map((q) => m(row(...q.namen.flatMap((n, k) => (k ? [mo('='), sML(n)] : [sML(n)])), ...koord(q.p)))),
+            ...befunde.filter((b) => b.art === 'parallel').map((b) => `kein ${m(sML(b.idx))}`),
+            ...befunde.filter((b) => b.art === 'enthalten').map((b) => `${esc(G.name)} liegt in der ${b.ebene}`),
+          ];
+          return `${m(row(mtext('Spurpunkte'), mo('('), mi(G.name), mo(')')))}: ${teile.join(', ')}`;
         }
         case 'funktion': return funktionML(o);
         case 'gleichung': return `${gleichungML(o, ausdruckML)}${o.loesung && !(o.loesung.gruppe && o.loesung.gruppe.length > 1) ? ` ${loesungHTML(o)}` : ''}`;
@@ -272,7 +288,8 @@ export default {
         const auswahl = ortslinie === o.name ? `<div class="parzeile praes">${PRAES[o.art].map(([k, t]) => `<label class="haken"><input type="checkbox" data-praes="${k}" ${praesAn(k) ? 'checked' : ''}> ${pfeileText(t)}</label>`).join('')}</div>` : '';
         const regler = PRAES[o.art] ? `${olKnopf}${auswahl}${parRegler ? `<div class="parzeile">${parRegler}</div>` : ''}` : (o.art === 'zahl' ? `<input type="range" min="${Math.min(-5, Math.floor(o.wert.zahl()) - (o.wert.zahl() < -5 ? 5 : 0))}" max="${Math.max(5, Math.ceil(o.wert.zahl()) + (o.wert.zahl() > 5 ? 5 : 0))}" step="0.1" value="${o.wert.zahl()}" data-regler="${i}" aria-label="Regler ${esc(o.name)}">` : '');
         const spurKnopf = o.art === 'gleichung' && o.marken && o.marken.length && objekte.some((z) => z.art === 'zahl' && !z.ohneName) ? `<label class="haken mini-haken"><input type="checkbox" data-spur="${esc(o.name)}" ${spuren.has(o.name) ? 'checked' : ''}> Spur</label>` : '';
-        const weg = spurKnopf + (o.art === 'probe' ? `<button class="mini weg" data-weg-zeigen="p${i}">${offenerWeg === 'p' + i ? 'Lösungsweg ausblenden' : 'Lösungsweg'}</button>` : '');
+        const spurSchalter = o.art === 'spurpunkte' ? `<label class="haken mini-haken"><input type="checkbox" data-spur-ebenen="${esc(o.gerade)}" ${spurOpt(o.gerade).ebenen ? 'checked' : ''}> Koordinatenebenen</label>` : '';
+        const weg = spurKnopf + spurSchalter + (o.art === 'probe' || o.art === 'spurpunkte' ? `<button class="mini weg" data-weg-zeigen="p${i}">${offenerWeg === 'p' + i ? 'Lösungsweg ausblenden' : 'Lösungsweg'}</button>` : '');
         const wegHTML = offenerWeg === 'p' + i ? '<div class="rechenweg eingebettet" data-wegfeld></div>' : '';
         return `<li class="obj">
           ${zeichenbar ? `<button class="kreis ${an ? '' : 'aus'}" style="--f:${f}" data-auge="${esc(o.name)}" aria-pressed="${an}" title="${an ? 'ausblenden' : 'einblenden'}"></button>` : '<span class="kreis leer"></span>'}
@@ -282,7 +299,7 @@ export default {
       const feld = $('[data-wegfeld]');
       if (feld) {
         const i = Number(offenerWeg.slice(1)), o = objekte[i];
-        wegZeigen(feld, probeWeg(o.punkt, objekt(o.punkt).p, objekt(o.ziel)).bloecke, offenerWeg);
+        wegZeigen(feld, o.art === 'spurpunkte' ? spurpunkte(objekt(o.gerade)).bloecke : probeWeg(o.punkt, objekt(o.punkt).p, objekt(o.ziel)).bloecke, offenerWeg);
       }
       const editFeld = $('[data-liste] form input');
       if (editFeld && formelModul) {
@@ -408,6 +425,32 @@ export default {
         if (r.art === 'punkt') obj.push({ art: 'punkt', p: zahlen(r.p), name, farbe: '#151915' });
         if (r.art === 'gerade') obj.push({ art: 'gerade', s: zahlen(r.stuetz), u: zahlen(r.richtung), farbe: '#151915', gestrichelt: true, dick: true, frei: true });
       }
+      // Katalogfunktion Spurpunkte: Punkte in der Farbe der Geraden, Koordinatenebenen
+      // hell und nur bis knapp über die Spurpunkte; was hinter einer Ebene liegt, wird gestrichelt.
+      const spurEcken = [[0, 0, 0]];
+      for (const o of objekte) {
+        if (o.art !== 'spurpunkte' || o.fehler || versteckt.has(o.name) || !objekt(o.gerade)) continue;
+        const G = objekt(o.gerade), f = farbe(G), opt = spurOpt(o.gerade), sb = spurBefunde(G);
+        for (const q of sb.punkte) {
+          const p = zahlen(q.p);
+          obj.push({ art: 'punkt', p, name: q.namen.map((n) => `S${tief(n)}`).join(' = '), farbe: f });
+          spurEcken.push(p);
+        }
+        if (!opt.ebenen) continue;
+        const g = obj.find((x) => x.art === 'gerade' && x.name === o.gerade);
+        if (g) g.verdeckt = true;
+        spurEcken.ebenen = true;
+      }
+      if (spurEcken.ebenen) {
+        const lo = [0, 1, 2].map((k) => Math.min(...spurEcken.map((p) => p[k]))), hi = [0, 1, 2].map((k) => Math.max(...spurEcken.map((p) => p[k])));
+        const rand = Math.max(1, 0.2 * Math.max(...hi.map((h, k) => h - lo[k])));
+        for (const k of [2, 1, 0]) {
+          const [a, b] = [0, 1, 2].filter((j) => j !== k);
+          const ecke = (u, v) => { const p = [0, 0, 0]; p[a] = u; p[b] = v; return p; };
+          const A = [lo[a] - rand, hi[a] + rand], B = [lo[b] - rand, hi[b] + rand];
+          obj.push({ art: 'ebene', n: [0, 1, 2].map((j) => (j === k ? 1 : 0)), d: 0, name: '', farbe: '#737773', blass: true, deckt: true, frei: true, ecken: [ecke(A[0], B[0]), ecke(A[1], B[0]), ecke(A[1], B[1]), ecke(A[0], B[1])] });
+        }
+      }
       // LGS in x1, x2, x3 als Ebenen
       const EF = ['#1f4fb8', '#c0392b', '#23653d', '#7b2fa8', '#b8860b'];
       for (const o of objekte) {
@@ -445,6 +488,7 @@ export default {
         case 'schnittwinkel': return 'Schnittwinkel';
         case 'orthogonal': return 'Orthogonal?';
         case 'normale': return 'Normalenvektor';
+        case 'spurpunkte': return `Spurpunkte der Geraden ${esc(o.gerade)}`;
         case 'funktion': return o.abgeleitet ? 'Ableitung' : o.stuecke.length > 1 ? `abschnittsweise definierte Funktion ${o.name}` : o.schar ? `Funktionenschar ${o.name}<sub>${o.schar}</sub> mit Regler ${o.schar}` : o.offen && o.offen.length ? `Funktion ${o.name} mit ${o.offen.join(', ')} (noch offen)` : `Funktion ${o.name}`;
         case 'gleichung': return o.typ === 'vektor' ? (o.unbekannte.length ? `Gleichung, gesucht ${o.unbekannte.join(', ')}` : 'Vergleich zweier Vektoren') : o.variablen.length ? `Gleichung, gesucht ${o.variablen.join(', ')}` : 'Gleichung (Bedingung)';
         case 'wert': return 'Funktionswert';
@@ -457,16 +501,45 @@ export default {
         default: return '';
       }
     }
+    // Katalogfunktion ohne Argument: vorhandene Geraden anbieten, dazu immer die Vorlagen für eine neue Gerade
+    function katalogWahl(e) {
+      const passend = objekte.filter((o) => !o.fehler && o.art === e.katalog.braucht && (o.stuetz || []).length === 3);
+      const aufruf = (n) => e.katalog.aufruf.replace('…', n);
+      return `<span class="muster">Welche Gerade?</span><span class="katalog-wahl">${passend.map((o, k) => `<button type="button" class="muster-knopf${k ? '' : ' erster'}" data-muster="${esc(aufruf(o.name))}">${formelText(aufruf(o.name), true)}</button>`).join('')}<button type="button" data-vorlage-start="sr|${esc(e.katalog.id)}">Neue Gerade (Stütz- und Richtungsvektor)</button><button type="button" data-vorlage-start="pp|${esc(e.katalog.id)}">Neue Gerade (zwei Punkte)</button></span>`;
+    }
+    // Vorlage: erste Zeile mit Lücken ins Eingabefeld, die weiteren folgen nach jedem Übernehmen (Andreas 09.12.2026)
+    function setze(text) { $('[data-eingabe]').value = text; if (formel) formel.setzen(text); else $('[data-eingabe]').focus(); vorschlaege(); }
+    function vorlageStarten(art, id) {
+      const e = katalogEintraege().find((x) => x.katalog.id === id);
+      if (!e) return;
+      const belegt = new Set(objekte.filter((o) => !o.fehler).map((o) => o.name));
+      const gN = ['g', 'h', 'k', 'l', 'm', 'n'].find((n) => !belegt.has(n)) || 'g1';
+      const par = ['t', 's', 'r', 'u', 'v', 'w'].find((p) => !belegt.has(p) && !belegteParameter().includes(p)) || 't';
+      const aufruf = e.katalog.aufruf.replace('…', gN);
+      if (art === 'sr') { kette = { rest: [aufruf] }; setze(`${gN}: x = (…|…|…) + ${par}·(…|…|…)`); return; }
+      const [A, B] = ['A', 'B', 'C', 'D', 'P', 'Q', 'R', 'U'].filter((n) => !belegt.has(n));
+      kette = { rest: [`${B}(…|…|…)`, `${gN}(${A},${B})`, aufruf] };
+      setze(`${A}(…|…|…)`);
+    }
+    function ketteWeiter() {
+      if (!kette) return;
+      const neu = [];
+      while (kette.rest.length && !kette.rest[0].includes('…')) neu.push(kette.rest.shift());
+      if (neu.length) { zeilen = [...zeilen, ...neu]; speichern(); alles(); }
+      if (kette.rest.length) setze(kette.rest.shift()); else kette = null;
+    }
     function vorschlaege() {
       const t = $('[data-eingabe]').value.trim();
       const v = $('[data-verstehe]');
+      const kat = t && katalogAufruf(t);
+      if (kat) { v.innerHTML = katalogWahl(kat); if (vorschau) { vorschau = null; bild(); } $('[data-vorschlaege]').innerHTML = ''; return; }
       if (t) {
         const r = ergaenze(zeilen, t);
         vorschau = r.fehler ? null : r.objekt; bild();
         v.innerHTML = r.fehler ? hinweis(t, r.fehler) : `Ich verstehe: ${beschreibe(r.objekt)}${r.zeilen.length > 1 ? ` · neuer Regler ${r.zeilen.slice(0, -1).map((z) => z.split(' ')[0]).join(', ')}` : ''}${r.umgedeutet ? `<br><span class="muster">Wird übernommen als <code>${esc(r.umgedeutet.zeile.trim())}</code> ${esc(r.umgedeutet.grund)}</span>` : ''} <span class="tipp-enter">↵ Enter oder „Hinzufügen“</span>`;
       } else { v.innerHTML = ''; if (vorschau) { vorschau = null; bild(); } }
       const tl = t.toLowerCase();
-      const passend = (t ? VORLAGEN.filter(([p, d]) => p.toLowerCase().startsWith(tl) || d.toLowerCase().includes(tl)) : VORLAGEN).slice(0, t ? 6 : 4);
+      const passend = (t ? VORLAGEN.filter(([p, d, such]) => p.toLowerCase().startsWith(tl) || d.toLowerCase().includes(tl) || such.some((x) => x.toLowerCase().startsWith(tl))) : VORLAGEN).slice(0, t ? 6 : 4);
       $('[data-vorschlaege]').innerHTML = passend.map(([p, d]) => `<button type="button" data-vorlage="${esc(p)}" title="${esc(d)}">${formelText(p)} <span>${esc(d)}</span></button>`).join('');
     }
     // Beim Tippen nicht rügen: in Grau die vollständige Schreibweise (mit Platzhaltern …) zum Antippen;
@@ -496,13 +569,17 @@ export default {
       e.preventDefault();
       const t = $('[data-eingabe]').value.trim();
       if (!t) return;
+      const kat = katalogAufruf(t);
+      if (kat) { const g = objekte.filter((o) => !o.fehler && o.art === kat.katalog.braucht && (o.stuetz || []).length === 3); if (g.length === 1) setze(kat.katalog.aufruf.replace('…', g[0].name)); return; }
       const r = ergaenze(zeilen, t);
       if (r.fehler && t.includes('…')) { $('[data-verstehe]').innerHTML = '<span class="nein deutlich">Ersetze noch jedes „…“ durch eine Zahl oder einen Namen.</span>'; return; }
       if (r.fehler) { clearTimeout(pause); const mu = muster(t, { belegt: belegteParameter() }); $('[data-verstehe]').innerHTML = `<span class="nein deutlich">${esc(r.fehler)}</span>${mu ? ` <span class="muster">Zum Beispiel: ${mu.map((x) => `<button type="button" class="muster-knopf" data-muster="${esc(x)}">${formelText(x, true)}</button>`).join(' oder ')}</span>` : ''}`; return; }
-      aendern([...zeilen, ...r.zeilen]);
+      // Innerhalb einer Vorlage zählt alles als ein Schritt (Rückgängig nimmt die ganze Vorlage zurück)
+      if (kette && kette.laeuft) { zeilen = [...zeilen, ...r.zeilen]; speichern(); alles(); } else { aendern([...zeilen, ...r.zeilen]); if (kette) kette.laeuft = true; }
       $('[data-eingabe]').value = '';
       if (formel) formel.leeren();
       vorschlaege();
+      ketteWeiter();
       if (r.umgedeutet) $('[data-verstehe]').innerHTML = `<span class="muster">Übernommen als <code>${esc(r.umgedeutet.zeile.trim())}</code> ${esc(r.umgedeutet.grund)}</span>`;
     });
     $('[data-eingabe]').addEventListener('input', vorschlaege);
@@ -520,6 +597,7 @@ export default {
     panel.addEventListener('click', (e) => {
       const mk = e.target.closest('[data-muster]');
       if (mk) {
+        if (!mk.closest('.katalog-wahl')) kette = null;
         const f = $('[data-eingabe]'); f.value = mk.dataset.muster;
         if (formel) formel.setzen(mk.dataset.muster);
         else { f.focus(); const i = f.value.indexOf('…'); if (i >= 0) f.setSelectionRange(i, i + 1); else f.setSelectionRange(f.value.length, f.value.length); }
@@ -527,7 +605,8 @@ export default {
       }
       const t = e.target.closest('button, [data-bearbeite]');
       if (!t) return;
-      if (t.dataset.vorlage) { $('[data-eingabe]').value = t.dataset.vorlage; if (formel) formel.setzen(t.dataset.vorlage); else $('[data-eingabe]').focus(); vorschlaege(); }
+      if (t.dataset.vorlageStart) { const [art, id] = t.dataset.vorlageStart.split('|'); vorlageStarten(art, id); return; }
+      if (t.dataset.vorlage) { kette = null; $('[data-eingabe]').value = t.dataset.vorlage; if (formel) formel.setzen(t.dataset.vorlage); else $('[data-eingabe]').focus(); vorschlaege(); }
       else if (t.dataset.ansichtSetzen) { ansichtWahl = t.dataset.ansichtSetzen; bild(); }
       else if (t.dataset.uebernehmen) {
         const [n, w] = t.dataset.uebernehmen.split('=');
@@ -544,12 +623,13 @@ export default {
         if (ortslinie) { const o = objekt(n); praes = Object.fromEntries(PRAES[o.art].map(([k, , v]) => [k, v])); }
         liste(); bild();
       }
+      else if (t.dataset.wenigerSchritt) { schritte[t.dataset.wenigerSchritt] = Math.max(1, (schritte[t.dataset.wenigerSchritt] ?? 1) - 1); liste(); schnitte(); }
       else if (t.dataset.mehrSchritt) { schritte[t.dataset.mehrSchritt] = (schritte[t.dataset.mehrSchritt] ?? 1) + 1; liste(); schnitte(); }
       else if (t.dataset.alleSchritte) { schritte[t.dataset.alleSchritte] = 99; liste(); schnitte(); }
       else if (t.dataset.wegZeigen) { offenerWeg = offenerWeg === t.dataset.wegZeigen ? null : t.dataset.wegZeigen; liste(); schnitte(); }
       else if (t.dataset.bearbeite != null && !e.target.closest('input, button')) { bearbeite = Number(t.dataset.bearbeite); liste(); }
       else if (t.matches('[data-rueck]')) { if (verlauf.length) { zeilen = verlauf.pop(); speichern(); alles(); } }
-      else if (t.matches('[data-leeren]')) { if (zeilen.length && confirm('Alle Eingaben löschen?')) { offenerWeg = null; aendern([]); } }
+      else if (t.matches('[data-leeren]')) { if (zeilen.length && confirm('Alle Eingaben löschen?')) { offenerWeg = null; kette = null; aendern([]); } }
       else if (t.matches('[data-teilen]')) {
         const s = btoa(unescape(encodeURIComponent(JSON.stringify(zeilen))));
         const url = `${location.origin}${location.pathname}#werkstatt?s=${s}`;
@@ -595,6 +675,7 @@ export default {
       if (e.target.matches('[data-lgs-ebenen]')) { const n = e.target.dataset.lgsEbenen; if (e.target.checked) lgsEbenen.add(n); else lgsEbenen.delete(n); ansichtWahl = e.target.checked ? 'raum' : ansichtWahl; bild(); }
       if (e.target.matches('[data-spur]')) { const n = e.target.dataset.spur; if (e.target.checked) spuren.set(n, []); else spuren.delete(n); bild(); }
       if (e.target.matches('[data-schnitte-zeigen]')) { schnitteZeigen = e.target.checked; bild(); }
+      if (e.target.matches('[data-spur-ebenen]')) { spurOpt(e.target.dataset.spurEbenen).ebenen = e.target.checked; bild(); }
       if (e.target.matches('[data-praes]')) { praes[e.target.dataset.praes] = e.target.checked; if (e.target.dataset.praes === 'spur') spur = []; liste(); bild(); }
     });
 
@@ -607,6 +688,7 @@ export default {
       beiEingabe: vorschlaege,
       beiEnter: () => { const f = $('[data-form]'); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable: true })); },
       reiter: passenderReiter(),
+      katalog: katalogEintraege().map((e) => ({ label: e.was, insert: `\\text{${e.was}}(#0)`, tooltip: e.wie })),
     }); }).then((f) => { formel = f; vorschlaege(); if (!$('[data-hilfe]').hidden) hilfeZeigen(); }).catch(() => { /* Textfeld bleibt */ });
     return () => { ebene.sichtbar(false); };
   },

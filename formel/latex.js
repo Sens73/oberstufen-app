@@ -119,7 +119,7 @@ function aufraeumen(t) {
 }
 
 // Textschreibweise der Werkstatt → LaTeX (für Vorlagen, Muster, Hilfe-Beispiele und das Bearbeiten einer Zeile)
-const WOERTER_TEXT = ['für', 'auf', 'in', 'durch', 'und', 'Strecke', 'Gerade', 'Ebene', 'Punkt', 'von', 'bis', 'sonst', 'wenn', 'zu', 'zwischen', 'Winkel', 'winkel', 'Schnittwinkel', 'schnittwinkel', 'normalenvektor', 'Normalenvektor', 'Skalarprodukt', 'skalarprodukt', 'orthogonal', 'sind', 'ist'];
+const WOERTER_TEXT = ['für', 'auf', 'in', 'durch', 'und', 'Strecke', 'Gerade', 'Ebene', 'Punkt', 'von', 'bis', 'sonst', 'wenn', 'zu', 'zwischen', 'Winkel', 'winkel', 'Schnittwinkel', 'schnittwinkel', 'normalenvektor', 'Normalenvektor', 'Skalarprodukt', 'skalarprodukt', 'orthogonal', 'sind', 'ist', 'Spurpunkte', 'spurpunkte'];
 const FUNKTIONEN_LATEX = { sin: '\\sin', cos: '\\cos', tan: '\\tan', ln: '\\ln', exp: '\\exp', arcsin: '\\sin^{-1}', arccos: '\\cos^{-1}', arctan: '\\tan^{-1}', log: '\\log' };
 export function textZuLatex(text) {
   let t = String(text).trim().replace(/binom\(([^;()]*);([^;()]*)\)/g, (m, a, b) => `\\binom{${a}}{${b}}`);

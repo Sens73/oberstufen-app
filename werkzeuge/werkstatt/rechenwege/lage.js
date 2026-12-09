@@ -7,7 +7,7 @@ import { loeseLGS, randDurch } from '../../../kern/lgs.js';
 import * as V from '../../../kern/vektor.js';
 import { Weg } from '../../../kern/weg.js';
 export { Weg };
-import { sp as mspace, math, row, mi, mo, mn, mtext, zahl, linear, spalte, vielfaches, pfeil, punkt, name } from '../../../kern/mathml.js';
+import { sp as mspace, math, row, mi, mo, moDehnbar, mn, mtext, zahl, linear, spalte, vielfaches, pfeil, punkt, name } from '../../../kern/mathml.js';
 
 const PARAMETER = ['r', 's', 't', 'u', 'v', 'w', 'k', 'l', 'm', 'n'];
 
@@ -88,7 +88,7 @@ export function punktprobe(w, g, P, q, titel, einleitung = '') {
   w.schritt(`${titel} Ansatz`);
   const OP = pfeil('O' + P, null, true);
   w.hinweis(`${einleitung}${m(punkt(P, q))}. ${m(OP)} für ${m(pfeil('x'))} in ${g.name} einsetzen und den Stützvektor abziehen:`);
-  w.formel(row(spalte(q), mo('='), spalte(g.stuetz), mo('+'), vielfaches(mi(g.parameter), g.richtung), mspace, mo('|'), mo('−'), spalte(g.stuetz)));
+  w.formel(row(spalte(q), mo('='), spalte(g.stuetz), mo('+'), vielfaches(mi(g.parameter), g.richtung), mspace, moDehnbar('|'), mo('−'), spalte(g.stuetz)));
   const d = q.map((x, i) => x.minus(g.stuetz[i]));
   const wert = vielfachesPruefen(w, d, g.richtung, g.parameter);
   w.schritt('Folgerung');

@@ -7,6 +7,7 @@
 //   E: x = OA + r·AB + s·AC · E durch A, B und C · E: 2x1 + x2 − x3 = 4
 //   OP = g · P auf g · liegt P in E?                 Punktprobe
 //   |AB| · |u|                                       Betrag
+//   Spurpunkte(g) · Spurpunkte von g                 Katalogfunktion Spurpunkte
 //   u·v · AB·BC · u ⊥ v · winkel(u, v) · winkel zwischen g und h · normalenvektor(u, v)   Skalarprodukt und Winkel (Serie 9)
 // lies(zeilen) liefert für jede Zeile ein Objekt oder { fehler } bzw. { fehlt: [Namen fehlender Regler] }.
 import { Bruch, NULL, lies as liesZahl } from '../../kern/bruch.js';
@@ -242,6 +243,16 @@ function alltag(roh, U) {
 
 export function zeileLesen(zeile, U) {
   const roh = String(zeile).trim();
+  // Katalogfunktion Spurpunkte(g); verstanden wird auch „Spurpunkte von g“, angezeigt wird Spurpunkte(g)
+  const spm = /^spurpunkte?\s*(?:\(\s*([^)]*?)\s*\)|\s+(?:von\s+)?(\S+))\s*$/i.exec(roh);
+  if (spm) {
+    const arg = (spm[1] ?? spm[2] ?? '').trim(), o = U.get(arg);
+    if (!arg || arg.includes('…')) throw new Error('Spurpunkte(…) braucht eine Gerade, z. B. Spurpunkte(g).');
+    if (!o && /^[a-z][0-9]?$/.test(arg)) throw new Error(`Eine Gerade ${arg} gibt es noch nicht. Lege sie an oder wähle „Neue Gerade“.`);
+    if (o?.art !== 'gerade') throw new Error('Spurpunkte(…) braucht eine Gerade, z. B. Spurpunkte(g).');
+    if (o.stuetz.length !== 3) throw new Error('Spurpunkte gibt es für Geraden im Raum (drei Koordinaten).');
+    return { art: 'spurpunkte', gerade: arg };
+  }
   const ueber = alltag(roh, U);
   if (ueber) return { ...zeileLesen(ueber, U), umdeutung: ueber };
   // Bausteine der Analysis und Gleichungen (vor den Vektoren, weil sie anders gelesen werden)
@@ -489,7 +500,7 @@ export function auswerten(zeilen) {
     if (!zeile.trim()) return { zeile, leer: true, index: i };
     try {
       const o = zeileLesen(dezimalAussen(dezimal(zeile)), U);
-      if (['gleichung', 'wert', 'grenzwert', 'integral', 'ungleichung', 'mengelogik', 'skalarprodukt', 'winkel', 'schnittwinkel', 'orthogonal', 'normale'].includes(o.art)) o.name = `#${i}`;
+      if (['gleichung', 'wert', 'grenzwert', 'integral', 'ungleichung', 'mengelogik', 'skalarprodukt', 'winkel', 'schnittwinkel', 'orthogonal', 'normale', 'spurpunkte'].includes(o.art)) o.name = `#${i}`;
       if (o.name === 'O') throw new Error('O ist der Koordinatenursprung.');
       if (U.has(o.name)) throw new Error(o.art === 'probe' ? 'Diese Punktprobe steht schon in der Liste.' : `Den Namen ${o.name} gibt es schon.`);
       U.set(o.name, o);

@@ -173,14 +173,21 @@ export function alsMathML(text) {
   if (!mlModul) return null;
   try {
     const latex = textZuLatex(text).replace(/\\overrightarrow\{/g, '\\vec{');
+    // Lücken (…) in Vorschlägen sichtbar lassen, nicht als leeres Kästchen
+    const latex2 = latex.replace(/\\placeholder\{\}/g, '\\ldots ');
     // Vektorpfeil wie in der Liste: Pfeil über dem ganzen Namen
-    const mm = mlModul.convertLatexToMathMl(latex).replace(/<mo>&#x20d7;<\/mo>/g, '<mo stretchy="true">→</mo>').replace(/<mi>∣<\/mi>/g, '<mo>|</mo>').replace(/<mo>∣<\/mo>/g, '<mo>|</mo>');
-    return `<math>${mm}</math>`;
+    const mm = mlModul.convertLatexToMathMl(latex2).replace(/<mo>&#x20d7;<\/mo>/g, '<mo stretchy="true">→</mo>').replace(/<mi>∣<\/mi>/g, '<mo>|</mo>').replace(/<mo>∣<\/mo>/g, '<mo>|</mo>');
+    // Klammern und Striche in normaler Höhe nicht dehnen (sonst setzt Chrome Leerraum davor und dahinter, „A ( 2 | 1 )“);
+    // nur Klammern um eine Tabelle (Spaltenvektor) bleiben dehnbar. Funktionswörter wie Spurpunkte(g) ohne Leerraum vor der Klammer.
+    const fest = mm.replace(/<mo>\(<\/mo>(?!<mtable)/g, '<mo stretchy="false">(</mo>').replace(/(<\/mtable>)?<mo>\)<\/mo>/g, (x, t) => (t ? x : '<mo stretchy="false">)</mo>'))
+      .replace(/<mo>\|<\/mo>/g, '<mo stretchy="false">|</mo>').replace(/(<mo>\(<\/mo><mtable) columnalign="[^"]*"/g, '$1 class="vek" columnalign="right"').replace(/<mtext ?>\s*([^<]*?)\s*<\/mtext>(?=<mrow><mo stretchy="false">\()/g, '<mtext>$1</mtext>');
+    return `<math>${fest}</math>`;
   } catch (e) { return null; }
 }
 
 // Ersetzt das Textfeld durch ein Formelfeld. Das Textfeld bleibt unsichtbar und trägt weiter den Text für die Werkstatt.
-// optionen: { beiEingabe(), beiEnter(), reiter: 'zahlen' | 'funktionen' | 'vektoren' }
+// optionen: { beiEingabe(), beiEnter(), reiter: 'zahlen' | 'funktionen' | 'vektoren', katalog: [{ label, insert, tooltip }] }
+// katalog: Katalogfunktionen der Werkstatt als eigene Palettenseite „Katalog“ (je Funktion eine breite Taste)
 export async function anbinden(textfeld, optionen) {
   const ml = await laden();
   mlModul = ml;
@@ -205,8 +212,18 @@ export async function anbinden(textfeld, optionen) {
   // Schrägstrich: echter Bruch mit dem Davorstehenden als Zähler (3/4 → ¾ als Bruch)
   mf.keybindings = [...mf.keybindings, { key: '/', command: ['insert', '\\frac{#@}{#?}'] }, { key: '[NumpadDivide]', command: ['insert', '\\frac{#@}{#?}'] }];
   const tastatur = window.mathVirtualKeyboard;
-  const reihenfolge = (erster) => [erster, ...['zahlen', 'funktionen', 'vektoren', 'stochastik', 'logik', 'buchstaben', 'griechisch'].filter((k) => k !== erster)].map((k) => einheitlich(REITER[k]));
-  const reiterSetzen = (r) => { if (tastatur) tastatur.layouts = reihenfolge(r || 'zahlen'); };
+  const zusatz = {};
+  if (optionen.katalog && optionen.katalog.length) {
+    // vier breite Tasten je Reihe, Rest der Reihe leer; Steuerspalte wie auf allen Seiten
+    const tasten = optionen.katalog.map((e) => ({ insert: e.insert, label: e.label, tooltip: e.tooltip, width: 2, class: 'small katalog-taste' }));
+    const reihen = [0, 1, 2, 3].map((r) => { const z = tasten.slice(r * 4, r * 4 + 4); return [...z, ...Array(8 - 2 * z.length).fill('[separator]')]; });
+    zusatz.katalog = { label: 'Katalog', tooltip: 'Katalogfunktionen: Bild und Lösungsweg', rows: raster(reihen) };
+  }
+  // Reiter: Katalog ganz vorn (Andreas 9.12.), danach die Seite, mit der die Palette öffnet, dann die übrigen.
+  // Jede Seite trägt eine feste Kennung, damit die Palette trotzdem auf der passenden Seite (meist 123) aufgeht.
+  const seite = (k) => { const { rows, ...rest } = einheitlich(REITER[k] || zusatz[k]); return { ...rest, layers: [{ id: `reiter-${k}`, rows }] }; };
+  const reihenfolge = (erster) => [...Object.keys(zusatz), erster, ...['zahlen', 'funktionen', 'vektoren', 'stochastik', 'logik', 'buchstaben', 'griechisch'].filter((k) => k !== erster)].map(seite);
+  const reiterSetzen = (r) => { if (!tastatur) return; tastatur.layouts = reihenfolge(r || 'zahlen'); tastatur.currentLayer = `reiter-${r || 'zahlen'}`; };
   reiterSetzen(optionen.reiter);
   let still = false;
   const abgleich = () => {

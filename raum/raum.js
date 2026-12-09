@@ -7,7 +7,9 @@
 //   { art: 'vektor', von, v, name, farbe, gestrichelt }
 //   { art: 'gerade', s, u, name, farbe, dick, gestrichelt }
 //   { art: 'strecke', a, b, name, farbe, gestrichelt }
-//   { art: 'ebene', n, d, name, farbe }            (n·x = d)
+//   { art: 'gerade', …, verdeckt }   (verdeckt: Teile hinter einer deckenden Ebene gestrichelt, passt sich beim Drehen an)
+//   { art: 'ebene', n, d, name, farbe, blass, ecken, deckt }     (n·x = d; blass: nur angedeutet, z. B. Koordinatenebenen;
+//      ecken: nur dieses Rechteck zeichnen; deckt: verdeckt Geraden mit verdeckt)
 import * as THREE from './vendor/three.module.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { pfeile } from '../kern/mathml.js';
@@ -34,6 +36,7 @@ export class Raum {
     this.etiketten = [];
     this.spitzen = [];
     this.segmente = [];
+    this.marken = []; // Punkte als Hindernisse für Beschriftungen
     this.gitter = true;
     this.ebene = document.createElement('div');
     this.ebene.className = 'raum-etiketten';
@@ -110,6 +113,7 @@ export class Raum {
     this.etiketten = this.etiketten.filter((e) => { if (e.art === art) { e.el.remove(); return false; } return true; });
     this.spitzen = this.spitzen.filter((s) => s.art !== art);
     this.segmente = this.segmente.filter((s) => s.art !== art);
+    this.marken = this.marken.filter((m) => m.art !== art);
   }
 
   // typ: 'punkt' | 'vektor' | 'gerade' | 'achse' | 'zahl' | 'ebene'; richtung (Welt) für Pfeile/Geraden
@@ -122,12 +126,13 @@ export class Raum {
     this.etiketten.push({ el, pos, art, typ, richtung });
   }
 
-  stab(a, b, farbe, dicke, gruppe, gestrichelt = false, art = 'inhalt', kollision = true) {
+  // stil (wahlweise): { material: Zusatz fürs Material, reihe: renderOrder }
+  stab(a, b, farbe, dicke, gruppe, gestrichelt = false, art = 'inhalt', kollision = true, stil = null) {
     const A = new THREE.Vector3(...a), Bv = new THREE.Vector3(...b);
     const laenge = A.distanceTo(Bv);
     if (laenge < 1e-9) return;
     if (kollision) this.segmente.push({ a, b, art });
-    const material = new THREE.MeshBasicMaterial({ color: farbe });
+    const material = new THREE.MeshBasicMaterial({ color: farbe, ...(stil?.material || {}) });
     const stuecke = gestrichelt ? Math.max(1, Math.round(laenge / (this.ausdehnung * 0.04))) : 1;
     for (let i = 0; i < stuecke; i++) {
       if (gestrichelt && i % 2) continue;
@@ -135,6 +140,7 @@ export class Raum {
       const m = new THREE.Mesh(new THREE.CylinderGeometry(dicke, dicke, p.distanceTo(q), 8), material);
       m.position.copy(p.clone().add(q).multiplyScalar(0.5));
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), q.clone().sub(p).normalize());
+      if (stil?.reihe != null) m.renderOrder = stil.reihe;
       gruppe.add(m);
     }
   }
@@ -240,6 +246,7 @@ export class Raum {
       const f = o.farbe || '#1f4fb8';
       if (o.art === 'punkt') {
         this.kugel(o.p, f, e * (o.klein ? 0.011 : 0.017), this.inhalt);
+        this.marken.push({ p: o.p, art: 'inhalt' });
         if (o.name) this.etikett(o.name, o.p, f, 'inhalt', 'punkt');
       } else if (o.art === 'vektor') {
         this.pfeil(o.von, o.v, f, this.inhalt, e * (o.dick ? 0.009 : 0.006), o.gestrichelt);
@@ -254,7 +261,13 @@ export class Raum {
           enden = [add(o.s, mul(lo, o.u)), add(o.s, mul(hi, o.u))];
         }
         if (!enden) continue;
-        this.stab(enden[0], enden[1], f, e * (o.dick ? 0.0065 : 0.004), this.inhalt, o.gestrichelt);
+        const dicke = e * (o.dick ? 0.0065 : 0.004);
+        if (o.verdeckt) {
+          // Sichtbarer Teil normal (nach den deckenden Ebenen gezeichnet, also hinter ihnen unsichtbar),
+          // dazu eine gestrichelte Kopie, die nur dort erscheint, wo die Gerade verdeckt ist.
+          this.stab(enden[0], enden[1], f, dicke, this.inhalt, false, 'inhalt', true, { material: { transparent: true }, reihe: 0 });
+          this.stab(enden[0], enden[1], f, dicke * 0.85, this.inhalt, true, 'inhalt', false, { material: { transparent: true, depthFunc: THREE.GreaterDepth }, reihe: 1 });
+        } else this.stab(enden[0], enden[1], f, dicke, this.inhalt, o.gestrichelt);
         if (o.name) this.etikett(o.name, add(enden[0], mul(0.88, sub(enden[1], enden[0]))), f, 'inhalt', 'gerade', o.u);
       } else if (o.art === 'strecke') {
         this.stab(o.a, o.b, f, e * 0.004, this.inhalt, o.gestrichelt);
@@ -271,16 +284,16 @@ export class Raum {
         this.inhalt.add(mesh);
         P.forEach((p, i) => this.stab(p, P[(i + 1) % P.length], f, e * 0.004, this.inhalt));
       } else if (o.art === 'ebene') {
-        const poly = this.vieleck(o.n, o.d);
+        const poly = o.ecken || this.vieleck(o.n, o.d);
         if (poly.length < 3) continue;
         const pos = [];
         for (let i = 1; i < poly.length - 1; i++) pos.push(...poly[0], ...poly[i], ...poly[i + 1]);
         const geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-        const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: f, transparent: true, opacity: o.dick ? 0.28 : 0.18, side: THREE.DoubleSide, depthWrite: false }));
+        const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: f, transparent: true, opacity: o.dick ? 0.28 : o.blass ? 0.05 : 0.18, side: THREE.DoubleSide, depthWrite: !!o.deckt }));
         mesh.renderOrder = -1;
         this.inhalt.add(mesh);
-        this.inhalt.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(poly.map((p) => new THREE.Vector3(...p))), new THREE.LineBasicMaterial({ color: f, transparent: true, opacity: 0.6 })));
+        this.inhalt.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(poly.map((p) => new THREE.Vector3(...p))), new THREE.LineBasicMaterial({ color: f, transparent: true, opacity: o.blass ? 0.25 : 0.6 })));
         if (o.name) this.etikett(o.name, add(mul(0.8, poly[0]), mul(0.2, mul(1 / poly.length, poly.reduce(add, [0, 0, 0])))), f, 'inhalt', 'ebene');
       }
     }
@@ -317,6 +330,18 @@ export class Raum {
       const t = q ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / q)) : 0;
       return Math.hypot(x - ax - t * dx, y - ay - t * dy);
     };
+    // Abstand Strecke–Box (0, wenn die Strecke die Box schneidet)
+    const schneidet = (p, q, r2, s2) => { const k = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); return k(p, q, r2) * k(p, q, s2) < 0 && k(r2, s2, p) * k(r2, s2, q) < 0; };
+    const abstandBox = ([[ax, ay], [cx, cy]], bx, by, bw, bh) => {
+      const innen = (px, py) => px >= bx && px <= bx + bw && py >= by && py <= by + bh;
+      if (innen(ax, ay) || innen(cx, cy)) return 0;
+      const E = [[bx, by], [bx + bw, by], [bx + bw, by + bh], [bx, by + bh]];
+      for (let i = 0; i < 4; i++) if (schneidet([ax, ay], [cx, cy], E[i], E[(i + 1) % 4])) return 0;
+      const sg = [[ax, ay], [cx, cy]];
+      return Math.min(...E.map(([ex, ey]) => abstandSeg(ex, ey, sg)), ...[[ax, ay], [cx, cy]].map(([px, py]) => Math.hypot(Math.max(bx - px, 0, px - bx - bw), Math.max(by - py, 0, py - by - bh))));
+    };
+    const PUNKT_R = 5; // Punktradius auf dem Bildschirm (ungefähr)
+    const marken = this.marken.map((m) => proj(m.p));
     const boxen = [];
     const rang = { punkt: 0, vektor: 1, gerade: 2, ebene: 3, achse: 4, zahl: 5 };
     const liste = [...this.etiketten].sort((a, b2) => rang[a.typ] - rang[b2.typ]);
@@ -332,29 +357,32 @@ export class Raum {
         boxen.push([bx, by, bw, bh, 0.3]);
         continue;
       }
+      // Kandidaten: linke obere Ecke der Box. Punkte: Box liegt in acht Richtungen mit kleinem Abstand am Punkt an
+      // (nicht darauf), erst dicht, dann weiter weg. Geraden/Vektoren: seitlich der Linie.
       const kand = [];
       if (e.richtung) {
         const [ax, ay] = proj(e.pos), [cx, cy] = proj(add(e.pos, e.richtung));
         let dx = cx - ax, dy = cy - ay; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
         for (const seite of [1, -1]) for (const r of [14, 22, 32]) for (const entlang of [0, -18, 18]) {
-          kand.push([x + seite * -dy * r + dx * entlang, y + seite * dx * r + dy * entlang]);
+          kand.push([x + seite * -dy * r + dx * entlang - bw / 2, y + seite * dx * r + dy * entlang - bh / 2, r * 0.15]);
         }
       } else {
-        for (const r of [12, 20, 30]) for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4 - Math.PI / 4; kand.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); }
+        const RICHTUNG = [[1, -1], [1, 1], [-1, -1], [-1, 1], [1, 0], [-1, 0], [0, -1], [0, 1]]; // NO, SO, NW, SW, O, W, N, S
+        for (const [abstand, grund] of [[4, 0], [10, 4], [18, 9], [28, 15]]) RICHTUNG.forEach(([cx, cy], k) => {
+          const mx = x + cx * (bw / 2 + PUNKT_R + abstand), my = y + cy * (bh / 2 + PUNKT_R + abstand);
+          kand.push([mx - bw / 2, my - bh / 2, grund + k * 0.2]);
+        });
       }
       let best = null, bestWert = Infinity;
-      for (const [mx, my] of kand) {
-        const bx = mx - bw / 2, by = my - bh / 2;
+      for (const [bx, by, grund] of kand) {
         if (bx < 2 || by < 2 || bx + bw > w - 2 || by + bh > h - 2) continue;
-        let wert = Math.hypot(mx - x, my - y) * 0.15;
+        let wert = grund;
         for (const [ox, oy, ow, oh, g] of boxen) {
           const ix = Math.max(0, Math.min(bx + bw, ox + ow) - Math.max(bx, ox)), iy = Math.max(0, Math.min(by + bh, oy + oh) - Math.max(by, oy));
           wert += ix * iy * (g ?? 1) * 0.8;
         }
-        for (const s of segs) {
-          const dmin = Math.min(abstandSeg(mx, my, s), abstandSeg(bx, by, s), abstandSeg(bx + bw, by + bh, s), abstandSeg(bx + bw, by, s), abstandSeg(bx, by + bh, s));
-          if (dmin < 6) wert += (6 - dmin) * 12;
-        }
+        for (const sg of segs) { const d = abstandBox(sg, bx, by, bw, bh); if (d < 5) wert += d === 0 ? 120 : (5 - d) * 15; }
+        for (const [px, py] of marken) { const d = Math.hypot(Math.max(bx - px, 0, px - bx - bw), Math.max(by - py, 0, py - by - bh)); if (d < PUNKT_R + 2) wert += 300; }
         if (wert < bestWert) { bestWert = wert; best = [bx, by]; }
       }
       if (!best) best = [x + 6, y - bh - 4];

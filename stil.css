@@ -100,7 +100,11 @@ nav a[aria-current="page"] { background: var(--tinte); color: #fff; }
   .kopf { gap: 1rem; flex-wrap: wrap; }
 }
 
-math { font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", math; }
+/* TeX-Schrift der Musterlösungen (Latin Modern Math, GUST Font License) – überall gleich, mit großen Klammern */
+@font-face { font-family: "App TeX Math"; src: url("schrift/latinmodern-math.woff2") format("woff2"); font-display: swap; }
+/* Spaltenvektoren rechtsbündig (wie pmatrix*[r]): Ziffern untereinander, Minus davor */
+mtable.vek > mtr > mtd { text-align: right; text-align: -webkit-right; } /* Chrome rechnet „right“ in Formeln falsch, „-webkit-right“ stimmt */
+math { font-family: "App TeX Math", "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
 .punktfeld { display: inline-flex; align-items: center; gap: .2rem; font-family: "Times New Roman", serif; font-size: 1.15rem; }
 .punktfeld .strich { color: var(--grau); }
 [hidden] { display: none !important; }

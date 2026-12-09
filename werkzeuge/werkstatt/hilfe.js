@@ -1,4 +1,7 @@
-// Eingabehilfe der Werkstatt: nur die Grundbausteine in Schulschreibweise, als Klappmenüs nach Gebieten.
+// Verzeichnis der Werkstatt (einziger Ort der Texte): Hilfe, Vorschläge beim Tippen und Katalogfunktionen lesen nur hier.
+// Eingabehilfe: nur die Grundbausteine in Schulschreibweise, als Klappmenüs nach Gebieten.
+// vorschlaege: [[Muster, Beschreibung]] für die Vorschläge beim Tippen (fehlt es: erstes Beispiel mit „was“).
+// katalog: Katalogfunktion (Bauplan je Funktion, Andreas 09.12.2026) mit Suchwörtern, Serie und Vorlagen.
 // Kombinationen der Bausteine werden nicht eigens erklärt. Die Hilfe belehrt nie, sie zeigt nur korrekte Schreibweisen. Die Eingabe bleibt toleranter als die Hilfe.
 // Ein Gebiet erscheint erst, wenn es Inhalte hat (Stochastik folgt).
 
@@ -10,11 +13,12 @@ export const HILFE = [
         titel: 'Punkte und Vektoren',
         eintraege: [
           { was: 'Punkt', beispiele: ['A(2|1|3)', 'A(2,1,3)'], wie: 'Name und drei Koordinaten.' },
-          { was: 'Vektor zwischen zwei Punkten', beispiele: ['AB'], wie: 'Pfeil von A nach B; OA ist der Ortsvektor von A.' },
+          { was: 'Vektor zwischen zwei Punkten', beispiele: ['AB'], wie: 'Pfeil von A nach B; OA ist der Ortsvektor von A.', vorschlaege: [['OA', 'Ortsvektor von A'], ['AB', 'Verbindungsvektor von A nach B']] },
           { was: 'Vektor mit Namen', beispiele: ['u = (1|2|3)'], wie: 'Kleinbuchstabe als Name.' },
           { was: 'Punkt über seinen Ortsvektor', beispiele: ['OC = OA + AB'], wie: 'Der Ortsvektor des neuen Punktes als Summe von Vektoren.' },
-          { was: 'Vielfaches mit Schieberegler', beispiele: ['k·AB'], wie: 'Ein neuer Buchstabe wird zum Schieberegler.' },
+          { was: 'Vielfaches mit Schieberegler', beispiele: ['k·AB'], wie: 'Ein neuer Buchstabe wird zum Schieberegler.', vorschlaege: [['k·AB', 'Vielfaches, k wird zum Regler'], ['OA + k·AB', 'Linearkombination']] },
           { was: 'Länge (Betrag)', beispiele: ['|AB|'], wie: 'Betrag eines Vektors.' },
+          { was: 'Zahl als Regler', beispiele: ['a = 2'], wie: 'Ein Buchstabe mit Wert wird zum Schieberegler.' },
         ],
       },
       {
@@ -38,8 +42,13 @@ export const HILFE = [
       {
         titel: 'Untersuchen',
         eintraege: [
-          { was: 'Punktprobe', beispiele: ['P auf g', 'P in E'], wie: 'Liegt der Punkt auf der Geraden oder in der Ebene? Mit Lösungsweg.' },
-          { was: 'Gleichung mit Vektoren', beispiele: ['AB = r·u + s·v', 'AB = DC'], wie: 'Noch nicht festgelegte Buchstaben werden bestimmt; ohne sie ist die Gleichung wahr oder falsch.' },
+          { was: 'Punktprobe', beispiele: ['P auf g', 'P in E'], wie: 'Liegt der Punkt auf der Geraden oder in der Ebene? Mit Lösungsweg.', vorschlaege: [['OP = g', 'Punktprobe: liegt P auf g?'], ['P auf E', 'Punktprobe in einer Ebene']] },
+          {
+            was: 'Spurpunkte', beispiele: ['Spurpunkte(g)'], wie: 'Schnittpunkte einer Geraden mit den drei Koordinatenebenen, mit Bild und Lösungsweg.',
+            vorschlaege: [['Spurpunkte(…)', 'Spurpunkte einer Geraden']],
+            katalog: { id: 'spurpunkte', aufruf: 'Spurpunkte(…)', suchwoerter: ['Spurpunkt', 'Durchstoßpunkt', 'Schnittpunkt mit Koordinatenebene', 'Koordinatenebene', 'S12', 'S13', 'S23'], serie: 'EA Serie 8', braucht: 'gerade' },
+          },
+          { was: 'Gleichung mit Vektoren', beispiele: ['AB = r·u + s·v', 'AB = DC'], vorschlaege: [['a = r·u + s·v', 'Gleichung: r und s werden bestimmt'], ['AB = DC', 'Vektoren vergleichen']], wie: 'Noch nicht festgelegte Buchstaben werden bestimmt; ohne sie ist die Gleichung wahr oder falsch.' },
           { was: 'Lagebeziehung und Schnittpunkte', beispiele: [], wie: 'Erscheinen von selbst unter der Liste, sobald zwei Geraden oder Ebenen da sind; „Lösungsweg“ zeigt die Rechnung Schritt für Schritt.' },
         ],
       },
@@ -85,8 +94,8 @@ export const HILFE = [
       {
         titel: 'Gleichungen und Bedingungen',
         eintraege: [
-          { was: 'Gleichung mit Funktionen', beispiele: ['f(x) = 0', "f'(x) = 0"], wie: 'Die Lösungen werden auf dem Graphen markiert.' },
-          { was: 'Bedingung', beispiele: ['f(x) = ax^3 + bx^2 + cx + d', 'f(1) = 2', "f'(1) = 0"], wie: 'Ansatz mit Buchstaben; die Bedingungen bestimmen sie.' },
+          { was: 'Gleichung mit Funktionen', beispiele: ['f(x) = 0', "f'(x) = 0"], vorschlaege: [["f'(x) = 0", 'Gleichung lösen']], wie: 'Die Lösungen werden auf dem Graphen markiert.' },
+          { was: 'Bedingung', beispiele: ['f(x) = ax^3 + bx^2 + cx + d', 'f(1) = 2', "f'(1) = 0"], vorschlaege: [['f(1) = 2', 'Bedingung (Ansatz mit a, b, c …)']], wie: 'Ansatz mit Buchstaben; die Bedingungen bestimmen sie.' },
         ],
       },
       {
@@ -113,6 +122,12 @@ export const REGELN = 'Koordinaten trennst du mit |, Dezimalzahlen schreibst du 
 
 export const alleEintraege = () => HILFE.flatMap((b) => b.gruppen.flatMap((g) => g.eintraege));
 
+// Vorschläge beim Tippen, aus denselben Einträgen wie die Hilfe: [Muster, Beschreibung, Suchwörter]
+export const vorschlagListe = () => alleEintraege().flatMap((e) => (e.vorschlaege || [[e.beispiele[0], e.was]]).filter(([p]) => p).map(([p, d]) => [p, d, e.katalog ? e.katalog.suchwoerter : []]));
+
+// Katalogfunktionen (für Palette und Hilfe)
+export const katalogEintraege = () => alleEintraege().filter((e) => e.katalog);
+
 const klein = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 // Gefilterter Baum: leere Gruppen und Gebiete fallen weg
@@ -122,7 +137,7 @@ export function hilfeFiltern(suche) {
   return HILFE.map((b) => ({
     ...b,
     gruppen: b.gruppen
-      .map((g) => ({ ...g, eintraege: g.eintraege.filter((e) => klein([b.gebiet, g.titel, e.was, e.wie, ...e.beispiele].join(' ')).includes(q)) }))
+      .map((g) => ({ ...g, eintraege: g.eintraege.filter((e) => klein([b.gebiet, g.titel, e.was, e.wie, ...e.beispiele, ...(e.katalog ? e.katalog.suchwoerter : [])].join(' ')).includes(q)) }))
       .filter((g) => g.eintraege.length),
   })).filter((b) => b.gruppen.length);
 }
