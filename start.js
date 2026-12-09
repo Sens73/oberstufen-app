@@ -18,6 +18,7 @@ const SYMBOLE = {
   vektoren: '<path d="M4 18L18 6M18 6h-6M18 6v6"/>',
   gerade: '<path d="M3 19L21 5"/><circle cx="9" cy="14.3" r="2"/>',
   lagebeziehung: '<path d="M3 18L21 6M3 6l18 12"/><circle cx="12" cy="12" r="2"/>',
+  fahrplan: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
   neu: '<path d="M5 5h14v11H9l-4 4z"/><path d="M9 9h6M9 12h4"/>',
 };
 nav.innerHTML = WERKZEUGE.map((w) => `<a href="#${w.id}" data-id="${w.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${SYMBOLE[w.id] || ''}</svg><span>${w.titel}</span></a>`).join('');

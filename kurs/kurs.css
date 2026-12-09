@@ -137,7 +137,7 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 
 /* Handy: Leiste unten wie in der MO-Ni-App */
 @media (max-width: 760px) {
-  .kopf nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: #fff; border-top: 1px solid var(--line2); padding: 8px 8px max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .kopf nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: #fff; border-top: 1px solid var(--line2); padding: 8px 8px max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .kopf nav a { flex-direction: column; gap: 3px; font-size: .72rem; padding: .5rem 0; justify-content: center; }
   .kopf nav a svg { width: 22px; height: 22px; }
   body { padding-bottom: 84px; }
@@ -364,3 +364,11 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-news-punkt li b { color: var(--green-dark); font-weight: 600; }
 nav a.hat-neues { position: relative; }
 nav a.hat-neues::after { content: ''; position: absolute; top: .35rem; right: .45rem; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+
+/* Fahrplan (09.12.2026) */
+.m-fahrplan { display: grid; gap: .6rem; }
+.m-fahrplan-zeile { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; padding: .9rem 1.1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line2); box-shadow: var(--shadow-s); font-size: 1.1rem; line-height: 1.45; }
+.m-fahrplan-zeile b { color: var(--orange); font-weight: 600; }
+.m-fahrplan-tipp { margin: 1rem 0 0; padding: .9rem 1.1rem; border-radius: var(--r-md); background: var(--green-soft); font-size: 1.05rem; line-height: 1.45; }
+.m-fahrplan-tipp b { color: var(--green-dark); font-weight: 600; }
+@media (max-width: 600px) { .m-fahrplan-zeile { grid-template-columns: 1fr; gap: .2rem; } }

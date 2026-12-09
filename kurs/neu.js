@@ -1,6 +1,6 @@
 // News (Andreas 09.12.2026): Neuigkeiten aus der App und aus dem Kurs, zugleich Versionsverlauf und Präsentation im
 // Unterricht (jeder Punkt ein aufklappbarer Kasten, am Beamer Punkt für Punkt öffnen). Neueste Meldung oben, mit Datum;
-// der Fahrplan steht nur in der jeweiligen Meldung, weil er nach einer Woche veraltet. Anrede „du“.
+// der aktuelle Plan steht im Reiter „Fahrplan“ (fahrplan.js). Anrede „du“.
 // Neue Meldung: oben in MELDUNGEN eintragen (datum JJJJ-MM-TT, punkte mit titel und zeilen; **fett** erlaubt).
 export const MELDUNGEN = [
   {
@@ -14,11 +14,9 @@ export const MELDUNGEN = [
         '**Punkt am Aufgabenknopf** = Gespräch noch offen. Mit „Erledigt“ wird die Aufgabe zurückgesetzt, und du kannst sie neu prüfen lassen.',
         '**Entdecken 5:** neue Musterlösung mit zwei Wegen.',
       ] },
-      { titel: 'Fahrplan', zeilen: [
-        '**Heute:** Spurpunkte, also Wissensbox → Video Beispiel 5 → Übungsaufgaben',
-        '**Donnerstag:** offene Abituraufgaben',
-        '**Dienstag:** Probeklausur. Du entscheidest selbst, wie echt: Ganz echt heißt Teil A ohne, Teil B mit Hilfsmitteln.',
-        '**Ab Mittwoch:** Serie 9 (Skalarprodukt)',
+      { titel: 'Neu heute', zeilen: [
+        '**Spurpunkte im Funktionskatalog:** In der Werkstatt „spu“ tippen oder auf der Palette „Katalog“ wählen. Das Bild erscheint sofort, der Lösungsweg auf Knopfdruck.',
+        '**Rückmeldung bei Videos:** „👍 Gut verständlich“ oder „💬 Anregung oder Wunsch“. Die Videominute wird automatisch mitgeschickt.',
       ] },
       { titel: 'Selbstständig arbeiten', zeilen: [
         '**Plane selbst:** Was mache ich wann, damit ich meine Ziele erreiche und die vorgegebenen Termine einhalten kann?',
@@ -34,9 +32,9 @@ export const MELDUNGEN = [
         'Du testest sie und entscheidest mit, wie die App wird.',
         '**Interesse?** Sprich mich nach der Stunde an.',
       ] },
-      { titel: 'In Arbeit: der Funktionskatalog', zeilen: [
+      { titel: 'Der Funktionskatalog wächst', zeilen: [
         '**Ziel:** Die ganze Oberstufenmathematik steckt in wenigen starken Funktionen.',
-        '**Beispiel Spurpunkte:** Gerade eingeben → sofort ein 3D-Bild mit Spurpunkten → auf Knopfdruck der Rechenweg Schritt für Schritt',
+        '**Die erste ist da: Spurpunkte.** Gerade eingeben → sofort ein 3D-Bild mit Spurpunkten → auf Knopfdruck der Rechenweg Schritt für Schritt. Weitere Funktionen folgen.',
         '**Mehrwert:** In anderen Programmen braucht man dafür viele Schritte oder muss es sogar erst programmieren.',
       ] },
     ],

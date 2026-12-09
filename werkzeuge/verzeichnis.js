@@ -3,5 +3,6 @@
 export const WERKZEUGE = [
   { id: 'kurs', titel: 'Kurs', laden: () => import('../kurs/werkzeug.js') },
   { id: 'werkstatt', titel: 'Werkstatt', laden: () => import('./werkstatt/werkzeug.js') },
+  { id: 'fahrplan', titel: 'Fahrplan', laden: () => import('../kurs/fahrplan.js') },
   { id: 'neu', titel: 'News', laden: () => import('../kurs/neu.js') },
 ];
