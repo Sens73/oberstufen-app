@@ -1,7 +1,7 @@
 {
  "kennung": "probeklausur-081226",
  "titel": "Probeklausur – EA 2028: Vektoren und Geraden (Serien 6–8)",
- "version": "cb68d861babd",
+ "version": "edc24ee1bf43",
  "be": 33,
  "hinweis": "Jede vollständige, fachlich richtige Lösung auf einem anderen Weg bekommt die BE sinngemäß. Wer mit einem eigenen falschen Zwischenergebnis folgerichtig weiterrechnet, verliert nur die BE des fehlerhaften Schritts (Folgefehler).",
  "notenschluessel": [
@@ -210,37 +210,37 @@
     }
    ],
    "text": "\\Aufgabe{3}\nBetrachtet wird das Quadrat, das folgende Eigenschaften besitzt:\n\\begin{itemize}\n\\item Das Quadrat liegt in der \\(x_1x_2\\)-Ebene.\n\\item Ein Eckpunkt liegt im Koordinatenursprung.\n\\item Der Schnittpunkt der Diagonalen des Quadrats liegt\n\\begin{align*}\n&\\text{auf der Geraden } g \\text{ mit } \\vec x=\\vek{1}{1}{0}+\\lambda\\cdot\\vek{2}{3}{0},\\ \\lambda\\in\\mathbb R,\\ \\text{ und}\\\\\n&\\text{auf der Geraden } h \\text{ mit } \\vec x=\\vek{0}{4}{3}+\\mu\\cdot\\vek{-1}{0}{1},\\ \\mu\\in\\mathbb R.\n\\end{align*}\n\\end{itemize}\nBestimmen Sie die Koordinaten des Schnittpunkts der Diagonalen und berechnen Sie den Flächeninhalt des Quadrats.\\BE{5}",
-   "loesung": "\\begin{aufgabe}{Aufgabe 3 (Abitur 2024, gA, R3) \\textmd{\\small– Kurzfassung}}\nEin Quadrat liegt in der \\(x_1x_2\\)-Ebene, ein Eckpunkt im Ursprung. Der Schnittpunkt seiner Diagonalen liegt auf\n\\[g\\colon\\ \\vec x=\\vek{1\\\\1\\\\0}+\\lambda\\cdot\\vek{2\\\\3\\\\0}\\quad\\text{und}\\quad h\\colon\\ \\vec x=\\vek{0\\\\4\\\\3}+\\mu\\cdot\\vek{-1\\\\0\\\\1}.\\]\nBestimmen Sie den Diagonalenschnittpunkt und berechnen Sie den Flächeninhalt des Quadrats.\n\\end{aufgabe}\n\\leitfragen{\\lf{Wie findet man den Punkt, der auf beiden Geraden liegt?}\n\\lf{Wie hängt der Flächeninhalt eines Quadrats mit seinen Diagonalen zusammen?}}\n\\idee{Der Diagonalenschnittpunkt $M$ ist der Schnittpunkt von $g$ und $h$: gleichsetzen.}\n\\ue{$g=h$}\n\\nebeneinander[.6]{\n\\rechnung{\\vek{1\\\\1\\\\0}+\\lambda\\cdot\\vek{2\\\\3\\\\0}&=\\vek{0\\\\4\\\\3}+\\mu\\cdot\\vek{-1\\\\0\\\\1}\\\\\n\\lambda\\cdot\\vek{2\\\\3\\\\0}-\\mu\\cdot\\vek{-1\\\\0\\\\1}&=\\vek{-1\\\\3\\\\3}}\n}{\\raggedright\n\\lgs{lrcrcrl}{\n\\Pm\\ \\ &2\\lambda&+&\\mu&=&-1&\\\\\n\\cdot\\ \\ &3\\lambda&&&=&3&\\\\\n\\cdot\\ \\ &&-&\\mu&=&3&}\n\\hilfe{2. Zeile:}\\ \\(\\lambda=1\\);\\qquad\\hilfe{3. Zeile:}\\ \\(\\mu=-3\\)\\par\n\\(\\Pm\\ \\ 2\\cdot1+(-3)=-1\\)\\wA\n\\bez{3-1}{1}{Gleichsetzen, LGS gelöst}\n}\n\\rechnung{\\ov{OM}&=\\vek{1\\\\1\\\\0}+1\\cdot\\vek{2\\\\3\\\\0}=\\vek{3\\\\4\\\\0}\\quad\\Rightarrow\\quad\\ergebnis{M(3\\mid4\\mid0)}}\n\\be{3-2}{1}{$M(3\\mid4\\mid0)$}\n\\idee{Die Diagonalen eines Quadrats sind gleich lang, halbieren sich und stehen senkrecht aufeinander.\\\\\nSie zerlegen das Quadrat in vier gleiche rechtwinklige Dreiecke mit den Katheten $|\\ov{OM}|$.}\n\\nebeneinander{\n\\rechnung{\\betrag[\\big]{\\ov{OM}}&=\\betrag*{\\vek{3\\\\4\\\\0}}=\\sqrt{3^2+4^2+0^2}=5}\n\\be{3-3}{1}{$|\\ov{OM}|=5$}\n\\beplus{Folgefehler aus 3-2}\n\\rechnung{A&=4\\cdot\\tfrac12\\cdot5\\cdot5}\n\\be{3-4}{1}{Ansatz für die Fläche}\n\\beplus{auch: Diagonale $d=10$, $A=\\tfrac12d^2$; Seite $5\\sqrt2$, $A=a^2$}\n\\rechnung{A&=\\ergebnis{50}\\ (\\text{FE})}\n\\be{3-5}{1}{$A=50$}\n\\beplus{Folgefehler aus 3-3}\n}{\n\\begin{tikzpicture}[skizze,scale=.55]\n\\coordinate (O) at (0,0); \\coordinate (B) at (3.5,-.5); \\coordinate (C) at (3,3); \\coordinate (D) at (-.5,3.5); \\coordinate (M) at (1.5,1.5);\n\\draw[Ink] (O) -- (B) -- (C) -- (D) -- cycle;\n\\draw[Guide] (O) -- (C) (B) -- (D);\n\\draw[kv] (O) -- (M) node[midway,below right,inner sep=1pt]{\\small$5$};\n\\foreach \\p/\\l in {O/below left,M/above} \\node[pkt,label=\\l:{$\\p$}] at (\\p) {};\n\\end{tikzpicture}}\n\\antwort{Der Schnittpunkt der Diagonalen ist $M(3\\mid4\\mid0)$. Das Quadrat hat den Flächeninhalt 50 Flächeneinheiten.}",
+   "loesung": "\\begin{aufgabe}{Aufgabe 3 (Abitur 2024, gA, R3) \\textmd{\\small– Kurzfassung}}\nEin Quadrat liegt in der \\(x_1x_2\\)-Ebene, ein Eckpunkt im Ursprung. Der Schnittpunkt seiner Diagonalen liegt auf\n\\[g\\colon\\ \\vec x=\\vek{1\\\\1\\\\0}+\\lambda\\cdot\\vek{2\\\\3\\\\0}\\quad\\text{und}\\quad h\\colon\\ \\vec x=\\vek{0\\\\4\\\\3}+\\mu\\cdot\\vek{-1\\\\0\\\\1}.\\]\nBestimmen Sie den Diagonalenschnittpunkt und berechnen Sie den Flächeninhalt des Quadrats.\n\\end{aufgabe}\n\\leitfragen{\\lf{Wie findet man den Punkt, der auf beiden Geraden liegt?}\n\\lf{Wie hängt der Flächeninhalt eines Quadrats mit seinen Diagonalen zusammen?}}\n\\idee{Der Diagonalenschnittpunkt $M$ ist der Schnittpunkt von $g$ und $h$: gleichsetzen.}\n\\ue{$g=h$}\n\\nebeneinander[.6]{\n\\rechnung{\\vek{1\\\\1\\\\0}+\\lambda\\cdot\\vek{2\\\\3\\\\0}&=\\vek{0\\\\4\\\\3}+\\mu\\cdot\\vek{-1\\\\0\\\\1}\\\\\n\\lambda\\cdot\\vek{2\\\\3\\\\0}-\\mu\\cdot\\vek{-1\\\\0\\\\1}&=\\vek{-1\\\\3\\\\3}}\n\\bez{3-1}{1}{gleichgesetzt und als LGS aufgeschrieben}\n}{\\raggedright\n\\lgs{lrcrcrl}{\n\\Pm\\ \\ &2\\lambda&+&\\mu&=&-1&\\\\\n\\cdot\\ \\ &3\\lambda&&&=&3&\\\\\n\\cdot\\ \\ &&-&\\mu&=&3&}\n\\hilfe{2. Zeile:}\\ \\(\\lambda=1\\);\\qquad\\hilfe{3. Zeile:}\\ \\(\\mu=-3\\)\\par\n\\(\\Pm\\ \\ 2\\cdot1+(-3)=-1\\)\\wA\n\\bez{3-2}{1}{$\\lambda$, $\\mu$ berechnet und Probe}\n}\n\\rechnung{\\ov{OM}&=\\vek{1\\\\1\\\\0}+1\\cdot\\vek{2\\\\3\\\\0}=\\vek{3\\\\4\\\\0}\\quad\\Rightarrow\\quad\\ergebnis{M(3\\mid4\\mid0)}}\n\\be{3-3}{1}{$M(3\\mid4\\mid0)$}\n\\idee{Die Diagonalen eines Quadrats sind gleich lang, halbieren sich und stehen senkrecht aufeinander.\\\\\nSie zerlegen das Quadrat in vier gleiche rechtwinklige Dreiecke mit den Katheten $|\\ov{OM}|$.}\n\\nebeneinander{\n\\rechnung{\\betrag[\\big]{\\ov{OM}}&=\\betrag*{\\vek{3\\\\4\\\\0}}=\\sqrt{3^2+4^2+0^2}=5}\n\\be{3-4}{1}{$|\\ov{OM}|=5$}\n\\beplus{Folgefehler aus 3-3}\n\\rechnung{A&=4\\cdot\\tfrac12\\cdot5\\cdot5=\\ergebnis{50}\\ (\\text{FE})}\n\\bez{3-5}{1}{Ansatz und $A=50$}\n\\beplus{auch: Diagonale $d=10$, $A=\\tfrac12d^2$; Seite $5\\sqrt2$, $A=a^2$. Folgefehler aus 3-4}\n}{\n\\begin{tikzpicture}[skizze,scale=.55]\n\\coordinate (O) at (0,0); \\coordinate (B) at (3.5,-.5); \\coordinate (C) at (3,3); \\coordinate (D) at (-.5,3.5); \\coordinate (M) at (1.5,1.5);\n\\draw[Ink] (O) -- (B) -- (C) -- (D) -- cycle;\n\\draw[Guide] (O) -- (C) (B) -- (D);\n\\draw[kv] (O) -- (M) node[midway,below right,inner sep=1pt]{\\small$5$};\n\\foreach \\p/\\l in {O/below left,M/above} \\node[pkt,label=\\l:{$\\p$}] at (\\p) {};\n\\end{tikzpicture}}\n\\antwort{Der Schnittpunkt der Diagonalen ist $M(3\\mid4\\mid0)$. Das Quadrat hat den Flächeninhalt 50 Flächeneinheiten.}",
    "kriterien": [
     {
      "id": "3-1",
      "be": 1,
-     "text": "Gleichsetzen, LGS gelöst",
+     "text": "gleichgesetzt und als LGS aufgeschrieben",
      "plus": ""
     },
     {
      "id": "3-2",
      "be": 1,
-     "text": "$M(3\\mid4\\mid0)$",
+     "text": "$\\lambda$, $\\mu$ berechnet und Probe",
      "plus": ""
     },
     {
      "id": "3-3",
      "be": 1,
-     "text": "$|\\ov{OM}|=5$",
-     "plus": "Folgefehler aus 3-2"
+     "text": "$M(3\\mid4\\mid0)$",
+     "plus": ""
     },
     {
      "id": "3-4",
      "be": 1,
-     "text": "Ansatz für die Fläche",
-     "plus": "auch: Diagonale $d=10$, $A=\\tfrac12d^2$; Seite $5\\sqrt2$, $A=a^2$"
+     "text": "$|\\ov{OM}|=5$",
+     "plus": "Folgefehler aus 3-3"
     },
     {
      "id": "3-5",
      "be": 1,
-     "text": "$A=50$",
-     "plus": "Folgefehler aus 3-3"
+     "text": "Ansatz und $A=50$",
+     "plus": "auch: Diagonale $d=10$, $A=\\tfrac12d^2$; Seite $5\\sqrt2$, $A=a^2$. Folgefehler aus 3-4"
     }
    ]
   },
