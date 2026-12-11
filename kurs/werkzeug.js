@@ -85,6 +85,8 @@ export default {
     let serieNr = params.get('n'); // zuletzt gezeigte Serie, damit Zuklappen nicht in eine andere Serie springt
     const hilfenGezeigt = {};
     let gefeiert = null;
+    let vollVorher = new Set(); // Serien, die beim letzten Zeichnen schon ganz erledigt waren (für die Feier)
+    let stillZeichnen = false; // nach einem Häkchen neu zeichnen, ohne zum offenen Schritt zu springen
     if (params.get('lehrer') !== null) R.setzeLehrer(params.get('lehrer') === '1');
     let lehrer = R.lehrer();
     let jsonZeigen = false;
@@ -166,6 +168,7 @@ export default {
       if (!k) return themen();
       const alle = F.alle(k.id);
       const schritte = schritteVon(k);
+      vollVorher = new Set(k.serien.filter((s) => s.schritte.every((x) => alle[x.id])).map((s) => s.nr));
       const naechster = schritte.find((s) => !alle[s.id]);
       const zeigeSerie = (offen && k.serien.find((s) => s.schritte.some((x) => x.id === offen))) || (serieNr && k.serien.find((s) => String(s.nr) === serieNr)) || (naechster && k.serien.find((s) => s.schritte.includes(naechster))) || k.serien[0];
       panel.innerHTML = `
@@ -196,6 +199,8 @@ export default {
         </div>
         <section class="m-serie-kopf">
           <h2 class="m-h2">Serie ${zeigeSerie.nr}: ${esc(zeigeSerie.titel)}</h2>
+          ${(() => { const n = zeigeSerie.schritte.filter((x) => alle[x.id]).length, m = zeigeSerie.schritte.length;
+            return `<div class="m-serie-stand"><span>${n} von ${m} erledigt</span>${balken(m ? n / m : 0)}</div>`; })()}
           ${serienPdf(zeigeSerie.nr) ? `<a class="m-pdf" href="${serienPdf(zeigeSerie.nr)}" download="Serie ${zeigeSerie.nr} – ${esc(zeigeSerie.titel)}.pdf" target="_blank" rel="noopener">Serie als PDF</a>` : ''}
           ${inhalteHtml(zeigeSerie, alle)}
           ${einstiegHtml(zeigeSerie)}
@@ -214,8 +219,8 @@ export default {
       P.montieren(panel);
       Z.montieren(panel, k.id);
       const ziel = panel.querySelector('.m-schritt.offen') || (params.get('z') && panel.querySelector(`[data-schritt="${params.get('z')}"]`));
-      if (ziel) setTimeout(() => ziel.scrollIntoView({ block: 'start' }), 60);
-      gefeiert = null;
+      if (ziel && !stillZeichnen) setTimeout(() => ziel.scrollIntoView({ block: 'start' }), 60);
+      gefeiert = null; stillZeichnen = false;
     }
 
     function detail(k, x) {
@@ -234,7 +239,7 @@ export default {
       if (x.art === 'verweis') inhalt += `<p class="m-auftrag">${esc(x.text)}</p>${x.themen?.length ? `<ul class="m-themen">${x.themen.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
       else if (x.text) inhalt += `<p class="m-auftrag">${txt(x.text)}</p>`;
       inhalt += Z.schrittHTML(k, x); // Training, Bilder zum Ausprobieren, Fehlerdetektiv, Quiz, Fundus (ab Serie 9)
-      if (['aufgabe', 'leitfrage', 'entdecker'].includes(x.art)) inhalt += P.platz(x.id); // Lernweg mit KI-Prüfung, falls es Musterlösungen gibt
+      if (['aufgabe', 'leitfrage', 'entdecker'].includes(x.art)) inhalt += P.platz(x.id, k.id); // Lernweg mit KI-Prüfung, falls es Musterlösungen gibt
       const knoepfe = [];
       if (x.tableau && TABLEAU_IDS.has(x.tableau)) knoepfe.push(`<a class="m-knopf" href="#werkstatt?tableau=${x.tableau}">In der Werkstatt ansehen</a>`);
       if (x.hilfen?.length) {
@@ -242,8 +247,12 @@ export default {
         inhalt += `<div class="m-hilfen">${x.hilfen.slice(0, n).map((h, i) => `<p class="m-hilfe ${i === letzte ? 'loesung' : ''}"><b>${i === letzte ? (frage ? 'Antwort' : 'Lösung') : (frage ? `Gedanke ${i + 1}` : `Hilfe ${i + 1}`)}</b>${txt(h)}</p>`).join('')}</div>`;
         if (n <= letzte) knoepfe.push(`<button class="m-knopf hell" data-mehr="${x.id}">${n === letzte ? (frage ? 'Antwort zeigen' : 'Lösung zeigen') : (frage ? 'Nächster Gedanke' : `Hilfe ${n + 1} zeigen`)}</button>`);
       }
-      const erl = F.erledigt(k.id, x.id);
-      knoepfe.push(`<button class="m-knopf ${erl ? 'erledigt' : 'gruen'}" data-fertig="${x.id}">${erl ? 'Erledigt ✓' : 'Erledigt – weiter'}</button>`);
+      // Abhaken und Weitergehen getrennt (Andreas 11.12.2026, Rückmeldung der Schüler): der Knopf hakt nur ab
+      // (noch einmal tippen nimmt das Häkchen weg), „Weiter“ öffnet den nächsten Schritt, ohne abzuhaken.
+      const erl = F.erledigt(k.id, x.id), alleS = schritteVon(k), naechsterS = alleS[alleS.findIndex((s) => s.id === x.id) + 1];
+      const teile = F.teileVon(x.id); // mehrere Aufgaben im Schritt: der Knopf hakt alle ab (Text auch in pruefen.js)
+      knoepfe.push(`<button class="m-knopf ${erl ? 'erledigt' : 'gruen'}" data-fertig="${x.id}" aria-pressed="${erl}">${erl ? 'Erledigt ✓' : teile ? `Alle ${teile.length} Aufgaben abhaken` : 'Als erledigt abhaken'}</button>`);
+      if (naechsterS) knoepfe.push(`<button class="m-knopf hell" data-weiter="${naechsterS.id}">Weiter ›</button>`);
       return `<div class="m-detail">${inhalt}<div class="m-knoepfe">${knoepfe.join('')}</div></div>`;
     }
 
@@ -272,23 +281,16 @@ export default {
       }
       if (b.dataset.inh) { F.setze(kursId, b.dataset.inh, !F.erledigt(kursId, b.dataset.inh)); zeichne(); return; }
       if (b.dataset.mehr) { hilfenGezeigt[b.dataset.mehr] = (hilfenGezeigt[b.dataset.mehr] || 0) + 1; zeichne(); return; }
+      if (b.dataset.weiter) {
+        const k = kurse().find((x) => x.id === kursId), ns = k.serien.find((s) => s.schritte.some((x) => x.id === b.dataset.weiter));
+        offen = b.dataset.weiter; serieNr = String(ns.nr);
+        history.replaceState(null, '', `#kurs?k=${k.id}&s=${offen}&n=${ns.nr}`);
+        zeichne(); return;
+      }
       const id = b.dataset.haken || b.dataset.fertig;
       if (!id) return;
-      const k = kurse().find((x) => x.id === kursId);
-      const serie = k.serien.find((s) => s.schritte.some((x) => x.id === id));
-      const vorher = serie.schritte.every((x) => F.erledigt(k.id, x.id));
-      F.setze(k.id, id, b.dataset.fertig ? true : !F.erledigt(k.id, id));
-      if (!vorher && serie.schritte.every((x) => F.erledigt(k.id, x.id))) gefeiert = serie.nr;
-      if (b.dataset.fertig) {
-        // Nächster offener Schritt nach diesem (nicht der erste offene des ganzen Kurses: sonst Sprung in Serie 1, Kurstest 08.12.)
-        const alle = schritteVon(k), i = alle.findIndex((s) => s.id === id);
-        const offenNach = (von, bis) => alle.slice(von, bis).find((s) => !F.erledigt(k.id, s.id));
-        const n = offenNach(i + 1) || serie.schritte.find((s) => !F.erledigt(k.id, s.id)) || null;
-        const ns = n ? k.serien.find((s) => s.schritte.includes(n)) : serie;
-        offen = n ? n.id : null; serieNr = String(ns.nr);
-        history.replaceState(null, '', `#kurs?k=${k.id}${n ? '&s=' + n.id : ''}&n=${ns.nr}`);
-      }
-      zeichne();
+      F.setzeSchritt(kursId, id, !F.erledigt(kursId, id)); // zeichnet über das Ereignis neu (unten)
+      return;
     });
     // Verschieben: Zeiger (Maus, Finger, Stift) am Griff festhalten und ziehen; Nachbarn rücken live zur Seite.
     let zug = null, zugEnde = 0;
@@ -360,6 +362,15 @@ export default {
       marke.addEventListener('click', klick, true);
       marke.addEventListener('contextmenu', menue);
     }
+    // Häkchen gesetzt (hier, im Lernweg je Aufgabe oder nach „richtig“ in der Prüfung): still neu zeichnen, Serie feiern
+    const geaendert = (e) => {
+      const k = kursId && kurse().find((x) => x.id === kursId);
+      if (!k || e.detail?.kurs !== k.id) return;
+      const serie = k.serien.find((s) => s.schritte.some((x) => x.id === e.detail.schritt));
+      if (serie && serie.schritte.every((x) => F.erledigt(k.id, x.id)) && !vollVorher.has(serie.nr)) gefeiert = serie.nr;
+      stillZeichnen = true; zeichne();
+    };
+    addEventListener('oberstufen-fortschritt', geaendert);
     zeichne();
     // Reihenfolge für alle (kurs/reihenfolge.json) einmal laden; neu zeichnen nur, wenn sie etwas ändert
     if (!R.geladen()) R.laden().then((d) => { if (d && !R.imGeraet()) zeichne(); });
@@ -367,6 +378,7 @@ export default {
     addEventListener('resize', groesse);
     return () => {
       removeEventListener('resize', groesse);
+      removeEventListener('oberstufen-fortschritt', geaendert);
       clearTimeout(druck);
       if (marke) {
         marke.removeEventListener('pointerdown', ab);

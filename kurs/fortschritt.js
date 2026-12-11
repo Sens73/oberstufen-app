@@ -62,3 +62,31 @@ export function geraetLeeren() {
   localStorage.removeItem(SCHLUESSEL);
   localStorage.removeItem(AUSSTEHEND);
 }
+
+// Häkchen je Aufgabe (Andreas 11.12.2026, Stufe 1): Hat ein Schritt mehrere Aufgaben (z. B. Abituraufgaben 1–5),
+// bekommt jede ihr eigenes Häkchen (Schlüssel „<schritt>:<aufgabe>“); der Schritt gilt als erledigt, sobald alle
+// Aufgaben abgehakt sind. Welche Aufgaben ein Schritt hat, meldet pruefen.js, sobald die Musterlösungen geladen sind.
+// Nach jeder Änderung geht das Ereignis „oberstufen-fortschritt“ an window (werkzeug.js zeichnet neu).
+const teile = new Map(); // Schritt → [Aufgaben-ids], nur bei mehr als einer Aufgabe
+export const teilKey = (schritt, aufgabe) => `${schritt}:${aufgabe}`;
+export function teileMelden(schritt, ids) { if (ids.length > 1) teile.set(schritt, ids); }
+export const teileVon = (schritt) => teile.get(schritt) || null;
+// Früher abgehakte Schritte (vor 11.12.) zählen mit allen Aufgaben als erledigt
+export function teilErledigt(kurs, schritt, aufgabe) {
+  return erledigt(kurs, schritt) || (teile.has(schritt) && erledigt(kurs, teilKey(schritt, aufgabe)));
+}
+const gleich = (kurs, key, wert) => { if (erledigt(kurs, key) !== !!wert) setze(kurs, key, wert); };
+const gemeldet = (kurs, schritt) => dispatchEvent(new CustomEvent('oberstufen-fortschritt', { detail: { kurs, schritt } }));
+export function setzeSchritt(kurs, schritt, wert) {
+  for (const a of teile.get(schritt) || []) gleich(kurs, teilKey(schritt, a), wert);
+  gleich(kurs, schritt, wert);
+  gemeldet(kurs, schritt);
+}
+export function setzeTeil(kurs, schritt, aufgabe, wert) {
+  const t = teile.get(schritt);
+  if (!t) return setzeSchritt(kurs, schritt, wert);
+  if (erledigt(kurs, schritt)) for (const a of t) gleich(kurs, teilKey(schritt, a), true);
+  gleich(kurs, teilKey(schritt, aufgabe), wert);
+  gleich(kurs, schritt, t.every((a) => erledigt(kurs, teilKey(schritt, a))));
+  gemeldet(kurs, schritt);
+}

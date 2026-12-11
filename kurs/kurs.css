@@ -383,3 +383,8 @@ nav a.hat-neues::after { content: ''; position: absolute; top: .35rem; right: .4
 .m-fahrplan-rueck .m-fahrplan-zeile { background: transparent; box-shadow: none; color: var(--muted); font-size: 1rem; }
 .m-fahrplan-rueck .m-fahrplan-zeile b { color: var(--muted); }
 @media (max-width: 600px) { .m-fahrplan-zeile { grid-template-columns: 1fr; gap: .2rem; } }
+/* Häkchen je Aufgabe und Stand der Serie (11.12.2026) */
+.m-serie-stand { max-width: 320px; margin: 2px 0 10px; font-size: .9rem; color: var(--muted, #5b6b66); }
+.m-serie-stand .m-balken { margin-top: 4px; }
+.m-lw-abhaken { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
+.m-lw-ok { color: var(--green); font-weight: 700; }

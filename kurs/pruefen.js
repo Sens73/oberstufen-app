@@ -21,9 +21,12 @@
 // unter jeder Aufgabe 👍 oder ein kurzer Satz mit Art (Fehler, Lücke, Dokumentation, Hilfreich, Sonstiges). Anonym als
 // Ereignis „rueckmeldung“ mit Text gut bzw. <art>:<Satz> (seit 09.12. abends; vorher „hilfe“ mit rm-gut/rm:…); die Lehrkraft sieht alles
 // unter „Auswertung“ ganz oben. Im Gerät wird nur gemerkt, dass schon ein 👍 gegeben wurde.
+// Häkchen je Aufgabe (Andreas 11.12.2026, Rückmeldung der Schüler): Hat ein Schritt mehrere Aufgaben, bekommt jede
+// unter den Reitern ihr eigenes Häkchen; „Deine Lösung ist richtig“ hakt die Aufgabe selbst ab (fortschritt.js).
 // Der Kurs zeichnet sich bei jedem Klick neu; deshalb liegt der Zustand hier je Schritt und wird nach jedem
 // Zeichnen wieder eingehängt (montieren).
 import * as A from './anmeldung.js';
+import * as F from './fortschritt.js';
 import * as G from '../rechenwerk/rechenwerk.js';
 import { VIDEOS } from './videos.js';
 import { VRM_ARTEN, minute } from './videorm.js';
@@ -168,7 +171,7 @@ document.addEventListener('click', (e) => {
 });
 
 // Platzhalter im Schritt (werkzeug.js, detail)
-export const platz = (schritt) => /^s\d+-/.test(schritt) ? `<section class="m-lernweg" data-lernweg="${esc(schritt)}" hidden></section>` : '';
+export const platz = (schritt, kurs) => /^s\d+-/.test(schritt) ? `<section class="m-lernweg" data-lernweg="${esc(schritt)}" data-kurs="${esc(kurs)}" hidden></section>` : '';
 
 export function montieren(wurzel) {
   for (const el of wurzel.querySelectorAll('[data-lernweg]')) {
@@ -177,6 +180,9 @@ export function montieren(wurzel) {
     loesungen(nr).then((d) => {
       const auf = d?.aufgaben?.filter((a) => a.schritt === schritt) || [];
       if (!auf.length || !el.isConnected) return;
+      F.teileMelden(schritt, auf.map((a) => a.id));
+      const fk = el.closest('.m-detail')?.querySelector(`[data-fertig="${schritt}"][aria-pressed="false"]`);
+      if (fk && auf.length > 1) fk.textContent = `Alle ${auf.length} Aufgaben abhaken`;
       if (!zustand.has(schritt)) zustand.set(schritt, { aufgabe: auf[0].id, offen: null, bilder: [], text: '', teil: '' });
       el.hidden = false;
       zeichnen(el, nr, auf, d);
@@ -209,7 +215,12 @@ function zeichnen(el, nr, auf, daten) {
   const schrittListe = ['Selbst rechnen', 'Kleiner Anstoß', 'Lösung prüfen lassen', 'Musterlösung vergleichen']
     .map((t, i) => [t, i + 1]).filter(([, k]) => fest || k !== 2)
     .map(([t, k], i) => `<li class="${k === stufe ? 'jetzt' : k < stufe ? 'war' : ''}"><span>${i + 1}</span>${t}</li>`).join('');
-  const wahl = auf.length > 1 ? `<div class="m-lw-wahl" role="tablist">${auf.map((x) => `<button type="button" role="tab" aria-selected="${x.id === a.id}" data-lw-aufgabe="${x.id}">${esc(x.titel.split('·')[0].trim())}${lesen(gKey(nr, x.id)) ? ' •' : ''}</button>`).join('')}</div>` : '';
+  // Häkchen je Aufgabe (Andreas 11.12.2026): nur bei mehreren Aufgaben im Schritt; sonst gilt der Knopf des Schritts
+  const kurs = el.dataset.kurs, schritt = el.dataset.lernweg, kurz = (x) => esc(x.titel.split('·')[0].trim());
+  const ok = (x) => !!kurs && F.teilErledigt(kurs, schritt, x.id);
+  const wahl = auf.length > 1 ? `<div class="m-lw-wahl" role="tablist">${auf.map((x) => `<button type="button" role="tab" aria-selected="${x.id === a.id}" data-lw-aufgabe="${x.id}">${ok(x) ? '<span class="m-lw-ok">✓</span> ' : ''}${kurz(x)}${lesen(gKey(nr, x.id)) ? ' <span title="Prüfgespräch offen (verschwindet nach „Erledigt“ im Gespräch)">•</span>' : ''}</button>`).join('')}</div>
+    <div class="m-lw-abhaken"><button type="button" class="m-knopf klein ${ok(a) ? 'erledigt' : 'gruen'}" aria-pressed="${ok(a)}" data-lw-abhaken>${ok(a) ? `${kurz(a)} erledigt ✓` : `${kurz(a)} abhaken`}</button>
+      <span class="m-lw-info klein">${auf.filter(ok).length} von ${auf.length} erledigt</span></div>` : '';
   const steine = lesen(STEINE, []).filter((s) => s.serie === nr && s.aufgabe === a.id);
   const stolper = steine.length ? `<div class="m-lw-stolperstein"><b>Mein Stolperstein</b>${steine.map((s) => `<p>${esc(s.text)} <button type="button" class="m-lw-klein" data-lw-stein="${esc(s.tag)}" aria-label="Notiz entfernen">×</button></p>`).join('')}</div>` : '';
   let unten = '';
@@ -580,6 +591,7 @@ function anbinden(el, nr, auf, daten) {
     if ((aktion === 'frage' || aktion === 'widerspruch') && !ich) { s.fehler = 'Schreib zuerst etwas.'; neu(); return; }
     if ((aktion === 'neu' || aktion === 'pruefen') && !s.bilder.length && !s.text.trim()) { s.fehler = 'Füge zuerst ein Bild ein oder tippe deine Lösung.'; neu(); return; }
     const verlauf = gs?.verlauf || [];
+    let richtig = false;
     verlauf.push({ von: 'ich', text: ich, bilder: (aktion === 'neu' || aktion === 'pruefen') ? s.bilder.length : 0 });
     s.fehler = null; s.laeuft = ['frage', 'nicht_verstanden', 'stelle'].includes(aktion) ? 'Die KI denkt nach …' : 'Die KI liest deine Lösung …';
     if (gs) gsSchreiben({ ...gs, verlauf });
@@ -590,6 +602,7 @@ function anbinden(el, nr, auf, daten) {
       const daten = { serie: nr, aufgabe: a.id, teil: s.teil, text: aktion === 'neu' || aktion === 'pruefen' ? s.text : aktion === 'stelle' ? '' : s.entwurf, bilder: s.bilder, stelle: s.stelle };
       const r = await bisFertig(await rufe(start ? 'pruefen' : aktion, start ? daten : { ...daten, gespraech: gs.id }));
       verlauf.push({ von: 'ki', ...r.nachricht });
+      richtig = r.nachricht?.art === 'richtig';
       gsSchreiben({ id: r.gespraech, verlauf, offen: r.offen ?? 0, zeit: Date.now(), art: r.art || gs?.art });
       s.bilder = []; s.text = ''; s.entwurf = ''; s.eingabe = null;
     } catch (err) {
@@ -599,6 +612,8 @@ function anbinden(el, nr, auf, daten) {
       if (err instanceof Abgelaufen) s.eingabe = 'neu';
     }
     s.laeuft = null; neu();
+    // „Deine Lösung ist richtig“ hakt die Aufgabe ab (Andreas 11.12.2026); erst jetzt, weil der Kurs danach neu zeichnet
+    if (richtig && el.dataset.kurs) F.setzeTeil(el.dataset.kurs, el.dataset.lernweg, a.id, true);
   }
 
   // Nachfragen zum Kleinen Anstoß: eigener Verlauf im Gerät; Leitfragen, die gezeigt wurden, gehen mit
@@ -660,6 +675,7 @@ function anbinden(el, nr, auf, daten) {
       if (A.angemeldet()) melden('hilfe', `anstoss-${b.dataset.lwDaumen}:${b.dataset.k}`, gsLesen()?.id);
       neu(); return;
     }
+    if (b.matches('[data-lw-abhaken]')) { const k = el.dataset.kurs, a = aufgabe(); if (k) F.setzeTeil(k, el.dataset.lernweg, a.id, !F.teilErledigt(k, el.dataset.lernweg, a.id)); neu(); return; }
     if (b.dataset.lwLos === 'pruefen') { zug('pruefen'); return; }
     if (b.matches('[data-lw-nachfragen-auf]')) { s.nachfragenOffen = true; s.entwurf = ''; G.starten(); neu(); el.querySelector('[data-lw-entwurf]')?.focus(); return; }
     if (b.matches('[data-lw-nachfragen]')) { nachfragen(); return; }
