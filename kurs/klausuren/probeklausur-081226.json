@@ -1,0 +1,397 @@
+{
+ "kennung": "probeklausur-081226",
+ "titel": "Probeklausur – EA 2028: Vektoren und Geraden (Serien 6–8)",
+ "version": "cb68d861babd",
+ "be": 33,
+ "hinweis": "Jede vollständige, fachlich richtige Lösung auf einem anderen Weg bekommt die BE sinngemäß. Wer mit einem eigenen falschen Zwischenergebnis folgerichtig weiterrechnet, verliert nur die BE des fehlerhaften Schritts (Folgefehler).",
+ "notenschluessel": [
+  {
+   "np": 15,
+   "ab": 95
+  },
+  {
+   "np": 14,
+   "ab": 90
+  },
+  {
+   "np": 13,
+   "ab": 85
+  },
+  {
+   "np": 12,
+   "ab": 80
+  },
+  {
+   "np": 11,
+   "ab": 75
+  },
+  {
+   "np": 10,
+   "ab": 70
+  },
+  {
+   "np": 9,
+   "ab": 65
+  },
+  {
+   "np": 8,
+   "ab": 60
+  },
+  {
+   "np": 7,
+   "ab": 55
+  },
+  {
+   "np": 6,
+   "ab": 50
+  },
+  {
+   "np": 5,
+   "ab": 45
+  },
+  {
+   "np": 4,
+   "ab": 40
+  },
+  {
+   "np": 3,
+   "ab": 33
+  },
+  {
+   "np": 2,
+   "ab": 27
+  },
+  {
+   "np": 1,
+   "ab": 20
+  },
+  {
+   "np": 0,
+   "ab": 0
+  }
+ ],
+ "quelle": {
+  "klausur": "Probeklausur Vektoren und Geraden (081226).tex",
+  "musterloesung": "Probeklausur Vektoren und Geraden (081226) Musterlösung.tex"
+ },
+ "pdf": {
+  "aufgaben": "probeklausur-081226/aufgaben.pdf",
+  "musterloesung": "probeklausur-081226/musterloesung.pdf"
+ },
+ "aufgaben": [
+  {
+   "id": "1",
+   "teil": "A",
+   "hilfsmittel": "ohne Hilfsmittel",
+   "titel": "Aufgabe 1",
+   "be": 5,
+   "teilaufgaben": [
+    {
+     "id": "1a",
+     "be": 1,
+     "inhalt": "Punkt $F$ angeben (Abitur 2026 gA Q3)",
+     "afb": "I"
+    },
+    {
+     "id": "1b",
+     "be": 1,
+     "inhalt": "Dreieck $APC$ einzeichnen",
+     "afb": "I"
+    },
+    {
+     "id": "1c",
+     "be": 3,
+     "inhalt": "$k$ für gleichen Flächeninhalt",
+     "afb": "II"
+    }
+   ],
+   "text": "(Teil A -- ohne Hilfsmittel (15 BE))\n\n\\Aufgabe{1}\n\\begin{minipage}[t]{.52\\linewidth}\\vspace{0pt}\\raggedright\nIn der Abbildung ist das gerade Prisma \\(ABCDEF\\) mit den Eckpunkten \\(A(0\\,|\\,0\\,|\\,0)\\), \\(B(6\\,|\\,0\\,|\\,0)\\),\n\\(C(0\\,|\\,4\\,|\\,0)\\) und \\(D(0\\,|\\,0\\,|\\,3)\\) dargestellt.\n\\begin{enumerate}\n\\item Geben Sie die Koordinaten\\newline des Punktes \\(F\\) an.\\BE{1}\n\\item Der Punkt \\(P(2\\,|\\,0\\,|\\,3)\\) liegt auf der Kante \\(\\overline{DE}\\).\\par\nZeichnen Sie das Dreieck \\(APC\\) in die Abbildung ein.\\BE{1}\n\\item Betrachtet wird der Punkt \\(Q(k\\,|\\,0\\,|\\,3)\\), wobei \\(k\\) eine reelle Zahl mit \\(0\\le k\\le6\\) ist.\nDas Dreieck \\(AQC\\) hat den gleichen Flächeninhalt wie das Dreieck \\(ABC\\).\\par\nBerechnen Sie \\(k\\).\\BE{3}\n\\end{enumerate}\n\\end{minipage}\\hfill\n\\begin{minipage}[t]{.46\\linewidth}\\vspace{0pt}\\centering\n\\begin{tikzpicture}[x={(-0.47cm,-0.21cm)},y={(0.55cm,-0.17cm)},z={(0cm,0.64cm)},line join=round,font=\\small,\n  >={Stealth[length=2mm]}]\n  \\foreach \\i in {0,...,7} \\draw[gray!45,densely dashed,line width=.3pt] (\\i,0,0) -- (\\i,5,0);\n  \\foreach \\j in {0,...,5} \\draw[gray!45,densely dashed,line width=.3pt] (0,\\j,0) -- (7,\\j,0);\n  \\draw[->] (6,0,0) -- (7.5,0,0) node[left] {\\(x\\)};\n  \\draw[->] (0,4,0) -- (0,5.6,0) node[right] {\\(y\\)};\n  \\draw[->] (0,0,3) -- (0,0,4.6) node[right] {\\(z\\)};\n  \\draw[thick,densely dashed] (6,0,0) -- (0,0,0) -- (0,4,0) (0,0,0) -- (0,0,3);\n  \\draw[thick] (6,0,0) -- (0,4,0) -- (0,4,3) -- (6,0,3) -- cycle (6,0,3) -- (0,0,3) -- (0,4,3);\n  \\foreach \\p/\\q/\\l in {(0,0,0)/A/above right,(6,0,0)/B/below left,(0,4,0)/C/below right,(0,0,3)/D/above right,\n     (6,0,3)/E/left,(0,4,3)/F/right}\n    {\\fill \\p circle (1.3pt) node[\\l,inner sep=2pt] {\\(\\q\\)};}\n\\end{tikzpicture}\n\\end{minipage}",
+   "loesung": "\\begin{aufgabe}{Aufgabe 1 (Abitur 2026, gA, Q3) \\textmd{\\small– Kurzfassung}}\nGerades Prisma \\(ABCDEF\\) mit \\(A(0\\mid0\\mid0)\\), \\(B(6\\mid0\\mid0)\\), \\(C(0\\mid4\\mid0)\\), \\(D(0\\mid0\\mid3)\\) (Abbildung in der Klausur).\\par\na) Geben Sie \\(F\\) an.\\quad b) Zeichnen Sie das Dreieck \\(APC\\) mit \\(P(2\\mid0\\mid3)\\) ein.\\par\nc) \\(Q(k\\mid0\\mid3)\\), \\(0\\le k\\le6\\). Das Dreieck \\(AQC\\) hat den gleichen Flächeninhalt wie das Dreieck \\(ABC\\). Berechnen Sie \\(k\\).\n\\end{aufgabe}\n\\leitfragen{\\lf{Über welchem Punkt der Grundfläche liegt $F$, und wo liegt $P$ auf der Kante $\\overline{DE}$?}\n\\lf{Welche Seiten der Dreiecke $ABC$ und $AQC$ stehen senkrecht aufeinander?}}\n\\zweiteile{\n\\noindent a)\\par\n\\idee{Bei einem geraden Prisma liegt die Deckfläche $DEF$ genau über der Grundfläche $ABC$, in der Höhe von $D$ ($z=3$).\n$F$ liegt also über $C$.}\n\\ergebnis{F(0\\mid4\\mid3)}\n\\be{1a-1}{1}{$F$ richtig angegeben}\n}{\n\\noindent b)\\par\n\\idee{$P$ liegt auf $\\overline{DE}$ bei $x=2$, ein Drittel des Weges von $D$ nach $E$. Alle drei Seiten des Dreiecks sind verdeckt\nund werden gestrichelt gezeichnet.}\n\\begin{center}\n\\begin{tikzpicture}[x={(-0.47cm,-0.21cm)},y={(0.55cm,-0.17cm)},z={(0cm,0.62cm)},line join=round,font=\\small]\n  \\draw[Ink,thick,densely dashed] (6,0,0) -- (0,0,0) -- (0,4,0) (0,0,0) -- (0,0,3);\n  \\draw[Ink,thick] (6,0,0) -- (0,4,0) -- (0,4,3) -- (6,0,3) -- cycle (6,0,3) -- (0,0,3) -- (0,4,3);\n  \\fill[Blue!12] (0,0,0) -- (2,0,3) -- (0,4,0) -- cycle;\n  \\draw[Blue,thick,densely dashed] (0,0,0) -- (2,0,3) -- (0,4,0) -- cycle;\n  \\foreach \\p/\\q/\\l in {(0,0,0)/A/above right,(6,0,0)/B/below left,(0,4,0)/C/below right,(0,0,3)/D/above right,\n     (6,0,3)/E/left,(0,4,3)/F/right,(2,0,3)/P/above}\n    {\\fill \\p circle (1.3pt) node[\\l,inner sep=2pt] {\\(\\q\\)};}\n\\end{tikzpicture}\n\\end{center}\n\\bez{1b-1}{1}{Dreieck $APC$, $P$ richtig}\n\\beplus{durchgezogen statt gestrichelt: kein Abzug}\n}\n\\teil{c)}\n\\idee{$\\overline{AC}$ liegt auf der $y$-Achse. $B(6\\mid0\\mid0)$ und $Q(k\\mid0\\mid3)$ haben beide die $y$-Koordinate 0, liegen also\nin der $xz$-Ebene. Jede Strecke von $A$ in die $xz$-Ebene steht senkrecht auf der $y$-Achse.\\\\\nBeide Dreiecke haben deshalb bei $A$ einen rechten Winkel: $\\overline{AC}$ ist Grundseite, $\\overline{AB}$ bzw. $\\overline{AQ}$ die\nHöhe. Gleich große Flächen heißt dann: $|\\ov{AQ}|=|\\ov{AB}|=6$.}\n\\rechnung{\\tfrac12\\cdot\\betrag[\\big]{\\ov{AC}}\\cdot\\betrag[\\big]{\\ov{AQ}}&=\\tfrac12\\cdot\\betrag[\\big]{\\ov{AC}}\\cdot\\betrag[\\big]{\\ov{AB}}\\um{:\\tfrac12\\betrag[\\big]{\\ov{AC}}}\\\\\n\\betrag[\\big]{\\ov{AQ}}&=\\betrag[\\big]{\\ov{AB}}\\\\\n\\sqrt{k^2+0^2+3^2}&=6\\um{(\\ )^2}\\\\\nk^2+9&=36\\um{-9}\\\\\nk^2&=27\\quad\\Rightarrow\\quad k=\\ergebnis{\\sqrt{27}}=3\\sqrt3\\approx5{,}2}\n\\be[28.5mm]{1c-1}{1}{rechter Winkel bei $A$ erkannt, Ansatz $|\\ov{AQ}|=|\\ov{AB}|$}\n\\beplus{auch: Flächeninhalt von $AQC$ anders berechnet und gleich 12 gesetzt}\n\\be[21mm]{1c-2}{1}{$|\\ov{AQ}|=\\sqrt{k^2+9}$ richtig aufgestellt}\n\\be{1c-3}{1}{nur $k=\\sqrt{27}$}\n\\lehrtext{Die negative Lösung $k=-\\sqrt{27}$ entfällt wegen $0\\le k\\le6$.}\\par\\vspace{1mm}\n\\antwort{Für $k=\\sqrt{27}=3\\sqrt3\\approx5{,}2$ hat das Dreieck $AQC$ den gleichen Flächeninhalt wie das Dreieck $ABC$.}",
+   "kriterien": [
+    {
+     "id": "1a-1",
+     "be": 1,
+     "text": "$F$ richtig angegeben",
+     "plus": ""
+    },
+    {
+     "id": "1b-1",
+     "be": 1,
+     "text": "Dreieck $APC$, $P$ richtig",
+     "plus": "durchgezogen statt gestrichelt: kein Abzug"
+    },
+    {
+     "id": "1c-1",
+     "be": 1,
+     "text": "rechter Winkel bei $A$ erkannt, Ansatz $|\\ov{AQ}|=|\\ov{AB}|$",
+     "plus": "auch: Flächeninhalt von $AQC$ anders berechnet und gleich 12 gesetzt"
+    },
+    {
+     "id": "1c-2",
+     "be": 1,
+     "text": "$|\\ov{AQ}|=\\sqrt{k^2+9}$ richtig aufgestellt",
+     "plus": ""
+    },
+    {
+     "id": "1c-3",
+     "be": 1,
+     "text": "nur $k=\\sqrt{27}$",
+     "plus": ""
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "teil": "A",
+   "hilfsmittel": "ohne Hilfsmittel",
+   "titel": "Aufgabe 2",
+   "be": 5,
+   "teilaufgaben": [
+    {
+     "id": "2a",
+     "be": 2,
+     "inhalt": "Parallele Geraden nicht identisch (Abitur 2022 gA P5)",
+     "afb": "I"
+    },
+    {
+     "id": "2b",
+     "be": 3,
+     "inhalt": "Parallele durch Teilpunkt $T$",
+     "afb": "II"
+    }
+   ],
+   "text": "\\Aufgabe{2}\nGegeben sind die Punkte \\(P(2\\,|\\,0\\,|\\,1)\\) und \\(Q(2\\,|\\,4\\,|\\,9)\\) sowie die parallelen Geraden\n\\[g\\colon\\ \\vec x=\\overrightarrow{OP}+s\\cdot\\vek{3}{-1}{2}\\quad\\text{und}\\quad h\\colon\\ \\vec x=\\overrightarrow{OQ}+t\\cdot\\vek{3}{-1}{2}\n\\quad\\text{mit }s,t\\in\\mathbb R.\\]\n\\begin{enumerate}\n\\item Zeigen Sie, dass \\(g\\) und \\(h\\) nicht identisch sind.\\BE{2}\n\\item Bestimmen Sie eine Gleichung der Gerade, die parallel zu \\(g\\) und \\(h\\) ist und die Strecke \\(\\overline{PQ}\\) im Punkt\n\\(T\\) schneidet, wobei \\(3\\cdot\\bigl|\\overline{PT}\\bigr|=\\bigl|\\overline{QT}\\bigr|\\) ist.\\BE{3}\n\\end{enumerate}\n\n\\Needspace{15\\baselineskip}",
+   "loesung": "\\begin{aufgabe}{Aufgabe 2 (Abitur 2022, gA, P5) \\textmd{\\small– Kurzfassung}}\n\\(P(2\\mid0\\mid1)\\), \\(Q(2\\mid4\\mid9)\\);\\quad\n\\(g\\colon\\ \\vec x=\\ov{OP}+s\\cdot\\vek{3\\\\-1\\\\2}\\),\\quad \\(h\\colon\\ \\vec x=\\ov{OQ}+t\\cdot\\vek{3\\\\-1\\\\2}\\)\\par\na) Zeigen Sie, dass \\(g\\) und \\(h\\) nicht identisch sind.\\par\nb) Bestimmen Sie eine Gleichung der Parallelen zu \\(g\\) und \\(h\\), die \\(\\overline{PQ}\\) in \\(T\\) schneidet, wobei\n\\(3\\cdot|\\overline{PT}|=|\\overline{QT}|\\).\n\\end{aufgabe}\n\\leitfragen{\\lf{Wann sind zwei parallele Geraden identisch?}\n\\lf{Welcher Anteil der Strecke $\\overline{PQ}$ ist $\\overline{PT}$, wenn $\\overline{QT}$ dreimal so lang ist?}}\n\\teil{a)}\n\\idee{Parallele Geraden sind genau dann identisch, wenn ein Punkt der einen auf der anderen liegt.\\\\\nPunktprobe: Liegt $Q$ auf $g$?}\n\\ansatz{\\ov{OQ}=\\ov{OP}+s\\cdot\\vek{3\\\\-1\\\\2}\\quad\\Leftrightarrow\\quad\\vek{2\\\\4\\\\9}=\\vek{2\\\\0\\\\1}+s\\cdot\\vek{3\\\\-1\\\\2}}\n\\be{2a-1}{1}{Punktprobe als Ansatz}\n\\beplus{auch: Punktprobe von $P$ in $h$}\n\\hilfe{1. Zeile:}\\ \\(2=2+3s\\ \\Leftrightarrow\\ s=0\\)\\par\n\\(\\Pm\\ \\ \\)\\hilfe{2. Zeile:}\\ \\(4=0+0\\cdot(-1)=0\\)\\fA\n\\be[0mm]{2a-2}{1}{Widerspruch gezeigt und Folgerung formuliert}\n\\antwort{$Q$ liegt nicht auf $g$. Die parallelen Geraden $g$ und $h$ sind deshalb nicht identisch.}\n\\teil{b)}\n\\idee{Aus $|\\overline{QT}|=3\\cdot|\\overline{PT}|$ folgt $|\\overline{PQ}|=|\\overline{PT}|+|\\overline{QT}|=4\\cdot|\\overline{PT}|$:\\\\\n$T$ liegt auf $\\overline{PQ}$ ein Viertel des Weges von $P$ nach $Q$. Die gesuchte Gerade geht durch $T$ und hat den Richtungsvektor von $g$.}\n\\nebeneinander{\n\\rechnung{\\ov{OT}&=\\ov{OP}+\\tfrac14\\cdot\\ov{PQ}}\n\\be{2b-1}{1}{Ansatz mit $\\tfrac14\\cdot\\ov{PQ}$}\n\\rechnung{\\ov{OT}&=\\vek{2\\\\0\\\\1}+\\tfrac14\\cdot\\vek{0\\\\4\\\\8}=\\vek{2\\\\1\\\\3}}\n\\be{2b-2}{1}{$T(2\\mid1\\mid3)$}\n}{\n\\begin{tikzpicture}[skizze,scale=.9]\n\\coordinate (P) at (0,0); \\coordinate (Q) at (4,0); \\coordinate (T) at (1,0);\n\\draw[Ink] (P) -- (Q);\n\\draw[g] ($(T)+(-.6,-.9)$) -- ($(T)+(.6,.9)$) node[right]{\\small gesucht};\n\\foreach \\p in {P,T,Q} \\node[pkt,label=below:{$\\p$}] at (\\p) {};\n\\node[above] at (.5,0) {\\small$1$}; \\node[above] at (2.5,0) {\\small$3$};\n\\end{tikzpicture}}\n\\rechnung{\\ergebnis{\\vec x=\\vek{2\\\\1\\\\3}+r\\cdot\\vek{3\\\\-1\\\\2},\\ r\\in\\mathbb R}}\n\\be{2b-3}{1}{Geradengleichung durch $T$ mit Richtungsvektor von $g$}\n\\beplus{Folgefehler aus 2b-2: mit eigenem $T$ folgerichtig volle BE}",
+   "kriterien": [
+    {
+     "id": "2a-1",
+     "be": 1,
+     "text": "Punktprobe als Ansatz",
+     "plus": "auch: Punktprobe von $P$ in $h$"
+    },
+    {
+     "id": "2a-2",
+     "be": 1,
+     "text": "Widerspruch gezeigt und Folgerung formuliert",
+     "plus": ""
+    },
+    {
+     "id": "2b-1",
+     "be": 1,
+     "text": "Ansatz mit $\\tfrac14\\cdot\\ov{PQ}$",
+     "plus": ""
+    },
+    {
+     "id": "2b-2",
+     "be": 1,
+     "text": "$T(2\\mid1\\mid3)$",
+     "plus": ""
+    },
+    {
+     "id": "2b-3",
+     "be": 1,
+     "text": "Geradengleichung durch $T$ mit Richtungsvektor von $g$",
+     "plus": "Folgefehler aus 2b-2: mit eigenem $T$ folgerichtig volle BE"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "teil": "A",
+   "hilfsmittel": "ohne Hilfsmittel",
+   "titel": "Aufgabe 3",
+   "be": 5,
+   "teilaufgaben": [
+    {
+     "id": "3",
+     "be": 5,
+     "inhalt": "Diagonalenschnittpunkt, Fläche (Abitur 2024 gA R3)",
+     "afb": "3 II, 2 III"
+    }
+   ],
+   "text": "\\Aufgabe{3}\nBetrachtet wird das Quadrat, das folgende Eigenschaften besitzt:\n\\begin{itemize}\n\\item Das Quadrat liegt in der \\(x_1x_2\\)-Ebene.\n\\item Ein Eckpunkt liegt im Koordinatenursprung.\n\\item Der Schnittpunkt der Diagonalen des Quadrats liegt\n\\begin{align*}\n&\\text{auf der Geraden } g \\text{ mit } \\vec x=\\vek{1}{1}{0}+\\lambda\\cdot\\vek{2}{3}{0},\\ \\lambda\\in\\mathbb R,\\ \\text{ und}\\\\\n&\\text{auf der Geraden } h \\text{ mit } \\vec x=\\vek{0}{4}{3}+\\mu\\cdot\\vek{-1}{0}{1},\\ \\mu\\in\\mathbb R.\n\\end{align*}\n\\end{itemize}\nBestimmen Sie die Koordinaten des Schnittpunkts der Diagonalen und berechnen Sie den Flächeninhalt des Quadrats.\\BE{5}",
+   "loesung": "\\begin{aufgabe}{Aufgabe 3 (Abitur 2024, gA, R3) \\textmd{\\small– Kurzfassung}}\nEin Quadrat liegt in der \\(x_1x_2\\)-Ebene, ein Eckpunkt im Ursprung. Der Schnittpunkt seiner Diagonalen liegt auf\n\\[g\\colon\\ \\vec x=\\vek{1\\\\1\\\\0}+\\lambda\\cdot\\vek{2\\\\3\\\\0}\\quad\\text{und}\\quad h\\colon\\ \\vec x=\\vek{0\\\\4\\\\3}+\\mu\\cdot\\vek{-1\\\\0\\\\1}.\\]\nBestimmen Sie den Diagonalenschnittpunkt und berechnen Sie den Flächeninhalt des Quadrats.\n\\end{aufgabe}\n\\leitfragen{\\lf{Wie findet man den Punkt, der auf beiden Geraden liegt?}\n\\lf{Wie hängt der Flächeninhalt eines Quadrats mit seinen Diagonalen zusammen?}}\n\\idee{Der Diagonalenschnittpunkt $M$ ist der Schnittpunkt von $g$ und $h$: gleichsetzen.}\n\\ue{$g=h$}\n\\nebeneinander[.6]{\n\\rechnung{\\vek{1\\\\1\\\\0}+\\lambda\\cdot\\vek{2\\\\3\\\\0}&=\\vek{0\\\\4\\\\3}+\\mu\\cdot\\vek{-1\\\\0\\\\1}\\\\\n\\lambda\\cdot\\vek{2\\\\3\\\\0}-\\mu\\cdot\\vek{-1\\\\0\\\\1}&=\\vek{-1\\\\3\\\\3}}\n}{\\raggedright\n\\lgs{lrcrcrl}{\n\\Pm\\ \\ &2\\lambda&+&\\mu&=&-1&\\\\\n\\cdot\\ \\ &3\\lambda&&&=&3&\\\\\n\\cdot\\ \\ &&-&\\mu&=&3&}\n\\hilfe{2. Zeile:}\\ \\(\\lambda=1\\);\\qquad\\hilfe{3. Zeile:}\\ \\(\\mu=-3\\)\\par\n\\(\\Pm\\ \\ 2\\cdot1+(-3)=-1\\)\\wA\n\\bez{3-1}{1}{Gleichsetzen, LGS gelöst}\n}\n\\rechnung{\\ov{OM}&=\\vek{1\\\\1\\\\0}+1\\cdot\\vek{2\\\\3\\\\0}=\\vek{3\\\\4\\\\0}\\quad\\Rightarrow\\quad\\ergebnis{M(3\\mid4\\mid0)}}\n\\be{3-2}{1}{$M(3\\mid4\\mid0)$}\n\\idee{Die Diagonalen eines Quadrats sind gleich lang, halbieren sich und stehen senkrecht aufeinander.\\\\\nSie zerlegen das Quadrat in vier gleiche rechtwinklige Dreiecke mit den Katheten $|\\ov{OM}|$.}\n\\nebeneinander{\n\\rechnung{\\betrag[\\big]{\\ov{OM}}&=\\betrag*{\\vek{3\\\\4\\\\0}}=\\sqrt{3^2+4^2+0^2}=5}\n\\be{3-3}{1}{$|\\ov{OM}|=5$}\n\\beplus{Folgefehler aus 3-2}\n\\rechnung{A&=4\\cdot\\tfrac12\\cdot5\\cdot5}\n\\be{3-4}{1}{Ansatz für die Fläche}\n\\beplus{auch: Diagonale $d=10$, $A=\\tfrac12d^2$; Seite $5\\sqrt2$, $A=a^2$}\n\\rechnung{A&=\\ergebnis{50}\\ (\\text{FE})}\n\\be{3-5}{1}{$A=50$}\n\\beplus{Folgefehler aus 3-3}\n}{\n\\begin{tikzpicture}[skizze,scale=.55]\n\\coordinate (O) at (0,0); \\coordinate (B) at (3.5,-.5); \\coordinate (C) at (3,3); \\coordinate (D) at (-.5,3.5); \\coordinate (M) at (1.5,1.5);\n\\draw[Ink] (O) -- (B) -- (C) -- (D) -- cycle;\n\\draw[Guide] (O) -- (C) (B) -- (D);\n\\draw[kv] (O) -- (M) node[midway,below right,inner sep=1pt]{\\small$5$};\n\\foreach \\p/\\l in {O/below left,M/above} \\node[pkt,label=\\l:{$\\p$}] at (\\p) {};\n\\end{tikzpicture}}\n\\antwort{Der Schnittpunkt der Diagonalen ist $M(3\\mid4\\mid0)$. Das Quadrat hat den Flächeninhalt 50 Flächeneinheiten.}",
+   "kriterien": [
+    {
+     "id": "3-1",
+     "be": 1,
+     "text": "Gleichsetzen, LGS gelöst",
+     "plus": ""
+    },
+    {
+     "id": "3-2",
+     "be": 1,
+     "text": "$M(3\\mid4\\mid0)$",
+     "plus": ""
+    },
+    {
+     "id": "3-3",
+     "be": 1,
+     "text": "$|\\ov{OM}|=5$",
+     "plus": "Folgefehler aus 3-2"
+    },
+    {
+     "id": "3-4",
+     "be": 1,
+     "text": "Ansatz für die Fläche",
+     "plus": "auch: Diagonale $d=10$, $A=\\tfrac12d^2$; Seite $5\\sqrt2$, $A=a^2$"
+    },
+    {
+     "id": "3-5",
+     "be": 1,
+     "text": "$A=50$",
+     "plus": "Folgefehler aus 3-3"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "teil": "B",
+   "hilfsmittel": "mit GTR und Formelsammlung",
+   "titel": "Aufgabe 4",
+   "be": 18,
+   "teilaufgaben": [
+    {
+     "id": "4a",
+     "be": 3,
+     "inhalt": "Punkt $D$, Diagonale (Abitur 2021 eA 3B)",
+     "afb": "I"
+    },
+    {
+     "id": "4b",
+     "be": 4,
+     "inhalt": "Auftreffpunkt $Q$ im Spielfeld",
+     "afb": "II"
+    },
+    {
+     "id": "4c",
+     "be": 3,
+     "inhalt": "Flugzeit des Balles",
+     "afb": "I"
+    },
+    {
+     "id": "4d",
+     "be": 8,
+     "inhalt": "Abschlaghöhe $h$",
+     "afb": "4 II, 4 III"
+    }
+   ],
+   "text": "(Teil B -- mit Hilfsmitteln (18 BE))\nZugelassene Hilfsmittel sind GTR und Formelsammlung.\n\\Aufgabe{4}\nDas Rechteck \\(OAEK\\) stellt ein Tennisspielfeld dar. Die Koordinaten für die folgenden Punkte lauten:\n\\(O(0\\,|\\,0\\,|\\,0)\\), \\(A(27\\,|\\,0\\,|\\,0)\\), \\(B(27\\,|\\,18\\,|\\,0)\\), \\(C(27\\,|\\,39\\,|\\,0)\\), \\(E(27\\,|\\,78\\,|\\,0)\\),\n\\(F(27\\,|\\,39\\,|\\,3{,}5)\\), \\(H(0\\,|\\,39\\,|\\,3{,}5)\\) und \\(M(13{,}5\\,|\\,39\\,|\\,3)\\)\\par\nAlle Koordinaten haben die Längeneinheit Fuß~(ft). Das Netz ist an Pfosten befestigt, die durch die Strecken\n\\(\\overline{CF}\\) und \\(\\overline{GH}\\) dargestellt sind. Es hat an den Enden eine Höhe von \\(3{,}5\\)~ft und fällt\ngeradlinig ab, bis es in der Mitte \\(M\\) nur noch eine Höhe von 3~ft hat. Der Boden wird durch die \\(xy\\)-Ebene\ndargestellt. Der Ball wird als punktförmig angenommen.\n\\begin{center}\n\\begin{tikzpicture}[x={(-0.19cm,-0.03cm)},y={(0.1cm,-0.04cm)},z={(0cm,0.3cm)},line join=round,font=\\small,\n  >={Stealth[length=2mm]}]\n  \\draw[->] (0,0,0) -- (0,0,6) node[left] {\\(z\\)};\n  \\draw[->] (-3,0,0) -- (33,0,0) node[above] {\\(x\\)};\n  \\draw[->] (0,-3,0) -- (0,84,0) node[right] {\\(y\\)};\n  \\draw[thick] (0,0,0) -- (27,0,0) -- (27,78,0) -- (0,78,0) -- cycle;\n  \\draw (27,18,0) -- (0,18,0) (27,60,0) -- (0,60,0) (13.5,18,0) -- (13.5,60,0);\n  \\fill[gray!25] (27,39,0) -- (27,39,3.5) -- (13.5,39,3) -- (0,39,3.5) -- (0,39,0) -- cycle;\n  \\begin{scope}\n    \\clip (27,39,0) -- (27,39,3.5) -- (13.5,39,3) -- (0,39,3.5) -- (0,39,0) -- cycle;\n    \\draw[densely dotted] (13.5,18,0) -- (13.5,39,0);\n  \\end{scope}\n  \\draw (27,39,0) -- (27,39,3.5) -- (13.5,39,3) -- (0,39,3.5) -- (0,39,0) (13.5,39,0) -- (13.5,39,3);\n  \\draw (27,39,0) -- (0,39,0);\n  \\foreach \\p/\\q/\\l in {(0,0,0)/O/above right,(27,0,0)/A/below,(27,18,0)/B/below left,(27,39,0)/C/below left,\n     (27,60,0)/D/below left,(27,78,0)/E/below,(0,39,3.5)/H/above,(13.5,39,3)/M/above}\n    {\\fill \\p circle (1.1pt) node[\\l,inner sep=2pt] {\\(\\q\\)};}\n  \n  \\fill (27,39,3.5) circle (1.1pt) node[left,inner sep=1.5pt,yshift=-2.5pt] {\\(F\\)};\n  \\fill (0,39,0) circle (1.1pt) node[below,inner sep=2pt,xshift=-1pt,yshift=-1pt] {\\(G\\)};\n  \\fill (0,78,0) circle (1.1pt) node[below left,inner sep=2pt,yshift=-2pt] {\\(K\\)};\n\\end{tikzpicture}\n\\end{center}\n\\begin{enumerate}\n\\item Geben Sie die Koordinaten des Punktes \\(D\\) an.\\par\nBerechnen Sie die Länge der Diagonalen des Spielfeldes.\\BE{3}\n\\end{enumerate}\nEs kann vorausgesetzt werden, dass beim Aufschlag der Ball das Netz überquert und dass die \\(x\\)-Koordinate zu diesem\nZeitpunkt größer als \\(13{,}5\\) ist. Die Flugbahn des Balls wird als geradlinig angenommen.\\par\nBei einem Aufschlag wird der Ball im Punkt \\(P(13\\,|\\,0\\,|\\,10{,}4)\\) getroffen,\\newline fliegt in Richtung\n\\(\\vec v=\\vek{13}{58{,}5}{-10{,}4}\\) und trifft im Punkt \\(Q\\) auf dem Boden auf.\n\\begin{enumerate}[resume]\n\\item Zeigen Sie, dass \\(Q\\) im Spielfeld liegt.\\hfill[\\textit{zur Kontrolle:} \\(Q(26\\,|\\,58{,}5\\,|\\,0)\\)]\\BE{4}\n\\item Die Geschwindigkeit des Balles wird mit 90~Fuß pro Sekunde als konstant angenommen.\\par\nBestimmen Sie, wie viel Zeit vom Abschlag im Punkt \\(P\\) bis zum Auftreffen des Balles auf dem Boden vergeht.\\BE{3}\n\\item Bei einem anderen Aufschlag wird der Ball im Punkt \\(P_h(13\\,|\\,0\\,|\\,h)\\), \\(h>0\\), abgeschlagen und trifft im\nPunkt \\(Q(26\\,|\\,58{,}5\\,|\\,0)\\) auf dem Boden auf. Der Ball überquert das Netz in einer Höhe von \\(0{,}25\\)~ft über dem\nNetz.\\par\nBestimmen Sie den zugehörigen Wert von \\(h\\).\\BE{8}\n\\end{enumerate}",
+   "loesung": "\\begin{aufgabe}{Aufgabe 4 a), b) (Abitur 2021, eA, 3B) \\textmd{\\small– Kurzfassung}}\nTennisfeld \\(OAEK\\) auf dem Boden (\\(xy\\)-Ebene, Längeneinheit Fuß, ft) mit \\(O(0\\mid0\\mid0)\\), \\(A(27\\mid0\\mid0)\\), \\(B(27\\mid18\\mid0)\\),\n\\(E(27\\mid78\\mid0)\\). Das Netz hängt zwischen den Pfosten \\(\\overline{CF}\\) und \\(\\overline{GH}\\) mit \\(C(27\\mid39\\mid0)\\),\n\\(F(27\\mid39\\mid3{,}5)\\), \\(H(0\\mid39\\mid3{,}5)\\), Mitte \\(M(13{,}5\\mid39\\mid3)\\).\\par\na) Geben Sie \\(D\\) an. Berechnen Sie die Länge der Diagonalen des Spielfeldes.\\par\nb) Der Ball fliegt geradlinig von \\(P(13\\mid0\\mid10{,}4)\\) in Richtung \\(\\vec v=\\vek{13\\\\58{,}5\\\\-10{,}4}\\) und trifft in \\(Q\\) auf den\nBoden. Zeigen Sie, dass \\(Q\\) im Spielfeld liegt.\n\\end{aufgabe}\n\\leitfragen{\\lf{Welche Symmetrie hat das Spielfeld? Welche Koordinate hat jeder Punkt auf dem Boden?}}\n\\zweiteile{\n\\noindent a) Punkt $D$\\par\n\\idee{Das Netz steht in der Mitte bei $y=39$. Das Feld ist dazu symmetrisch: $B$ liegt $39-18=21$\\,ft vor dem Netz,\n$D$ liegt genauso weit dahinter, also bei $y=39+21=60$.}\n\\ergebnis{D(27\\mid60\\mid0)}\n\\bez{4a-1}{1}{$D(27\\mid60\\mid0)$}\n}{\n\\einzug{2mm}\\noindent a) Diagonale\\par\n\\idee{Eine Diagonale des Rechtecks $OAEK$ ist $\\overline{OE}$.}\n\\rechnung{\\betrag[\\big]{\\ov{OE}}&=\\betrag*{\\vek{27\\\\78\\\\0}}\\\\\n&=\\sqrt{27^2+78^2+0^2}\\\\\n&=\\sqrt{6813}\\approx\\ergebnis{82{,}5}\\ (\\text{ft})}\n\\be[19mm]{4a-2}{1}{Betrag von $\\ov{OE}$}\n\\beplus{auch: Diagonale $\\overline{AK}$}\n\\be{4a-3}{1}{$\\approx82{,}5$\\,ft}\n\\beplus{GTR-Wert genügt; auch $\\sqrt{6813}$ oder $82{,}54$}\n\\antwort{Die Diagonale ist etwa 82,5\\,ft lang.}\n}\n\\teil{b)}\n\\idee{$Q$ liegt auf dem Boden, also hat $Q$ die $z$-Koordinate 0: $Q$ ist der Spurpunkt der Flugbahn mit der $xy$-Ebene\n(wie in Serie 8). Danach prüfen, ob $Q$ im Rechteck mit $0\\le x\\le27$ und $0\\le y\\le78$ liegt.}\n\\ansatz{\\ov{OQ}=\\vek{x\\\\y\\\\0}=\\vek{13\\\\0\\\\10{,}4}+r\\cdot\\vek{13\\\\58{,}5\\\\-10{,}4}}\n\\be{4b-1}{1}{Flugbahn als Gerade mit Bedingung $z=0$}\n\\beplus{auch: Punktprobe mit dem Kontrollpunkt $Q$ ($r=1$ in allen drei Zeilen)}\n\\hilfe{3. Zeile:}\\ \\(0=10{,}4-10{,}4r\\ \\Leftrightarrow\\ r=1\\)\n\\be[0mm]{4b-2}{1}{$r=1$}\n\\rechnung{\\ov{OQ}&=\\vek{13\\\\0\\\\10{,}4}+1\\cdot\\vek{13\\\\58{,}5\\\\-10{,}4}=\\vek{26\\\\58{,}5\\\\0}\\quad\\Rightarrow\\quad\\ergebnis{Q(26\\mid58{,}5\\mid0)}}\n\\be{4b-3}{1}{$Q(26\\mid58{,}5\\mid0)$}\n\\antwort{Wegen $0\\le26\\le27$ und $0\\le58{,}5\\le78$ liegt $Q$ im Spielfeld.}\n\\be{4b-4}{1}{Lage im Feld begründet}\n\n\\begin{aufgabe}{Aufgabe 4 c) \\textmd{\\small– Kurzfassung}}\nDer Ball fliegt mit 90 ft pro Sekunde von \\(P(13\\mid0\\mid10{,}4)\\) bis \\(Q(26\\mid58{,}5\\mid0)\\) (Flugbahn aus b), \\(r=1\\)).\nBestimmen Sie die Flugzeit.\n\\end{aufgabe}\n\\idee{Wegen $r=1$ ist $\\ov{PQ}=\\vec v$. Die Flugstrecke ist die Länge von $\\vec v$, die Zeit ist Strecke durch Geschwindigkeit.}\n\\rechnung{\\betrag[\\big]{\\ov{PQ}}&=\\sqrt{13^2+58{,}5^2+(-10{,}4)^2}\\\\\n&=\\sqrt{3699{,}41}\\approx60{,}8\\ (\\text{ft})\\\\\nt&=\\frac{60{,}8\\ \\text{ft}}{90\\ \\frac{\\text{ft}}{\\text{s}}}\\approx\\ergebnis{0{,}68}\\ (\\text{s})}\n\\be[23mm]{4c-1}{1}{Flugstrecke als $|\\ov{PQ}|$}\n\\be[15.5mm]{4c-2}{1}{$|\\ov{PQ}|\\approx60{,}8$\\,ft}\n\\beplus{GTR-Wert genügt}\n\\be{4c-3}{1}{$t\\approx0{,}68$\\,s}\n\\beplus{Folgefehler aus 4c-2; Rundung $0{,}67$ bis $0{,}68$}\n\\antwort{Vom Abschlag bis zum Auftreffen vergehen etwa 0,68 Sekunden.}\n\n\\begin{aufgabe}{Aufgabe 4 d) \\textmd{\\small– Kurzfassung}}\nAbschlag in \\(P_h(13\\mid0\\mid h)\\), \\(h>0\\), Auftreffen in \\(Q(26\\mid58{,}5\\mid0)\\). Der Ball überquert das Netz (bei \\(x>13{,}5\\))\n0,25\\,ft über der Netzoberkante. Bestimmen Sie \\(h\\).\n\\end{aufgabe}\n\\leitfragen{\\lf{In welcher Ebene steht das Netz, und wie hoch ist es genau dort, wo der Ball darüber fliegt?}}\n\\nebeneinander[.6]{\n\\idee{Das Netz steht in der Ebene $y=39$ (alle Netzpunkte $C$, $F$, $M$, $G$, $H$ haben $y=39$).\\\\\nPlan: (1) Punkt $U$ der Flugbahn mit $y=39$ bestimmen (Ball über dem Netz). (2) Punkt $V$ der Netzoberkante genau unter $U$ bestimmen,\nalso mit derselben $x$-Koordinate. (3) Höhe des Balles minus Höhe des Netzes $=0{,}25$ setzen.\\\\\nWeil $x>13{,}5$ ist, fliegt der Ball über die Netzhälfte zwischen $F$ und $M$. Die Oberkante dort ist eine Strecke, also liegt $V$ auf der\nGeraden durch $F$ und $M$.}\n}{\n\\begin{tikzpicture}[skizze,scale=.78]\n\\coordinate (H) at (0,2); \\coordinate (M) at (2.7,1.2); \\coordinate (F) at (5.4,2);\n\\fill[Guide!15] (0,0) -- (H) -- (M) -- (F) -- (5.4,0) -- cycle;\n\\draw[Ink] (0,0) -- (5.4,0); \\draw[Ink] (0,0) -- (H) -- (M) -- (F) -- (5.4,0);\n\\coordinate (V) at (4.33,1.68); \\coordinate (U) at (4.33,2.6);\n\\draw[Guide,dashed] (V) -- (U) node[midway,left,inner sep=1pt]{\\small$0{,}25$};\n\\foreach \\p/\\l in {H/left,M/below,F/right,V/below,U/above} \\node[pkt,label=\\l:{$\\p$}] at (\\p) {};\n\\draw[Guide,->] (0,-.35) -- (5.4,-.35) node[right]{\\small$x$};\n\\node[Guide,align=center] at (2.7,-.95) {\\small Netz in der Ebene $y=39$\\\\\\small (schematisch)};\n\\end{tikzpicture}}\n\\ue{(1) Ball über dem Netz}\n\\rechnung{k\\colon\\ \\vec x&=\\vek{13\\\\0\\\\h}+s\\cdot\\vek{26-13\\\\58{,}5-0\\\\0-h}=\\vek{13\\\\0\\\\h}+s\\cdot\\vek{13\\\\58{,}5\\\\-h}}\n\\be{4d-1}{1}{Flugbahn $k$ mit Parameter $h$}\n\\hilfe{2. Zeile:}\\ \\(39=58{,}5s\\ \\Leftrightarrow\\ s=\\tfrac23\\)\n\\be[0mm]{4d-2}{1}{$s=\\tfrac23$ aus $y=39$}\n\\rechnung{\\ov{OU}&=\\vek{13+\\frac23\\cdot13\\\\39\\\\h-\\frac23h}=\\vek{\\frac{65}{3}\\\\39\\\\\\frac13h}}\n\\be{4d-3}{1}{$U\\big(\\tfrac{65}{3}\\mid39\\mid\\tfrac13h\\big)$}\n\\ue{(2) Netzoberkante unter $U$}\n\\rechnung{\\ell\\colon\\ \\vec x&=\\vek{27\\\\39\\\\3{,}5}+t\\cdot\\vek{13{,}5-27\\\\39-39\\\\3-3{,}5}=\\vek{27\\\\39\\\\3{,}5}+t\\cdot\\vek{-13{,}5\\\\0\\\\-0{,}5}}\n\\be{4d-4}{1}{Gerade $\\ell$ durch $F$, $M$}\n\\beplus{auch: Netzhöhe als lineare Funktion, $z=3+\\tfrac{x-13{,}5}{27}$}\n\\lehrtext{$V$ hat dieselbe $x$-Koordinate wie $U$; die $y$-Koordinate ist auf $\\ell$ ohnehin 39.}\\par\n\\hilfe{1. Zeile:}\\ \\(\\tfrac{65}{3}=27-13{,}5t\\ \\Leftrightarrow\\ 13{,}5t=\\tfrac{16}{3}\\ \\Leftrightarrow\\ t=\\tfrac{32}{81}\\)\n\\be[0mm]{4d-5}{1}{Parameter von $V$}\n\\rechnung{z_V&=3{,}5-0{,}5\\cdot\\tfrac{32}{81}=\\tfrac{535}{162}\\approx3{,}30\\quad\\Rightarrow\\quad V\\Big(\\tfrac{65}{3}\\mid39\\mid\\tfrac{535}{162}\\Big)}\n\\be{4d-6}{1}{Netzhöhe $z_V\\approx3{,}30$}\n\\ue{(3) Höhenunterschied}\n\\rechnung{\\tfrac13h-\\tfrac{535}{162}&=0{,}25\\um{+\\tfrac{535}{162}}\\\\\n\\tfrac13h&=\\tfrac{575{,}5}{162}\\um{\\cdot3}\\\\\nh&=\\tfrac{1726{,}5}{162}\\approx\\ergebnis{10{,}66}}\n\\be[21mm]{4d-7}{1}{Ansatz Ballhöhe $-$ Netzhöhe $=0{,}25$}\n\\be{4d-8}{1}{$h\\approx10{,}66$\\,ft}\n\\beplus{Folgefehler aus 4d-3 und 4d-6; GTR-Gleichungslöser mit notiertem Ansatz genügt; Rundung $10{,}6$ bis $10{,}7$}\n\\antwort{Der Ball wird in einer Höhe von etwa 10,66\\,ft abgeschlagen.}",
+   "kriterien": [
+    {
+     "id": "4a-1",
+     "be": 1,
+     "text": "$D(27\\mid60\\mid0)$",
+     "plus": ""
+    },
+    {
+     "id": "4a-2",
+     "be": 1,
+     "text": "Betrag von $\\ov{OE}$",
+     "plus": "auch: Diagonale $\\overline{AK}$"
+    },
+    {
+     "id": "4a-3",
+     "be": 1,
+     "text": "$\\approx82{,}5$\\,ft",
+     "plus": "GTR-Wert genügt; auch $\\sqrt{6813}$ oder $82{,}54$"
+    },
+    {
+     "id": "4b-1",
+     "be": 1,
+     "text": "Flugbahn als Gerade mit Bedingung $z=0$",
+     "plus": "auch: Punktprobe mit dem Kontrollpunkt $Q$ ($r=1$ in allen drei Zeilen)"
+    },
+    {
+     "id": "4b-2",
+     "be": 1,
+     "text": "$r=1$",
+     "plus": ""
+    },
+    {
+     "id": "4b-3",
+     "be": 1,
+     "text": "$Q(26\\mid58{,}5\\mid0)$",
+     "plus": ""
+    },
+    {
+     "id": "4b-4",
+     "be": 1,
+     "text": "Lage im Feld begründet",
+     "plus": ""
+    },
+    {
+     "id": "4c-1",
+     "be": 1,
+     "text": "Flugstrecke als $|\\ov{PQ}|$",
+     "plus": ""
+    },
+    {
+     "id": "4c-2",
+     "be": 1,
+     "text": "$|\\ov{PQ}|\\approx60{,}8$\\,ft",
+     "plus": "GTR-Wert genügt"
+    },
+    {
+     "id": "4c-3",
+     "be": 1,
+     "text": "$t\\approx0{,}68$\\,s",
+     "plus": "Folgefehler aus 4c-2; Rundung $0{,}67$ bis $0{,}68$"
+    },
+    {
+     "id": "4d-1",
+     "be": 1,
+     "text": "Flugbahn $k$ mit Parameter $h$",
+     "plus": ""
+    },
+    {
+     "id": "4d-2",
+     "be": 1,
+     "text": "$s=\\tfrac23$ aus $y=39$",
+     "plus": ""
+    },
+    {
+     "id": "4d-3",
+     "be": 1,
+     "text": "$U\\big(\\tfrac{65}{3}\\mid39\\mid\\tfrac13h\\big)$",
+     "plus": ""
+    },
+    {
+     "id": "4d-4",
+     "be": 1,
+     "text": "Gerade $\\ell$ durch $F$, $M$",
+     "plus": "auch: Netzhöhe als lineare Funktion, $z=3+\\tfrac{x-13{,}5}{27}$"
+    },
+    {
+     "id": "4d-5",
+     "be": 1,
+     "text": "Parameter von $V$",
+     "plus": ""
+    },
+    {
+     "id": "4d-6",
+     "be": 1,
+     "text": "Netzhöhe $z_V\\approx3{,}30$",
+     "plus": ""
+    },
+    {
+     "id": "4d-7",
+     "be": 1,
+     "text": "Ansatz Ballhöhe $-$ Netzhöhe $=0{,}25$",
+     "plus": ""
+    },
+    {
+     "id": "4d-8",
+     "be": 1,
+     "text": "$h\\approx10{,}66$\\,ft",
+     "plus": "Folgefehler aus 4d-3 und 4d-6; GTR-Gleichungslöser mit notiertem Ansatz genügt; Rundung $10{,}6$ bis $10{,}7$"
+    }
+   ]
+  }
+ ],
+ "klausurbilder": [
+  "probeklausur-081226/seite-1.png",
+  "probeklausur-081226/seite-2.png"
+ ]
+}
