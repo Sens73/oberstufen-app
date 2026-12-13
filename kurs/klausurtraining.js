@@ -191,7 +191,7 @@ async function klausurSeite(k) {
   if (!A.angemeldet()) {
     panel.innerHTML = `<div class="m-news"><section class="m-news-tag"><p><a href="#klausurtraining?art=${k.art}">← zurück</a></p>
       <h2>${esc(k.titel)}</h2><p>Melde dich oben rechts mit IServ an. Dann kannst du die Klausur abgeben und bekommst deine Rückmeldung.</p>
-      <p>${dateiKnopf(`${ORDNER}${k.kennung}/aufgaben.pdf`, `${k.titel} – Aufgaben.pdf`, '📄 Aufgaben (PDF)', 'm-knopf hell')}</p></section></div>`;
+      <p>${dateiKnopf(`${ORDNER}${k.kennung}/aufgaben.pdf`, `${k.titel}.pdf`, '📄 Klausur (PDF)', 'm-knopf hell')}</p></section></div>`;
     return;
   }
   if (!s.info) {
@@ -227,8 +227,8 @@ function seiteHtml(k, s) {
     <p class="m-kt-meta">${esc(k.serien)} · ${esc(k.dauer)} · ${d.be} BE<br>${esc(k.teile)}</p>`;
   const schritt1 = `<section class="m-kt-schritt"><h3>1 Schreiben</h3>
     <p>Du entscheidest selbst, wie echt: Ganz echt heißt ${esc(k.dauer)}, Teil A ohne, Teil B mit Hilfsmitteln, und erst danach in die Musterlösung schauen.</p>
-    <p>${dateiKnopf(`${ORDNER}${d.pdf.aufgaben}`, `${k.titel} – Aufgaben.pdf`, '📄 Aufgaben als PDF sichern', 'm-knopf')}</p>
-    <p class="m-lw-info klein">Auf Papier schreiben und abfotografieren oder digital: Tippe auf „Aufgaben als PDF sichern“ und wähle „In GoodNotes öffnen“ (oder „In Dateien sichern“). Für Aufgabe 1 b) brauchst du die Abbildung.</p></section>`;
+    <p>${dateiKnopf(`${ORDNER}${d.pdf.aufgaben}`, `${k.titel}.pdf`, '📄 Klausur (PDF)', 'm-knopf')}</p>
+    <p class="m-lw-info klein">Auf Papier schreiben und abfotografieren oder digital: Tippe auf „Klausur (PDF)“ und wähle „In GoodNotes öffnen“ (oder „In Dateien sichern“). Für Aufgabe 1 b) brauchst du die Abbildung.</p></section>`;
   let schritt2;
   if (!abgegeben) {
     schritt2 = `<section class="m-kt-schritt"><h3>2 Abgeben (nur einmal)</h3>
@@ -279,7 +279,7 @@ function rueckmeldungHtml(k, s) {
   }
   const offenText = e.offen ? `<p class="m-lw-info">Bei ${e.offen} BE war sich die KI nicht sicher (mit ? markiert). Deine Lehrkraft schaut sie sich an. Bis dahin zählen sie nicht.</p>` : '';
   const kopf = `<div class="m-kt-summe"><b>${e.sicher}${e.offen ? ` bis ${e.sicher + e.offen}` : ''} von ${e.gesamt} BE</b><span>${npText(e)}</span></div>${offenText}
-    <p><button type="button" class="m-knopf" data-kt="pdf">⬇︎ Rückmeldung als PDF sichern</button></p>
+    <p><button type="button" class="m-knopf" data-kt="pdf">⬇︎ Meine Rückmeldung (PDF)</button></p>
     <p class="m-lw-info klein">Die KI korrigiert in der Testphase. Wenn dir eine Bewertung falsch vorkommt, tippe bei der Aufgabe auf „Das stimmt nicht“. Deine Lehrkraft prüft das.</p>`;
   const ueben = [];
   const aufg = e.aufgaben.map((a) => {
@@ -555,7 +555,7 @@ async function klick(e) {
     case 'pdf': {
       b.disabled = true; b.textContent = 'PDF wird erstellt …';
       try { await (await import('./klausur-pdf.js')).teilen(k, s.daten, s.ergebnis); } catch (err) { alert(`Das PDF ließ sich nicht erstellen: ${err.message}`); }
-      b.disabled = false; b.textContent = '⬇︎ Rückmeldung als PDF sichern';
+      b.disabled = false; b.textContent = '⬇︎ Meine Rückmeldung (PDF)';
       return;
     }
     case 'sprechen': s.gespraeche[a] = s.gespraeche[a]?.art === 'sprechen' ? s.gespraeche[a] : { art: 'sprechen', verlauf: [], id: null }; s.offenAufgabe = a; return neuZeichnen(k);
