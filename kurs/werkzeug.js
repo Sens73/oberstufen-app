@@ -230,14 +230,19 @@ export default {
           ? `<div class="m-video"><iframe src="${VR.playerSrc(x.youtube)}" data-vrm-player="${esc(x.youtube)}" title="${esc(x.titel)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${VR.feld(x.youtube, x.id)}`
           : '<div class="m-video-platz">▶<span>Das Video erscheint hier, sobald es auf YouTube liegt.</span></div>';
       }
-      if (x.bilder) inhalt += x.bilder.map((b) => `<a class="m-blatt-link" href="kurs/${b.datei}" target="_blank" rel="noopener" title="Groß ansehen"><img class="m-blatt" src="kurs/${b.datei}" width="${b.b}" height="${b.h}" alt="${esc(x.titel)}" loading="lazy"></a>`).join('');
+      const bilderHTML = (x.bilder || []).map((b) => `<a class="m-blatt-link" href="kurs/${b.datei}" target="_blank" rel="noopener" title="Groß ansehen"><img class="m-blatt" src="kurs/${b.datei}" width="${b.b}" height="${b.h}" alt="${esc(x.titel)}" loading="lazy"></a>`).join('');
+      let videosHTML = '';
       for (const v of (VIDEOS[x.id] || []).filter(videoSichtbar)) {
-        inhalt += `<p class="m-video-titel">▶ ${esc(v.titel)}</p>` + (v.youtube
+        videosHTML += `<p class="m-video-titel">▶ ${esc(v.titel)}</p>` + (v.youtube
           ? `<div class="m-video"><iframe src="${VR.playerSrc(v.youtube)}" data-vrm-player="${esc(v.youtube)}" title="${esc(v.titel)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${VR.feld(v.youtube, x.id)}`
           : '<div class="m-video-platz">▶<span>Das Video erscheint hier, sobald es auf YouTube liegt.</span></div>');
       }
+      // Einstieg mit Neugierfrage (ab Serie 9): erst der Satz, dann das Video, danach der Kasten (wie in der Serie)
+      if (x.video_vorne) inhalt += (x.text ? `<p class="m-auftrag">${txt(x.text)}</p>` : '') + videosHTML + bilderHTML;
+      else inhalt += bilderHTML + videosHTML;
       if (x.art === 'verweis') inhalt += `<p class="m-auftrag">${esc(x.text)}</p>${x.themen?.length ? `<ul class="m-themen">${x.themen.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
-      else if (x.text) inhalt += `<p class="m-auftrag">${txt(x.text)}</p>`;
+      else if (x.text && !x.video_vorne) inhalt += `<p class="m-auftrag">${txt(x.text)}</p>`;
+      if (x.art === 'beispiel') inhalt += P.mitschrift(x.id); // Musterlösung zum Beispiel unter dem Video (ab Serie 9)
       inhalt += Z.schrittHTML(k, x); // Training, Bilder zum Ausprobieren, Fehlerdetektiv, Quiz, Fundus (ab Serie 9)
       if (['aufgabe', 'leitfrage', 'entdecker'].includes(x.art)) inhalt += P.platz(x.id, k.id); // Lernweg mit KI-Prüfung, falls es Musterlösungen gibt
       const knoepfe = [];

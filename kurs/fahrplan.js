@@ -2,16 +2,17 @@
 // jede Zeile mit Wochentag und Datum; oben, was ansteht (heute hervorgehoben), darunter eingeklappt
 // „Was wir schon gemacht haben“ (neueste oben). Vergangenes rutscht nach dem Datum der Geräteuhr von selbst nach unten.
 //
-// Ändern: nur TERMINE ergänzen (Reihenfolge egal). Felder:
+// Ändern: nur TERMINE ergänzen (Reihenfolge egal). Texte knapp, Einzelheiten hinter dem Link (Andreas 13.12.2026). Felder:
 //   datum: 'JJJJ-MM-TT'   text: kurz, **fett** erlaubt   art: 'test' 📝 | 'serie' 📚 | 'video' 🎬 | 'abgabe' ✅ (optional)
 //   ab: true      → „ab Mi 16.12.“; bleibt oben, bis ein späterer Termin begonnen hat
 //   statt: 'JJJJ-MM-TT' → verschoben: altes Datum durchgestrichen neben dem neuen
 //   link: '#…'   → der Text führt dorthin (z. B. zur Probeklausur im Klausurtraining)
 export const TERMINE = [
-  { datum: '2026-12-09', text: 'Spurpunkte, also Wissensbox → Video Beispiel 5 → Übungsaufgaben', art: 'serie' },
+  { datum: '2026-12-09', text: 'Serie 8: Spurpunkte', art: 'serie' },
   { datum: '2026-12-10', text: 'offene Abituraufgaben' },
-  { datum: '2026-12-15', text: 'Probeklausur. Du entscheidest selbst, wie echt: Ganz echt heißt Teil A ohne, Teil B mit Hilfsmitteln.', art: 'test', link: '#klausurtraining?k=probeklausur-081226' },
-  { datum: '2026-12-16', ab: true, text: 'Serie 9 (Skalarprodukt)', art: 'serie' },
+  { datum: '2026-12-15', text: 'Probeklausur', art: 'test', link: '#klausurtraining?k=probeklausur-081226' },
+  { datum: '2026-12-16', text: 'Serie 9, Abschnitt 1', art: 'serie', link: '#kurs?k=ea-rk1&n=9' },
+  { datum: '2026-12-17', text: 'Serie 9, Abschnitt 1 und Abituraufgabe A1', art: 'serie', link: '#kurs?k=ea-rk1&n=9' },
 ];
 export const TIPP = '**Plane selbst:** Was mache ich wann, damit ich meine Ziele erreiche und die vorgegebenen Termine einhalten kann?';
 const ZEICHEN = { test: ['📝', 'Test oder Klausur'], serie: ['📚', 'Serie'], video: ['🎬', 'Video'], abgabe: ['✅', 'Abgabe'] };

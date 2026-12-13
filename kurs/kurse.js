@@ -45,8 +45,18 @@ const neuSichtbar = () => vorab() || Date.now() >= NEU_AB;
 const serie = (nr) => (neuSichtbar() && NEU[nr]) || BISHER[nr];
 
 // Serien im Test: nur für Lehrkraft und Tester sichtbar, bis Andreas sie freigibt (dann Nummer hier entfernen).
-const NUR_LEHRKRAFT = [9];
+const NUR_LEHRKRAFT = [];  // Serie 9 freigegeben (Andreas 13.12.2026 21:57): Schüler nur Abschnitt 1 + A1 (TEIL_FREI), Lehrkraft und Tester alles
 const sichtbar = (nr) => serie(nr) && (!NUR_LEHRKRAFT.includes(nr) || vorab());
+
+// Serien, die abschnittsweise freigegeben werden: Schüler sehen nur die freigegebenen Schritte (Lehrkraft und Tester alle).
+// Andreas 13.12.2026: Serie 9, Abschnitt 1 (Auftakt, Einstieg mit Video 0, Skalarprodukt und Orthogonalität).
+// Andreas 13.12.2026 abends: dazu Abituraufgabe A1 (Fahrplan Do 17.12.); aus dem Abitur-Fundus nur die freigegebenen Aufgaben.
+const TEIL_FREI = { 9: { schritt: (x) => !x.abschnitt || x.abschnitt.startsWith('1 ') || x.id === 's9-16', fundus: ['ea-s9-abi1'] } };
+const nurFrei = (x, f) => (x.fundus ? { ...x, fundus: x.fundus.filter((a) => f.fundus.includes(a.kennung)), kennungen: (x.kennungen || []).filter((k) => f.fundus.includes(k)) } : x);
+const freieSchritte = (nr, s) => {
+  const f = TEIL_FREI[nr];
+  return f && !vorab() ? { ...s, schritte: s.schritte.filter(f.schritt).map((x) => nurFrei(x, f)) } : s;
+};
 
 // Serie als PDF (Andreas 06.12.2026): die Fassung neben der Quelle, beim Hochladen nach kurs/serien/pdf/sNN.pdf gelegt.
 // Sichtbar wie die Serie; ist die Serie neu gefasst (NEU), erst ab NEU_AB, damit PDF und Schritte zusammenpassen.
@@ -57,7 +67,7 @@ export const serienPdf = (nr) => PDF_SERIEN.includes(nr) && sichtbar(nr) && (!NE
 // serien und bald als Getter: die Anmeldung kann nach dem Laden der Seite noch kommen.
 export const KURSE = THEMEN.map((t) => {
   const k = { ...t };
-  Object.defineProperty(k, 'serien', { enumerable: true, get: () => t.serien.filter(sichtbar).map((nr) => ({ ...serie(nr), bild: SERIENBILD[nr] || null })) });
+  Object.defineProperty(k, 'serien', { enumerable: true, get: () => t.serien.filter(sichtbar).map((nr) => ({ ...freieSchritte(nr, serie(nr)), bild: SERIENBILD[nr] || null })) });
   Object.defineProperty(k, 'bald', { enumerable: true, get: () => (t.bald || []).filter((b) => !(b.titel === 'Skalarprodukt' && sichtbar(9))) });
   return k;
 });

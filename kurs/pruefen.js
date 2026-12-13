@@ -33,7 +33,7 @@ import { VRM_ARTEN, minute } from './videorm.js';
 
 // Lernweg (Prüfen, Musterlösungen) für alle erst ab der Freischaltung je Serie (Andreas, 06.12.2026: Serie 8 am
 // Montag, 07.12.2026, 21 Uhr); vorher und für alle anderen Serien nur mit Lehrkraft-Anmeldung. Weitere Serie: Eintrag hier.
-const FREI_AB = { 8: Date.parse('2026-12-07T21:00:00+01:00') };
+const FREI_AB = { 8: Date.parse('2026-12-07T21:00:00+01:00'), 9: Date.parse('2026-12-13T21:00:00+01:00') }; // Serie 9: Andreas' Freigabe 13.12.2026
 const lernwegSichtbar = (nr) => A.vorab() || Date.now() >= (FREI_AB[nr] ?? Infinity);
 const FUNKTION = 'https://mgkfxffktcemlwayqzbn.supabase.co/functions/v1/pruefen';
 const HILFEN = [['gespraech', 'Prüfgespräch'], ['anstoss', 'Anstöße'], ['eigene_ki', 'Eigene KI'], ['musterloesung', 'Musterlösung'], ['nichts', 'Nichts davon']];
@@ -173,7 +173,25 @@ document.addEventListener('click', (e) => {
 // Platzhalter im Schritt (werkzeug.js, detail)
 export const platz = (schritt, kurs) => /^s\d+-/.test(schritt) ? `<section class="m-lernweg" data-lernweg="${esc(schritt)}" data-kurs="${esc(kurs)}" hidden></section>` : '';
 
+// Musterlösung zu einem Beispiel (ab Serie 9, Andreas 13.12.2026): ohne Prüfgespräch, zum Nachlesen nach dem Video.
+export const mitschrift = (schritt) => /^s\d+-/.test(schritt) ? `<section class="m-mitschrift" data-mitschrift="${esc(schritt)}" hidden></section>` : '';
+
+function mitschriftenMontieren(wurzel) {
+  for (const el of wurzel.querySelectorAll('[data-mitschrift]')) {
+    const schritt = el.dataset.mitschrift, nr = Number(schritt.match(/^s(\d+)-/)[1]);
+    if (!lernwegSichtbar(nr)) continue;
+    loesungen(nr).then((d) => {
+      const a = d?.aufgaben?.find((x) => x.schritt === schritt);
+      if (!a?.bild || !el.isConnected) return;
+      el.hidden = false;
+      el.innerHTML = `<details><summary class="m-knopf hell" style="list-style:none;display:inline-block;cursor:pointer">Musterlösung ansehen</summary>`
+        + `<a class="m-blatt-link" href="kurs/${a.bild.datei}" target="_blank" rel="noopener" title="Groß ansehen"><img class="m-blatt m-lw-loesung" src="kurs/${a.bild.datei}" width="${a.bild.b}" height="${a.bild.h}" alt="Musterlösung ${esc(a.titel)}" loading="lazy"></a></details>`;
+    });
+  }
+}
+
 export function montieren(wurzel) {
+  mitschriftenMontieren(wurzel);
   for (const el of wurzel.querySelectorAll('[data-lernweg]')) {
     const schritt = el.dataset.lernweg, nr = Number(schritt.match(/^s(\d+)-/)[1]);
     if (!lernwegSichtbar(nr)) continue;

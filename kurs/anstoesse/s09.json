@@ -1,0 +1,134 @@
+{
+ "hinweis": "Kleiner Anstoß: feste Leitfragen (Serie 9, Übungsaufgaben 1.1–1.7 und Abituraufgabe A1 (aus den Leitfragen der Musterlösung), von Claude entworfen 13.12.2026, wie Serie 8), ohne KI. Je Aufgabe (Kennung wie in loesungen/s09.json) und Teilaufgabe höchstens zwei Fragen; \"\" = ganze Aufgabe. Mathematik zwischen $…$.",
+ "serie": 9,
+ "aufgaben": {
+  "a1-1": {
+   "schritt": "s9-22",
+   "teile": {
+    "a)": [
+     "Woran erkennst du mit einer Rechnung, ob zwei Vektoren zueinander orthogonal sind?",
+     "Wie berechnest du das Skalarprodukt zweier Vektoren Zeile für Zeile?"
+    ],
+    "b)": [
+     "Woran erkennst du mit einer Rechnung, ob zwei Vektoren zueinander orthogonal sind?",
+     "Wie berechnest du das Skalarprodukt zweier Vektoren Zeile für Zeile?"
+    ],
+    "c)": [
+     "Woran erkennst du mit einer Rechnung, ob zwei Vektoren zueinander orthogonal sind?",
+     "Wie berechnest du das Skalarprodukt zweier Vektoren Zeile für Zeile?"
+    ],
+    "d)": [
+     "Woran erkennst du mit einer Rechnung, ob zwei Vektoren zueinander orthogonal sind?",
+     "Wie berechnest du das Skalarprodukt zweier Vektoren Zeile für Zeile?"
+    ],
+    "e)": [
+     "Woran erkennst du mit einer Rechnung, ob zwei Vektoren zueinander orthogonal sind?",
+     "Wie berechnest du das Skalarprodukt zweier Vektoren Zeile für Zeile?"
+    ],
+    "f)": [
+     "Woran erkennst du mit einer Rechnung, ob zwei Vektoren zueinander orthogonal sind?",
+     "Wie berechnest du das Skalarprodukt zweier Vektoren Zeile für Zeile?"
+    ]
+   }
+  },
+  "a1-2": {
+   "schritt": "s9-22",
+   "teile": {
+    "a)": [
+     "Was musst du für jedes der drei Paare $\\vec a,\\vec v$ usw. ausrechnen?",
+     "Vergleiche $\\vec v$ mit $\\vec a$: Welche Koordinate ist in $\\vec a$ null, und was ist mit den beiden anderen passiert?"
+    ],
+    "b)": [
+     "Welche Koordinate von $\\vec w$ kannst du für den neuen Vektor auf null setzen?",
+     "Was machst du dann mit den beiden anderen Koordinaten, damit das Skalarprodukt null wird?"
+    ]
+   }
+  },
+  "a1-3": {
+   "schritt": "s9-22",
+   "teile": {
+    "a)": [
+     "Zeichne $\\vec b$ in der Ebene. In welche Richtungen kann ein Pfeil zeigen, der senkrecht auf $\\vec b$ steht?",
+     "Was folgt daraus für $\\vec a$ und $\\vec c$?"
+    ],
+    "b)": [
+     "Wie sieht das im Raum aus: Wie viele Richtungen stehen dort senkrecht auf $\\vec b$?",
+     "Findest du drei einfache Vektoren (z. B. entlang der Achsen), die die Voraussetzung erfüllen, aber $\\vec a$ nicht parallel zu $\\vec c$?"
+    ],
+    "c)": [
+     "Was bedeutet „orthogonal“ für das Skalarprodukt $\\vec a\\cdot(r\\cdot\\vec b+s\\cdot\\vec c)$?",
+     "Welche Rechengesetze aus der Wissensbox helfen dir, die Klammer aufzulösen und $r$, $s$ nach vorn zu ziehen?"
+    ]
+   }
+  },
+  "a1-4": {
+   "schritt": "s9-22",
+   "teile": {
+    "a)": [
+     "Welche Kanten beginnen in $A$ oder $B$?",
+     "Welche davon bilden mit $\\overline{AB}$ einen rechten Winkel?"
+    ],
+    "b)": [
+     "Welche Kanten sind zu $\\overline{AB}$ parallel und kommen deshalb nicht infrage?",
+     "Welche Kanten haben mit $\\overline{AB}$ keinen Punkt gemeinsam und sind nicht parallel?"
+    ]
+   }
+  },
+  "a1-5": {
+   "schritt": "s9-22",
+   "teile": {
+    "a)": [
+     "Durch welchen Punkt von $g$ kann $h$ am einfachsten gehen?",
+     "Welche Bedingung muss der Richtungsvektor von $h$ erfüllen, und wie findest du so einen Vektor wie in Aufgabe 1.2?"
+    ],
+    "b)": [
+     "Durch welchen Punkt von $g$ kann $h$ am einfachsten gehen?",
+     "Welche Bedingung muss der Richtungsvektor von $h$ erfüllen, und wie findest du so einen Vektor wie in Aufgabe 1.2?"
+    ],
+    "c)": [
+     "Durch welchen Punkt von $g$ kann $h$ am einfachsten gehen?",
+     "Welche Bedingung muss der Richtungsvektor von $h$ erfüllen, und wie findest du so einen Vektor wie in Aufgabe 1.2?"
+    ],
+    "Anzahl": [
+     "Durch wie viele Punkte von $g$ könnte $h$ gehen?",
+     "Wie viele Richtungen stehen im Raum senkrecht auf einem Vektor?"
+    ]
+   }
+  },
+  "a1-6": {
+   "schritt": "s9-22",
+   "teile": {
+    "a)": [
+     "Welche Vektoren beschreiben die Strecken $\\overline{AC}$ und $\\overline{BD}$?",
+     "Womit berechnest du ihre Länge, und womit prüfst du die Orthogonalität?"
+    ],
+    "b)": [
+     "Ein Quadrat ist ein besonderes Parallelogramm. Welche Vektorgleichung gilt in jedem Parallelogramm $ABCD$?",
+     "Gibt es Vierecke mit gleich langen, orthogonalen Diagonalen, die keine Quadrate sind? Skizziere eines."
+    ]
+   }
+  },
+  "a1-7": {
+   "schritt": "s9-22",
+   "teile": {
+    "": [
+     "Von welchem Punkt gehen die beiden Stangen aus, deren Winkel du prüfen sollst? Welche Vektoren gehören dazu?",
+     "Das Skalarprodukt ist nicht genau null: Wie groß ist die Abweichung im Vergleich zur Genauigkeit der Koordinaten (Zentimeter)?"
+    ]
+   }
+  },
+  "abi1": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "Welcher Vektor beschreibt die rechte Strebe?",
+     "Woran erkennst du mit einer Rechnung, dass zwei Richtungen senkrecht sind?"
+    ],
+    "b)": [
+     "Was haben die $x$- und die $y$-Koordinate von $\\vec r$ gemeinsam? Wie sieht die Rohrleitung deshalb von oben aus?",
+     "Was bedeutet „symmetrisch zur Rohrleitung“ für die Fußpunkte $A$ und $B$, von oben gesehen?"
+    ]
+   }
+  }
+ }
+}
