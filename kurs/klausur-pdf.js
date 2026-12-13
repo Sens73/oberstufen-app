@@ -34,6 +34,7 @@ function gruppe(s, i) { // {…} ab i oder ein Zeichen/Befehl
   return [s[i] ?? '', i + 1];
 }
 function formel(s) { // → Liste von Teilen: { s } Text, { vek }, { ueber }, { hoch }, { tief }, { spalte: [..] }
+  s = s.replace(/(?<!\\[a-zA-Z]*)(approx|cdot|overrightarrow|sqrt|frac|infty|leq|geq|neq)/g, '\\$1'); // verlorener Rückstrich (Andreas 13.12.: „happrox“)
   const out = [];
   const text = (t) => { if (!t) return; const l = out.at(-1); if (l && 's' in l) l.s += t; else out.push({ s: t }); };
   for (let i = 0; i < s.length;) {

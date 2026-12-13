@@ -37,6 +37,10 @@ const mlLaden = () => (mlVersprechen ||= import('../formel/vendor/mathlive/mathl
 const ohneTex = (t) => t.replace(/\\mid/g, ' | ').replace(/\\cdot/g, '·').replace(/\\(?:ov|overrightarrow|vec)\{([^}]*)\}/g, '$1⃗').replace(/\\[a-zA-Z]+/g, '').replace(/[{}]/g, '');
 // Makros der Musterlösung für MathLive übersetzen; \overrightarrow setzt MathLive leer, \vec mit gedehntem Pfeil wie im Formelfeld
 function texFuerMl(t) {
+  // Andreas 13.12.: Dezimalkomma bleibt Komma (MathLive macht aus {,} einen Punkt), Einheiten nach \, aufrecht,
+  // und Befehle, denen die KI den Rückstrich verloren hat (z. B. „happrox“), wieder herstellen.
+  t = t.replace(/\{,\}/g, '\\text{,}').replace(/(?<!\\[a-zA-Z]*)(approx|cdot|overrightarrow|sqrt|frac|infty|leq|geq|neq)/g, '\\$1')
+    .replace(/\\,\s*([a-zA-Z]+)/g, '\\,\\text{$1}');
   let s = t.replace(/\\(?:ov|overrightarrow)\{/g, '\\vec{').replace(/\\vek\{([^{}]*)\}/g, '\\begin{pmatrix}$1\\end{pmatrix}');
   for (let i = s.indexOf('\\betrag'); i >= 0; i = s.indexOf('\\betrag')) { // \betrag[\big]{x} bzw. \betrag*{x} → \left|x\right|
     let j = i + 7;
