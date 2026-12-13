@@ -191,7 +191,7 @@ async function klausurSeite(k) {
   if (!A.angemeldet()) {
     panel.innerHTML = `<div class="m-news"><section class="m-news-tag"><p><a href="#klausurtraining?art=${k.art}">← zurück</a></p>
       <h2>${esc(k.titel)}</h2><p>Melde dich oben rechts mit IServ an. Dann kannst du die Klausur abgeben und bekommst deine Rückmeldung.</p>
-      <p><a class="m-knopf hell" href="${ORDNER}${k.kennung}/aufgaben.pdf" target="_blank" rel="noopener">📄 Aufgaben (PDF)</a></p></section></div>`;
+      <p>${dateiKnopf(`${ORDNER}${k.kennung}/aufgaben.pdf`, `${k.titel} – Aufgaben.pdf`, '📄 Aufgaben (PDF)', 'm-knopf hell')}</p></section></div>`;
     return;
   }
   if (!s.info) {
@@ -227,8 +227,8 @@ function seiteHtml(k, s) {
     <p class="m-kt-meta">${esc(k.serien)} · ${esc(k.dauer)} · ${d.be} BE<br>${esc(k.teile)}</p>`;
   const schritt1 = `<section class="m-kt-schritt"><h3>1 Schreiben</h3>
     <p>Du entscheidest selbst, wie echt: Ganz echt heißt ${esc(k.dauer)}, Teil A ohne, Teil B mit Hilfsmitteln, und erst danach in die Musterlösung schauen.</p>
-    <p><a class="m-knopf" href="${ORDNER}${esc(d.pdf.aufgaben)}" target="_blank" rel="noopener">📄 Aufgaben öffnen (PDF)</a></p>
-    <p class="m-lw-info klein">Auf Papier schreiben und abfotografieren oder die PDF in GoodNotes öffnen und dort schreiben. Für Aufgabe 1 b) brauchst du die Abbildung.</p></section>`;
+    <p>${dateiKnopf(`${ORDNER}${d.pdf.aufgaben}`, `${k.titel} – Aufgaben.pdf`, '📄 Aufgaben als PDF sichern', 'm-knopf')}</p>
+    <p class="m-lw-info klein">Auf Papier schreiben und abfotografieren oder digital: Tippe auf „Aufgaben als PDF sichern“ und wähle „In GoodNotes öffnen“ (oder „In Dateien sichern“). Für Aufgabe 1 b) brauchst du die Abbildung.</p></section>`;
   let schritt2;
   if (!abgegeben) {
     schritt2 = `<section class="m-kt-schritt"><h3>2 Abgeben (nur einmal)</h3>
@@ -253,7 +253,7 @@ function seiteHtml(k, s) {
       ${info.bilder_geloescht ? 'Die Seitenbilder sind inzwischen gelöscht.' : `Die Seitenbilder werden am ${esc(new Date(info.bilder_bis).toLocaleDateString('de-DE'))} gelöscht.`}</p></section>`;
   }
   const schritt3 = `<section class="m-kt-schritt"><h3>3 Rückmeldung</h3>${abgegeben ? rueckmeldungHtml(k, s) : '<p class="m-lw-info">Erscheint nach der Abgabe.</p>'}
-    <p><a class="m-knopf hell" href="${ORDNER}${esc(d.pdf.musterloesung)}" target="_blank" rel="noopener">📗 Musterlösung mit Bewertungsbogen (PDF)</a></p></section>`;
+    <p>${dateiKnopf(`${ORDNER}${d.pdf.musterloesung}`, `${k.titel} – Musterlösung.pdf`, '📗 Musterlösung mit Bewertungsbogen (PDF)', 'm-knopf hell')}</p></section>`;
   const test = A.vorab() && (info.zustand !== 'keine') ? `<p class="m-lw-info klein">🧪 Testphase: <button type="button" class="m-knopf hell" data-kt="zuruecksetzen">Meine Abgabe löschen und neu anfangen</button> (nur Lehrkraft und Tester)</p>` : '';
   const lehrer = A.rolle() === 'lehrer' ? `<section class="m-kt-schritt lehrer"><h3>Lehrkraft: Abgaben</h3><div data-kt-lehrer>${s.lehrer || '<button type="button" class="m-knopf hell" data-kt="lehrer">Abgaben anzeigen</button>'}</div></section>` : '';
   return `<div class="m-news"><section class="m-news-tag m-kt">${kopf}${schritt1}${schritt2}${schritt3}${test}${lehrer}
@@ -508,9 +508,35 @@ function neuZeichnen(k) {
   window.scrollTo(0, y);
 }
 
+// PDFs der Klausur (Andreas 13.12.): nicht im App-Fenster öffnen (vom Home-Bildschirm aus gibt es dann keinen Weg zurück),
+// sondern über „Teilen“ sichern, z. B. „In GoodNotes öffnen“ oder „In Dateien sichern“. Vorab geladen, damit das
+// Teilen-Fenster direkt auf den Tipp hin aufgeht (iPadOS verlangt das).
+const dateien = new Map();
+function vorladen(url, name) {
+  if (!dateien.has(url)) dateien.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.blob(); })
+    .then((b) => new File([b], name, { type: 'application/pdf' })).catch((err) => { dateien.delete(url); throw err; }));
+  return dateien.get(url);
+}
+function dateiKnopf(url, name, text, klasse) {
+  vorladen(url, name).catch(() => {});
+  return `<button type="button" class="${klasse}" data-kt="datei" data-url="${esc(url)}" data-name="${esc(name)}">${esc(text)}</button>`;
+}
+async function dateiSichern(b) {
+  const alt = b.textContent; b.disabled = true;
+  try {
+    const datei = await vorladen(b.dataset.url, b.dataset.name);
+    if (navigator.canShare?.({ files: [datei] })) {
+      try { await navigator.share({ files: [datei] }); return; } catch (err) { if (err?.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(datei); a.download = datei.name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  } catch (err) { alert(`Das PDF ließ sich nicht laden: ${err.message}`); } finally { b.disabled = false; b.textContent = alt; }
+}
+
 async function klick(e) {
   const b = e.target.closest('[data-kt]');
   if (!b) return;
+  if (b.dataset.kt === 'datei') return dateiSichern(b);
   const k = KLAUSUREN.find((x) => x.kennung === aktiv);
   if (b.dataset.kt === 'neu') { if (k) { z(k.kennung).info = null; zeichne(); } return; }
   if (!k) return;
