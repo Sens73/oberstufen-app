@@ -388,3 +388,59 @@ nav a.hat-neues::after { content: ''; position: absolute; top: .35rem; right: .4
 .m-serie-stand .m-balken { margin-top: 4px; }
 .m-lw-abhaken { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
 .m-lw-ok { color: var(--green); font-weight: 700; }
+
+/* Klausurtraining – Anfang (eingesetzt von einbauen.py, Quelle: klausurtraining.css) */
+.m-kt-einl { color: var(--muted); margin: 0 0 1rem; }
+.m-kt-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .9rem; }
+.m-kt-kachel, .m-kt-eintrag { display: flex; flex-direction: column; gap: .3rem; padding: 1rem 1.1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line2); box-shadow: var(--shadow-s); color: inherit; text-decoration: none; }
+.m-kt-kachel:hover, .m-kt-eintrag:hover { box-shadow: var(--shadow); }
+.m-kt-kachel b, .m-kt-eintrag b { color: var(--green-dark); font-size: 1.1rem; font-weight: 600; }
+.m-kt-kachel span, .m-kt-eintrag span { color: var(--muted); font-size: .92rem; }
+.m-kt-kachel small { color: var(--green); font-weight: 600; }
+.m-kt-eintrag { margin-bottom: .7rem; }
+.m-kt-meta { color: var(--muted); }
+.m-kt-schritt { margin: 1.2rem 0; padding: 1rem 1.1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line2); }
+.m-kt-schritt h3 { margin: 0 0 .6rem; color: var(--green-dark); font-size: 1.1rem; font-weight: 600; }
+.m-kt-schritt.erledigt { background: var(--green-pale); }
+.m-kt-schritt.lehrer { background: var(--gold-soft); }
+.m-kt-datei { cursor: pointer; }
+.m-kt-seiten { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .7rem; margin: .8rem 0; }
+.m-kt-seite { margin: 0; padding: .4rem; border: 1px solid var(--line2); border-radius: 10px; background: var(--canvas); text-align: center; }
+.m-kt-seite img { width: 100%; height: 170px; object-fit: contain; background: #fff; border-radius: 6px; }
+.m-kt-seite.laedt { opacity: .6; }
+.m-kt-platz { height: 170px; display: grid; place-items: center; color: var(--muted); }
+.m-kt-seite figcaption { font-size: .8rem; color: var(--muted); margin: .2rem 0; }
+.m-kt-seitenknoepfe { display: flex; justify-content: center; gap: .25rem; }
+.m-kt-seitenknoepfe button { min-width: 34px; min-height: 34px; border-radius: 9px; border: 1px solid var(--line2); background: #fff; font-size: 1rem; cursor: pointer; }
+.m-kt-seitenknoepfe button:disabled { opacity: .35; }
+.m-kt-lauf progress { width: 100%; height: 10px; accent-color: var(--green); }
+.m-kt-summe { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .9rem 1.1rem; border-radius: var(--r-md); background: var(--green-soft); border: 1px solid var(--green); margin-bottom: .6rem; }
+.m-kt-summe b { font-size: 1.5rem; color: var(--green-dark); }
+.m-kt-summe span { font-size: 1.15rem; font-weight: 600; }
+.m-kt-aufgabe { border: 1px solid var(--line2); border-radius: 12px; margin: .6rem 0; padding: .2rem .9rem; background: #fff; }
+.m-kt-aufgabe > summary { cursor: pointer; padding: .6rem 0; display: flex; justify-content: space-between; gap: .5rem; }
+.m-kt-aufgabe > summary span { color: var(--muted); font-weight: 600; }
+.m-kt-teile { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .5rem; }
+.m-kt-teil { padding: .15rem .55rem; border-radius: 8px; background: var(--rot-soft); font-size: .88rem; font-weight: 600; }
+.m-kt-teil.voll { background: var(--green-soft); }
+.m-kt-gut { color: var(--green-dark); }
+.m-kt-stellen { padding-left: 1.1rem; }
+.m-kt-stellen li { margin: .35rem 0; }
+.m-kt-art { display: inline-block; padding: .05rem .45rem; border-radius: 6px; background: var(--rot-soft); color: var(--rotbraun); font-size: .8rem; font-weight: 600; }
+.m-kt-raster summary { cursor: pointer; color: var(--muted); margin: .3rem 0; }
+.m-kt-raster ul { list-style: none; padding: 0; }
+.m-kt-raster li { display: flex; gap: .5rem; margin: .35rem 0; }
+.m-kt-urteil { flex: 0 0 1.4rem; text-align: center; font-weight: 700; }
+.u-erreicht .m-kt-urteil { color: var(--green); }
+.u-nicht_erreicht .m-kt-urteil { color: var(--rot); }
+.u-unklar .m-kt-urteil { color: var(--orange); }
+.m-kt-raster small { color: var(--muted); }
+.m-kt-knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
+.m-kt-gespraech { border-top: 1px dashed var(--line2); padding: .5rem 0; }
+.m-kt-gespraech p.ich { background: var(--canvas); border-radius: 10px; padding: .4rem .7rem; margin-left: 2rem; }
+.m-kt-gespraech p.ki { background: var(--green-pale); border-radius: 10px; padding: .4rem .7rem; margin-right: 2rem; }
+.m-kt-gespraech textarea { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--line2); padding: .5rem; font: inherit; }
+.m-kt-ueben { margin-top: 1rem; padding: .8rem 1rem; border-radius: 12px; background: var(--gold-soft); }
+.m-kt-tabelle { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.m-kt-tabelle th, .m-kt-tabelle td { border-bottom: 1px solid var(--line2); padding: .3rem .4rem; text-align: left; }
+/* Klausurtraining – Ende */

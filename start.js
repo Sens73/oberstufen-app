@@ -20,8 +20,9 @@ const SYMBOLE = {
   lagebeziehung: '<path d="M3 18L21 6M3 6l18 12"/><circle cx="12" cy="12" r="2"/>',
   fahrplan: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
   neu: '<path d="M5 5h14v11H9l-4 4z"/><path d="M9 9h6M9 12h4"/>',
+  klausurtraining: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 13.5l2.5 2.5 4.5-5"/>',
 };
-nav.innerHTML = WERKZEUGE.map((w) => `<a href="#${w.id}" data-id="${w.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${SYMBOLE[w.id] || ''}</svg><span>${w.titel}</span></a>`).join('');
+nav.innerHTML = WERKZEUGE.filter((w) => !w.sichtbar || w.sichtbar()).map((w) => `<a href="#${w.id}" data-id="${w.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${SYMBOLE[w.id] || ''}</svg><span>${w.titel}</span></a>`).join('');
 // News: Punkt am Reiter, solange die neueste Meldung auf diesem Gerät noch nicht geöffnet wurde
 try { if (NEUESTE && localStorage.getItem(GESEHEN) !== NEUESTE) nav.querySelector('[data-id="neu"]')?.classList.add('hat-neues'); } catch { /* egal */ }
 

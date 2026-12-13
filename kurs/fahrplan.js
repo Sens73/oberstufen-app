@@ -6,10 +6,11 @@
 //   datum: 'JJJJ-MM-TT'   text: kurz, **fett** erlaubt   art: 'test' 📝 | 'serie' 📚 | 'video' 🎬 | 'abgabe' ✅ (optional)
 //   ab: true      → „ab Mi 16.12.“; bleibt oben, bis ein späterer Termin begonnen hat
 //   statt: 'JJJJ-MM-TT' → verschoben: altes Datum durchgestrichen neben dem neuen
+//   link: '#…'   → der Text führt dorthin (z. B. zur Probeklausur im Klausurtraining)
 export const TERMINE = [
   { datum: '2026-12-09', text: 'Spurpunkte, also Wissensbox → Video Beispiel 5 → Übungsaufgaben', art: 'serie' },
   { datum: '2026-12-10', text: 'offene Abituraufgaben' },
-  { datum: '2026-12-15', text: 'Probeklausur. Du entscheidest selbst, wie echt: Ganz echt heißt Teil A ohne, Teil B mit Hilfsmitteln.', art: 'test' },
+  { datum: '2026-12-15', text: 'Probeklausur. Du entscheidest selbst, wie echt: Ganz echt heißt Teil A ohne, Teil B mit Hilfsmitteln.', art: 'test', link: '#klausurtraining?k=probeklausur-081226' },
   { datum: '2026-12-16', ab: true, text: 'Serie 9 (Skalarprodukt)', art: 'serie' },
 ];
 export const TIPP = '**Plane selbst:** Was mache ich wann, damit ich meine Ziele erreiche und die vorgegebenen Termine einhalten kann?';
@@ -36,7 +37,7 @@ function zeile(t, heute) {
   const wann = `${t.ab ? 'ab ' : ''}${esc(kurz(t.datum))}${t.statt ? ` <s class="m-fahrplan-statt" title="verschoben">${esc(kurz(t.statt))}</s>` : ''}`;
   return `<div class="m-fahrplan-zeile${t.datum === heute ? ' heute' : ''}">
     <b>${wann}${t.datum === heute ? ' <span class="m-fahrplan-heute">heute</span>' : ''}</b>
-    <span>${z ? `<span class="m-fahrplan-art" title="${name}" aria-label="${name}">${z}</span> ` : ''}${fett(t.text)}${jetzt && t.ab ? ' <span class="m-lw-info klein">(läuft)</span>' : ''}</span></div>`;
+    <span>${z ? `<span class="m-fahrplan-art" title="${name}" aria-label="${name}">${z}</span> ` : ''}${t.link ? `<a href="${esc(t.link)}">${fett(t.text)} →</a>` : fett(t.text)}${jetzt && t.ab ? ' <span class="m-lw-info klein">(läuft)</span>' : ''}</span></div>`;
 }
 
 export default {
