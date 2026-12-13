@@ -8,7 +8,7 @@
 // Seiten werden schon beim Hinzufügen hochgeladen (Entwurf auf dem Server), damit nichts verloren geht, wenn die App neu lädt.
 import * as A from './anmeldung.js';
 import * as G from '../rechenwerk/rechenwerk.js';
-import { KLAUSUREN, ARTEN, frei, sichtbare } from './klausuren.js';
+import { KLAUSUREN, ARTEN, frei, sichtbare, uebungen, STARK_TEXT, KEINE_TEXT } from './klausuren.js';
 
 const FUNKTION = 'https://mgkfxffktcemlwayqzbn.supabase.co/functions/v1/klausur';
 const ORDNER = 'kurs/klausuren/';
@@ -285,10 +285,8 @@ function rueckmeldungHtml(k, s) {
   const kopf = `<div class="m-kt-summe"><b>${e.sicher}${e.offen ? ` bis ${e.sicher + e.offen}` : ''} von ${e.gesamt} BE</b><span>${npText(e)}</span></div>${offenText}
     <p><button type="button" class="m-knopf" data-kt="pdf">⬇︎ Meine Rückmeldung (PDF)</button></p>
     <p class="m-lw-info klein">Die KI korrigiert in der Testphase. Wenn dir eine Bewertung falsch vorkommt, tippe bei der Aufgabe auf „Das stimmt nicht“. Deine Lehrkraft prüft das.</p>`;
-  const ueben = [];
   const aufg = e.aufgaben.map((a) => {
     const teile = Object.entries(a.teile).map(([t, w]) => `<span class="m-kt-teil${w.erreicht === w.moeglich ? ' voll' : ''}">${esc(t)} ${w.erreicht}${w.offen ? `(+${w.offen}?)` : ''}/${w.moeglich}</span>`).join('');
-    for (const [t, w] of Object.entries(a.teile)) if (w.erreicht < w.moeglich) for (const [schritt, text] of (k.empfehlungen?.[t] || [])) if (!ueben.some((u) => u[0] === schritt)) ueben.push([schritt, text, t]);
     const stellen = (a.stellen || []).map((x) => `<li><span class="m-kt-art">${esc(x.art)}</span> ${x.teil ? `<b>${esc(x.teil)}</b> ` : ''}${x.zitat ? `„${setzen(x.zitat)}“ ` : ''}${x.seite ? `<small>(Seite ${x.seite})</small> ` : ''}<br>${setzen(x.hinweis)}</li>`).join('');
     const kriterien = a.kriterien.map((c) => `<li class="u-${c.urteil}"><span class="m-kt-urteil" title="${URTEIL[c.urteil][1]}">${URTEIL[c.urteil][0]}</span>
       <span><b>${esc(c.kennung)}</b> ${setzen(c.text)}${c.begruendung ? `<br><small>${setzen(c.begruendung)}${c.folgefehler_aus ? ` (Folgefehler aus ${esc(c.folgefehler_aus)} berücksichtigt)` : ''}</small>` : ''}</span></li>`).join('');
@@ -305,8 +303,11 @@ function rueckmeldungHtml(k, s) {
       ${g ? gespraechHtml(a.id, g) : ''}
     </details>`;
   }).join('');
-  const uebenHtml = ueben.length ? `<div class="m-kt-ueben"><p><b>Das kannst du üben</b></p><ul>${ueben.map(([schritt, text, t]) =>
-    `<li><a href="#kurs?k=${esc(k.thema)}&s=${esc(schritt)}">${esc(text)}</a> <small>(zu ${esc(t)})</small></li>`).join('')}</ul></div>` : '<p class="m-kt-gut">Alles erreicht. Stark!</p>';
+  const { stark, liste: ueben } = uebungen(k, e);
+  const uebenHtml = stark ? `<div class="m-kt-ueben"><p class="m-kt-gut">${esc(STARK_TEXT)}</p></div>`
+    : ueben.length ? `<div class="m-kt-ueben"><p><b>Das kannst du üben</b></p><ul>${ueben.map(([schritt, text, t]) =>
+    `<li><a href="#kurs?k=${esc(k.thema)}&s=${esc(schritt)}">${esc(text)}</a> <small>(zu ${esc(t)})</small></li>`).join('')}</ul></div>`
+    : `<div class="m-kt-ueben"><p>${esc(KEINE_TEXT)}</p></div>`;
   return kopf + aufg + uebenHtml;
 }
 

@@ -2,6 +2,7 @@
 // Fehlerstellen mit Art, alle Bewertungspunkte, Übungsempfehlungen mit Links. Erstellt im Gerät (pdf-lib, Schrift
 // DejaVu Sans), geteilt wie „Als Bild sichern“ (iPad: Teilen-Menü → Dateien, GoodNotes …), sonst heruntergeladen.
 // Formeln ($…$) setzt ein kleiner Formelsatz hier selbst: Vektorpfeile, Spaltenvektoren, Hoch- und Tiefzahlen, Brüche als a/b.
+import { uebungen, STARK_TEXT, KEINE_TEXT } from './klausuren.js';
 const V = new URL('./vendor/', import.meta.url).href;
 const APP = 'https://sens73.github.io/oberstufen-app/';
 let lib = null;
@@ -199,11 +200,9 @@ export async function erstelle(k, daten, e) {
   }
 
   // Aufgaben
-  const ueben = [];
   for (const a of e.aufgaben) {
     platz(70);
     absatz(`Aufgabe ${a.id}: ${a.erreicht}${a.offen ? ` (+${a.offen}?)` : ''} von ${a.be} BE`, { g: 13, fettAn: true, farbe: GRUEN, vor: 10 });
-    for (const [t, w] of Object.entries(a.teile)) if (w.erreicht < w.moeglich) for (const [schritt, text] of (k.empfehlungen?.[t] || [])) if (!ueben.some((u) => u[0] === schritt)) ueben.push([schritt, text, t]);
     if (a.fund && a.fund !== 'gefunden') absatz(a.fund === 'nicht_gefunden' ? 'Zu dieser Aufgabe hat die KI auf deinen Seiten nichts gefunden.' : 'Die KI war nicht sicher, welche Stellen zu dieser Aufgabe gehören.', { farbe: ORANGE });
     if (a.gut) absatz(`Gut: ${a.gut}`, { farbe: GRUEN, zeichen: '+', einzug: 12 });
     if ((a.stellen || []).length) {
@@ -219,9 +218,11 @@ export async function erstelle(k, daten, e) {
     }
   }
 
-  absatz('Das kannst du üben', { g: 13, fettAn: true, farbe: GRUEN, vor: 12 });
-  if (ueben.length) for (const [schritt, text, t] of ueben) link(`${text} (zu ${t})`, `${APP}#kurs?k=${k.thema}&s=${schritt}`, 12);
-  else absatz('Alles erreicht. Stark!');
+  const { stark, liste: ueben } = uebungen(k, e);
+  absatz(stark ? 'Wie geht es weiter?' : 'Das kannst du üben', { g: 13, fettAn: true, farbe: GRUEN, vor: 12 });
+  if (stark) absatz(STARK_TEXT, { farbe: GRUEN });
+  else if (ueben.length) for (const [schritt, text, t] of ueben) link(`${text} (zu ${t})`, `${APP}#kurs?k=${k.thema}&s=${schritt}`, 12);
+  else absatz(KEINE_TEXT);
   absatz('Wenn dir eine Bewertung falsch vorkommt: In der App bei der Aufgabe auf „Das stimmt nicht“ tippen. Deine Lehrkraft prüft das. Mit „Darüber sprechen“ kannst du nachfragen.', { g: 8.5, farbe: GRAU, vor: 14 });
   link('Musterlösung mit Bewertungsbogen', `${APP}kurs/klausuren/${daten.pdf.musterloesung}`);
   return doc.save();

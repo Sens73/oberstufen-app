@@ -34,6 +34,21 @@ export const KLAUSUREN = [
   },
 ];
 
+// Übungsempfehlungen (Andreas 13.12.2026): nur für Teilaufgaben, in denen mindestens die Hälfte der BE fehlt (unsichere BE zählen
+// nicht als verloren). Ab 12 Notenpunkten statt Übungen ein Lob und der Hinweis auf die Entdecken-Aufgaben der Serien.
+export const STARK_AB = 12;
+export const STARK_TEXT = 'Toll gemacht! Grundlegende Übungsaufgaben brauchst du jetzt nicht mehr. Konzentriere dich vor allem auf die Entdecken-Aufgaben in den Übungsserien.';
+export const KEINE_TEXT = 'In keiner Teilaufgabe fehlt die Hälfte der BE oder mehr. Schau dir die Fehlerstellen oben genau an.';
+export function uebungen(k, e) {
+  if ((e.notenpunkte ?? -1) >= STARK_AB) return { stark: true, liste: [] };
+  const liste = [];
+  for (const a of e.aufgaben) for (const [t, w] of Object.entries(a.teile)) {
+    const fehlt = w.moeglich - w.erreicht - (w.offen || 0);
+    if (fehlt > 0 && 2 * fehlt >= w.moeglich) for (const [schritt, text] of (k.empfehlungen?.[t] || [])) if (!liste.some((u) => u[0] === schritt)) liste.push([schritt, text, t]);
+  }
+  return { stark: false, liste };
+}
+
 export const frei = (k, jetzt = Date.now()) => rolle() === 'lehrer' || jetzt >= Date.parse(k.frei_ab);
 export const sichtbare = () => KLAUSUREN.filter((k) => frei(k));
 export const gibtEs = () => sichtbare().length > 0;
