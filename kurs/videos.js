@@ -5,7 +5,7 @@ export const VIDEOS = {
   's8-07': [{ titel: 'Video zu 4a: Lage zweier Geraden mit kollinearen Richtungsvektoren', youtube: 'RvuD1-InbW0', ab: '2026-12-07T21:00:00+01:00' }],
   's8-19': [{ titel: 'Video zu Beispiel 5: Spurpunkte einer Geraden', youtube: 'Vd2J7a8WOQ8', ab: '2026-12-07T21:00:00+01:00' }],
   // Serie 9, Abschnitt 1 (Andreas 13.12.2026): Einstieg (Video 0) und Beispiele 1.1, 1.2
-  's9-19': [{ titel: 'Video 0: Kann man Vektoren multiplizieren?', youtube: '9qEDT3Bk39U' }],
+  's9-19': [{ titel: 'Video 0: Kann man Vektoren multiplizieren?', youtube: '8VTX4xvomT8' }],
   's9-20': [{ titel: 'Video zu Beispiel 1.1: Rechter Winkel im Dreieck', youtube: 'kGk8SBS7aZQ' }],
   's9-21': [{ titel: 'Video zu Beispiel 1.2: Zwei kleine Beweise', youtube: '-cKBWAABAbQ' }],
   // Serie 9, Abschnitte 2 und 3 (Andreas 15.12.2026): Schüler ab 16.12. 11 Uhr, Lehrkraft und Tester sofort
