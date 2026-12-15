@@ -120,6 +120,12 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 @media (prefers-reduced-motion: reduce) { .m-ok, .m-karte.feier { animation: none; } }
 .m-detail { grid-column: 1 / -1; padding: 0 12px 14px 60px; }
 .m-auftrag { margin: .2rem 0 .5rem; }
+.m-hintergrund { margin: .6rem 0; padding: .5rem .8rem; border: 1px solid #cfe3dc; border-radius: 10px; background: #f6fbf9; }
+.m-hintergrund summary { cursor: pointer; font-weight: 600; }
+.m-hintergrund p { margin: .5rem 0; }
+.m-hintergrund ul { margin: .5rem 0 .2rem; padding-left: 1.1rem; }
+.m-hintergrund li { margin: .35rem 0; }
+.m-hintergrund small { display: block; color: #5b6b66; }
 .m-hilfe { background: var(--grau-soft); border-radius: 14px; padding: .6rem .8rem; margin: .4rem 0; }
 .m-hilfe b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); }
 .m-hilfe.loesung { background: var(--green-soft); }
@@ -363,6 +369,10 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-news-punkt ul { margin: 0; padding: 0 1.3rem 1rem 3.9rem; display: grid; gap: .55rem; font-size: 1.05rem; line-height: 1.45; }
 .m-news-labor { padding: 1rem 1rem .4rem; border-radius: var(--r-md); border: 2px dashed var(--teal); background: color-mix(in srgb, var(--teal) 6%, transparent); }
 .m-news-punkt li b { color: var(--green-dark); font-weight: 600; }
+.m-news-tag > ul { margin: 0; padding: 1rem 1.3rem 1rem 2.4rem; display: grid; gap: .55rem; font-size: 1.05rem; line-height: 1.45; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line2); box-shadow: var(--shadow-s); }
+.m-news-tag > ul li b { color: var(--green-dark); font-weight: 600; }
+.m-news-alt { margin: .4rem 1.3rem .4rem 1.3rem; font-size: 1rem; font-weight: 600; color: var(--green-dark); }
+.m-news-punkt .m-news-alt + ul { padding-left: 2.6rem; }
 nav a.hat-neues { position: relative; }
 nav a.hat-neues::after { content: ''; position: absolute; top: .35rem; right: .45rem; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
 
@@ -370,6 +380,10 @@ nav a.hat-neues::after { content: ''; position: absolute; top: .35rem; right: .4
 .m-fahrplan { display: grid; gap: .6rem; }
 .m-fahrplan-zeile { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1rem; align-items: baseline; padding: .9rem 1.1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line2); box-shadow: var(--shadow-s); font-size: 1.1rem; line-height: 1.45; }
 .m-fahrplan-zeile b { color: var(--orange); font-weight: 600; }
+.m-fahrplan-info summary { display: inline-block; margin-top: .3rem; padding: .1rem .6rem; border-radius: 8px; border: 1px solid var(--line2); color: var(--teal); font-size: .95rem; cursor: pointer; list-style: none; }
+.m-fahrplan-info summary::-webkit-details-marker { display: none; }
+.m-fahrplan-info p { margin: .5rem 0 0; font-size: 1rem; }
+.m-fahrplan-info p b, .m-fahrplan-zeile .m-fahrplan-info b { color: var(--green-dark); }
 .m-fahrplan-tipp { margin: 1rem 0 0; padding: .9rem 1.1rem; border-radius: var(--r-md); background: var(--green-soft); font-size: 1.05rem; line-height: 1.45; }
 .m-fahrplan-tipp b { color: var(--green-dark); font-weight: 600; }
 /* Datierter Fahrplan (09.12.2026 abends): heute hervorgehoben, Rückblick eingeklappt und grau, verschobene Daten durchgestrichen */

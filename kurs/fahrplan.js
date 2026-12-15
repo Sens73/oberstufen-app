@@ -5,14 +5,16 @@
 // Ändern: nur TERMINE ergänzen (Reihenfolge egal). Texte knapp, Einzelheiten hinter dem Link (Andreas 13.12.2026). Felder:
 //   datum: 'JJJJ-MM-TT'   text: kurz, **fett** erlaubt   art: 'test' 📝 | 'serie' 📚 | 'video' 🎬 | 'abgabe' ✅ (optional)
 //   ab: true      → „ab Mi 16.12.“; bleibt oben, bis ein späterer Termin begonnen hat
+//   bis: 'JJJJ-MM-TT' → Zeitraum „Mi 16.12. bis Mi 20.01.“; bleibt oben, bis der letzte Tag vorbei ist
 //   statt: 'JJJJ-MM-TT' → verschoben: altes Datum durchgestrichen neben dem neuen
+//   info: 'Text'  → Einzelheiten hinter dem Knopf „Mehr“ (aufklappbar, kein Link)
 //   link: '#…'   → der Text führt dorthin (z. B. zur Probeklausur im Klausurtraining)
 export const TERMINE = [
   { datum: '2026-12-09', text: 'Serie 8: Spurpunkte', art: 'serie' },
   { datum: '2026-12-10', text: 'offene Abituraufgaben' },
-  { datum: '2026-12-15', text: 'Probeklausur', art: 'test', link: '#klausurtraining?k=probeklausur-081226' },
-  { datum: '2026-12-16', text: 'Serie 9, Abschnitt 1', art: 'serie', link: '#kurs?k=ea-rk1&n=9' },
-  { datum: '2026-12-17', text: 'Serie 9, Abschnitt 1 und Abituraufgabe A1', art: 'serie', link: '#kurs?k=ea-rk1&n=9' },
+  { datum: '2026-12-15', text: 'Probeklausur', art: 'test' },
+  { datum: '2026-12-16', bis: '2027-01-20', text: 'Serie 9', art: 'serie' },
+  { datum: '2027-01-21', text: 'Test', art: 'test', info: 'Etwa **80 %** der Punkte kommen aus Aufgaben der Serie 9 ohne Änderung: Beispiele, Übungsaufgaben und Abituraufgaben (nicht Entdecken). Etwa **20 %** sind neuartige Aufgaben.' },
 ];
 export const TIPP = '**Plane selbst:** Was mache ich wann, damit ich meine Ziele erreiche und die vorgegebenen Termine einhalten kann?';
 const ZEICHEN = { test: ['📝', 'Test oder Klausur'], serie: ['📚', 'Serie'], video: ['🎬', 'Video'], abgabe: ['✅', 'Abgabe'] };
@@ -26,7 +28,7 @@ const heuteIso = () => { const t = new Date(); return `${t.getFullYear()}-${Stri
 // Teilt die Termine in „steht an“ (aufsteigend) und „vorbei“ (neueste oben)
 export function aufteilen(termine, heute = heuteIso()) {
   const sortiert = [...termine].sort((a, b) => a.datum.localeCompare(b.datum));
-  const vorbei = (t, i) => t.datum < heute && (!t.ab || sortiert.slice(i + 1).some((n) => n.datum <= heute));
+  const vorbei = (t, i) => (t.bis || t.datum) < heute && (!t.ab || sortiert.slice(i + 1).some((n) => n.datum <= heute));
   const an = [], war = [];
   sortiert.forEach((t, i) => (vorbei(t, i) ? war : an).push(t));
   return { an, war: war.reverse() };
@@ -34,11 +36,11 @@ export function aufteilen(termine, heute = heuteIso()) {
 
 function zeile(t, heute) {
   const [z, name] = ZEICHEN[t.art] || [];
-  const jetzt = t.datum === heute || (t.ab && t.datum < heute);
-  const wann = `${t.ab ? 'ab ' : ''}${esc(kurz(t.datum))}${t.statt ? ` <s class="m-fahrplan-statt" title="verschoben">${esc(kurz(t.statt))}</s>` : ''}`;
+  const jetzt = t.datum === heute || ((t.ab || t.bis) && t.datum < heute);
+  const wann = `${t.ab ? 'ab ' : ''}${esc(kurz(t.datum))}${t.bis ? `<br>bis ${esc(kurz(t.bis))}` : ''}${t.statt ? ` <s class="m-fahrplan-statt" title="verschoben">${esc(kurz(t.statt))}</s>` : ''}`;
   return `<div class="m-fahrplan-zeile${t.datum === heute ? ' heute' : ''}">
     <b>${wann}${t.datum === heute ? ' <span class="m-fahrplan-heute">heute</span>' : ''}</b>
-    <span>${z ? `<span class="m-fahrplan-art" title="${name}" aria-label="${name}">${z}</span> ` : ''}${t.link ? `<a href="${esc(t.link)}">${fett(t.text)} →</a>` : fett(t.text)}${jetzt && t.ab ? ' <span class="m-lw-info klein">(läuft)</span>' : ''}</span></div>`;
+    <span>${z ? `<span class="m-fahrplan-art" title="${name}" aria-label="${name}">${z}</span> ` : ''}${t.link ? `<a href="${esc(t.link)}">${fett(t.text)} →</a>` : fett(t.text)}${jetzt && (t.ab || t.bis) ? ' <span class="m-lw-info klein">(läuft)</span>' : ''}${t.info ? `<details class="m-fahrplan-info"><summary>Mehr</summary><p>${fett(t.info)}</p></details>` : ''}</span></div>`;
 }
 
 export default {

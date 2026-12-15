@@ -1,63 +1,57 @@
-// News (Andreas 09.12.2026): Neuigkeiten aus der App und aus dem Kurs, zugleich Versionsverlauf und Präsentation im
-// Unterricht (jeder Punkt ein aufklappbarer Kasten, am Beamer Punkt für Punkt öffnen). Neueste Meldung oben, mit Datum;
+// News (Andreas 09.12.2026, als Tagebuch neu 15.12.2026): Neuigkeiten aus der App und aus dem Kurs. Neueste Meldung oben, mit Datum;
 // der aktuelle Plan steht im Reiter „Fahrplan“ (fahrplan.js). Anrede „du“.
-// Neue Meldung: oben in MELDUNGEN eintragen (datum JJJJ-MM-TT, punkte mit titel und zeilen; **fett** erlaubt).
+// Neue Meldung: oben in MELDUNGEN eintragen (datum JJJJ-MM-TT, zeilen; **fett** erlaubt).
 import { vorab } from './anmeldung.js';
 
 // Testlabor (Andreas 09.12.2026): nur für Tester und Lehrkraft, oben in den News. Was gerade vorab zu testen ist
-// und worauf geachtet werden soll; neuester Stand ersetzt den alten (datum, punkte wie bei MELDUNGEN).
+// und worauf geachtet werden soll; neuester Stand ersetzt den alten (datum, punkte mit titel und zeilen).
 export const TESTLABOR = {
-  datum: '2026-12-09',
+  datum: '2026-12-15',
   punkte: [
     { titel: 'Willkommen im Testlabor', zeilen: [
       'Du siehst neue Serien und Funktionen **vor allen anderen**. Hier steht immer, was gerade neu ist und worauf du achten sollst.',
       '**Vorab heißt unfertig:** Fehler sind erlaubt, genau die suchen wir. Jeder gefundene Fehler hilft dem ganzen Kurs.',
       '**Rückmeldung:** direkt bei der Aufgabe oder beim Video. Deine Rückmeldungen sind für deine Lehrkraft mit 🧪 markiert.',
     ] },
-    { titel: 'Jetzt testen: Serie 9 (Skalarprodukt und Winkel)', zeilen: [
-      '**Neu:** Serie 9 ist für dich schon sichtbar, auch mit Musterlösungen.',
-      '**Achte auf:** Ist jede Aufgabe verständlich formuliert? Stimmen die Ergebnisse? Fehlt in einer Musterlösung ein Schritt?',
-      '**Bitte noch nicht weitergeben:** Für den Kurs kommt Serie 9 erst später.',
+    { titel: 'Jetzt testen: Serie 9, Abschnitte 2 bis 4', zeilen: [
+      '**Bis Mi 16.12., 11 Uhr** siehst nur du die ganze Serie 9, danach alle.',
+      '**Achte auf:** Ist jede Aufgabe verständlich? Stimmen die Ergebnisse? Fehlt in einer Musterlösung ein Schritt? Passen die Videos zu den Beispielen?',
     ] },
   ],
 };
+// Tagebuch (Andreas 15.12.2026): je Tag 2–3 kurze Zeilen, nur was für Schüler zählt, neuester Tag oben und offen,
+// ältere Tage eingeklappt. Tester- und Technikthemen gehören ins Testlabor. Neue Meldung: oben eintragen.
 export const MELDUNGEN = [
-  {
-    datum: '2026-12-09',
-    punkte: [
-      { titel: 'Neu in der App seit gestern', zeilen: [
-        '**Lösung prüfen ist jetzt ein Mentorgespräch:** Alle Fehlerstellen werden sofort konkret benannt. Zu jeder Stelle kannst du mit „Darüber sprechen“ nachfragen.',
-        '**Kleiner Anstoß:** Du kannst jetzt nachfragen.',
-        '**Die Werkstatt verzeiht Schreibweisen** (ähnlich wie Wolfram Alpha): Aus 1.5 wird automatisch 1,5. Das Malzeichen sieht deutlich anders aus.',
-        '**„Erledigt – weiter“** funktioniert wieder und springt nicht mehr zum Start zurück.',
-        '**Punkt am Aufgabenknopf** = Gespräch noch offen. Mit „Erledigt“ wird die Aufgabe zurückgesetzt, und du kannst sie neu prüfen lassen.',
-        '**Entdecken 5:** neue Musterlösung mit zwei Wegen.',
-      ] },
-      { titel: 'Neu heute', zeilen: [
-        '**Spurpunkte im Funktionskatalog:** In der Werkstatt „spu“ tippen oder auf der Palette „Katalog“ wählen. Das Bild erscheint sofort, der Lösungsweg auf Knopfdruck.',
-        '**Rückmeldung bei Videos:** „👍 Gut verständlich“ oder „💬 Anregung oder Wunsch“. Die Videominute wird automatisch mitgeschickt.',
-      ] },
-      { titel: 'Selbstständig arbeiten', zeilen: [
-        '**Plane selbst:** Was mache ich wann, damit ich meine Ziele erreiche und die vorgegebenen Termine einhalten kann?',
-        '**Reihenfolge:** selbst versuchen → Kleiner Anstoß → Lösung prüfen → Musterlösung',
-      ] },
-      { titel: 'Deine Rückmeldung zählt', zeilen: [
-        '**Direkt bei der Aufgabe** (neu, in Serie 8): 👍 „Passt“ oder „Mir ist etwas aufgefallen“ und ein kurzer Satz. Anonym, nur deine Lehrkraft liest es.',
-        '**Was uns hilft:** Wo war die Musterlösung hilfreich, wo fehlt ein Schritt, wo ist ein Fehler?',
-        '**Beispiel:** „Aufgabe 7 b), Musterlösung: Warum wird hier gleichgesetzt? Da fehlt mir ein Satz.“',
-      ] },
-      { titel: 'Baue die App mit! (2–3 Plätze)', zeilen: [
-        'Du siehst neue Serien und Funktionen vor allen anderen.',
-        'Du testest sie und entscheidest mit, wie die App wird.',
-        '**Interesse?** Sprich mich nach der Stunde an.',
-      ] },
-      { titel: 'Der Funktionskatalog wächst', zeilen: [
-        '**Ziel:** Die ganze Oberstufenmathematik steckt in wenigen starken Funktionen.',
-        '**Die erste ist da: Spurpunkte.** Gerade eingeben → sofort ein 3D-Bild mit Spurpunkten → auf Knopfdruck der Rechenweg Schritt für Schritt. Weitere Funktionen folgen.',
-        '**Mehrwert:** In anderen Programmen braucht man dafür viele Schritte oder muss es sogar erst programmieren.',
-      ] },
-    ],
-  },
+  { datum: '2026-12-15', zeilen: [
+    '**Serie 9 ganz ab Mi 16.12., 11 Uhr:** alle Abschnitte mit Videos, Musterlösungen und „Lösung prüfen“.',
+    '**Klausurtraining:** Probeklausur mit KI-Korrektur, die Musterlösung ist überarbeitet.',
+    '**Test am Do 21.01.:** Was drankommt, steht im Fahrplan unter „Mehr“.',
+  ] },
+  { datum: '2026-12-13', zeilen: [
+    '**Serie 9, Abschnitt 1:** neue Gliederung (Wissen, Beispiel, Übungsaufgaben), Videos zu den Beispielen, Musterlösungen und „Lösung prüfen“ zu 1.1–1.7 und A1.',
+  ] },
+  { datum: '2026-12-12', zeilen: [
+    '**Abhaken je Aufgabe:** Der Knopf hakt nur ab, „Weiter“ öffnet den nächsten Schritt.',
+    '**Serie 8:** Musterlösungen mit größeren und neuen Skizzen.',
+  ] },
+  { datum: '2026-12-09', zeilen: [
+    '**Rückmeldung bei Aufgaben und Videos:** 👍 oder ein kurzer Satz, anonym, nur deine Lehrkraft liest es.',
+    '**Spurpunkte im Funktionskatalog:** In der Werkstatt „spu“ tippen; Bild sofort, Lösungsweg auf Knopfdruck.',
+    '**Als Bild sichern:** Musterlösungen lassen sich in Fotos oder GoodNotes ablegen.',
+  ] },
+  { datum: '2026-12-08', zeilen: [
+    '**„Lösung prüfen“ ist ein Mentorgespräch:** Alle Fehlerstellen werden benannt, zu jeder kannst du nachfragen.',
+    '**Werkstatt:** Dezimalkomma auf der Palette, 1.5 wird automatisch zu 1,5.',
+  ] },
+  { datum: '2026-12-07', zeilen: [
+    '**Serie 8 für alle:** Kleiner Anstoß, Musterlösungen und „Lösung prüfen“ zu allen Aufgaben.',
+  ] },
+];
+// Dauerhaft gültig, unten eingeklappt
+export const SO_ARBEITEST_DU = [
+  '**Plane selbst:** Was mache ich wann, damit ich meine Ziele erreiche und die Termine im Fahrplan einhalte?',
+  '**Reihenfolge:** selbst versuchen → Kleiner Anstoß → Lösung prüfen → Musterlösung',
+  '**Rückmeldung, die hilft:** „Aufgabe 7 b), Musterlösung: Warum wird hier gleichgesetzt? Da fehlt mir ein Satz.“',
 ];
 
 export const NEUESTE = MELDUNGEN[0]?.datum || '';
@@ -81,19 +75,13 @@ export default {
         ${TESTLABOR.punkte.map((p, k) => `<details class="m-news-punkt"><summary><span class="m-news-nr">${k + 1}</span>${fett(p.titel)}</summary>
           <ul>${p.zeilen.map((z) => `<li>${fett(z)}</li>`).join('')}</ul></details>`).join('')}
       </section>` : '';
-    panel.innerHTML = `<div class="m-news">${labor}${MELDUNGEN.map((m, i) => `
-      <section class="m-news-tag">
-        <div class="m-news-kopf"><h2>${esc(datum(m.datum))}</h2>${i === 0 ? '<button type="button" class="m-knopf hell klein" data-news-alle>Alle aufklappen</button>' : ''}</div>
-        ${m.punkte.map((p, k) => `<details class="m-news-punkt"><summary><span class="m-news-nr">${k + 1}</span>${fett(p.titel)}</summary>
-          <ul>${p.zeilen.map((z) => `<li>${fett(z)}</li>`).join('')}</ul></details>`).join('')}
-      </section>`).join('')}</div>`;
-    const alle = panel.querySelector('[data-news-alle]');
-    alle?.addEventListener('click', () => {
-      const kaesten = [...alle.closest('.m-news-tag').querySelectorAll('details')]; // nur der neueste Tag, nicht das Testlabor
-      const auf = !kaesten.every((d) => d.open);
-      kaesten.forEach((d) => { d.open = auf; });
-      alle.textContent = auf ? 'Alle zuklappen' : 'Alle aufklappen';
-    });
+    const liste = (z) => `<ul>${z.map((x) => `<li>${fett(x)}</li>`).join('')}</ul>`;
+    const [erste, ...aeltere] = MELDUNGEN;
+    panel.innerHTML = `<div class="m-news">${labor}
+      ${erste ? `<section class="m-news-tag"><div class="m-news-kopf"><h2>${esc(datum(erste.datum))}</h2></div>${liste(erste.zeilen)}</section>` : ''}
+      ${aeltere.length ? `<details class="m-news-punkt"><summary>Frühere Meldungen (${aeltere.length})</summary>
+        ${aeltere.map((m) => `<h3 class="m-news-alt">${esc(datum(m.datum))}</h3>${liste(m.zeilen)}`).join('')}</details>` : ''}
+      <details class="m-news-punkt"><summary>So arbeitest du mit der App</summary>${liste(SO_ARBEITEST_DU)}</details></div>`;
     return () => {};
   },
 };

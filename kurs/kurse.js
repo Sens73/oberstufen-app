@@ -36,7 +36,8 @@ const THEMEN = [
 // Foto je Serie (Unsplash, lokal); fehlt eins, zeigt die Karte die Seriennummer
 const SERIENBILD = {
   1: '1567563549378-81212b9631e4', 2: '1606901900840-f3dba75bcd47', 3: '1794520284562-4fcca5a877d1',
-  4: '1436902773985-52c1040b6100', 5: '1588947130823-db168fa854ac', 6: '1604285861770-54cb117a3f5a', 7: '1688880733698-47eb42a96f88', 8: '1777872642124-537c3795db62' };
+  4: '1436902773985-52c1040b6100', 5: '1588947130823-db168fa854ac', 6: '1604285861770-54cb117a3f5a', 7: '1688880733698-47eb42a96f88', 8: '1777872642124-537c3795db62',
+  9: '1509391366360-2e959784a276' };  // Serie 9: Solarmodule (Andreas 15.12.2026, Vorschlag A)
 
 // Neufassungen (serien_einlesen.py --vorschau → serien/neu/): die Lehrkraft sieht sie sofort, alle anderen ab NEU_AB
 // (Andreas 06.12.2026: Serie 8 freigegeben, neue „Weiter mit“-Texte und Skizzenfarben aller Serien ab Montag, 07.12.2026, 21 Uhr).
@@ -79,6 +80,19 @@ export const KURSE = THEMEN.map((t) => {
 
 export const PHASEN = { EP: 'Einführungsphase', Q: 'Qualifikationsphase' };
 export const NIVEAUS = { GA: 'grundlegendes Anforderungsniveau', EA: 'erhöhtes Anforderungsniveau' };
+
+// Hintergrund zu einer Leitfrage (aufklappbar am Schritt): kurze Sachinfos für Schüler, ohne Links
+// (Andreas 15.12.2026: „Hier reichen die Hintergrundinformationen. Wir verlinken nichts weiter.“).
+export const HINTERGRUND = {
+  's9-14': {
+    titel: 'Hintergrund zur Leitfrage',
+    absaetze: [
+      'Solarmodul: Ein Modul liefert am meisten Strom, wenn das Sonnenlicht senkrecht auftrifft. Fällt es schräg ein, verteilt sich dieselbe Lichtmenge auf eine größere Fläche. Entscheidend ist also der Winkel zwischen der Richtung des Sonnenlichts und dem Normalenvektor des Moduls.',
+      'Für Hannover nennt der Solarrechner der EU 39° als beste Neigung: Ein Modul mit 1\u00a0kW Spitzenleistung liefert dann rund 1010\u00a0kWh im Jahr, flach liegend etwa 840\u00a0kWh, senkrecht an einer Hauswand nur etwa 730\u00a0kWh.',
+      'Playlist: Musik-Apps beschreiben jeden Song durch viele Zahlen, zum Beispiel wie tanzbar, wie schnell oder wie laut er ist. Jeder Song ist also ein Vektor mit vielen Koordinaten. Zwei Songs gelten als ähnlich, wenn ihre Vektoren fast in dieselbe Richtung zeigen, also einen kleinen Winkel einschließen.',
+    ],
+  },
+};
 
 // Themen, die noch kommen (nur Ankündigung): Frage, die das Thema später wirklich beantwortet
 export const BALD = [

@@ -3,7 +3,7 @@
 // Serienkopf wie in der Serie (seriengeruest.sty): Inhalte mit Kästchen, Einstieg mit Bild links und Leitfrage.
 // Farben wie in den Serien, höchstens drei Akzente: Rotbraun = Wissen, Grün = Üben, Orange = Neugier;
 // alles andere grau, unterschieden über Rahmen und Symbol (Andreas, 30.11.2026). Anrede in der App „du“, Texte aus den Serien und Themen bleiben „Sie“ (Andreas, 03.12.2026).
-import { KURSE, PHASEN, BALD, FOTO, PHASENBILD, serienPdf } from './kurse.js';
+import { KURSE, PHASEN, BALD, FOTO, PHASENBILD, HINTERGRUND, serienPdf } from './kurse.js';
 import * as F from './fortschritt.js';
 import * as R from './reihenfolge.js';
 import * as P from './pruefen.js';
@@ -242,6 +242,8 @@ export default {
       else inhalt += bilderHTML + videosHTML;
       if (x.art === 'verweis') inhalt += `<p class="m-auftrag">${esc(x.text)}</p>${x.themen?.length ? `<ul class="m-themen">${x.themen.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
       else if (x.text && !x.video_vorne) inhalt += `<p class="m-auftrag">${txt(x.text)}</p>`;
+      const hg = HINTERGRUND[x.id]; // Hintergrund und Links zur Leitfrage (ab Serie 9), aufklappbar
+      if (hg) inhalt += `<details class="m-hintergrund"><summary>${esc(hg.titel)}</summary>${hg.absaetze.map((p) => `<p>${esc(p)}</p>`).join('')}${(hg.links || []).length ? `<ul>${hg.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a><small>${esc(l.info)}</small></li>`).join('')}</ul>` : ''}</details>`;
       if (x.art === 'beispiel') inhalt += P.mitschrift(x.id); // Musterlösung zum Beispiel unter dem Video (ab Serie 9)
       inhalt += Z.schrittHTML(k, x); // Training, Bilder zum Ausprobieren, Fehlerdetektiv, Quiz, Fundus (ab Serie 9)
       if (['aufgabe', 'leitfrage', 'entdecker'].includes(x.art)) inhalt += P.platz(x.id, k.id); // Lernweg mit KI-Prüfung, falls es Musterlösungen gibt
