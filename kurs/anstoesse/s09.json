@@ -1,5 +1,5 @@
 {
- "hinweis": "Kleiner Anstoß: feste Leitfragen (Serie 9, Übungsaufgaben 1.1–1.7 und Abituraufgabe A1 (aus den Leitfragen der Musterlösung), von Claude entworfen 13.12.2026, wie Serie 8), ohne KI. Je Aufgabe (Kennung wie in loesungen/s09.json) und Teilaufgabe höchstens zwei Fragen; \"\" = ganze Aufgabe. Mathematik zwischen $…$.",
+ "hinweis": "Kleiner Anstoß: feste Leitfragen (Serie 9, ganze Serie: Übungsaufgaben, Leitfrage, Entdecken, Abituraufgaben A1–A13 (aus den Leitfragen der Musterlösung), von Claude entworfen 13.12.2026, wie Serie 8), ohne KI. Je Aufgabe (Kennung wie in loesungen/s09.json) und Teilaufgabe höchstens zwei Fragen; \"\" = ganze Aufgabe. Mathematik zwischen $…$. 15.12.2026: Entdecken neu nummeriert (E2 Kosinus-Formel: Kosinussatz nur nennen, keine Gleichung, Andreas 14.12.; E3 Cauchy-Schwarz = bisherige Fragen zu E2).",
  "serie": 9,
  "aufgaben": {
   "a1-1": {
@@ -117,6 +117,271 @@
     ]
    }
   },
+  "a2-1": {
+   "schritt": "s9-24",
+   "teile": {
+    "a)": [
+     "Welche zwei Gleichungen muss $\\vec n$ erfüllen, damit er zu $\\vec a$ und zu $\\vec b$ orthogonal ist?",
+     "Zwei Gleichungen, drei Unbekannte: Welche Koordinate darfst du frei wählen, damit die Rechnung einfach wird?"
+    ],
+    "b)": [
+     "Welche zwei Gleichungen muss $\\vec n$ erfüllen, damit er zu $\\vec a$ und zu $\\vec b$ orthogonal ist?",
+     "Zwei Gleichungen, drei Unbekannte: Welche Koordinate darfst du frei wählen, damit die Rechnung einfach wird?"
+    ],
+    "c)": [
+     "Welche zwei Gleichungen muss $\\vec n$ erfüllen, damit er zu $\\vec a$ und zu $\\vec b$ orthogonal ist?",
+     "Zwei Gleichungen, drei Unbekannte: Welche Koordinate darfst du frei wählen, damit die Rechnung einfach wird?"
+    ],
+    "d)": [
+     "Welche zwei Gleichungen muss $\\vec n$ erfüllen, damit er zu $\\vec a$ und zu $\\vec b$ orthogonal ist?",
+     "Zwei Gleichungen, drei Unbekannte: Welche Koordinate darfst du frei wählen, damit die Rechnung einfach wird?"
+    ],
+    "e)": [
+     "Welche zwei Gleichungen muss $\\vec n$ erfüllen, damit er zu $\\vec a$ und zu $\\vec b$ orthogonal ist?",
+     "Zwei Gleichungen, drei Unbekannte: Welche Koordinate darfst du frei wählen, damit die Rechnung einfach wird?"
+    ],
+    "f)": [
+     "Welche zwei Gleichungen muss $\\vec n$ erfüllen, damit er zu $\\vec a$ und zu $\\vec b$ orthogonal ist?",
+     "Zwei Gleichungen, drei Unbekannte: Welche Koordinate darfst du frei wählen, damit die Rechnung einfach wird?"
+    ]
+   }
+  },
+  "a2-2": {
+   "schritt": "s9-24",
+   "teile": {
+    "a)": [
+     "Wie findest du zuerst irgendeinen Vektor, der zu $\\vec a$ orthogonal ist?",
+     "Wie änderst du die Länge dieses Vektors, ohne seine Richtung zu ändern?"
+    ],
+    "b)": [
+     "Wie findest du zuerst irgendeinen Vektor, der zu $\\vec a$ orthogonal ist?",
+     "Wie änderst du die Länge dieses Vektors, ohne seine Richtung zu ändern?"
+    ],
+    "c)": [
+     "Wie findest du zuerst irgendeinen Vektor, der zu $\\vec a$ orthogonal ist?",
+     "Wie änderst du die Länge dieses Vektors, ohne seine Richtung zu ändern?"
+    ]
+   }
+  },
+  "a3-1": {
+   "schritt": "s9-26",
+   "teile": {
+    "a)": [
+     "Welche Formel verbindet den Winkel mit Skalarprodukt und Beträgen?",
+     "Was musst du für die Formel zuerst ausrechnen, bevor du $\\cos^{-1}$ anwendest?"
+    ],
+    "b)": [
+     "Welche Formel verbindet den Winkel mit Skalarprodukt und Beträgen?",
+     "Was musst du für die Formel zuerst ausrechnen, bevor du $\\cos^{-1}$ anwendest?"
+    ],
+    "c)": [
+     "Welche Formel verbindet den Winkel mit Skalarprodukt und Beträgen?",
+     "Was musst du für die Formel zuerst ausrechnen, bevor du $\\cos^{-1}$ anwendest?"
+    ],
+    "d)": [
+     "Welche Formel verbindet den Winkel mit Skalarprodukt und Beträgen?",
+     "Was musst du für die Formel zuerst ausrechnen, bevor du $\\cos^{-1}$ anwendest?"
+    ],
+    "e)": [
+     "Zeichne beide Pfeile vom Ursprung aus: Ist der Winkel spitz, recht oder stumpf?",
+     "Welche Formel verbindet den Winkel mit Skalarprodukt und Beträgen?"
+    ],
+    "f)": [
+     "Zeichne beide Pfeile vom Ursprung aus: Ist der Winkel spitz, recht oder stumpf?",
+     "Welche Formel verbindet den Winkel mit Skalarprodukt und Beträgen?"
+    ],
+    "g)": [
+     "Zeichne beide Pfeile vom Ursprung aus: Ist der Winkel spitz, recht oder stumpf?",
+     "Welche Formel verbindet den Winkel mit Skalarprodukt und Beträgen?"
+    ],
+    "h)": [
+     "Zeichne beide Pfeile vom Ursprung aus: Ist der Winkel spitz, recht oder stumpf?",
+     "Welche Formel verbindet den Winkel mit Skalarprodukt und Beträgen?"
+    ]
+   }
+  },
+  "a3-2": {
+   "schritt": "s9-26",
+   "teile": {
+    "": [
+     "Was passiert mit der Richtung eines Vektors, wenn du ihn mit 2 oder mit $-1$ multiplizierst?",
+     "Wenn du einen der beiden Pfeile umdrehst, wie hängt der neue Winkel mit dem alten zusammen?"
+    ]
+   }
+  },
+  "a3-3": {
+   "schritt": "s9-26",
+   "teile": {
+    "a)": [
+     "Welche Formel verbindet $\\cos(\\alpha)$ mit dem Skalarprodukt? Welche Teile davon sind immer positiv?",
+     "Für welche Winkel zwischen $0^\\circ$ und $180^\\circ$ ist der Kosinus positiv, für welche negativ?"
+    ],
+    "b)": [
+     "Wie vereinfacht sich die Winkelformel, wenn beide Vektoren die Länge 1 haben?",
+     "Wie verhält sich der Kosinus, wenn der Winkel von $0^\\circ$ bis $180^\\circ$ wächst?"
+    ]
+   }
+  },
+  "a3-4": {
+   "schritt": "s9-26",
+   "teile": {
+    "": [
+     "Bei welchem Punkt liegt der Winkel $\\beta$? Von welchem Punkt müssen beide Vektoren deshalb ausgehen?",
+     "Wie groß ist die Winkelsumme in jedem Dreieck? Passt Mikes Ergebnis dazu?"
+    ]
+   }
+  },
+  "a3-5": {
+   "schritt": "s9-26",
+   "teile": {
+    "a)": [
+     "Wann liegen vier Punkte in einer Ebene? Welcher Vektor müsste sich dann aus zwei anderen zusammensetzen lassen?",
+     "Welche drei Vektoren, alle von einem Punkt aus, bieten sich an?"
+    ],
+    "b)": [
+     "Welche zwei Vektoren gehören zum Innenwinkel bei $A$? Wo müssen beide beginnen?",
+     "Wie groß ist die Winkelsumme in einem ebenen Viereck?"
+    ]
+   }
+  },
+  "a3-6": {
+   "schritt": "s9-26",
+   "teile": {
+    "a)": [
+     "Zeichne das Dreieck mit der Höhe $h$ von $C$ auf die Seite $\\overline{AB}$. Welche Flächenformel kennst du dann?",
+     "In welchem rechtwinkligen Dreieck kannst du $h$ mit $\\sin(\\alpha)$ ausdrücken?"
+    ],
+    "b)": [
+     "Welche zwei Vektoren beginnen in $A$? Wie berechnest du damit den Winkel $\\alpha$?",
+     "Welche Formel aus a) liefert dann den Flächeninhalt?"
+    ],
+    "c)": [
+     "Welche zwei Vektoren beginnen in $A$? Wie berechnest du damit den Winkel $\\alpha$?",
+     "Welche Formel aus a) liefert dann den Flächeninhalt?"
+    ]
+   }
+  },
+  "a3-7": {
+   "schritt": "s9-26",
+   "teile": {
+    "": [
+     "Wie berechnest du das Skalarprodukt von $\\vec F$ und $\\vec s$?",
+     "Zerlege $\\vec F$ in einen Anteil längs des Weges und einen Anteil senkrecht dazu: Welcher Anteil bewegt den Wagen voran?"
+    ]
+   }
+  },
+  "leitfrage": {
+   "schritt": "s9-14",
+   "teile": {
+    "a)": [
+     "Wie vereinfacht sich $\\cos(\\alpha)$, wenn beide Vektoren etwa die Länge 1 haben?",
+     "Welches Skalarprodukt musst du für jedes der beiden Module ausrechnen?"
+    ],
+    "b)": [
+     "In welche Richtungen zeigen die Normalenvektoren eines Solarzauns mit Modulen nach Osten und Westen?",
+     "Wo steht die Sonne morgens, mittags und abends?"
+    ],
+    "c)": [
+     "Welche Formel liefert den Winkel zwischen $\\vec a$ und $\\vec b$ bzw. $\\vec a$ und $\\vec c$?",
+     "Welcher Winkel bedeutet „ähnlicher Song“: der größere oder der kleinere?"
+    ],
+    "d)": [
+     "Was haben die Rechnungen in a) und c) gemeinsam?",
+     "Was misst der Kosinus des Winkels in beiden Fällen?"
+    ]
+   }
+  },
+  "a4-1": {
+   "schritt": "s9-29",
+   "teile": {
+    "": [
+     "Welche Vektoren bestimmen den Winkel zwischen zwei Geraden?",
+     "Ein Schnittwinkel ist höchstens $90^\\circ$: Was tust du, wenn die Formel einen stumpfen Winkel liefert?"
+    ]
+   }
+  },
+  "a4-2": {
+   "schritt": "s9-29",
+   "teile": {
+    "a)": [
+     "Prüfe zuerst die Richtungsvektoren: Sind sie kollinear? Was folgt daraus für den nächsten Schritt?",
+     "Welche Vektoren bestimmen den Schnittwinkel, und warum steht im Zähler der Betrag des Skalarprodukts?"
+    ],
+    "b)": [
+     "Prüfe zuerst die Richtungsvektoren: Sind sie kollinear? Was folgt daraus für den nächsten Schritt?",
+     "Welche Vektoren bestimmen den Schnittwinkel, und warum steht im Zähler der Betrag des Skalarprodukts?"
+    ],
+    "c)": [
+     "Prüfe zuerst die Richtungsvektoren: Sind sie kollinear? Was folgt daraus für den nächsten Schritt?",
+     "Welche Vektoren bestimmen den Schnittwinkel, und warum steht im Zähler der Betrag des Skalarprodukts?"
+    ],
+    "d)": [
+     "Prüfe zuerst die Richtungsvektoren: Sind sie kollinear? Was folgt daraus für den nächsten Schritt?",
+     "Welche Vektoren bestimmen den Schnittwinkel, und warum steht im Zähler der Betrag des Skalarprodukts?"
+    ]
+   }
+  },
+  "a4-3": {
+   "schritt": "s9-29",
+   "teile": {
+    "": [
+     "Setze $g = h$: Welche Zeilen des Gleichungssystems enthalten $a$ nicht? Was liefern sie?",
+     "Wie berechnest du mit $r$ und $s$ dann $a$, den Schnittpunkt und den Schnittwinkel?"
+    ]
+   }
+  },
+  "a4-4": {
+   "schritt": "s9-29",
+   "teile": {
+    "a)": [
+     "Stell dir einen Würfel vor und zwei Raumdiagonalen, die sich in der Mitte kreuzen: Eher $60^\\circ$, $70^\\circ$ oder $90^\\circ$?",
+     "Ist ein Würfel mit Kantenlänge 4 dm in deiner Vorstellung „flach“ genug, damit die Diagonalen senkrecht stehen?"
+    ],
+    "b)": [
+     "Wo legst du den Ursprung hin, damit möglichst viele Koordinaten 0 oder 4 sind?",
+     "Welche Vektoren beschreiben die Richtungen zweier Raumdiagonalen?"
+    ],
+    "c)": [
+     "Wie viele Raumdiagonalen hat ein Würfel, und wie viele Paare gibt es?",
+     "Wie unterscheiden sich die Richtungsvektoren der Diagonalen? Was ändert das am Skalarprodukt?"
+    ]
+   }
+  },
+  "e1": {
+   "schritt": "s9-15",
+   "teile": {
+    "": [
+     "Welches Dreieck bilden $\\vec a$, $\\vec b$ und $\\vec a-\\vec b$? Was sagen der Satz des Pythagoras und seine Umkehrung darüber, wann es rechtwinklig ist?",
+     "Rechne $|\\vec a-\\vec b|^2$ mit den Rechengesetzen (R1), (R2) und (R4) aus. Was muss übrig bleiben, damit der Satz des Pythagoras gilt?"
+    ]
+   }
+  },
+  "e2": {
+   "schritt": "s9-15",
+   "teile": {
+    "": [
+     "Betrachte das Dreieck aus $\\vec a$, $\\vec b$ und $\\vec a-\\vec b$. Welcher Satz über Dreiecke verbindet die Länge $|\\vec a-\\vec b|$ mit dem Winkel $\\alpha$? Denk an den Kosinussatz.",
+     "Berechne $|\\vec a-\\vec b|^2$ ein zweites Mal, diesmal mit den Rechengesetzen (R1), (R2) und (R4). Was ergibt der Vergleich beider Ergebnisse?"
+    ]
+   }
+  },
+  "e3": {
+   "schritt": "s9-15",
+   "teile": {
+    "a)": [
+     "Welche Formel verbindet $\\vec a\\cdot\\vec b$ mit $|\\vec a|$, $|\\vec b|$ und $\\cos(\\alpha)$?",
+     "Zwischen welchen Werten liegt $|\\cos(\\alpha)|$? Wann ist es genau 1?"
+    ],
+    "b)": [
+     "Schreibe $\\vec a\\cdot\\vec b$, $|\\vec a|$ und $|\\vec b|$ mit Koordinaten aus.",
+     "Was passiert mit der Ungleichung aus a), wenn du beide Seiten quadrierst?"
+    ],
+    "c)": [
+     "Welcher Vektor $\\vec a$ und welcher Vektor $\\vec b$ machen aus $x+2y+2z$ ein Skalarprodukt?",
+     "Was liefert die Ungleichung aus b) dann für $x^2+y^2+z^2$?"
+    ]
+   }
+  },
   "abi1": {
    "schritt": "s9-16",
    "teile": {
@@ -127,6 +392,159 @@
     "b)": [
      "Was haben die $x$- und die $y$-Koordinate von $\\vec r$ gemeinsam? Wie sieht die Rohrleitung deshalb von oben aus?",
      "Was bedeutet „symmetrisch zur Rohrleitung“ für die Fußpunkte $A$ und $B$, von oben gesehen?"
+    ]
+   }
+  },
+  "abi2": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "Was kommt heraus, wenn du zwei Vektoren addierst?",
+     "Was, wenn du zwei Vektoren skalar multiplizierst?"
+    ],
+    "b)": [
+     "Welches Vorzeichen hat das Skalarprodukt bei einem Winkel von $90^\\circ$ oder mehr?"
+    ]
+   }
+  },
+  "abi3": {
+   "schritt": "s9-16",
+   "teile": {
+    "": [
+     "Wo liegt der rechte Winkel, wenn $\\overline{AB}$ eine Kathete ist und die zweite Kathete in der $xz$-Ebene liegt?",
+     "Welche Koordinate hat jeder Punkt der $xz$-Ebene gemeinsam?"
+    ]
+   }
+  },
+  "abi4": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "Wie sehen die Koordinaten eines beliebigen Punktes von $g$ aus?",
+     "Welche Gleichungen ergeben sich, wenn sie gleich sind?"
+    ],
+    "b)": [
+     "Wo trifft $h$ die Gerade $g$?",
+     "Welche Bedingung erfüllt der Verbindungsvektor von diesem Punkt zu $Q$?"
+    ]
+   }
+  },
+  "abi5": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "Was passiert mit den Koordinaten, wenn du einen Punkt parallel zur $x_3$-Achse in die $x_1x_2$-Ebene schiebst?",
+     "Welche Punkte fehlen noch?"
+    ],
+    "b)": [
+     "Welches Vorzeichen hat das Skalarprodukt bei einem spitzen Winkel?"
+    ]
+   }
+  },
+  "abi6": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "Welchen Richtungsvektor hat die $x_2$-Achse?"
+    ],
+    "b)": [
+     "Wie sehen die Koordinaten eines Punktes auf der $x_2$-Achse aus?",
+     "Welche Gleichung liefert „senkrecht“?"
+    ]
+   }
+  },
+  "abi7": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "Welche beiden Vektoren beginnen in $B$?"
+    ],
+    "b)": [
+     "Kann der rechte Winkel einer der beiden gleichen Winkel sein?",
+     "Welche Seiten sind dann gleich lang?"
+    ]
+   }
+  },
+  "abi8": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "Welche Vektoren bilden die Katheten am Punkt $O$?"
+    ],
+    "b)": [
+     "Was bedeuten die beiden Skalarprodukte für die Lage von $\\overline{OS}$ zur Grundfläche $OAB$?",
+     "Welche Formel gilt für das Volumen einer Pyramide?"
+    ]
+   }
+  },
+  "abi9": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "In welcher Ebene bzw. auf welcher Achse liegen $\\overline{AB_s}$ und $\\overline{AC_t}$?"
+    ],
+    "b)": [
+     "Welche beiden Seiten müssen gleich lang sein, wenn der rechte Winkel bei $A$ liegt?",
+     "Welche Gleichung hat die abgebildete Gerade?"
+    ]
+   }
+  },
+  "abi10": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "Wie liest du fehlende Ecken eines achsenparallelen Würfels ab?",
+     "Woran erkennst du, dass zwei Richtungsvektoren dieselbe Gerade beschreiben können?"
+    ],
+    "b)": [
+     "Welche Seiten müssen gleich lang sein?",
+     "Welche Vektoren beginnen am jeweiligen Scheitel?"
+    ],
+    "c)": [
+     "Wo endet die Seitenhalbierende zu $\\overline{BF}$?",
+     "Wo liegt der Fußpunkt der Höhe von $Q_t$ auf $\\overline{BF}$?"
+    ]
+   }
+  },
+  "abi11": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "Auf welchen beiden Geraden liegt $N$?",
+     "Wie lang ist der Flug von $H$ nach $N$, und wie hängen Weg, Zeit und Geschwindigkeit zusammen?"
+    ],
+    "b)": [
+     "Welcher Vektorzug führt von $N$ über $P$ nach $O$?",
+     "Zwischen welchen Vektoren liegt der Winkel der Kursänderung?"
+    ],
+    "c)": [
+     "Welche beiden Vektoren müssen in $P_z$ senkrecht aufeinander stehen?"
+    ]
+   }
+  },
+  "abi12": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "Welche Vektoren beginnen in $B$?",
+     "Welcher Vektorzug führt von $O$ zu $D$?"
+    ],
+    "b)": [
+     "Wie beschreibst du alle Punkte der Strecke $\\overline{AS}$ mit einem Parameter?",
+     "Welche Werte darf er annehmen?"
+    ]
+   }
+  },
+  "abi13": {
+   "schritt": "s9-16",
+   "teile": {
+    "a)": [
+     "Was bedeutet es für drei Punkte, wenn zwei ihrer Verbindungsvektoren nicht kollinear sind?",
+     "Welcher Vektorzug führt von $O$ nach $T$ bzw. nach $F$?"
+    ],
+    "b)": [
+     "In welcher Fläche liegen alle Geraden durch $A$ und einen Punkt von $\\overline{CD}$?",
+     "Wie oft kann $\\overline{OF}$ diese Fläche treffen?"
     ]
    }
   }

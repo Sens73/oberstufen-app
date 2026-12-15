@@ -8,4 +8,9 @@ export const VIDEOS = {
   's9-19': [{ titel: 'Video 0: Kann man Vektoren multiplizieren?', youtube: '9qEDT3Bk39U' }],
   's9-20': [{ titel: 'Video zu Beispiel 1.1: Rechter Winkel im Dreieck', youtube: 'kGk8SBS7aZQ' }],
   's9-21': [{ titel: 'Video zu Beispiel 1.2: Zwei kleine Beweise', youtube: '-cKBWAABAbQ' }],
+  // Serie 9, Abschnitte 2 und 3 (Andreas 15.12.2026): Schüler ab 16.12. 11 Uhr, Lehrkraft und Tester sofort
+  's9-30': [{ titel: 'Video zu Beispiel 2.1: Normalenvektor bestimmen', youtube: 'fuqyyRbMPK4', ab: '2026-12-16T11:00:00+01:00' }],
+  's9-31': [{ titel: 'Video zu Beispiel 3.1: Winkel zwischen zwei Vektoren', youtube: 'Mz6J5SWwMMQ', ab: '2026-12-16T11:00:00+01:00' }],
+  's9-32': [{ titel: 'Video zu Beispiel 3.2: Winkel in einer Pyramide', youtube: 'wAEEi2ihp_4', ab: '2026-12-16T11:00:00+01:00' }],
+  's9-33': [{ titel: 'Video zu Beispiel 3.3: Aufschlag beim Tennis', youtube: 'Rkyeczu_vU8', ab: '2026-12-16T11:00:00+01:00' }],
 };

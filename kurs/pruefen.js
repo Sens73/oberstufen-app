@@ -29,6 +29,7 @@ import * as A from './anmeldung.js';
 import * as F from './fortschritt.js';
 import * as G from '../rechenwerk/rechenwerk.js';
 import { VIDEOS } from './videos.js';
+import { loesungFrei } from './kurse.js';
 import { VRM_ARTEN, minute } from './videorm.js';
 
 // Lernweg (Prüfen, Musterlösungen) für alle erst ab der Freischaltung je Serie (Andreas, 06.12.2026: Serie 8 am
@@ -196,7 +197,7 @@ export function montieren(wurzel) {
     const schritt = el.dataset.lernweg, nr = Number(schritt.match(/^s(\d+)-/)[1]);
     if (!lernwegSichtbar(nr)) continue;
     loesungen(nr).then((d) => {
-      const auf = d?.aufgaben?.filter((a) => a.schritt === schritt) || [];
+      const auf = d?.aufgaben?.filter((a) => a.schritt === schritt && loesungFrei(nr, a.id)) || [];
       if (!auf.length || !el.isConnected) return;
       F.teileMelden(schritt, auf.map((a) => a.id));
       const fk = el.closest('.m-detail')?.querySelector(`[data-fertig="${schritt}"][aria-pressed="false"]`);

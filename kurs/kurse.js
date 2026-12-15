@@ -51,16 +51,21 @@ const sichtbar = (nr) => serie(nr) && (!NUR_LEHRKRAFT.includes(nr) || vorab());
 // Serien, die abschnittsweise freigegeben werden: Schüler sehen nur die freigegebenen Schritte (Lehrkraft und Tester alle).
 // Andreas 13.12.2026: Serie 9, Abschnitt 1 (Auftakt, Einstieg mit Video 0, Skalarprodukt und Orthogonalität).
 // Andreas 13.12.2026 abends: dazu Abituraufgabe A1 (Fahrplan Do 17.12.); aus dem Abitur-Fundus nur die freigegebenen Aufgaben.
-const TEIL_FREI = { 9: { schritt: (x) => !x.abschnitt || x.abschnitt.startsWith('1 ') || x.id === 's9-16', fundus: ['ea-s9-abi1'] } };
+// Andreas 15.12.2026: ganze Serie 9 bis 16.12. 11 Uhr nur für Lehrkraft und Tester, danach für alle (bis: Ende der Teilfreigabe).
+const TEIL_FREI = { 9: { schritt: (x) => !x.abschnitt || x.abschnitt.startsWith('1 ') || x.id === 's9-16', fundus: ['ea-s9-abi1'], bis: '2026-12-16T11:00:00+01:00' } };
 const nurFrei = (x, f) => (x.fundus ? { ...x, fundus: x.fundus.filter((a) => f.fundus.includes(a.kennung)), kennungen: (x.kennungen || []).filter((k) => f.fundus.includes(k)) } : x);
+const teilFreiAktiv = (nr) => { const f = TEIL_FREI[nr]; return f && !vorab() && !(f.bis && Date.now() >= Date.parse(f.bis)) ? f : null; };
 const freieSchritte = (nr, s) => {
-  const f = TEIL_FREI[nr];
-  return f && !vorab() ? { ...s, schritte: s.schritte.filter(f.schritt).map((x) => nurFrei(x, f)) } : s;
+  const f = teilFreiAktiv(nr);
+  return f ? { ...s, schritte: s.schritte.filter(f.schritt).map((x) => nurFrei(x, f)) } : s;
 };
+// Musterlösungen im Lernweg (pruefen.js): solange die Teilfreigabe gilt, aus dem Abitur-Fundus nur die freigegebenen
+// (Lösungs-id abiN ↔ Fundus-Kennung ea-sNN-abiN; die übrigen Schritte sehen Schüler ohnehin nicht).
+export const loesungFrei = (nr, id) => { const f = teilFreiAktiv(nr); return !f || !/^abi\d+$/.test(id) || f.fundus.includes(`ea-s${nr}-${id}`); };
 
 // Serie als PDF (Andreas 06.12.2026): die Fassung neben der Quelle, beim Hochladen nach kurs/serien/pdf/sNN.pdf gelegt.
 // Sichtbar wie die Serie; ist die Serie neu gefasst (NEU), erst ab NEU_AB, damit PDF und Schritte zusammenpassen.
-const PDF_SERIEN = [8];  // Andreas 06.12.2026: vorerst nur Serie 8 (Serien 1–7 erst nach neuem Satz)
+const PDF_SERIEN = [1, 2, 3, 4, 5, 6, 7, 8];  // Andreas 06.12.2026: Serien 1–7 neu gesetzt und abgenommen; Serie 9 ohne PDF
 export const serienPdf = (nr) => PDF_SERIEN.includes(nr) && sichtbar(nr) && (!NEU[nr] || neuSichtbar())
   ? `kurs/serien/pdf/s${String(nr).padStart(2, '0')}.pdf` : null;
 

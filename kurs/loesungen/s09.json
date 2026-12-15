@@ -1,5 +1,5 @@
 {
- "hinweis": "Berechnet von loesungen_einlesen.py aus „Serie 9 - Beispiele 1.1 und 1.2 - Musterlösung.tex“ und „Serie 9 - Abschnitt 1 - Musterlösungen.tex“. Nicht von Hand ändern.",
+ "hinweis": "Berechnet von loesungen_einlesen.py aus „Serie 9 - Beispiele 1.1 und 1.2 - Musterlösung.tex“ und „Serie 9 - Musterlösungen.tex“. Nicht von Hand ändern.",
  "serie": 9,
  "aufgaben": [
   {
@@ -12,7 +12,7 @@
    "bild": {
     "datei": "loesungen/s09/b1-1.svg",
     "b": 1596,
-    "h": 1637
+    "h": 1633
    }
   },
   {
@@ -28,7 +28,7 @@
    "bild": {
     "datei": "loesungen/s09/b1-2.svg",
     "b": 1596,
-    "h": 2054
+    "h": 1972
    }
   },
   {
@@ -48,7 +48,7 @@
    "bild": {
     "datei": "loesungen/s09/a1-1.svg",
     "b": 1596,
-    "h": 2095
+    "h": 2082
    }
   },
   {
@@ -81,7 +81,7 @@
    "bild": {
     "datei": "loesungen/s09/a1-3.svg",
     "b": 1596,
-    "h": 2561
+    "h": 2550
    }
   },
   {
@@ -97,7 +97,7 @@
    "bild": {
     "datei": "loesungen/s09/a1-4.svg",
     "b": 1596,
-    "h": 1142
+    "h": 1137
    }
   },
   {
@@ -115,7 +115,7 @@
    "bild": {
     "datei": "loesungen/s09/a1-5.svg",
     "b": 1596,
-    "h": 2118
+    "h": 2065
    }
   },
   {
@@ -131,7 +131,7 @@
    "bild": {
     "datei": "loesungen/s09/a1-6.svg",
     "b": 1596,
-    "h": 2201
+    "h": 2187
    }
   },
   {
@@ -144,7 +144,357 @@
    "bild": {
     "datei": "loesungen/s09/a1-7.svg",
     "b": 1596,
-    "h": 2158
+    "h": 2155
+   }
+  },
+  {
+   "id": "b2-1",
+   "titel": "Beispiel 2.1 · Normalenvektor bestimmen",
+   "schritt": "s9-30",
+   "teile": [],
+   "aufgabe": "Bestimmen Sie einen Vektor \\(\\vec n\\neq\\vec 0\\), der zu \\(\\vec a=\\vek{3\\\\-6\\\\2}\\) und zu \\(\\vec b=\\vek{-3\\\\4\\\\1}\\) orthogonal ist.",
+   "loesung": "\\nebeneinander[.6]{\n\\noindent\\underline{Lösungsidee}\\par\n\\idee{$\\vec a$ und $\\vec b$ sind nicht kollinear (erste Koordinate: Faktor $-1$, zweite: $4\\neq-1\\cdot(-6)$).\\\\\nGesucht ist ein Vektor $\\vec n\\neq\\vec 0$ mit $\\vec n\\cdot\\vec a=0$ und $\\vec n\\cdot\\vec b=0$.\\\\\nDas sind zwei Gleichungen für die drei Koordinaten von $\\vec n$.}\n\\ansatz{\\vec n\\perp\\vec a\\ \\text{ und }\\ \\vec n\\perp\\vec b\\ \\Longleftrightarrow\\ \\vec n\\cdot\\vec a=0\\ \\text{ und }\\ \\vec n\\cdot\\vec b=0}\n}{\n\\normalenskizze}\n\\nebeneinander[.6]{\n\\lgs{rcrcrcl}{3n_1&-&6n_2&+&2n_3&=&0\\op{b1}{\\cdot1}\\\\\n-3n_1&+&4n_2&+&n_3&=&0\\ziel{b1}\\zpfeil{b1}}\n\\rechnung{-2n_2+3n_3&=0}\n}{\n\\raggedright\\idee{$n_1$, $n_2$, $n_3$ sind die Koordinaten von $\\vec n$. Die beiden Zeilen sind $\\vec n\\cdot\\vec a=0$ und $\\vec n\\cdot\\vec b=0$.}\n\\idee{Vor $n_1$ stehen die Gegenzahlen $3$ und $-3$. Darum die erste Zeile zur zweiten addieren: Die neue Zeile enthält nur noch $n_2$ und $n_3$.}}\n\\nebeneinander[.6]{\n\\rechnung{n_3&=t,\\ t\\neq0:\\qquad n_2=\\tfrac32\\,t\\\\\n3n_1-6\\cdot\\tfrac32\\,t+2t&=0\\ \\Leftrightarrow\\ 3n_1=7t\\ \\Leftrightarrow\\ n_1=\\tfrac73\\,t\\\\\n\\vec n&=\\vek{\\tfrac73\\,t\\\\[1pt]\\tfrac32\\,t\\\\[1pt]t}=t\\cdot\\vek{\\tfrac73\\\\[1pt]\\tfrac32\\\\[1pt]1}\\\\[2mm]\nt=6:\\quad\\vec n&=\\ergebnis{\\vek{14\\\\9\\\\6}}}\n}{\n\\raggedright\\idee{Zwei Gleichungen, drei Unbekannte: Eine Unbekannte bleibt frei. Wir nennen sie $t$.}\n\\idee{Jedes $t\\neq0$ liefert einen Normalenvektor. Gefragt ist nur einer: Mit $t=6$ werden alle Koordinaten ganzzahlig.}}\n\\nebeneinander[.6]{\n\\rechnung[Orange]{\\Pm\\ \\ \\vec n\\cdot\\vec a&=42-54+12=0\\wA\\\\ \\vec n\\cdot\\vec b&=-42+36+6=0\\wA}\n}{\n\\raggedright\\idee{Probe: Beide Skalarprodukte müssen $0$ sein.}}\n\\antwort{Der Vektor $\\vec n=\\vek{14\\\\9\\\\6}$ ist zu $\\vec a$ und zu $\\vec b$ orthogonal.}\n\\idee{Ein Normalenvektor ist also nicht eindeutig: Auch $-\\vec n$, $\\frac12\\vec n$ oder $10\\,\\vec n$ stehen senkrecht auf $\\vec a$ und $\\vec b$. Eindeutig ist nur seine Richtung (bis auf die Orientierung).}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/b2-1.svg",
+    "b": 1596,
+    "h": 2220
+   }
+  },
+  {
+   "id": "a2-1",
+   "titel": "Aufgabe 2.1 · Normalenvektor zu zwei Vektoren",
+   "schritt": "s9-24",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)",
+    "e)",
+    "f)"
+   ],
+   "aufgabe": "Bestimmen Sie einen Vektor \\(\\vec n\\neq\\vec 0\\), der zu \\(\\vec a\\) und zu \\(\\vec b\\) orthogonal ist.\\par\\smallskip\n\\begingroup\\renewcommand{\\arraystretch}{1.1}\n\\begin{tabular*}{\\linewidth}{@{}l@{\\extracolsep{\\fill}}l@{}l@{}}\na)\\ \\(\\vec a=\\vek{5\\\\0\\\\0},\\ \\vec b=\\vek{0\\\\2\\\\0}\\) &\nb)\\ \\(\\vec a=\\vek{2\\\\1\\\\0},\\ \\vec b=\\vek{0\\\\0\\\\4}\\) &\nc)\\ \\(\\vec a=\\vek{3\\\\0\\\\1},\\ \\vec b=\\vek{2\\\\4\\\\2}\\)\\\\[4mm]\nd)\\ \\(\\vec a=\\vek{1\\\\-1\\\\4},\\ \\vec b=\\vek{-1\\\\2\\\\1}\\) &\ne)\\ \\(\\vec a=\\vek{2\\\\6\\\\4},\\ \\vec b=\\vek{-1\\\\5\\\\2}\\) &\nf)\\ \\(\\vec a=\\vek{3\\\\5\\\\-1},\\ \\vec b=\\vek{-2\\\\1\\\\0}\\)\n\\end{tabular*}\n\\endgroup",
+   "loesung": "\\noindent\\underline{Lösungsidee}\\par\n\\idee{Wie in Beispiel 2.1: $\\vec n\\cdot\\vec a=0$ und $\\vec n\\cdot\\vec b=0$ geben ein LGS mit zwei Gleichungen für drei Unbekannte.\nEine Unbekannte bleibt frei ($t$).\\\\ Gefragt ist nur \\emph{ein} Vektor: $t$ so wählen, dass einfache Zahlen entstehen. In a) und b) geht es ohne LGS.}\n\\ansatz{\\vec n\\cdot\\vec a=0\\ \\text{ und }\\ \\vec n\\cdot\\vec b=0,\\quad \\vec n\\neq\\vec 0}\n\\zweigleich{\n\\teil[2mm]{a)}\n\\rechnung{\\vec n=\\ergebnis{\\vek{0\\\\0\\\\1}}}\n\\idee{$\\vec a$ zeigt in $x_1$-, $\\vec b$ in $x_2$-Richtung. Senkrecht zu beiden ist die $x_3$-Richtung.\\\\\nProbe: $0+0+0=0$ (zweimal)}\n\\teil{b)}\n\\rechnung{\\vec n=\\ergebnis{\\vek{1\\\\-2\\\\0}}}\n\\idee{$\\vec n\\perp\\vec b$ verlangt $n_3=0$. Dann wie in Aufgabe 1.2: $2$ und $1$ tauschen, ein Vorzeichen ändern.\\\\\nProbe: $2-2+0=0$, $0+0+0=0$}\n}{\n\\teil[2mm]{c)}\n\\lgs{rcrcrcl}{3n_1&&&+&n_3&=&0\\\\\n2n_1&+&4n_2&+&2n_3&=&0}\n\\rechnung{n_1&=t:\\quad n_3=-3t\\\\\n&2t+4n_2-6t=0\\ \\Leftrightarrow\\ n_2=t\\\\\n\\vec n&=t\\cdot\\vek{1\\\\1\\\\-3},\\quad t=1:\\quad\\vec n=\\ergebnis{\\vek{1\\\\1\\\\-3}}}\n\\idee{Die erste Gleichung hat kein $n_2$: Wir setzen $n_1=t$ und lösen sie nach $n_3$ auf.\\\\\nProbe: $3+0-3=0$, $2+4-6=0$}}\n\\zweigleich{\n\\teil{d)}\n\\lgs{rcrcrcl}{n_1&-&n_2&+&4n_3&=&0\\op{d1}{\\cdot1}\\\\\n-n_1&+&2n_2&+&n_3&=&0\\ziel{d1}\\zpfeil{d1}}\n\\rechnung{n_2+5n_3&=0\\ \\Leftrightarrow\\ n_2=-5n_3\\\\\nn_3&=t:\\quad n_2=-5t\\\\\n&n_1=n_2-4n_3=-5t-4t=-9t\\\\\n\\vec n&=t\\cdot\\vek{-9\\\\-5\\\\1},\\quad t=1:\\quad\\vec n=\\ergebnis{\\vek{-9\\\\-5\\\\1}}}\n\\idee{Probe: $-9+5+4=0$, $9-10+1=0$}\n}{\n\\teil{e)}\n\\lgs{rcrcrcl}{-n_1&+&5n_2&+&2n_3&=&0\\op{e1}{\\cdot2}\\\\\n2n_1&+&6n_2&+&4n_3&=&0\\ziel{e1}\\zpfeil{e1}}\n\\rechnung{16n_2+8n_3&=0\\ \\Leftrightarrow\\ n_3=-2n_2\\\\\nn_2&=t:\\quad n_3=-2t\\\\\n&-n_1+5t-4t=0\\ \\Leftrightarrow\\ n_1=t\\\\\n\\vec n&=t\\cdot\\vek{1\\\\1\\\\-2},\\quad t=1:\\quad\\vec n=\\ergebnis{\\vek{1\\\\1\\\\-2}}}\n\\idee{Die Reihenfolge der Gleichungen ist frei: Wir beginnen mit der, die man nur verdoppeln muss.\\\\\nProbe: $2+6-8=0$, $-1+5-4=0$}}\n\\zweigleich{\n\\teil{f)}\n\\lgs{rcrcrcl}{3n_1&+&5n_2&-&n_3&=&0\\\\\n-2n_1&+&n_2&&&=&0}\n\\rechnung{n_1&=t:\\quad n_2=2t\\\\\n&3t+10t-n_3=0\\ \\Leftrightarrow\\ n_3=13t\\\\\n\\vec n&=t\\cdot\\vek{1\\\\2\\\\13},\\quad t=1:\\quad\\vec n=\\ergebnis{\\vek{1\\\\2\\\\13}}}\n\\idee{Die zweite Gleichung hat nur $n_1$ und $n_2$: $n_1=t$ setzen.\\\\\nProbe: $3+10-13=0$, $-2+2+0=0$}\n}{\n\\vspace*{12mm}\\raggedright\n\\idee{\\textbf{Gut zu wissen:} Gefragt ist \\emph{ein} Normalenvektor. Jedes Vielfache $t\\cdot\\vec n$ mit $t\\neq0$ ist ebenso richtig,\nz.\\,B. in c) auch $(-2;\\,-2;\\,6)$.}\n\\idee{Welche Unbekannte man frei wählt, ist egal. Am einfachsten ist eine, die in einer Gleichung fehlt oder allein übrig bleibt.}\n\\idee{Die Probe lohnt sich immer: Beide Skalarprodukte müssen $0$ sein.}}",
+   "bild": {
+    "datei": "loesungen/s09/a2-1.svg",
+    "b": 1596,
+    "h": 3521
+   }
+  },
+  {
+   "id": "a2-2",
+   "titel": "Aufgabe 2.2 · Orthogonal mit vorgegebener Länge",
+   "schritt": "s9-24",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "Bestimmen Sie einen Vektor \\(\\vec n\\), der zu \\(\\vec a\\) orthogonal ist und die angegebene Länge hat.\\par\\smallskip\n\\begin{tabular*}{\\linewidth}{@{}l@{\\extracolsep{\\fill}}l@{}l@{}}\na)\\ \\(\\vec a=\\vek{2\\\\1\\\\2},\\ |\\vec n|=\\sqrt5\\) &\nb)\\ \\(\\vec a=\\vek{12\\\\-3\\\\4},\\ |\\vec n|=5\\) &\nc)\\ \\(\\vec a=\\vek{3\\\\-6\\\\2},\\ |\\vec n|=3\\sqrt5\\)\n\\end{tabular*}",
+   "loesung": "\\nebeneinander[.62]{\n\\noindent\\underline{Lösungsidee}\\par\n\\idee{Zuerst irgendeinen Vektor $\\vec n_0\\perp\\vec a$ suchen, ohne Rechnung wie in Aufgabe 1.2:\neine Koordinate $0$ setzen, die beiden anderen tauschen, bei einer das Vorzeichen ändern.\\\\\nDann $\\vec n_0$ mit einem Faktor $k$ auf die verlangte Länge strecken. Ein Vielfaches bleibt orthogonal zu $\\vec a$.}\n\\ansatz{\\vec n=k\\cdot\\vec n_0\\quad\\text{mit}\\quad \\vec n_0\\perp\\vec a,\\quad k=\\frac{|\\vec n|}{|\\vec n_0|}}\n}{\n[Skizze]}\n\\dreigleich{\n\\teil[2mm]{a)}\n\\rechnung{\\vec n_0&=\\vek{1\\\\-2\\\\0}\\\\ |\\vec n_0|&=\\sqrt{1+4+0}=\\sqrt5\\\\ k&=1:\\ \\ \\vec n=\\ergebnis{\\vek{1\\\\-2\\\\0}}}\n\\idee{Probe: $2-2+0=0$}\n}{\n\\teil[2mm]{b)}\n\\rechnung{\\vec n_0&=\\vek{0\\\\4\\\\3}\\\\ |\\vec n_0|&=\\sqrt{0+16+9}=5\\\\ k&=1:\\ \\ \\vec n=\\ergebnis{\\vek{0\\\\4\\\\3}}}\n\\idee{Probe: $0-12+12=0$}\n}{\n\\teil[2mm]{c)}\n\\rechnung{\\vec n_0&=\\vek{2\\\\1\\\\0}\\\\ |\\vec n_0|&=\\sqrt{4+1+0}=\\sqrt5\\\\ k&=\\tfrac{3\\sqrt5}{\\sqrt5}=3:\\ \\ \\vec n=\\ergebnis{\\vek{6\\\\3\\\\0}}}\n\\idee{Probe: $18-18+0=0$}}\n\n\\idee{Andere Lösungen sind möglich, z.\\,B. jeweils $-\\vec n$ oder ein $\\vec n_0$ mit der $0$ an anderer Stelle.\nIn a) und b) wurde die $0$ so gewählt, dass $\\vec n_0$ schon die richtige Länge hat.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/a2-2.svg",
+    "b": 1596,
+    "h": 1650
+   }
+  },
+  {
+   "id": "b3-1",
+   "titel": "Beispiel 3.1 · Winkel zwischen zwei Vektoren",
+   "schritt": "s9-31",
+   "teile": [],
+   "aufgabe": "Berechnen Sie die Größe des Winkels \\(\\alpha\\) zwischen den Vektoren\n\\[\\vec a=\\vek{-2\\\\6\\\\4}\\qquad\\text{und}\\qquad\\vec b=\\vek{3\\\\1\\\\-1}.\\]",
+   "loesung": "\\noindent\\underline{Lösungsidee}\\par\n\\idee{Formel aus der Wissensbox: Wir brauchen das Skalarprodukt und die beiden Beträge.}\n\\ansatz{\\cos(\\alpha)=\\frac{\\vec a\\cdot\\vec b}{|\\vec a|\\cdot|\\vec b|}}\n\\nebeneinander[.6]{\n\\rechnung{\\vec a\\cdot\\vec b&=(-2)\\cdot3+6\\cdot1+4\\cdot(-1)=-6+6-4=-4\\\\\n|\\vec a|&=\\sqrt{(-2)^2+6^2+4^2}=\\sqrt{56}\\\\\n|\\vec b|&=\\sqrt{3^2+1^2+(-1)^2}=\\sqrt{11}}\n}{\n\\raggedright\\idee{Erst die drei Bausteine einzeln ausrechnen, dann einsetzen. So bleibt der Bruch übersichtlich.}}\n\\nebeneinander[.6]{\n\\rechnung{\\cos(\\alpha)&=\\frac{-4}{\\sqrt{56}\\cdot\\sqrt{11}}\\\\\n\\alpha&=\\cos^{-1}\\left(\\frac{-4}{\\sqrt{56}\\cdot\\sqrt{11}}\\right)\\approx\\ergebnis{99{,}3^\\circ}}\n}{\n\\raggedright\\idee{Taschenrechner im Gradmaß (DEG), dann $\\cos^{-1}$.}\n\\idee{Kontrolle: Das Skalarprodukt ist negativ, also muss der Winkel stumpf sein, größer als $90^\\circ$. Das stimmt.}}\n\\antwort{Der Winkel zwischen $\\vec a$ und $\\vec b$ beträgt etwa $99{,}3^\\circ$.}",
+   "bild": {
+    "datei": "loesungen/s09/b3-1.svg",
+    "b": 1596,
+    "h": 1374
+   }
+  },
+  {
+   "id": "b3-2",
+   "titel": "Beispiel 3.2 · Winkel in einer Pyramide",
+   "schritt": "s9-32",
+   "teile": [],
+   "aufgabe": "Berechnen Sie für die Pyramide \\(OABS\\) mit \\(A(4\\mid6\\mid0)\\), \\(B(0\\mid7\\mid0)\\) und \\(S(2\\mid4\\mid6)\\)\ndie Größe des Winkels \\(\\alpha\\) an der Spitze \\(S\\) zwischen den Kanten \\(SA\\) und \\(SB\\).",
+   "loesung": "\\nebeneinander[.58]{\n\\noindent\\underline{Lösungsidee}\\par\n\\idee{Der Winkel liegt an der Spitze $S$: Beide Vektoren müssen in $S$ beginnen,\\\\ also $\\ov{SA}$ und $\\ov{SB}$ (nicht $\\ov{AS}$).\\\\\nDann die Formel aus der Wissensbox.}\n\\ansatz{\\cos(\\alpha)=\\frac{\\ov{SA}\\cdot\\ov{SB}}{|\\ov{SA}|\\cdot|\\ov{SB}|}}\n}{\n[Skizze]}\n\\rechnung{\\ov{SA}&=\\vek{4-2\\\\6-4\\\\0-6}=\\vek{2\\\\2\\\\-6},\\qquad \\ov{SB}=\\vek{0-2\\\\7-4\\\\0-6}=\\vek{-2\\\\3\\\\-6}}\n\\nebeneinander[.67]{\n\\rechnung{\\ov{SA}\\cdot\\ov{SB}&=2\\cdot(-2)+2\\cdot3+(-6)\\cdot(-6)=-4+6+36=38\\\\\n|\\ov{SA}|&=\\sqrt{2^2+2^2+(-6)^2}=\\sqrt{44}\\\\ |\\ov{SB}|&=\\sqrt{(-2)^2+3^2+(-6)^2}=7}\n}{\n\\raggedright\\idee{Erst die drei Bausteine einzeln ausrechnen, dann einsetzen. So bleibt der Bruch übersichtlich.}}\n\\nebeneinander[.6]{\n\\rechnung{\\cos(\\alpha)&=\\frac{38}{\\sqrt{44}\\cdot7}\\\\\n\\alpha&=\\cos^{-1}\\left(\\frac{38}{\\sqrt{44}\\cdot7}\\right)\\approx\\ergebnis{35{,}1^\\circ}}\n}{\n\\raggedright\\idee{Taschenrechner im Gradmaß (DEG).}\n\\idee{Das Skalarprodukt ist positiv, also ist der Winkel spitz. Das passt zur Skizze.}}\n\\antwort{Der Winkel an der Spitze $S$ zwischen den Kanten $SA$ und $SB$ beträgt etwa $35{,}1^\\circ$.}",
+   "bild": {
+    "datei": "loesungen/s09/b3-2.svg",
+    "b": 1596,
+    "h": 1598
+   }
+  },
+  {
+   "id": "b3-3",
+   "titel": "Beispiel 3.3 · Aufschlag beim Tennis (Abitur Niedersachsen 2021)",
+   "schritt": "s9-33",
+   "teile": [],
+   "aufgabe": "Beim Aufschlag wird ein Tennisball im Punkt \\(P(13\\mid0\\mid10{,}4)\\) getroffen und fliegt geradlinig in Richtung\n\\(\\vec v=\\vek{13\\\\58{,}5\\\\-10{,}4}\\), bis er auf dem Boden auftrifft. Der Boden wird durch die \\(xy\\)-Ebene dargestellt,\ndie Längeneinheit ist ein Fuß. Berechnen Sie die Größe des Winkels, unter dem der Ball auf den Boden auftrifft.",
+   "loesung": "\\nebeneinander[.58]{\n\\noindent\\underline{Lösungsidee}\\par\n\\idee{Für einen Winkel braucht man zwei Vektoren. Gegeben ist nur die Flugrichtung $\\vec v$.\\\\\nDen zweiten Vektor bilden wir selbst: den Schatten von $\\vec v$ auf dem Boden. Er entsteht, wenn man die $z$-Koordinate durch $0$ ersetzt.}\n\\ansatz{\\vec s=\\vek{13\\\\58{,}5\\\\0},\\qquad\\cos(\\alpha)=\\frac{\\vec v\\cdot\\vec s}{|\\vec v|\\cdot|\\vec s|}}\n}{\n\\centering\n[Skizze]\n\\raggedright\\idee{In der Skizze: $\\vec s$ ist der Schatten von $\\vec v$ bei Sonne im Zenit.}}\n\\nebeneinander[.6]{\n\\rechnung{\\vec v\\cdot\\vec s&=13\\cdot13+58{,}5\\cdot58{,}5+(-10{,}4)\\cdot0=3591{,}25\\\\\n|\\vec v|&=\\sqrt{13^2+58{,}5^2+(-10{,}4)^2}=\\sqrt{3699{,}41}\\\\\n|\\vec s|&=\\sqrt{13^2+58{,}5^2}=\\sqrt{3591{,}25}}\n}{\n\\raggedright\\idee{Erst die drei Bausteine einzeln ausrechnen, dann einsetzen. Unter der Wurzel nicht runden.}}\n\\nebeneinander[.6]{\n\\rechnung{\\cos(\\alpha)&=\\frac{3591{,}25}{\\sqrt{3699{,}41}\\cdot\\sqrt{3591{,}25}}\\\\\n\\alpha&=\\cos^{-1}\\left(\\frac{3591{,}25}{\\sqrt{3699{,}41}\\cdot\\sqrt{3591{,}25}}\\right)\\approx\\ergebnis{9{,}8^\\circ}}\n}{\n\\raggedright\\idee{Taschenrechner im Gradmaß (DEG).}\n\\idee{Ein flacher Winkel, das passt: Der Ball fliegt fast waagerecht.}}\n\\antwort{Der Ball trifft unter einem Winkel von etwa $9{,}8^\\circ$ auf den Boden.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/b3-3.svg",
+    "b": 1596,
+    "h": 1656
+   }
+  },
+  {
+   "id": "a3-1",
+   "titel": "Aufgabe 3.1 · Winkel berechnen",
+   "schritt": "s9-26",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)",
+    "e)",
+    "f)",
+    "g)",
+    "h)"
+   ],
+   "aufgabe": "Berechnen Sie den Winkel zwischen den Vektoren \\(\\vec a\\) und \\(\\vec b\\). Schätzen Sie bei e) bis h)\nden Winkel zuerst mithilfe einer Skizze.\\par\\smallskip\n\\begingroup\\renewcommand{\\arraystretch}{1.1}\n\\begin{tabular*}{\\linewidth}{@{}l@{\\extracolsep{\\fill}}l@{}l@{}l@{}}\na)\\ \\(\\vek{2\\\\4\\\\1},\\vek{1\\\\3\\\\0}\\) &\nb)\\ \\(\\vek{-4\\\\7\\\\-2},\\vek{1\\\\-6\\\\-3}\\) &\nc)\\ \\(\\vek{3\\\\6\\\\5},\\vek{-2\\\\-4\\\\-7}\\) &\nd)\\ \\(\\vek{4\\\\0\\\\-8},\\vek{1\\\\1\\\\1}\\)\\\\[4mm]\ne)\\ \\(\\vek{6\\\\1},\\vek{3\\\\5}\\) &\nf)\\ \\(\\vek{6\\\\0},\\vek{4\\\\6}\\) &\ng)\\ \\(\\vek{5\\\\2},\\vek{-3\\\\4}\\) &\nh)\\ \\(\\vek{5\\\\2},\\vek{2\\\\-5}\\)\n\\end{tabular*}\n\\endgroup",
+   "loesung": "\\nebeneinander[.6]{\n\\noindent\\underline{Lösungsidee}\\par\n\\idee{Skalarprodukt und beide Beträge ausrechnen, dann die Formel aus der Wissensbox.\nTaschenrechner im Gradmaß (DEG).}\n\\ansatz{\\cos(\\alpha)=\\frac{\\vec a\\cdot\\vec b}{|\\vec a|\\cdot|\\vec b|}}\n}{\n\\raggedright\\idee{Vorzeichen des Skalarprodukts als Kontrolle:\\\\ positiv: spitzer Winkel, negativ: stumpfer Winkel, $0$: rechter Winkel.}}\n\\zweigleich{\n\\teil[2mm]{a)}\n\\rechnung{\\vec a\\cdot\\vec b&=2+12+0=14\\\\ |\\vec a|&=\\sqrt{4+16+1}=\\sqrt{21}\\\\ |\\vec b|&=\\sqrt{1+9+0}=\\sqrt{10}\\\\\n\\alpha&=\\cos^{-1}\\left(\\frac{14}{\\sqrt{21}\\cdot\\sqrt{10}}\\right)\\approx\\ergebnis{15{,}0^\\circ}}\n\\teil{c)}\n\\rechnung{\\vec a\\cdot\\vec b&=-6-24-35=-65\\\\ |\\vec a|&=\\sqrt{9+36+25}=\\sqrt{70}\\\\ |\\vec b|&=\\sqrt{4+16+49}=\\sqrt{69}\\\\\n\\alpha&=\\cos^{-1}\\left(\\frac{-65}{\\sqrt{70}\\cdot\\sqrt{69}}\\right)\\approx\\ergebnis{159{,}3^\\circ}}\n}{\n\\teil[2mm]{b)}\n\\rechnung{\\vec a\\cdot\\vec b&=-4-42+6=-40\\\\ |\\vec a|&=\\sqrt{16+49+4}=\\sqrt{69}\\\\ |\\vec b|&=\\sqrt{1+36+9}=\\sqrt{46}\\\\\n\\alpha&=\\cos^{-1}\\left(\\frac{-40}{\\sqrt{69}\\cdot\\sqrt{46}}\\right)\\approx\\ergebnis{135{,}2^\\circ}}\n\\teil{d)}\n\\rechnung{\\vec a\\cdot\\vec b&=4+0-8=-4\\\\ |\\vec a|&=\\sqrt{16+0+64}=\\sqrt{80}\\\\ |\\vec b|&=\\sqrt3\\\\\n\\alpha&=\\cos^{-1}\\left(\\frac{-4}{\\sqrt{80}\\cdot\\sqrt3}\\right)\\approx\\ergebnis{105{,}0^\\circ}}}\n\n\\noindent\\idee{e) bis h): Erst die Pfeile vom Ursprung aus ins Karogitter zeichnen und den Winkel schätzen, dann rechnen.}\n\n\\newcommand{\\gitter}[3]{[Skizze]}\n\\begingroup\\setlength{\\tabcolsep}{2pt}\n\\begin{tabular*}{\\linewidth}{@{}c@{\\extracolsep{\\fill}}c@{}c@{}c@{}}\n\\gitter{6,1}{3,5}{above} & \\gitter{6,0}{4,6}{above} & \\gitter{5,2}{-3,4}{above} & \\gitter{5,2}{2,-5}{below}\\\\\n\\idee{e) geschätzt etwa $50^\\circ$} & \\idee{f) geschätzt etwa $55^\\circ$} & \\idee{g) geschätzt etwa $105^\\circ$} & \\idee{h) geschätzt $90^\\circ$}\n\\end{tabular*}\\endgroup\n\\zweigleich{\n\\teil{e)}\n\\rechnung{\\alpha&=\\cos^{-1}\\left(\\frac{18+5}{\\sqrt{37}\\cdot\\sqrt{34}}\\right)\\approx\\ergebnis{49{,}6^\\circ}}\n\\teil{g)}\n\\rechnung{\\alpha&=\\cos^{-1}\\left(\\frac{-15+8}{\\sqrt{29}\\cdot5}\\right)\\approx\\ergebnis{105{,}1^\\circ}}\n}{\n\\teil{f)}\n\\rechnung{\\alpha&=\\cos^{-1}\\left(\\frac{24+0}{6\\cdot\\sqrt{52}}\\right)\\approx\\ergebnis{56{,}3^\\circ}}\n\\teil{h)}\n\\rechnung{\\vec a\\cdot\\vec b&=10-10=0\\quad\\Rightarrow\\quad\\alpha=\\ergebnis{90^\\circ}}\n\\idee{Skalarprodukt $0$: Die Formel braucht man nicht mehr.}}",
+   "bild": {
+    "datei": "loesungen/s09/a3-1.svg",
+    "b": 1596,
+    "h": 2869
+   }
+  },
+  {
+   "id": "a3-2",
+   "titel": "Aufgabe 3.2 · Strecken und Umdrehen",
+   "schritt": "s9-26",
+   "teile": [],
+   "aufgabe": "Gegeben sind \\(\\vec a=\\vek{-4\\\\0\\\\-3}\\) und \\(\\vec b=\\vek{2\\\\4\\\\1}\\).\nBerechnen Sie den Winkel zwischen \\(\\vec a\\) und \\(\\vec b\\). Überlegen Sie dann ohne Rechnung, welchen Winkel\ndie Vektoren \\(2\\vec a\\) und \\(2\\vec b\\), \\(\\vec a\\) und \\(-\\vec b\\), \\(-\\vec a\\) und \\(\\vec b\\) sowie \\(-\\vec a\\) und \\(-\\vec b\\)\neinschließen. Kontrollieren Sie mit dem Taschenrechner.",
+   "loesung": "\\rechnung{\\vec a\\cdot\\vec b&=-8+0-3=-11,\\qquad |\\vec a|=\\sqrt{16+0+9}=5,\\qquad |\\vec b|=\\sqrt{4+16+1}=\\sqrt{21}\\\\\n\\alpha&=\\cos^{-1}\\left(\\frac{-11}{5\\sqrt{21}}\\right)\\approx\\ergebnis{118{,}7^\\circ}}\n\\ue{Ohne Rechnung}\n\\nebeneinander[.56]{\n\\rechnung{2\\vec a\\text{ und }2\\vec b&:\\quad\\ergebnis{118{,}7^\\circ}\\\\\n\\vec a\\text{ und }-\\vec b&:\\quad180^\\circ-118{,}7^\\circ=\\ergebnis{61{,}3^\\circ}\\\\\n-\\vec a\\text{ und }\\vec b&:\\quad\\ergebnis{61{,}3^\\circ}\\\\\n-\\vec a\\text{ und }-\\vec b&:\\quad\\ergebnis{118{,}7^\\circ}}\n\\idee{Strecken mit $2$ ändert die Richtung nicht, also auch nicht den Winkel.\\\\\nEin Minuszeichen dreht einen Pfeil um. Der neue Winkel ergänzt den alten zu $180^\\circ$ (Nebenwinkel).\\\\\nZwei Minuszeichen drehen beide Pfeile um: Der Winkel bleibt.}\n}{\n[Skizze]}\n\\ue{Kontrolle mit dem Taschenrechner}\n\\rechnung{\\vec a\\cdot(-\\vec b)&=(-\\vec a)\\cdot\\vec b=11:\\quad \\cos^{-1}\\left(\\frac{11}{5\\sqrt{21}}\\right)\\approx61{,}3^\\circ\\\\\n(2\\vec a)\\cdot(2\\vec b)&=4\\cdot(-11)=-44,\\ \\ |2\\vec a|\\cdot|2\\vec b|=10\\cdot2\\sqrt{21}:\\quad\\cos^{-1}\\left(\\frac{-44}{20\\sqrt{21}}\\right)\\approx118{,}7^\\circ\\\\\n(-\\vec a)\\cdot(-\\vec b)&=-11:\\quad118{,}7^\\circ}\n\\idee{Die Beträge ändern sich durch ein Minuszeichen nicht.}",
+   "bild": {
+    "datei": "loesungen/s09/a3-2.svg",
+    "b": 1596,
+    "h": 1836
+   }
+  },
+  {
+   "id": "a3-3",
+   "titel": "Aufgabe 3.3 · Vorzeichen und Größe",
+   "schritt": "s9-26",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\begin{enumerate}\n\\item[a)] Begründen Sie: Der Winkel zwischen zwei Vektoren \\(\\vec a\\neq\\vec 0\\) und \\(\\vec b\\neq\\vec 0\\) ist genau dann spitz,\nwenn \\(\\vec a\\cdot\\vec b>0\\) ist. Wann ist er stumpf?\n\\item[b)] Sandra behauptet: „Je größer der Winkel zwischen zwei Vektoren der Länge 1 ist, desto kleiner ist ihr\nSkalarprodukt.“ Nehmen Sie Stellung.\n\\end{enumerate}",
+   "loesung": "\\nebeneinander[.58]{\n\\teil[0mm]{a)}\n\\rechnung{\\vec a\\cdot\\vec b&=\\underbrace{|\\vec a|\\cdot|\\vec b|}_{>0}\\cdot\\cos(\\alpha)}\nWeil $|\\vec a|\\cdot|\\vec b|>0$ ist, hat $\\vec a\\cdot\\vec b$ dasselbe Vorzeichen wie $\\cos(\\alpha)$.\\\\\nFür $0^\\circ\\le\\alpha<90^\\circ$ ist $\\cos(\\alpha)>0$, für $90^\\circ<\\alpha\\le180^\\circ$ ist $\\cos(\\alpha)<0$.\n\\rechnung{\\alpha\\text{ spitz}&\\ \\Longleftrightarrow\\ \\vec a\\cdot\\vec b>0\\\\\n\\alpha\\text{ stumpf}&\\ \\Longleftrightarrow\\ \\vec a\\cdot\\vec b<0}\n\\antwort{Der Winkel ist genau dann spitz, wenn $\\vec a\\cdot\\vec b>0$ ist, und genau dann stumpf, wenn $\\vec a\\cdot\\vec b<0$ ist.}\n}{\n[Skizze]\n\n\\idee{In der Skizze: Der Kosinus ist bis $90^\\circ$ positiv, danach negativ.}}\n\\teil{b)}\n\\nebeneinander[.58]{\n\\rechnung{|\\vec a|=|\\vec b|=1\\quad\\Rightarrow\\quad\\vec a\\cdot\\vec b&=1\\cdot1\\cdot\\cos(\\alpha)=\\cos(\\alpha)}\nDie Kosinusfunktion ist auf $[0^\\circ;180^\\circ]$ streng monoton fallend: Je größer $\\alpha$, desto kleiner $\\cos(\\alpha)$.\n\\antwort{Sandra hat recht: Bei Vektoren der Länge 1 ist das Skalarprodukt gleich $\\cos(\\alpha)$, und das wird mit wachsendem Winkel kleiner.}\n}{\n\\raggedright\\idee{Ohne „Länge 1“ stimmt die Aussage nicht:\\\\\n$\\vec a=(1;\\,0;\\,0)$, $\\vec b=(1;\\,1;\\,0)$: $45^\\circ$, Skalarprodukt $1$.\\\\\n$\\vec a$ und $\\vec c=(2;\\,10;\\,0)$: etwa $78{,}7^\\circ$, Skalarprodukt $2$.}}",
+   "bild": {
+    "datei": "loesungen/s09/a3-3.svg",
+    "b": 1596,
+    "h": 1541
+   }
+  },
+  {
+   "id": "a3-4",
+   "titel": "Aufgabe 3.4 · Fehlerdetektiv",
+   "schritt": "s9-26",
+   "teile": [],
+   "aufgabe": "\\nebeneinander[.5]{\nMike soll die Innenwinkel des Dreiecks mit den Eckpunkten \\(A(-2\\mid1\\mid3)\\),\n\\(B(-5\\mid5\\mid4)\\) und \\(C(3\\mid2\\mid1)\\) berechnen. Er wundert sich über sein Ergebnis.\nFinden Sie den Fehler und berechnen Sie alle drei Innenwinkel richtig.}{\n\\raggedright\n(1)\\enspace \\(\\cos(\\alpha)=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{|\\overrightarrow{AB}|\\cdot|\\overrightarrow{AC}|}\\approx-0{,}47\\)\\par\\smallskip\n(2)\\enspace \\(\\alpha\\approx117{,}7^\\circ\\)\\par\\smallskip\n(3)\\enspace \\(\\cos(\\beta)=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{BC}}{|\\overrightarrow{AB}|\\cdot|\\overrightarrow{BC}|}\\approx-0{,}84\\)\\par\\smallskip\n(4)\\enspace \\(\\beta\\approx147{,}6^\\circ\\)}",
+   "loesung": "\\nebeneinander[.58]{\n\\noindent\\underline{Der Fehler}\\par\n\\idee{Warum wundert sich Mike? Zwei stumpfe Innenwinkel sind unmöglich: $117{,}7^\\circ+147{,}6^\\circ>180^\\circ$.}\n\\textbf{Fehler in Zeile (3):} Für den Winkel bei $B$ müssen beide Vektoren in $B$ beginnen.\nMike nimmt $\\ov{AB}$ statt $\\ov{BA}$. So berechnet er den Nebenwinkel $180^\\circ-\\beta$.\n}{\n[Skizze]}\n\\ue{Richtige Rechnung}\n\\rechnung{\\ov{AB}&=\\vek{-3\\\\4\\\\1},\\quad \\ov{AC}=\\vek{5\\\\1\\\\-2},\\quad \\ov{BA}=\\vek{3\\\\-4\\\\-1},\\quad \\ov{BC}=\\vek{8\\\\-3\\\\-3},\\quad\n\\ov{CA}=\\vek{-5\\\\-1\\\\2},\\quad \\ov{CB}=\\vek{-8\\\\3\\\\3}}\n\\rechnung{|\\ov{AB}|&=\\sqrt{26},\\qquad |\\ov{AC}|=\\sqrt{30},\\qquad |\\ov{BC}|=\\sqrt{82}}\n\\nebeneinander[.7]{\n\\rechnung{\\alpha&=\\cos^{-1}\\left(\\frac{\\ov{AB}\\cdot\\ov{AC}}{|\\ov{AB}|\\cdot|\\ov{AC}|}\\right)=\\cos^{-1}\\left(\\frac{-15+4-2}{\\sqrt{26}\\cdot\\sqrt{30}}\\right)\\approx\\ergebnis{117{,}7^\\circ}\\\\[1mm]\n\\beta&=\\cos^{-1}\\left(\\frac{\\ov{BA}\\cdot\\ov{BC}}{|\\ov{BA}|\\cdot|\\ov{BC}|}\\right)=\\cos^{-1}\\left(\\frac{24+12+3}{\\sqrt{26}\\cdot\\sqrt{82}}\\right)\\approx\\ergebnis{32{,}4^\\circ}\\\\[1mm]\n\\gamma&=\\cos^{-1}\\left(\\frac{\\ov{CA}\\cdot\\ov{CB}}{|\\ov{CA}|\\cdot|\\ov{CB}|}\\right)=\\cos^{-1}\\left(\\frac{40-3+6}{\\sqrt{30}\\cdot\\sqrt{82}}\\right)\\approx\\ergebnis{29{,}9^\\circ}}\n}{\n\\raggedright\\idee{$\\alpha$ hatte Mike richtig.}\n\\idee{Kontrolle:\\\\ $117{,}7^\\circ+32{,}4^\\circ+29{,}9^\\circ=180^\\circ$}}\n\\antwort{Die Innenwinkel betragen $\\alpha\\approx117{,}7^\\circ$, $\\beta\\approx32{,}4^\\circ$ und $\\gamma\\approx29{,}9^\\circ$.}",
+   "bild": {
+    "datei": "loesungen/s09/a3-4.svg",
+    "b": 1596,
+    "h": 1888
+   }
+  },
+  {
+   "id": "a3-5",
+   "titel": "Aufgabe 3.5 · Geknicktes Viereck",
+   "schritt": "s9-26",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Gegeben sind die Punkte \\(A(2\\mid-1\\mid0)\\), \\(B(0\\mid0\\mid0)\\), \\(C(-2\\mid1\\mid-1)\\) und \\(D(-2\\mid2\\mid4)\\).\n\\begin{enumerate}\n\\item[a)] Zeigen Sie, dass die vier Punkte nicht in einer Ebene liegen.\n\\item[b)] Berechnen Sie die Innenwinkel des Vierecks \\(ABCD\\) und ihre Summe. Vergleichen Sie mit einem ebenen Viereck.\n\\end{enumerate}",
+   "loesung": "\\teil[0mm]{a)}\n\\nebeneinander[.6]{\n\\idee{Lägen die vier Punkte in einer Ebene, dann wäre $\\ov{AD}$ eine Linearkombination von $\\ov{AB}$ und $\\ov{AC}$ (Serie 7).\nWir zeigen, dass das nicht geht.}\n\\ansatz{\\ov{AD}=r\\cdot\\ov{AB}+s\\cdot\\ov{AC}}\n}{\n[Skizze]\\par\n\\idee{In der Skizze: $D$ liegt nicht in der Ebene durch $A$, $B$, $C$.}}\n\\rechnung{\\ov{AB}&=\\vek{-2\\\\1\\\\0},\\quad \\ov{AC}=\\vek{-4\\\\2\\\\-1},\\quad \\ov{AD}=\\vek{-4\\\\3\\\\4}:\\qquad\n\\vek{-4\\\\3\\\\4}=r\\cdot\\vek{-2\\\\1\\\\0}+s\\cdot\\vek{-4\\\\2\\\\-1}}\n\\nebeneinander[.6]{\n\\lgs{lrcrcrl}{\n&-2r&-&4s&=&-4&\\\\\n\\Pm\\ \\ &r&+&2s&=&3&\\\\\n&&-&s&=&4&\\quad\\Leftrightarrow\\quad s=-4}\n\\rechnung{-2r-4\\cdot(-4)&=-4\\ \\Leftrightarrow\\ r=10\\\\\n\\Pm\\ \\ 10+2\\cdot(-4)&=2\\neq3\\fA}\n}{\n\\raggedright\\idee{Drei Gleichungen, zwei Unbekannte: Die dritte Gleichung liefert $s$ sofort, die erste dann $r$.\nDie zweite ist die Probe ($\\Pm$). Sie geht nicht auf.}}\n\\antwort{$\\ov{AD}$ ist keine Linearkombination von $\\ov{AB}$ und $\\ov{AC}$: Die vier Punkte liegen nicht in einer Ebene.}\n\\teil{b)}\n\\nebeneinander[.62]{\n\\rechnung{\\ov{AB}&=\\vek{-2\\\\1\\\\0},\\ \\ \\ov{AD}=\\vek{-4\\\\3\\\\4},\\ \\ \\ov{BA}=\\vek{2\\\\-1\\\\0},\\ \\ \\ov{BC}=\\vek{-2\\\\1\\\\-1}\\\\\n\\ov{CB}&=\\vek{2\\\\-1\\\\1},\\ \\ \\ov{CD}=\\vek{0\\\\1\\\\5},\\ \\ \\ov{DC}=\\vek{0\\\\-1\\\\-5},\\ \\ \\ov{DA}=\\vek{4\\\\-3\\\\-4}}\n}{\n\\raggedright\\idee{Am Scheitel beginnen: bei $A$ $\\ov{AB}$, $\\ov{AD}$; bei $B$ $\\ov{BA}$, $\\ov{BC}$; bei $C$ $\\ov{CB}$, $\\ov{CD}$; bei $D$ $\\ov{DC}$, $\\ov{DA}$.}}\n\\rechnung{\\alpha&=\\cos^{-1}\\left(\\frac{8+3+0}{\\sqrt5\\cdot\\sqrt{41}}\\right)=\\cos^{-1}\\left(\\frac{11}{\\sqrt{205}}\\right)\\approx\\ergebnis{39{,}8^\\circ}\\\\\n\\beta&=\\cos^{-1}\\left(\\frac{-4-1+0}{\\sqrt5\\cdot\\sqrt6}\\right)=\\cos^{-1}\\left(\\frac{-5}{\\sqrt{30}}\\right)\\approx\\ergebnis{155{,}9^\\circ}\\\\\n\\gamma&=\\cos^{-1}\\left(\\frac{0-1+5}{\\sqrt6\\cdot\\sqrt{26}}\\right)=\\cos^{-1}\\left(\\frac{4}{\\sqrt{156}}\\right)\\approx\\ergebnis{71{,}3^\\circ}\\\\\n\\delta&=\\cos^{-1}\\left(\\frac{0+3+20}{\\sqrt{26}\\cdot\\sqrt{41}}\\right)=\\cos^{-1}\\left(\\frac{23}{\\sqrt{1066}}\\right)\\approx\\ergebnis{45{,}2^\\circ}\\\\[1mm]\n\\alpha+\\beta+\\gamma+\\delta&\\approx\\ergebnis{312{,}2^\\circ}}\n\\antwort{Die Winkelsumme beträgt etwa $312{,}2^\\circ$, in jedem ebenen Viereck dagegen $360^\\circ$. Das Viereck $ABCD$ ist „geknickt“.}\n\\idee{Der Winkelsummensatz gilt nur für ebene Vierecke. Ein Viereck im Raum kann eine kleinere Winkelsumme haben.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/a3-5.svg",
+    "b": 1596,
+    "h": 2922
+   }
+  },
+  {
+   "id": "a3-6",
+   "titel": "Aufgabe 3.6 · Flächeninhalt eines Dreiecks",
+   "schritt": "s9-26",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "\\begin{enumerate}\n\\item[a)] Begründen Sie mithilfe einer Skizze: Für den Flächeninhalt eines Dreiecks \\(ABC\\) mit dem Innenwinkel \\(\\alpha\\) bei \\(A\\) gilt\n\\(A_{\\triangle}=\\frac12\\cdot|\\overrightarrow{AB}|\\cdot|\\overrightarrow{AC}|\\cdot\\sin(\\alpha)\\).\n\\item[b)] Berechnen Sie den Flächeninhalt des Dreiecks mit \\(A(-1\\mid2)\\), \\(B(5\\mid1)\\) und \\(C(3\\mid3)\\).\n\\item[c)] Berechnen Sie den Flächeninhalt des Dreiecks mit \\(A(3\\mid1\\mid4)\\), \\(B(-1\\mid5\\mid-2)\\) und \\(C(0\\mid3\\mid7)\\).\n\\end{enumerate}",
+   "loesung": "\\teil[0mm]{a)}\n\\nebeneinander[.6]{\n\\rechnung{A_\\triangle&=\\tfrac12\\cdot g\\cdot h\\quad\\text{mit}\\quad g=|\\ov{AB}|}\nDie Höhe $h$ und die Seite $\\overline{AC}$ bilden mit dem Höhenfußpunkt $F$ ein rechtwinkliges Dreieck mit dem Winkel $\\alpha$ bei $A$.\nDarin ist $h$ die Gegenkathete und $\\overline{AC}$ die Hypotenuse:\n\\rechnung{\\sin(\\alpha)&=\\frac{h}{|\\ov{AC}|}\\quad\\Rightarrow\\quad h=|\\ov{AC}|\\cdot\\sin(\\alpha)\\\\\nA_\\triangle&=\\tfrac12\\cdot|\\ov{AB}|\\cdot|\\ov{AC}|\\cdot\\sin(\\alpha)}\n}{\n[Skizze]\\par\n\\idee{Ist $\\alpha$ stumpf, liegt $F$ außerhalb. Wegen $\\sin(180^\\circ-\\alpha)=\\sin(\\alpha)$ bleibt die Formel gleich.}}\n\\zweigleich{\n\\teil{b)}\n\\rechnung{\\ov{AB}&=\\vek{6\\\\-1},\\quad \\ov{AC}=\\vek{4\\\\1}\\\\\n\\alpha&=\\cos^{-1}\\left(\\frac{24-1}{\\sqrt{37}\\cdot\\sqrt{17}}\\right)\\approx23{,}50^\\circ\\\\\nA_\\triangle&=\\tfrac12\\cdot\\sqrt{37}\\cdot\\sqrt{17}\\cdot\\sin(23{,}50^\\circ)\\\\&\\approx\\ergebnis{5}\\ \\text{(FE)}}\n}{\n\\teil{c)}\n\\rechnung{\\ov{AB}&=\\vek{-4\\\\4\\\\-6},\\quad \\ov{AC}=\\vek{-3\\\\2\\\\3}\\\\\n\\alpha&=\\cos^{-1}\\left(\\frac{12+8-18}{\\sqrt{68}\\cdot\\sqrt{22}}\\right)\\approx87{,}04^\\circ\\\\\nA_\\triangle&=\\tfrac12\\cdot\\sqrt{68}\\cdot\\sqrt{22}\\cdot\\sin(87{,}04^\\circ)\\\\&\\approx\\ergebnis{19{,}31}\\ \\text{(FE)}}}\n\\idee{Den Winkel nicht zu grob runden (zwei Nachkommastellen), sonst wird der Flächeninhalt ungenau.}\n\\antwort{Die Flächeninhalte betragen $5$ Flächeneinheiten und etwa $19{,}31$ Flächeneinheiten.}",
+   "bild": {
+    "datei": "loesungen/s09/a3-6.svg",
+    "b": 1596,
+    "h": 1689
+   }
+  },
+  {
+   "id": "a3-7",
+   "titel": "Aufgabe 3.7 · Arbeit am Hang",
+   "schritt": "s9-26",
+   "teile": [],
+   "aufgabe": "In der Physik ist die Arbeit \\(W\\), die eine konstante Kraft \\(\\vec F\\) längs eines geraden Weges \\(\\vec s\\) verrichtet,\ndas Skalarprodukt \\(W=\\vec F\\cdot\\vec s\\). Ein Wagen wird mit der Kraft \\(\\vec F=\\vek{3\\\\2}\\) (in N) einen Hang\nhinaufgezogen; er legt dabei den Weg \\(\\vec s=\\vek{12\\\\4}\\) (in m) zurück.\nBerechnen Sie die verrichtete Arbeit (in J). Erläutern Sie, warum nur der Anteil der Kraft in Wegrichtung zählt.",
+   "loesung": "\\nebeneinander[.6]{\n\\rechnung{W&=\\vec F\\cdot\\vec s=\\vek{3\\\\2}\\cdot\\vek{12\\\\4}=36+8=\\ergebnis{44}\\ \\text{(J)}}\n\\antwort{Die verrichtete Arbeit beträgt 44 Joule.}\n\\ue{Erläuterung}\n\\rechnung{W&=|\\vec F|\\cdot|\\vec s|\\cdot\\cos(\\alpha)=\\underbrace{|\\vec F|\\cdot\\cos(\\alpha)}_{F_s}\\cdot|\\vec s|}\n$F_s=|\\vec F|\\cdot\\cos(\\alpha)$ ist die Länge der Projektion von $\\vec F$ auf $\\vec s$ (Wissensbox): der Anteil der Kraft in Wegrichtung.\nNur er zieht den Wagen den Hang hinauf. Der Anteil senkrecht zum Weg drückt den Wagen nur vom Hang weg und bewegt ihn nicht\nin Wegrichtung. Deshalb zählt für die Arbeit nur $F_s$.\n}{\n[Skizze]\\par\n\\idee{$|\\vec s|=\\sqrt{160}$, also $F_s=\\frac{44}{\\sqrt{160}}\\approx3{,}48$ (N).}}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/a3-7.svg",
+    "b": 1596,
+    "h": 1322
+   }
+  },
+  {
+   "id": "leitfrage",
+   "titel": "Leitfrage · Solarmodul und Playlist",
+   "schritt": "s9-14",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)"
+   ],
+   "aufgabe": "Die Sonne steht mittags im Sommer hoch, im Winter tief. Ein fest montiertes Modul erhält pro Quadratmeter den Anteil\n\\(\\cos(\\alpha)\\) der vollen Einstrahlung. Dabei ist \\(\\alpha\\) mit \\(0^\\circ\\le\\alpha\\le90^\\circ\\) der Winkel zwischen\nseinem Normalenvektor \\(\\vec n\\) und der Richtung \\(\\vec s\\) zur Sonne (\\(x_1\\)-Achse nach Süden, \\(x_3\\)-Achse nach oben).\n\\begin{enumerate}\n\\item[a)] Mittags im Winter ist \\(\\vec s\\approx\\vek{0{,}97\\\\0\\\\0{,}26}\\). Berechnen Sie den Anteil für ein flach liegendes\nModul mit \\(\\vec n=\\vek{0\\\\0\\\\1}\\) und für ein um \\(35^\\circ\\) nach Süden geneigtes Modul mit\n\\(\\vec n\\approx\\vek{0{,}57\\\\0\\\\0{,}82}\\). Alle drei Vektoren haben etwa die Länge \\(1\\).\n\\item[b)] Neuerdings werden auch senkrechte Solarzäune gebaut, deren Module nach Osten und nach Westen zeigen.\nErklären Sie, zu welchen Tageszeiten sie besonders viel Strom liefern.\n\\item[c)] Eine Musik-App beschreibt jeden Song durch drei Werte: Energie, Tanzbarkeit und Stimmung. Ihr Lieblingssong ist\n\\(\\vec a=\\vek{0{,}8\\\\0{,}9\\\\0{,}7}\\), zur Wahl stehen \\(\\vec b=\\vek{0{,}7\\\\0{,}8\\\\0{,}6}\\) und\n\\(\\vec c=\\vek{0{,}9\\\\0{,}3\\\\0{,}2}\\). Als Nächstes kommt der Song, dessen Vektor mit \\(\\vec a\\) den kleineren Winkel\nbildet. Berechnen Sie beide Winkel und entscheiden Sie.\n\\item[d)] Beantworten Sie die Leitfrage: Was hat ein Solarmodul mit Ihrer Playlist zu tun?\n\\end{enumerate}",
+   "loesung": "\\teil[0mm]{a)}\n\\nebeneinander[.6]{\n\\idee{Alle Vektoren haben etwa die Länge 1. Dann ist $\\cos(\\alpha)=\\frac{\\vec n\\cdot\\vec s}{|\\vec n|\\cdot|\\vec s|}\\approx\\vec n\\cdot\\vec s$:\nDer Anteil ist einfach das Skalarprodukt.}\n\\rechnung{\\text{flach:}\\quad \\vec n\\cdot\\vec s&=0\\cdot0{,}97+0\\cdot0+1\\cdot0{,}26=\\ergebnis{0{,}26}\\\\\n\\text{geneigt:}\\quad \\vec n\\cdot\\vec s&=0{,}57\\cdot0{,}97+0+0{,}82\\cdot0{,}26\\\\\n&\\approx0{,}55+0{,}21=\\ergebnis{0{,}77}}\n\\antwort{Das flache Modul erhält etwa 26\\,\\%, das geneigte etwa 77\\,\\% der vollen Einstrahlung, fast dreimal so viel.}\n}{\n\\centering\n[Skizze]\\par\n\\idee{In der Skizze: Das geneigte Modul ist der tiefen Wintersonne viel mehr zugewandt.}}\n\\teil{b)}\n\\nebeneinander[.6]{\nDie Normalenvektoren zeigen waagerecht nach Osten bzw. Westen.\nMorgens steht die Sonne tief im Osten, abends tief im Westen: Dann ist der Winkel zwischen $\\vec n$ und $\\vec s$ klein und $\\cos(\\alpha)$ groß.\nMittags steht die Sonne im Süden und hoch: $\\vec s$ ist fast senkrecht zu beiden Normalenvektoren, $\\cos(\\alpha)$ ist fast $0$.\\par\\smallskip\n\\antwort{Solarzäune liefern besonders viel Strom morgens und abends, also gerade dann, wenn flache Module wenig liefern.}\n}{\n\\raggedright\\idee{Darum lohnen sich Solarzäune als Ergänzung: Sie verteilen den Ertrag über den Tag.}}\n\\teil{c)}\n\\nebeneinander[.66]{\n\\rechnung{|\\vec a|&=\\sqrt{0{,}64+0{,}81+0{,}49}=\\sqrt{1{,}94}\\\\ |\\vec b|&=\\sqrt{0{,}49+0{,}64+0{,}36}=\\sqrt{1{,}49}\\\\ |\\vec c|&=\\sqrt{0{,}81+0{,}09+0{,}04}=\\sqrt{0{,}94}\\\\\n\\vec a\\cdot\\vec b&=0{,}56+0{,}72+0{,}42=1{,}70\\\\\n\\angle(\\vec a,\\vec b)&=\\cos^{-1}\\left(\\frac{1{,}70}{\\sqrt{1{,}94}\\cdot\\sqrt{1{,}49}}\\right)\\approx\\ergebnis{0{,}8^\\circ}\\\\\n\\vec a\\cdot\\vec c&=0{,}72+0{,}27+0{,}14=1{,}13\\\\\n\\angle(\\vec a,\\vec c)&=\\cos^{-1}\\left(\\frac{1{,}13}{\\sqrt{1{,}94}\\cdot\\sqrt{0{,}94}}\\right)\\approx\\ergebnis{33{,}2^\\circ}}\n\\antwort{Song $b$ bildet mit dem Lieblingssong den kleineren Winkel und kommt als Nächstes.}\n}{\n\\raggedright\\idee{Hier sind die Längen nicht $1$: Man muss durch die Beträge teilen.}\n\\idee{$\\vec b$ ist fast ein Vielfaches von $\\vec a$: ähnlicher Song, nur etwas „leiser“ in allen drei Werten. Der Winkel misst die Ähnlichkeit, nicht die Stärke.}}\n\\teil{d)}\n\\antwort{Beide Male geht es darum, wie gut zwei Richtungen zusammenpassen: Sonnenrichtung und Modul bzw. zwei Songs.\nDas Maß ist der Kosinus des Winkels, also das Skalarprodukt geteilt durch die Längen.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/leitfrage.svg",
+    "b": 1596,
+    "h": 3499
+   }
+  },
+  {
+   "id": "b4-1",
+   "titel": "Beispiel 4.1 · Schnittwinkel zweier Geraden",
+   "schritt": "s9-28",
+   "teile": [],
+   "aufgabe": "Bestimmen Sie den Schnittwinkel der Geraden\n\\[g\\colon\\vec x=\\vek{2\\\\1\\\\-1}+t_1\\cdot\\vek{1\\\\3\\\\2}\\qquad\\text{und}\\qquad h\\colon\\vec x=\\vek{5\\\\3\\\\0}+t_2\\cdot\\vek{-2\\\\1\\\\1}.\\]",
+   "loesung": "\\nebeneinander[.6]{\n\\noindent\\underline{Lösungsidee}\\par\n\\idee{Der Winkel zwischen zwei Geraden hängt nur von ihren Richtungen ab. Also rechnet man mit den Richtungsvektoren $\\vec u$ von $g$ und $\\vec v$ von $h$.}\n\\idee{Der Betrag im Zähler sorgt dafür, dass der kleinere der beiden Winkel herauskommt, also der Schnittwinkel mit $0^\\circ\\le\\gamma\\le90^\\circ$.}\n\\ansatz{\\cos(\\gamma)=\\frac{|\\vec u\\cdot\\vec v|}{|\\vec u|\\cdot|\\vec v|}}\n}{\n\\centering\n[Skizze]\n\\raggedright\\idee{In der Skizze: $\\vec v$ zeigt „falsch herum“. Dann schließen $\\vec u$ und $\\vec v$ den stumpfen Winkel ein, der Betrag macht daraus wieder $\\gamma$.}}\n\\nebeneinander[.6]{\n\\rechnung{\\vec u=\\vek{1\\\\3\\\\2},\\qquad \\vec v=\\vek{-2\\\\1\\\\1}}\n\\rechnung{\\vec u\\cdot\\vec v&=1\\cdot(-2)+3\\cdot1+2\\cdot1=-2+3+2=3\\\\\n|\\vec u|&=\\sqrt{1+9+4}=\\sqrt{14}\\\\\n|\\vec v|&=\\sqrt{4+1+1}=\\sqrt6}\n}{\n\\raggedright\\idee{Erst die drei Bausteine einzeln ausrechnen, dann einsetzen.}}\n\\nebeneinander[.6]{\n\\rechnung{\\cos(\\gamma)&=\\frac{|3|}{\\sqrt{14}\\cdot\\sqrt6}=\\frac{3}{\\sqrt{84}}\\\\\n\\gamma&=\\cos^{-1}\\left(\\frac{3}{\\sqrt{84}}\\right)\\approx\\ergebnis{70{,}9^\\circ}}\n}{\n\\raggedright\\idee{Die Stützvektoren braucht man für den Winkel nicht.}\n\\idee{Zusatz: $g$ und $h$ schneiden sich tatsächlich, in $S(3\\mid4\\mid1)$ (für $t_1=t_2=1$).}}\n\\antwort{Der Schnittwinkel von $g$ und $h$ beträgt etwa $70{,}9^\\circ$.}",
+   "bild": {
+    "datei": "loesungen/s09/b4-1.svg",
+    "b": 1596,
+    "h": 1796
+   }
+  },
+  {
+   "id": "b4-2",
+   "titel": "Beispiel 4.2 · Bohrkanal einer Geothermieanlage (Abitur Bayern 2019)",
+   "schritt": "s9-34",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Eine Geothermieanlage fördert durch einen Bohrkanal heißes Wasser an die Erdoberfläche. Im Modell ist die\n\\(x_1x_2\\)-Ebene die Erdoberfläche, eine Längeneinheit entspricht einem Kilometer. Der Bohrkanal besteht aus den zwei\ngeraden Abschnitten \\([AP]\\) und \\([PQ]\\) mit \\(A(0\\mid0\\mid0)\\), \\(P(0\\mid0\\mid-1)\\) und \\(Q(1\\mid1\\mid-3{,}5)\\).\n\\begin{enumerate}\n\\item[a)] Berechnen Sie die Gesamtlänge des Bohrkanals auf Meter gerundet.\n\\item[b)] Beim Übergang zwischen den beiden Abschnitten muss die Bohrrichtung geändert werden. Berechnen Sie die\nGröße des Winkels, um den sie geändert werden muss.\n\\end{enumerate}",
+   "loesung": "\\teil[3mm]{a)}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{AP}&=\\vek{0\\\\0\\\\-1},\\qquad\\ov{PQ}=\\vek{1\\\\1\\\\-2{,}5}\\\\\n|\\ov{AP}|&=1\\\\ |\\ov{PQ}|&=\\sqrt{1+1+6{,}25}=\\sqrt{8{,}25}\\approx2{,}8723\\\\\n|\\ov{AP}|+|\\ov{PQ}|&\\approx1+2{,}8723=3{,}8723}\n}{\n\\raggedright\\idee{Die Länge eines Abschnitts ist der Betrag seines Verbindungsvektors.}\n\\idee{Vier Nachkommastellen behalten: $1$\\,LE $=1$\\,km, gerundet wird erst auf Meter.}}\n\\antwort{Der Bohrkanal ist etwa $3{,}872$\\,km, also rund $3872$\\,m lang.}\n\\teil{b)}\n\\nebeneinander[.6]{\n\\noindent\\underline{Lösungsidee}\\par\n\\idee{Bis $P$ wird in Richtung $\\ov{AP}$ gebohrt, danach in Richtung $\\ov{PQ}$. Gesucht ist der Winkel zwischen diesen Richtungen, also der Schnittwinkel der Geraden $AP$ und $PQ$.}\n\\idee{Nicht der Winkel $\\sphericalangle APQ\\approx150{,}5^\\circ$: Er gibt den Knick an, nicht die Änderung der Richtung.}\n\\ansatz{\\cos(\\gamma)=\\frac{|\\ov{AP}\\cdot\\ov{PQ}|}{|\\ov{AP}|\\cdot|\\ov{PQ}|}}\n\\rechnung{\\cos(\\gamma)&=\\frac{|0\\cdot1+0\\cdot1+(-1)\\cdot(-2{,}5)|}{1\\cdot\\sqrt{8{,}25}}=\\frac{2{,}5}{\\sqrt{8{,}25}}\\\\\n\\gamma&=\\cos^{-1}\\left(\\frac{2{,}5}{\\sqrt{8{,}25}}\\right)\\approx\\ergebnis{29{,}5^\\circ}}\n}{\n\\centering\n[Skizze]\n\\raggedright\\idee{Seitenansicht, nicht maßstäblich. $AP$ gestrichelt verlängert: $\\gamma$ ist der Winkel, um den der Bohrer aus dieser Richtung abbiegt.}\n\\idee{Beträge aus a) wiederverwenden, Taschenrechner im Gradmaß (DEG).}}\n\\antwort{Die Bohrrichtung muss beim Übergang um etwa $29{,}5^\\circ$ geändert werden.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/b4-2.svg",
+    "b": 1596,
+    "h": 2138
+   }
+  },
+  {
+   "id": "a4-1",
+   "titel": "Aufgabe 4.1 · Landeanflug",
+   "schritt": "s9-29",
+   "teile": [],
+   "aufgabe": "Ein Flugzeug befindet sich im Landeanflug auf der Geraden \\(g\\colon\\vec x=\\vek{20\\\\-40\\\\30}+t\\cdot\\vek{50\\\\10\\\\-3}\\)\n(Angaben in 100\\,m, die \\(x_1x_2\\)-Ebene ist der Boden). Sein Schatten bewegt sich bei Sonne im Zenit\nauf der Geraden \\(g'\\colon\\vec x=\\vek{20\\\\-40\\\\0}+s\\cdot\\vek{50\\\\10\\\\0}\\).\nBerechnen Sie den Winkel, unter dem das Flugzeug sinkt (Winkel zwischen \\(g\\) und \\(g'\\)).",
+   "loesung": "\\nebeneinander[.55]{\n\\noindent\\underline{Lösungsidee}\\par\n\\idee{Der Schatten liegt senkrecht unter dem Flugzeug auf dem Boden. Der Sinkwinkel ist der Winkel zwischen der Flugbahn $g$ und ihrem Schatten $g'$. Man braucht nur die Richtungsvektoren.}\n\\ansatz{\\cos(\\gamma)=\\frac{|\\vec u\\cdot\\vec v|}{|\\vec u|\\cdot|\\vec v|}}\n}{\n\\centering\n[Skizze]\\par\n\\idee{In der Skizze: Die Bahn trifft ihren Schatten im Aufsetzpunkt.}}\n\\nebeneinander[.62]{\n\\rechnung{\\vec u=\\vek{50\\\\10\\\\-3},\\qquad\\vec v=\\vek{50\\\\10\\\\0}}\n\\rechnung{\\vec u\\cdot\\vec v&=2500+100+0=2600\\\\\n|\\vec u|&=\\sqrt{2500+100+9}=\\sqrt{2609}\\\\\n|\\vec v|&=\\sqrt{2500+100+0}=\\sqrt{2600}\\\\[1mm]\n\\gamma&=\\cos^{-1}\\left(\\frac{2600}{\\sqrt{2609}\\cdot\\sqrt{2600}}\\right)\\approx\\ergebnis{3{,}4^\\circ}}\n}{\n\\raggedright\\idee{Zusatz: Für $t=s=10$ treffen sich $g$ und $g'$ im Aufsetzpunkt $(520\\mid60\\mid0)$, dort ist $x_3=30-3\\cdot10=0$.}}\n\\antwort{Das Flugzeug sinkt unter einem Winkel von etwa $3{,}4^\\circ$.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/a4-1.svg",
+    "b": 1596,
+    "h": 1772
+   }
+  },
+  {
+   "id": "a4-2",
+   "titel": "Aufgabe 4.2 · Schnittpunkt und Schnittwinkel",
+   "schritt": "s9-29",
+   "teile": [
+    "a)",
+    "b)",
+    "c)",
+    "d)"
+   ],
+   "aufgabe": "Untersuchen Sie, ob sich die Geraden \\(g\\) und \\(h\\) schneiden. Bestimmen Sie gegebenenfalls den Schnittpunkt\nund den Schnittwinkel.\\par\\smallskip\n\\begingroup\\renewcommand{\\arraystretch}{1.1}\n\\begin{tabular*}{\\linewidth}{@{}l@{\\extracolsep{\\fill}}l@{}}\na)\\ \\(\\begin{aligned}[t]g\\colon\\vec x&=\\vek{4\\\\-7\\\\-1}+r\\cdot\\vek{3\\\\0\\\\-1}\\\\[2mm] h\\colon\\vec x&=\\vek{5\\\\-9\\\\0}+s\\cdot\\vek{1\\\\-2\\\\1}\\end{aligned}\\) &\nb)\\ \\(\\begin{aligned}[t]g\\colon\\vec x&=\\vek{-1\\\\7\\\\1}+r\\cdot\\vek{8\\\\1\\\\-2}\\\\[2mm] h\\colon\\vec x&=\\vek{-9\\\\6\\\\3}+s\\cdot\\vek{-1\\\\1\\\\1}\\end{aligned}\\)\\\\[16mm]\nc)\\ \\(\\begin{aligned}[t]g\\colon\\vec x&=\\vek{-2\\\\0\\\\3}+r\\cdot\\vek{7\\\\-2\\\\3}\\\\[2mm] h\\colon\\vec x&=\\vek{0\\\\4\\\\1}+s\\cdot\\vek{1\\\\2\\\\-1}\\end{aligned}\\) &\nd)\\ \\(\\begin{aligned}[t]g\\colon\\vec x&=\\vek{4{,}2\\\\1\\\\-0{,}3}+r\\cdot\\vek{2{,}1\\\\-3{,}1\\\\1{,}6}\\\\[2mm] h\\colon\\vec x&=\\vek{4{,}2\\\\1\\\\-0{,}3}+s\\cdot\\vek{-6{,}3\\\\9{,}3\\\\-4{,}8}\\end{aligned}\\)\n\\end{tabular*}\n\\endgroup",
+   "loesung": "\\nebeneinander[.6]{\n\\noindent\\underline{Lösungsidee}\\par\n\\idee{Gefragt ist, ob sich die Geraden schneiden: direkt gleichsetzen ($g=h$). Hat das LGS genau eine Lösung, gibt es einen Schnittpunkt. Nur dann wird der Schnittwinkel berechnet.}\n\\ansatz{\\cos(\\gamma)=\\frac{|\\vec u\\cdot\\vec v|}{|\\vec u|\\cdot|\\vec v|}}\n}{\n\\centering\n[Skizze]}\n\n\\teil[2mm]{a)}\n\\ue{$g=h$}\n\\nebeneinander[.6]{\n\\rechnung{\\vek{4\\\\-7\\\\-1}+r\\cdot\\vek{3\\\\0\\\\-1}&=\\vek{5\\\\-9\\\\0}+s\\cdot\\vek{1\\\\-2\\\\1}\\\\\nr\\cdot\\vek{3\\\\0\\\\-1}-s\\cdot\\vek{1\\\\-2\\\\1}&=\\vek{1\\\\-2\\\\1}}\n}{\n\\raggedright\\idee{Alles mit $r$ und $s$ nach links, die Stützvektoren nach rechts.}}\n\\nebeneinander[.6]{\n\\lgs{lrcrcrl}{\n&3r&-&s&=&1&\\\\\n&&&2s&=&-2&\\quad\\Leftrightarrow\\quad s=-1\\\\\n\\Pm\\ \\ &-r&-&s&=&1&}\n\\rechnung{3r-(-1)&=1\\quad\\Leftrightarrow\\quad r=0\\\\\n\\Pm\\ \\ -0-(-1)&=1\\wA}\n}{\n\\raggedright\\idee{Drei Gleichungen, zwei Unbekannte: Die zweite liefert $s$ sofort, die erste dann $r$. Die dritte ist die Probe ($\\Pm$). Sie geht auf, also gibt es genau einen Schnittpunkt.}}\n\\rechnung{\\ov{OS}&=\\vek{4\\\\-7\\\\-1}+0\\cdot\\vek{3\\\\0\\\\-1}=\\vek{4\\\\-7\\\\-1}\\quad\\Rightarrow\\quad\\ergebnis{S(4\\mid-7\\mid-1)}\\\\[1mm]\n\\gamma&=\\cos^{-1}\\left(\\frac{|3\\cdot1+0\\cdot(-2)+(-1)\\cdot1|}{\\sqrt{10}\\cdot\\sqrt6}\\right)=\\cos^{-1}\\left(\\frac{2}{\\sqrt{60}}\\right)\\approx\\ergebnis{75{,}0^\\circ}}\n\\antwort{$g$ und $h$ schneiden sich in $S(4\\mid-7\\mid-1)$ unter einem Winkel von etwa $75{,}0^\\circ$.}\n\n\\teil{b)}\n\\nebeneinander[.6]{\n\\rechnung{r\\cdot\\vek{8\\\\1\\\\-2}-s\\cdot\\vek{-1\\\\1\\\\1}&=\\vek{-9\\\\6\\\\3}-\\vek{-1\\\\7\\\\1}=\\vek{-8\\\\-1\\\\2}}\n\\lgs{lrcrcrl}{\n&8r&+&s&=&-8&\\op{b42}{\\cdot1}\\\\\n&r&-&s&=&-1&\\ziel{b42}\\\\\n\\Pm\\ \\ &-2r&-&s&=&2&}\n\\zpfeil{b42}\n\\rechnung{9r&=-9\\quad\\Leftrightarrow\\quad r=-1\\\\\n-1-s&=-1\\quad\\Leftrightarrow\\quad s=0\\\\\n\\Pm\\ \\ -2\\cdot(-1)-0&=2\\wA}\n}{\n\\raggedright\\idee{Die erste Zeile zur zweiten addieren: $s$ fällt heraus. Die dritte Zeile ist die Probe.}}\n\\rechnung{\\ov{OS}&=\\vek{-1\\\\7\\\\1}+(-1)\\cdot\\vek{8\\\\1\\\\-2}=\\vek{-9\\\\6\\\\3}\\quad\\Rightarrow\\quad\\ergebnis{S(-9\\mid6\\mid3)}}\n\\nebeneinander[.64]{\n\\rechnung{\\gamma&=\\cos^{-1}\\left(\\frac{|-8+1-2|}{\\sqrt{69}\\cdot\\sqrt3}\\right)=\\cos^{-1}\\left(\\frac{9}{\\sqrt{207}}\\right)\\approx\\ergebnis{51{,}3^\\circ}}\n}{\n\\raggedright\\idee{Achtung: Ohne Betrag erhält man $128{,}7^\\circ$, den stumpfen Nebenwinkel. Der Schnittwinkel ist der kleinere.}}\n\\antwort{$g$ und $h$ schneiden sich in $S(-9\\mid6\\mid3)$ unter einem Winkel von etwa $51{,}3^\\circ$.}\n\n\\teil{c)}\n\\nebeneinander[.6]{\n\\rechnung{r\\cdot\\vek{7\\\\-2\\\\3}-s\\cdot\\vek{1\\\\2\\\\-1}&=\\vek{0\\\\4\\\\1}-\\vek{-2\\\\0\\\\3}=\\vek{2\\\\4\\\\-2}}\n\\lgs{lrcrcrl}{\n&7r&-&s&=&2&\\op{c42}{\\cdot1}\\\\\n\\Pm\\ \\ &-2r&-&2s&=&4&\\\\\n&3r&+&s&=&-2&\\ziel{c42}}\n\\zpfeil{c42}\n\\rechnung{10r&=0\\quad\\Leftrightarrow\\quad r=0\\\\\n-s&=2\\quad\\Leftrightarrow\\quad s=-2\\\\\n\\Pm\\ \\ 0-2\\cdot(-2)&=4\\wA}\n}{\n\\raggedright\\idee{Erste und dritte Zeile addieren: $s$ fällt heraus. Die zweite Zeile ist die Probe.}}\n\\rechnung{\\ov{OS}&=\\vek{-2\\\\0\\\\3}+0\\cdot\\vek{7\\\\-2\\\\3}=\\vek{-2\\\\0\\\\3}\\quad\\Rightarrow\\quad\\ergebnis{S(-2\\mid0\\mid3)}\\\\[1mm]\n\\vec u\\cdot\\vec v&=7\\cdot1+(-2)\\cdot2+3\\cdot(-1)=7-4-3=0\\quad\\Rightarrow\\quad\\ergebnis{\\gamma=90^\\circ}}\n\\antwort{$g$ und $h$ schneiden sich in $S(-2\\mid0\\mid3)$ senkrecht.}\n\n\\teil{d)}\n\\nebeneinander[.6]{\n\\rechnung{\\vek{-6{,}3\\\\9{,}3\\\\-4{,}8}&=-3\\cdot\\vek{2{,}1\\\\-3{,}1\\\\1{,}6}}\nDie Richtungsvektoren sind kollinear, und beide Geraden haben denselben Stützvektor.\\par\\smallskip\n\\antwort{$g$ und $h$ sind identisch. Es gibt keinen einzelnen Schnittpunkt und keinen Schnittwinkel.}\n}{\n\\raggedright\\idee{Hier sieht man sofort: $\\vec v=-3\\cdot\\vec u$ (für $c=-3$ erfüllt). Dann ist Gleichsetzen unnötig.}\n\\idee{Achtung: Die Formel liefert $\\cos(\\gamma)=1$, also $0^\\circ$. Wer nur rechnet, übersieht, dass die Geraden zusammenfallen.}}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/a4-2.svg",
+    "b": 1596,
+    "h": 5894
+   }
+  },
+  {
+   "id": "a4-3",
+   "titel": "Aufgabe 4.3 · Schnitt mit Parameter",
+   "schritt": "s9-29",
+   "teile": [],
+   "aufgabe": "Gegeben sind die Geraden \\(g\\colon\\vec x=\\vek{6\\\\-10\\\\-3}+r\\cdot\\vek{2\\\\-1\\\\3}\\) und \\(h\\colon\\vec x=\\vek{4\\\\-2\\\\1}+s\\cdot\\vek{1\\\\3\\\\a}\\) mit \\(a\\in\\mathbb R\\).\nBestimmen Sie \\(a\\) so, dass sich \\(g\\) und \\(h\\) schneiden. Berechnen Sie den Schnittpunkt und den Schnittwinkel.",
+   "loesung": "\\noindent\\underline{Lösungsidee}\\par\n\\idee{Gefragt ist nach dem Schnitt: direkt gleichsetzen. Die ersten beiden Zeilen enthalten kein $a$. Aus ihnen bekommt man $r$ und $s$, die dritte Zeile liefert dann $a$.}\n\\ue{$g=h$}\n\\nebeneinander[.6]{\n\\rechnung{\\vek{6\\\\-10\\\\-3}+r\\cdot\\vek{2\\\\-1\\\\3}&=\\vek{4\\\\-2\\\\1}+s\\cdot\\vek{1\\\\3\\\\a}\\\\\nr\\cdot\\vek{2\\\\-1\\\\3}-s\\cdot\\vek{1\\\\3\\\\a}&=\\vek{-2\\\\8\\\\4}}\n\\lgs{lrcrcrl}{\n&2r&-&s&=&-2&\\op{a43}{\\cdot(-3)}\\\\\n&-r&-&3s&=&8&\\ziel{a43}\\\\\n&3r&-&as&=&4&}\n\\zpfeil{a43}\n}{\n\\raggedright\\idee{Die erste Zeile mal $(-3)$ zur zweiten addieren: $s$ fällt heraus.}}\n\\nebeneinander[.6]{\n\\rechnung{-7r&=14\\quad\\Leftrightarrow\\quad r=-2\\\\\n2\\cdot(-2)-s&=-2\\quad\\Leftrightarrow\\quad s=-2\\\\\n3\\cdot(-2)-a\\cdot(-2)&=4\\quad\\Leftrightarrow\\quad 2a=10\\quad\\Leftrightarrow\\quad\\ergebnis{a=5}}\n}{\n\\raggedright\\idee{Die dritte Zeile muss mit denselben $r$ und $s$ ebenfalls erfüllt sein. Das legt $a$ fest.}}\n\\rechnung{\\ov{OS}&=\\vek{6\\\\-10\\\\-3}+(-2)\\cdot\\vek{2\\\\-1\\\\3}=\\vek{2\\\\-8\\\\-9}\\quad\\Rightarrow\\quad\\ergebnis{S(2\\mid-8\\mid-9)}\\\\[1mm]\n\\gamma&=\\cos^{-1}\\left(\\frac{|2\\cdot1+(-1)\\cdot3+3\\cdot5|}{\\sqrt{14}\\cdot\\sqrt{35}}\\right)=\\cos^{-1}\\left(\\frac{14}{\\sqrt{490}}\\right)\\approx\\ergebnis{50{,}8^\\circ}}\n\\antwort{Für $a=5$ schneiden sich $g$ und $h$ in $S(2\\mid-8\\mid-9)$ unter einem Winkel von etwa $50{,}8^\\circ$.}\n\\idee{Kontrolle mit $h$ für $s=-2$: $(4;\\,-2;\\,1)+(-2)\\cdot(1;\\,3;\\,5)=(2;\\,-8;\\,-9)$, derselbe Punkt.}",
+   "bild": {
+    "datei": "loesungen/s09/a4-3.svg",
+    "b": 1596,
+    "h": 2146
+   }
+  },
+  {
+   "id": "a4-4",
+   "titel": "Aufgabe 4.4 · Raumdiagonalen im Würfel",
+   "schritt": "s9-29",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "\\begin{minipage}[t]{0.62\\linewidth}\\vspace{0pt}\nEin Würfel hat die Kantenlänge \\(4\\,\\mathrm{dm}\\).\n\\begin{enumerate}\n\\item[a)] Schätzen Sie zunächst, unter welchem Winkel sich zwei Raumdiagonalen schneiden.\n\\item[b)] Legen Sie ein geeignetes Koordinatensystem fest und berechnen Sie den Schnittwinkel.\n\\item[c)] Untersuchen Sie, ob die Schnittwinkel für verschiedene Paare von Raumdiagonalen verschieden groß sind.\n\\end{enumerate}\n\\end{minipage}\\hfill\n\\begin{minipage}[t]{0.33\\linewidth}\\vspace{0pt}\\centering\n[Skizze]\n\\end{minipage}",
+   "loesung": "\\teil[3mm]{a)}\n\\nebeneinander[.6]{\nSchätzung: etwa $70^\\circ$.\n}{\n\\raggedright\\idee{Jede begründete Schätzung ist in Ordnung. Viele schätzen $90^\\circ$ oder $60^\\circ$. Vergleichen Sie Ihre Schätzung mit b).}}\n\\teil{b)}\n\\nebeneinander[.55]{\n\\idee{Den Würfel so ins Koordinatensystem legen, dass eine Ecke im Ursprung liegt und die Kanten auf den Achsen. Dann sind alle Koordinaten $0$ oder $4$.}\n\\rechnung{A(0\\mid0\\mid0),\\ B(4\\mid0\\mid0),\\ C(4\\mid4\\mid0),\\ D(0\\mid4\\mid0)\\\\\nE(0\\mid0\\mid4),\\ F(4\\mid0\\mid4),\\ G(4\\mid4\\mid4),\\ H(0\\mid4\\mid4)}\n}{\n\\centering\n[Skizze]\\par\\raggedright\n\\idee{In der Skizze: $\\overline{AG}$ und $\\overline{BH}$ schneiden sich im Mittelpunkt $M$ des Würfels.}}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{AG}&=\\vek{4\\\\4\\\\4},\\qquad \\ov{BH}=\\vek{0-4\\\\4-0\\\\4-0}=\\vek{-4\\\\4\\\\4}}\n}{\n\\raggedright\\idee{Die Richtungsvektoren der Diagonalen sind die Verbindungsvektoren ihrer Endpunkte.}}\n\\rechnung{\\gamma&=\\cos^{-1}\\left(\\frac{|-16+16+16|}{\\sqrt{48}\\cdot\\sqrt{48}}\\right)=\\cos^{-1}\\left(\\frac{16}{48}\\right)=\\cos^{-1}\\left(\\frac13\\right)\\approx\\ergebnis{70{,}5^\\circ}}\n\\antwort{Die Raumdiagonalen $\\overline{AG}$ und $\\overline{BH}$ schneiden sich unter einem Winkel von etwa $70{,}5^\\circ$.}\n\\teil{c)}\n\\rechnung{\\ov{AG}=\\vek{4\\\\4\\\\4},\\quad \\ov{BH}=\\vek{-4\\\\4\\\\4},\\quad \\ov{CE}=\\vek{0-4\\\\0-4\\\\4-0}=\\vek{-4\\\\-4\\\\4},\\quad \\ov{DF}=\\vek{4-0\\\\0-4\\\\4-0}=\\vek{4\\\\-4\\\\4}}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{AG}\\cdot\\ov{BH}&=16,\\qquad \\ov{AG}\\cdot\\ov{CE}=-16,\\qquad \\ov{AG}\\cdot\\ov{DF}=16\\\\\n\\ov{BH}\\cdot\\ov{CE}&=16,\\qquad \\ov{BH}\\cdot\\ov{DF}=-16,\\qquad \\ov{CE}\\cdot\\ov{DF}=16}\n}{\n\\raggedright\\idee{Der Würfel hat vier Raumdiagonalen, also sechs Paare.}\n\\idee{Jeder Vektor hat die Länge $\\sqrt{48}$, und jedes Skalarprodukt hat den Betrag $16$.}}\n\\rechnung{\\cos(\\gamma)&=\\frac{16}{\\sqrt{48}\\cdot\\sqrt{48}}=\\frac13\\quad\\text{für alle sechs Paare}}\n\\antwort{Alle Paare von Raumdiagonalen schneiden sich unter demselben Winkel von etwa $70{,}5^\\circ$.}\n\\idee{Das passt zur Symmetrie des Würfels. Der Winkel hängt auch nicht von der Kantenlänge ab: Bei Kantenlänge $k$ ist jedes Skalarprodukt $\\pm k^2$ und jeder Betrag $\\sqrt3\\,k$, der Bruch bleibt $\\frac13$.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/a4-4.svg",
+    "b": 1596,
+    "h": 2689
+   }
+  },
+  {
+   "id": "e1",
+   "titel": "Entdecken E1 · Warum ist das Skalarprodukt orthogonaler Vektoren null?",
+   "schritt": "s9-15",
+   "teile": [],
+   "aufgabe": "Beweisen Sie für Vektoren \\(\\vec a\\ne\\vec 0\\) und \\(\\vec b\\ne\\vec 0\\): \\(\\vec a\\perp\\vec b\\;\\Leftrightarrow\\;\\vec a\\cdot\\vec b=0\\).",
+   "loesung": "\\nebeneinander[.6]{\n\\noindent\\underline{Lösungsidee}\\par\n\\idee{Die Vektoren $\\vec a$ und $\\vec b$ beginnen im selben Punkt. Ihre Spitzen verbindet $\\vec a-\\vec b$. So entsteht ein Dreieck mit den Seitenlängen $|\\vec a|$, $|\\vec b|$ und $|\\vec a-\\vec b|$.}\n\\idee{Der Winkel zwischen $\\vec a$ und $\\vec b$ ist genau dann $90^\\circ$, wenn in diesem Dreieck der Satz des Pythagoras gilt (Satz und Umkehrung).}\n\\ansatz{\\vec a\\perp\\vec b\\ \\Longleftrightarrow\\ |\\vec a-\\vec b|^2=|\\vec a|^2+|\\vec b|^2}\n}{\n\\centering\n[Skizze]\n\\raggedright\\idee{In der Skizze: Der Pfeil $\\vec a-\\vec b$ führt von der Spitze von $\\vec b$ zur Spitze von $\\vec a$, denn $\\vec b+(\\vec a-\\vec b)=\\vec a$.}}\n\\ue{Die linke Seite mit den Rechenregeln umformen}\n\\nebeneinander[.6]{\n\\rechnung{|\\vec a-\\vec b|^2&=(\\vec a-\\vec b)\\cdot(\\vec a-\\vec b)\\\\\n&=\\vec a\\cdot\\vec a-\\vec a\\cdot\\vec b-\\vec b\\cdot\\vec a+\\vec b\\cdot\\vec b\\\\\n&=|\\vec a|^2-2\\,\\vec a\\cdot\\vec b+|\\vec b|^2}\n}{\n\\raggedright\\idee{(R4): Das Betragsquadrat ist das Skalarprodukt des Vektors mit sich selbst.}\n\\idee{(R2) und (R3): ausmultiplizieren wie bei Zahlen.}\n\\idee{(R1) und (R4): $\\vec b\\cdot\\vec a=\\vec a\\cdot\\vec b$, $\\vec a\\cdot\\vec a=|\\vec a|^2$.}}\n\\ue{Einsetzen}\n\\nebeneinander[.6]{\n\\rechnung{\\vec a\\perp\\vec b\\ &\\Longleftrightarrow\\ |\\vec a-\\vec b|^2=|\\vec a|^2+|\\vec b|^2\\\\\n&\\Longleftrightarrow\\ |\\vec a|^2-2\\,\\vec a\\cdot\\vec b+|\\vec b|^2=|\\vec a|^2+|\\vec b|^2\\\\\n&\\Longleftrightarrow\\ -2\\,\\vec a\\cdot\\vec b=0\\\\\n&\\Longleftrightarrow\\ \\vec a\\cdot\\vec b=0}\n}{\n\\raggedright\\idee{Auf beiden Seiten $|\\vec a|^2+|\\vec b|^2$ abziehen, dann durch $-2$ teilen.}\n\\idee{Jeder Schritt gilt in beide Richtungen. Darum steht überall $\\Leftrightarrow$.}}\n\\antwort{Für $\\vec a\\ne\\vec 0$ und $\\vec b\\ne\\vec 0$ gilt: $\\vec a\\perp\\vec b\\ \\Leftrightarrow\\ \\vec a\\cdot\\vec b=0$.}\n\\idee{Warum $\\vec a\\ne\\vec 0$ und $\\vec b\\ne\\vec 0$? Sonst gibt es kein Dreieck und keinen Winkel. Sind $\\vec a$ und $\\vec b$ kollinear, ist das Dreieck „platt“: Dann sind die Vektoren nicht orthogonal, und $\\vec a\\cdot\\vec b=\\pm|\\vec a|\\cdot|\\vec b|\\ne0$. Die Aussage stimmt also auch dann.}",
+   "bild": {
+    "datei": "loesungen/s09/e1.svg",
+    "b": 1596,
+    "h": 1754
+   }
+  },
+  {
+   "id": "e2",
+   "titel": "Entdecken E2 · Warum gilt \\(\\vec a\\cdot\\vec b=a_1b_1+a_2b_2+a_3b_3=|\\vec a|\\cdot|\\vec b|\\cdot\\cos(\\alpha)\\)?",
+   "schritt": "s9-15",
+   "teile": [],
+   "aufgabe": "Beweisen Sie für Vektoren \\(\\vec a\\ne\\vec 0\\) und \\(\\vec b\\ne\\vec 0\\), die den Winkel \\(\\alpha\\) einschließen:\n\\[a_1b_1+a_2b_2+a_3b_3=|\\vec a|\\cdot|\\vec b|\\cdot\\cos(\\alpha).\\]",
+   "loesung": "\\nebeneinander[.6]{\n\\noindent\\underline{Lösungsidee}\\par\n\\idee{Wie in E1 bilden $\\vec a$, $\\vec b$ und $\\vec a-\\vec b$ ein Dreieck. Diesmal ist der Winkel $\\alpha$ beliebig.}\n\\idee{Die Länge $|\\vec a-\\vec b|$ lässt sich auf zwei Wegen ausdrücken: mit dem Kosinussatz (Winkel) und mit den Rechengesetzen (Skalarprodukt). Beide Ausdrücke gleichsetzen.}\n\\ansatz{|\\vec a-\\vec b|^2\\ \\text{ auf zwei Wegen berechnen}}\n}{\n\\centering\n[Skizze]}\n\\ue{Erster Weg: Kosinussatz}\n\\nebeneinander[.6]{\n\\rechnung{|\\vec a-\\vec b|^2&=|\\vec a|^2+|\\vec b|^2-2\\,|\\vec a|\\cdot|\\vec b|\\cdot\\cos(\\alpha)}\n}{\n\\raggedright\\idee{Kosinussatz im Dreieck: $\\alpha$ liegt gegenüber der Seite $\\vec a-\\vec b$.}}\n\\ue{Zweiter Weg: Rechengesetze}\n\\nebeneinander[.6]{\n\\rechnung{|\\vec a-\\vec b|^2&=(\\vec a-\\vec b)\\cdot(\\vec a-\\vec b)\\\\\n&=|\\vec a|^2-2\\,\\vec a\\cdot\\vec b+|\\vec b|^2}\n}{\n\\raggedright\\idee{Genau wie in E1: (R4), dann (R2) und (R3) ausmultiplizieren, (R1) zusammenfassen.}}\n\\ue{Gleichsetzen}\n\\nebeneinander[.6]{\n\\rechnung{|\\vec a|^2-2\\,\\vec a\\cdot\\vec b+|\\vec b|^2&=|\\vec a|^2+|\\vec b|^2-2\\,|\\vec a|\\cdot|\\vec b|\\cdot\\cos(\\alpha)\\\\\n-2\\,\\vec a\\cdot\\vec b&=-2\\,|\\vec a|\\cdot|\\vec b|\\cdot\\cos(\\alpha)\\\\\n\\vec a\\cdot\\vec b&=|\\vec a|\\cdot|\\vec b|\\cdot\\cos(\\alpha)}\n}{\n\\raggedright\\idee{Auf beiden Seiten $|\\vec a|^2+|\\vec b|^2$ abziehen, dann durch $-2$ teilen.}\n\\idee{Links steht nach der Definition aus Abschnitt 1: $\\vec a\\cdot\\vec b=a_1b_1+a_2b_2+a_3b_3$.}}\n\\antwort{Für $\\vec a\\ne\\vec 0$ und $\\vec b\\ne\\vec 0$ mit Zwischenwinkel $\\alpha$ gilt $\\vec a\\cdot\\vec b=a_1b_1+a_2b_2+a_3b_3=|\\vec a|\\cdot|\\vec b|\\cdot\\cos(\\alpha)$.}\n\\idee{Sind $\\vec a$ und $\\vec b$ kollinear, gibt es kein Dreieck. Dann direkt: $\\vec b=k\\cdot\\vec a$ ergibt links $k\\,|\\vec a|^2$ und rechts $|\\vec a|\\cdot|k|\\,|\\vec a|\\cdot(\\pm1)=k\\,|\\vec a|^2$ ($\\alpha=0^\\circ$ für $k>0$, $\\alpha=180^\\circ$ für $k<0$).}",
+   "bild": {
+    "datei": "loesungen/s09/e2.svg",
+    "b": 1596,
+    "h": 1812
+   }
+  },
+  {
+   "id": "e3",
+   "titel": "Entdecken E3 · Die Cauchy-Schwarz-Ungleichung",
+   "schritt": "s9-15",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "\\begin{enumerate}\n\\item[a)] Begründen Sie mit der Formel für den Winkel zwischen zwei Vektoren, dass für alle Vektoren \\(\\vec a\\) und\n\\(\\vec b\\) gilt: \\(|\\vec a\\cdot\\vec b|\\le|\\vec a|\\cdot|\\vec b|\\). Wann gilt das Gleichheitszeichen?\n\\item[b)] Folgern Sie, dass für alle reellen Zahlen \\(a_1,a_2,a_3,b_1,b_2,b_3\\) gilt:\n\\[(a_1b_1+a_2b_2+a_3b_3)^2\\le\\bigl(a_1^2+a_2^2+a_3^2\\bigr)\\cdot\\bigl(b_1^2+b_2^2+b_3^2\\bigr).\\]\n\\item[c)] Zeigen Sie: Erfüllen reelle Zahlen \\(x\\), \\(y\\), \\(z\\) die Gleichung \\(x+2y+2z=9\\), so ist \\(x^2+y^2+z^2\\ge9\\).\nFür welche Zahlen gilt das Gleichheitszeichen?\n\\end{enumerate}",
+   "loesung": "\\teil[3mm]{a)}\n\\nebeneinander[.6]{\n\\idee{Die Winkelformel gilt nur für $\\vec a\\ne\\vec 0$ und $\\vec b\\ne\\vec 0$. Den Fall mit Nullvektor deshalb vorweg.}\nIst $\\vec a=\\vec 0$ oder $\\vec b=\\vec 0$, sind beide Seiten $0$, die Ungleichung gilt mit „$=$“.\\par\\smallskip\nSonst gilt mit dem Winkel $\\alpha$ zwischen $\\vec a$ und $\\vec b$:\n\\rechnung{\\vec a\\cdot\\vec b&=|\\vec a|\\cdot|\\vec b|\\cdot\\cos(\\alpha)\\\\\n|\\vec a\\cdot\\vec b|&=|\\vec a|\\cdot|\\vec b|\\cdot\\underbrace{|\\cos(\\alpha)|}_{\\le1}\\ \\le\\ |\\vec a|\\cdot|\\vec b|}\n}{\n\\raggedright\\idee{Die Winkelformel $\\cos(\\alpha)=\\frac{\\vec a\\cdot\\vec b}{|\\vec a|\\cdot|\\vec b|}$ mit $|\\vec a|\\cdot|\\vec b|$ malnehmen.}\n\\idee{Der Kosinus liegt immer zwischen $-1$ und $1$.}}\n\\antwort{Gleichheit gilt genau dann, wenn $|\\cos(\\alpha)|=1$ ist, also $\\alpha=0^\\circ$ oder $\\alpha=180^\\circ$: wenn $\\vec a$ und $\\vec b$ kollinear sind oder einer der beiden der Nullvektor ist.}\n\\teil{b)}\n\\nebeneinander[.6]{\n\\rechnung{\\vec a=\\vek{a_1\\\\a_2\\\\a_3},\\qquad\\vec b=\\vek{b_1\\\\b_2\\\\b_3}}\n\\rechnung{|\\vec a\\cdot\\vec b|&\\le|\\vec a|\\cdot|\\vec b|\\\\\n(\\vec a\\cdot\\vec b)^2&\\le|\\vec a|^2\\cdot|\\vec b|^2}\n}{\n\\raggedright\\idee{Die sechs Zahlen als Koordinaten zweier Vektoren auffassen.}\n\\idee{Beide Seiten von a) sind nicht negativ. Deshalb bleibt die Ungleichung beim Quadrieren richtig.}}\n\\rechnung{(a_1b_1+a_2b_2+a_3b_3)^2&\\le\\bigl(a_1^2+a_2^2+a_3^2\\bigr)\\cdot\\bigl(b_1^2+b_2^2+b_3^2\\bigr)}\n\\idee{Eine Aussage über Vektoren wird so zu einer Aussage über beliebige sechs reelle Zahlen.}\n\\teil{c)}\n\\nebeneinander[.6]{\n\\rechnung{\\vec a=\\vek{1\\\\2\\\\2},\\qquad\\vec b=\\vek{x\\\\y\\\\z}}\n\\rechnung{\\vec a\\cdot\\vec b&=x+2y+2z=9\\\\\n|\\vec a|^2&=1+4+4=9}\n}{\n\\raggedright\\idee{Die linke Seite $x+2y+2z$ ist ein Skalarprodukt: Die Zahlen $1$, $2$, $2$ bilden den einen Vektor, $x$, $y$, $z$ den anderen.}\n\\idee{Dann b) anwenden und durch $9$ teilen.}}\n\\rechnung{9^2=(\\vec a\\cdot\\vec b)^2&\\le|\\vec a|^2\\cdot|\\vec b|^2=9\\cdot\\bigl(x^2+y^2+z^2\\bigr)\\\\\n81&\\le9\\cdot\\bigl(x^2+y^2+z^2\\bigr)\\quad\\Leftrightarrow\\quad x^2+y^2+z^2\\ge9}\n\\nebeneinander[.6]{\n\\rechnung{\\vec b=c\\cdot\\vec a:\\qquad c+4c+4c&=9\\quad\\Leftrightarrow\\quad c=1}\n\\rechnung[Orange]{\\Pm\\ \\ 1+2\\cdot2+2\\cdot2&=9\\wA\\\\ 1^2+2^2+2^2&=9\\wA}\n}{\n\\raggedright\\idee{Nach a) gilt „$=$“ nur, wenn $\\vec b$ ein Vielfaches von $\\vec a$ ist. Das Vielfache in die Gleichung einsetzen.}}\n\\antwort{Aus $x+2y+2z=9$ folgt $x^2+y^2+z^2\\ge9$. Das Gleichheitszeichen gilt nur für $x=1$, $y=2$, $z=2$.}\n\\idee{Geometrisch: Die Punkte $(x\\mid y\\mid z)$ mit $x+2y+2z=9$ bilden eine Ebene, und $x^2+y^2+z^2$ ist das Quadrat ihres Abstands vom Ursprung. Der Ursprung hat den kleinsten Abstand $3$ zum Punkt $(1\\mid2\\mid2)$.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/e3.svg",
+    "b": 1596,
+    "h": 3106
    }
   },
   {
@@ -155,12 +505,203 @@
     "a)",
     "b)"
    ],
-   "aufgabe": "\\nebeneinander[.56]{\nEine Rohrleitung verläuft modellmäßig vom Ursprung in Richtung\n\\[\\vec r=\\vek{2\\\\2\\\\1}.\\]\nSie wird durch zwei gleichlange, symmetrisch zur Rohrleitung angeordnete Streben abgestützt.\nDie rechte Strebe verläuft vom Punkt \\(B(3\\mid6\\mid0)\\) zum Punkt \\(C(4\\mid4\\mid2)\\).}{\n\\includegraphics[width=\\linewidth]{../../Übungsserien/Raumanschauung und Koordinatisierung I/Begleitmaterial/Serie 9/Abitur 2018 P5.pdf}}\n\\begin{enumerate}\n\\item[a)] Weisen Sie nach, dass die rechte Strebe senkrecht auf der Rohrleitung steht. \\hfill\\mbox{[3 BE]}\n\\item[b)] Geben Sie die Koordinaten des in der \\(xy\\)-Ebene liegenden Punktes \\(A\\) an. \\hfill\\mbox{[2 BE]}\n\\end{enumerate}",
+   "aufgabe": "\\nebeneinander[.56]{\nEine Rohrleitung verläuft modellmäßig vom Ursprung in Richtung\n\\[\\vec r=\\vek{2\\\\2\\\\1}.\\]\nSie wird durch zwei gleichlange, symmetrisch zur Rohrleitung angeordnete Streben abgestützt.\nDie rechte Strebe verläuft vom Punkt \\(B(3\\mid6\\mid0)\\) zum Punkt \\(C(4\\mid4\\mid2)\\).}{\n\\includegraphics[width=\\linewidth]{Serie 9 - Abiturauszüge/Abitur 2018 P5.pdf}}\n\\begin{enumerate}\n\\item[a)] Weisen Sie nach, dass die rechte Strebe senkrecht auf der Rohrleitung steht. \\hfill\\mbox{[3 BE]}\n\\item[b)] Geben Sie die Koordinaten des in der \\(xy\\)-Ebene liegenden Punktes \\(A\\) an. \\hfill\\mbox{[2 BE]}\n\\end{enumerate}",
    "loesung": "\\leitfragen{\\lf{a) Welcher Vektor beschreibt die rechte Strebe? Woran erkennt man mit einer Rechnung, dass zwei Richtungen senkrecht sind?}\n\\lf{b) Was haben die $x$- und die $y$-Koordinate von $\\vec r$ gemeinsam? Wie sieht die Rohrleitung deshalb von oben aus?}\n\\lf{b) Was bedeutet „symmetrisch zur Rohrleitung“ für die Fußpunkte $A$ und $B$, von oben gesehen?}}\n\n\\teil{a)}\n\\nebeneinander[.56]{\n\\idee{Die Strebe beginnt in $B$ und endet in $C$.\\\\\nIhre Richtung ist also $\\ov{BC}$.\\\\\nSenkrecht heißt: Skalarprodukt mit $\\vec r$ ist $0$.}\n\n\\ansatz{\\text{Strebe}\\perp\\text{Rohrleitung}\\ \\Longleftrightarrow\\ \\ov{BC}\\cdot\\vec r=0}\n}{\n[Skizze]}\n\\rechnung{\\ov{BC}&=\\vek{4-3\\\\4-6\\\\2-0}=\\vek{1\\\\-2\\\\2}\\\\[2mm]\n\\ov{BC}\\cdot\\vec r&=1\\cdot2+(-2)\\cdot2+2\\cdot1=2-4+2=\\ergebnis{0}\\quad\\Rightarrow\\quad\\ov{BC}\\perp\\vec r}\n\\antwort{Die rechte Strebe steht senkrecht auf der Rohrleitung.}\n\n\\teil{b)}\n\\nebeneinander[.56]{\n\\ergebnis{A(6\\mid3\\mid0)}\n\n\\idee{Die $x$- und die $y$-Koordinate von $\\vec r$ sind gleich ($2$ und $2$).\\\\\nVon oben gesehen verläuft die Rohrleitung deshalb auf der Linie $y=x$.}\n\\idee{Symmetrisch zur Rohrleitung heißt: $A$ ist von oben gesehen das Spiegelbild von $B$ an dieser Linie.\nBeim Spiegeln an $y=x$ tauschen $x$ und $y$: aus $B(3\\mid6\\mid0)$ wird $A(6\\mid3\\mid0)$.}\n\\idee{Kontrolle: Auch die linke Strebe steht senkrecht auf der Rohrleitung und ist gleich lang.}\n\\rechnung[Orange]{\\ov{AC}&=\\vek{4-6\\\\4-3\\\\2-0}=\\vek{-2\\\\1\\\\2}\\\\\n\\ov{AC}\\cdot\\vec r&=-4+2+2=0\\\\\n|\\ov{AC}|&=\\sqrt{4+1+4}=3=|\\ov{BC}|}\n}{\n[Skizze]\\par\n\\idee{In der Skizze: Blick von oben auf die $xy$-Ebene.}}",
    "bild": {
     "datei": "loesungen/s09/abi1.svg",
     "b": 1596,
-    "h": 2973
+    "h": 2960
+   }
+  },
+  {
+   "id": "abi2",
+   "titel": "Abituraufgabe A2 · Nach Abitur Nordrhein-Westfalen 2025, Leistungskurs, Prüfungsteil A",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\begin{enumerate}\n\\item[a)] Gegeben sind zwei Vektoren \\(\\vec a\\) und \\(\\vec b\\) mit jeweils drei reellen Zahlen als Koordinaten.\nEntscheiden Sie durch Ankreuzen, ob der jeweilige Ausdruck einen Vektor mit drei Koordinaten darstellt, eine\nreelle Zahl darstellt oder nicht definiert ist. \\hfill\\mbox{[2 BE]}\n\\par\\smallskip\n\\begin{tabular}{|l|c|c|c|}\\hline\nAusdruck & Vektor mit drei Koordinaten & reelle Zahl & nicht definiert\\\\\\hline\n\\(\\vec a\\cdot\\bigl(\\vec a+\\vec b\\bigr)\\) & \\(\\square\\) & \\(\\square\\) & \\(\\square\\)\\\\\\hline\n\\(\\vec a+\\bigl(\\vec a\\cdot\\vec b\\bigr)\\) & \\(\\square\\) & \\(\\square\\) & \\(\\square\\)\\\\\\hline\n\\end{tabular}\n\\item[b)] Betrachtet wird der Winkel zwischen den Vektoren \\(\\vec u=\\vek{2\\\\3\\\\0}\\) und \\(\\vec v_r=\\vek{r\\\\4\\\\2}\\) mit\n\\(r\\in\\mathbb R\\). Ermitteln Sie alle Werte von \\(r\\), für die dieser Winkel eine Größe von mindestens \\(90^\\circ\\) hat.\n\\hfill\\mbox{[3 BE]}\n\\end{enumerate}",
+   "loesung": "\\leitfragen{\\lf{a) Was kommt heraus, wenn man zwei Vektoren addiert? Was, wenn man zwei Vektoren skalar multipliziert?}\n\\lf{b) Welches Vorzeichen hat das Skalarprodukt bei einem Winkel von $90^\\circ$ oder mehr?}}\n\\teil{a)}\n\\nebeneinander[.6]{\n{\\renewcommand{\\arraystretch}{1.3}\n\\begin{tabular}{|l|c|c|c|}\\hline\nAusdruck & Vektor & reelle Zahl & nicht definiert\\\\\\hline\n\\(\\vec a\\cdot\\bigl(\\vec a+\\vec b\\bigr)\\) & & \\(\\boldsymbol{\\times}\\) & \\\\\\hline\n\\(\\vec a+\\bigl(\\vec a\\cdot\\vec b\\bigr)\\) & & & \\(\\boldsymbol{\\times}\\)\\\\\\hline\n\\end{tabular}}\n}{\n\\raggedright\\idee{$\\vec a+\\vec b$ ist ein Vektor, $\\vec a\\cdot(\\text{Vektor})$ also eine Zahl.}\n\\idee{$\\vec a\\cdot\\vec b$ ist eine Zahl. Einen Vektor und eine Zahl kann man nicht addieren.}}\n\\teil{b)}\n\\nebeneinander[.6]{\n\\ansatz{\\alpha\\ge90^\\circ\\ \\Longleftrightarrow\\ \\cos(\\alpha)\\le0\\ \\Longleftrightarrow\\ \\vec u\\cdot\\vec v_r\\le0}\n\\rechnung{\\vec u\\cdot\\vec v_r&=2\\cdot r+3\\cdot4+0\\cdot2=2r+12\\\\\n2r+12&\\le0\\quad\\Leftrightarrow\\quad\\ergebnis{r\\le-6}}\n}{\n\\raggedright\\idee{In der Winkelformel ist der Nenner $|\\vec u|\\cdot|\\vec v_r|$ positiv (beide Vektoren sind nie $\\vec 0$). Das Vorzeichen von $\\cos(\\alpha)$ ist also das des Skalarprodukts.}}\n\\antwort{Der Winkel ist genau für $r\\le-6$ mindestens $90^\\circ$ groß.}",
+   "bild": {
+    "datei": "loesungen/s09/abi2.svg",
+    "b": 1596,
+    "h": 1820
+   }
+  },
+  {
+   "id": "abi3",
+   "titel": "Abituraufgabe A3 · Zentralabitur 2023, Pflichtteil eA, P6",
+   "schritt": "s9-16",
+   "teile": [],
+   "aufgabe": "Betrachtet wird ein Dreieck \\(ABC\\) mit \\(A(0\\mid0\\mid0)\\) und \\(B(3\\mid5\\mid-4)\\). Das Dreieck hat die folgenden Eigenschaften:\n\\begin{itemize}\n\\item Das Dreieck ist sowohl gleichschenklig als auch rechtwinklig.\n\\item \\(\\overline{AB}\\) ist eine Kathete des Dreiecks.\n\\item Die zweite Kathete des Dreiecks liegt in der \\(xz\\)-Ebene.\n\\end{itemize}\nErmitteln Sie die Koordinaten eines Punkts, der für \\(C\\) infrage kommt. \\hfill\\mbox{[5 BE]}",
+   "loesung": "\\leitfragen{\\lf{Wo liegt der rechte Winkel, wenn $\\overline{AB}$ eine Kathete ist und die zweite Kathete in der $xz$-Ebene liegt?}\n\\lf{Welche Koordinate hat jeder Punkt der $xz$-Ebene gemeinsam?}\n\\lf{Welche zwei Bedingungen ergeben „rechtwinklig“ und „gleichschenklig“ für $\\ov{AC}$?}}\n\\nebeneinander[.6]{\n\\idee{Der rechte Winkel liegt zwischen den beiden Katheten, also bei $A$ oder bei $B$. $B$ liegt nicht in der $xz$-Ebene ($y=5$), also kann keine Kathete durch $B$ dort liegen. Die zweite Kathete ist $\\overline{AC}$, der rechte Winkel liegt bei $A$.}\n\\idee{$A$ liegt im Ursprung, also auch in der $xz$-Ebene. Damit $\\overline{AC}$ dort liegt, muss $C$ in der $xz$-Ebene liegen: $C(x\\mid0\\mid z)$.}\n\\ansatz{\\ov{AC}\\cdot\\ov{AB}=0\\quad\\text{und}\\quad|\\ov{AC}|=|\\ov{AB}|}\n}{\n\\centering\n[Skizze]\\par\n\\raggedright\\idee{In der Skizze: gleich lange Katheten $\\overline{AB}$ und $\\overline{AC}$, rechter Winkel bei $A$.}}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{AB}&=\\vek{3\\\\5\\\\-4},\\qquad\\ov{AC}=\\vek{x\\\\0\\\\z}\\\\\n|\\ov{AB}|&=\\sqrt{9+25+16}=\\sqrt{50}\\\\[1mm]\n\\ov{AC}\\cdot\\ov{AB}&=3x+0-4z=0\\quad\\Leftrightarrow\\quad z=\\tfrac34x\\\\[1mm]\n|\\ov{AC}|&=|\\ov{AB}|\\quad\\Leftrightarrow\\quad x^2+z^2=50\\\\\nx^2+\\tfrac{9}{16}x^2&=50\\quad\\Leftrightarrow\\quad\\tfrac{25}{16}x^2=50\\quad\\Leftrightarrow\\quad x^2=32}\n}{\n\\raggedright\\idee{Mit Quadraten rechnen spart die Wurzel: $|\\ov{AC}|=|\\ov{AB}|\\Leftrightarrow|\\ov{AC}|^2=50$.}\n\\idee{$z=\\frac34x$ einsetzen.}}\n\\nebeneinander[.6]{\n\\rechnung{x&=\\sqrt{32}=4\\sqrt2,\\qquad z=\\tfrac34\\cdot4\\sqrt2=3\\sqrt2\\\\\n&\\Rightarrow\\quad\\ergebnis{C(4\\sqrt2\\mid0\\mid3\\sqrt2)}}\n}{\n\\raggedright\\idee{Gefragt ist ein Punkt. Auch $x=-4\\sqrt2$ liefert einen: $C(-4\\sqrt2\\mid0\\mid-3\\sqrt2)$.}}",
+   "bild": {
+    "datei": "loesungen/s09/abi3.svg",
+    "b": 1596,
+    "h": 2025
+   }
+  },
+  {
+   "id": "abi4",
+   "titel": "Abituraufgabe A4 · Nach Abitur Baden-Württemberg 2016, Pflichtteil",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Gegeben ist die Gerade \\(g\\colon\\vec x=\\vek{3\\\\0\\\\1}+r\\cdot\\vek{1\\\\4\\\\3}\\). \\hfill\\mbox{[5 BE]}\n\\begin{enumerate}\n\\item[a)] Untersuchen Sie, ob es einen Punkt auf \\(g\\) gibt, dessen drei Koordinaten identisch sind.\n\\item[b)] Die Gerade \\(h\\) verläuft durch \\(Q(8\\mid5\\mid10)\\) und schneidet \\(g\\) orthogonal. Bestimmen Sie eine Gleichung von \\(h\\).\n\\end{enumerate}",
+   "loesung": "\\leitfragen{\\lf{a) Wie sehen die Koordinaten eines beliebigen Punktes von $g$ aus? Welche Gleichungen ergeben sich, wenn sie gleich sind?}\n\\lf{b) Wo trifft $h$ die Gerade $g$? Welche Bedingung erfüllt der Verbindungsvektor von diesem Punkt zu $Q$?}}\n\\teil{a)}\n\\nebeneinander[.6]{\n\\rechnung{\\text{Punkt von }g\\colon\\ &(3+r\\mid4r\\mid1+3r)\\\\\n3+r&=4r\\quad\\Leftrightarrow\\quad r=1\\\\\n\\Pm\\ \\ 1+3\\cdot1&=4=4\\cdot1\\wA}\n}{\n\\raggedright\\idee{Zwei Koordinaten gleichsetzen liefert $r$. Die dritte muss dann ebenfalls passen (Probe).}}\n\\rechnung{r=1:\\quad(3+1\\mid4\\cdot1\\mid1+3\\cdot1)\\quad\\Rightarrow\\quad\\ergebnis{P(4\\mid4\\mid4)}}\n\\antwort{Ja, der Punkt $P(4\\mid4\\mid4)$ liegt auf $g$ und hat drei gleiche Koordinaten.}\n\\teil{b)}\n\\nebeneinander[.6]{\n\\idee{$h$ trifft $g$ in einem Punkt $R$ (Lotfußpunkt). Dort steht $\\ov{QR}$ senkrecht auf dem Richtungsvektor $\\vec u$ von $g$. Dann ist $h$ die Gerade durch $Q$ und $R$.}\n\\ansatz{\\ov{QR}\\cdot\\vec u=0}\n}{\n\\centering\n[Skizze]}\n\\idee{$R$ liegt auf $g$, also hat $\\ov{OR}$ die Form „Stützvektor $+\\,r\\cdot$Richtungsvektor“.}\n\\nebeneinander[.72]{\n\\rechnung{\\ov{OR}&=\\vek{3+r\\\\4r\\\\1+3r},\\qquad\\ov{QR}=\\vek{3+r-8\\\\4r-5\\\\1+3r-10}=\\vek{r-5\\\\4r-5\\\\3r-9}\\\\[1mm]\n\\ov{QR}\\cdot\\vec u&=(r-5)\\cdot1+(4r-5)\\cdot4+(3r-9)\\cdot3\\\\\n&=r-5+16r-20+9r-27=26r-52\\\\\n26r-52&=0\\quad\\Leftrightarrow\\quad r=2}\n}{\n\\raggedright\\idee{$\\vec u=\\vek{1\\\\4\\\\3}$ ist der Richtungsvektor von $g$.}}\n\\rechnung{\\ov{OR}&=\\vek{5\\\\8\\\\7},\\qquad\\ov{QR}=\\vek{-3\\\\3\\\\-3}\\\\[1mm]\nh\\colon\\vec x&=\\ov{OQ}+s\\cdot\\ov{QR}\\quad\\text{mit } Q(8\\mid5\\mid10),\\ R(5\\mid8\\mid7)\\\\\nh\\colon\\vec x&=\\ergebnis{\\vek{8\\\\5\\\\10}+s\\cdot\\vek{-3\\\\3\\\\-3}}}\n\\idee{Auch $\\vek{-1\\\\1\\\\-1}$ ist als Richtungsvektor richtig (ein Drittel von $\\ov{QR}$).}",
+   "bild": {
+    "datei": "loesungen/s09/abi4.svg",
+    "b": 1596,
+    "h": 3006
+   }
+  },
+  {
+   "id": "abi5",
+   "titel": "Abituraufgabe A5 · Zentralabitur 2024, Prüfungsteil A eA, P4",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\nebeneinander[.56]{\nDie Punkte \\(B(4\\mid3\\mid12)\\) und \\(C(2\\mid4\\mid10)\\) sind Eckpunkte eines Parallelogramms \\(ABCD\\), dessen Diagonalen\nsich im Punkt \\(M(3\\mid2\\mid1)\\) schneiden.}{\n\\includegraphics[width=.8\\linewidth]{Serie 9 - Abiturauszüge/Abitur 2024 P4.pdf}}\n\\begin{enumerate}\n\\item[a)] Verschiebt man jeden der Punkte \\(A\\), \\(B\\), \\(C\\), \\(D\\) und \\(M\\) parallel zur \\(x_3\\)-Achse in die\n\\(x_1x_2\\)-Ebene, so ergeben sich die Punkte \\(A'\\), \\(B'\\), \\(C'\\), \\(D'\\) bzw.\\ \\(M'\\). Das Viereck \\(A'B'C'D'\\) ist ein\nParallelogramm, dessen Diagonalen sich im Punkt \\(M'\\) schneiden.\nZeichnen Sie das Viereck \\(A'B'C'D'\\) und \\(M'\\) in die Abbildung ein. \\hfill\\mbox{[3 BE]}\n\\item[b)] Berechnen Sie den Wert des Skalarprodukts \\(\\overrightarrow{CM}\\cdot\\overrightarrow{CB}=\\vek{1\\\\-2\\\\-9}\\cdot\\vek{2\\\\-1\\\\2}\\)\nund beurteilen Sie, ob der Winkel zwischen den Vektoren \\(\\overrightarrow{CM}\\) und \\(\\overrightarrow{CB}\\) kleiner als \\(90^\\circ\\) ist.\n\\hfill\\mbox{[2 BE]}\n\\end{enumerate}",
+   "loesung": "\\leitfragen{\\lf{a) Was passiert mit den Koordinaten, wenn man einen Punkt parallel zur $x_3$-Achse in die $x_1x_2$-Ebene schiebt?}\n\\lf{a) Welche Punkte fehlen noch? Wie erhält man sie mithilfe von $M$?}\n\\lf{b) Welches Vorzeichen hat das Skalarprodukt bei einem spitzen Winkel?}}\n\\teil{a)}\n\\nebeneinander[.56]{\n\\idee{Beim Verschieben parallel zur $x_3$-Achse ändert sich nur $x_3$: Es wird $0$. In die Abbildung trägt man also nur $x_1$ und $x_2$ ein.}\n\\rechnung{B'(4\\mid3),\\qquad C'(2\\mid4),\\qquad M'(3\\mid2)}\n\\idee{$M'$ ist die Mitte der Diagonalen. $A'$ liegt deshalb $M'$ gegenüber von $C'$, $D'$ gegenüber von $B'$:}\n\\rechnung{\\ov{OA'}&=\\ov{OM'}+\\ov{C'M'}=\\vek{3\\\\2}+\\vek{1\\\\-2}=\\vek{4\\\\0}\\\\\n&\\Rightarrow\\ A'(4\\mid0)\\\\\n\\ov{OD'}&=\\ov{OM'}+\\ov{B'M'}=\\vek{3\\\\2}+\\vek{-1\\\\-1}=\\vek{2\\\\1}\\\\\n&\\Rightarrow\\ D'(2\\mid1)}\n}{\n\\centering\n[Skizze]\\par\n\\idee{In der Skizze: das Parallelogramm $A'B'C'D'$ mit Diagonalen und $M'$.}}\n\\teil{b)}\n\\rechnung{\\ov{CM}\\cdot\\ov{CB}&=1\\cdot2+(-2)\\cdot(-1)+(-9)\\cdot2=2+2-18=\\ergebnis{-14}}\n\\idee{Negatives Skalarprodukt bedeutet stumpfer Winkel (Aufgabe 3.3).}\n\\antwort{Wegen $-14<0$ ist der Winkel zwischen $\\ov{CM}$ und $\\ov{CB}$ größer als $90^\\circ$, also nicht kleiner als $90^\\circ$.}",
+   "bild": {
+    "datei": "loesungen/s09/abi5.svg",
+    "b": 1596,
+    "h": 2536
+   }
+  },
+  {
+   "id": "abi6",
+   "titel": "Abituraufgabe A6 · Nach Abitur Nordrhein-Westfalen 2021, Leistungskurs, Prüfungsteil A",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Gegeben sind die Punkte \\(A(2\\mid-3\\mid1)\\) und \\(B(2\\mid3\\mid1)\\).\n\\begin{enumerate}\n\\item[a)] Begründen Sie, dass die Gerade durch \\(A\\) und \\(B\\) parallel zur \\(x_2\\)-Achse verläuft. \\hfill\\mbox{[1 BE]}\n\\item[b)] Der Punkt \\(C\\) liegt auf der \\(x_2\\)-Achse. Die Gerade durch \\(A\\) und \\(C\\) steht senkrecht zur Geraden durch\n\\(B\\) und \\(C\\). Bestimmen Sie die Koordinaten aller Punkte, die die beschriebenen Eigenschaften des Punktes \\(C\\) haben.\n\\hfill\\mbox{[4 BE]}\n\\end{enumerate}",
+   "loesung": "\\leitfragen{\\lf{a) Welchen Richtungsvektor hat die $x_2$-Achse?}\n\\lf{b) Wie sehen die Koordinaten eines Punktes auf der $x_2$-Achse aus? Welche Gleichung liefert „senkrecht“?}}\n\\teil{a)}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{AB}&=\\vek{2-2\\\\3-(-3)\\\\1-1}=\\vek{0\\\\6\\\\0}=6\\cdot\\vek{0\\\\1\\\\0}}\n\\antwort{$\\ov{AB}$ ist ein Vielfaches des Richtungsvektors $(0;\\,1;\\,0)$ der $x_2$-Achse. Also verläuft die Gerade durch $A$ und $B$ parallel zur $x_2$-Achse.}\n}{\n\\raggedright\\idee{Zwei Geraden sind parallel, wenn ihre Richtungsvektoren kollinear sind.}}\n\\teil{b)}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{AC}&=\\vek{-2\\\\c+3\\\\-1},\\qquad\\ov{BC}=\\vek{-2\\\\c-3\\\\-1}\\\\\n\\ov{AC}\\cdot\\ov{BC}&=4+(c+3)(c-3)+1=c^2-4\\\\\nc^2-4&=0\\quad\\Leftrightarrow\\quad c=2\\ \\vee\\ c=-2}\n}{\n\\raggedright\\idee{Auf der $x_2$-Achse sind $x_1$ und $x_3$ null: $C(0\\mid c\\mid0)$.}\n\\idee{Senkrecht heißt: Skalarprodukt der Richtungsvektoren $\\ov{AC}$ und $\\ov{BC}$ ist $0$.}\n\\idee{$(c+3)(c-3)=c^2-9$ (3.\\ binomische Formel), $4-9+1=-4$.}}\n\\antwort{$C$ kann die Punkte $C_1(0\\mid2\\mid0)$ und $C_2(0\\mid-2\\mid0)$ haben.}",
+   "bild": {
+    "datei": "loesungen/s09/abi6.svg",
+    "b": 1596,
+    "h": 1781
+   }
+  },
+  {
+   "id": "abi7",
+   "titel": "Abituraufgabe A7 · Nach Abitur Hamburg 2018, hilfsmittelfreier Teil",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Für jeden Wert von \\(t\\in\\mathbb R\\setminus\\{0\\}\\) bilden die Punkte \\(A(7\\mid3\\mid0)\\), \\(B(5\\mid3\\mid4)\\) und\n\\(C_t(5+2t\\mid3\\mid4+t)\\) ein Dreieck.\n\\begin{enumerate}\n\\item[a)] Zeigen Sie, dass jedes dieser Dreiecke bei \\(B\\) einen rechten Winkel hat. \\hfill\\mbox{[2 BE]}\n\\item[b)] Bestimmen Sie alle Werte von \\(t\\), für die im jeweiligen Dreieck \\(ABC_t\\) zwei Innenwinkel gleich groß sind. \\hfill\\mbox{[3 BE]}\n\\end{enumerate}",
+   "loesung": "\\leitfragen{\\lf{a) Welche beiden Vektoren beginnen in $B$?}\n\\lf{b) Kann der rechte Winkel einer der beiden gleichen Winkel sein? Welche Seiten sind dann gleich lang?}}\n\\teil{a)}\n\\rechnung{\\ov{BA}&=\\vek{2\\\\0\\\\-4},\\qquad\\ov{BC_t}=\\vek{2t\\\\0\\\\t}\\\\[1mm]\n\\ov{BA}\\cdot\\ov{BC_t}&=2\\cdot2t+0\\cdot0+(-4)\\cdot t=4t-4t=0\\quad\\Rightarrow\\quad\\ov{BA}\\perp\\ov{BC_t}}\n\\antwort{Für jedes $t\\neq0$ ist das Skalarprodukt $0$. Jedes Dreieck $ABC_t$ hat bei $B$ einen rechten Winkel.}\n\\teil{b)}\n\\nebeneinander[.6]{\n\\idee{Die Winkelsumme ist $180^\\circ$, der Winkel bei $B$ ist $90^\\circ$. Ein zweiter $90^\\circ$-Winkel ist unmöglich. Gleich groß können also nur die Winkel bei $A$ und $C_t$ sein. Dann ist das Dreieck gleichschenklig mit der Spitze $B$.}\n\\ansatz{|\\ov{BA}|=|\\ov{BC_t}|}\n\\rechnung{|\\ov{BA}|^2&=4+0+16=20,\\qquad|\\ov{BC_t}|^2=4t^2+t^2=5t^2\\\\\n5t^2&=20\\quad\\Leftrightarrow\\quad t^2=4\\quad\\Leftrightarrow\\quad t=2\\ \\vee\\ t=-2}\n}{\n\\centering\n[Skizze]\\par\n\\raggedright\\idee{In der Skizze: gleiche Basiswinkel bei $A$ und $C_t$ gegenüber den gleich langen Seiten $\\overline{BC_t}$ und $\\overline{BA}$.}}\n\\antwort{Für $t=2$ und $t=-2$ hat das Dreieck $ABC_t$ zwei gleich große Innenwinkel.}",
+   "bild": {
+    "datei": "loesungen/s09/abi7.svg",
+    "b": 1596,
+    "h": 1817
+   }
+  },
+  {
+   "id": "abi8",
+   "titel": "Abituraufgabe A8 · Nach Abitur Nordrhein-Westfalen 2026, Prüfungsteil A",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Gegeben ist das gleichschenklige Dreieck \\(OAB\\) mit den Eckpunkten \\(O(0\\mid0\\mid0)\\), \\(A(8\\mid6\\mid0)\\) und \\(B(0\\mid0\\mid10)\\).\n\\begin{enumerate}\n\\item[a)] Zeigen Sie, dass \\(OAB\\) im Punkt \\(O\\) rechtwinklig ist und die Länge der Katheten \\(10\\) LE beträgt. \\hfill\\mbox{[3 BE]}\n\\item[b)] Betrachtet wird die Pyramide \\(OABS\\) mit der Spitze \\(S\\). Die Pyramide hat das Volumen \\(100\\) VE und erfüllt\n\\(\\overrightarrow{OS}\\cdot\\overrightarrow{OA}=0\\) und \\(\\overrightarrow{OS}\\cdot\\overrightarrow{OB}=0\\).\nBestimmen Sie \\(\\bigl|\\overrightarrow{OS}\\bigr|\\). \\hfill\\mbox{[2 BE]}\n\\end{enumerate}",
+   "loesung": "\\leitfragen{\\lf{a) Welche Vektoren bilden die Katheten am Punkt $O$?}\n\\lf{b) Was bedeuten die beiden Skalarprodukte für die Lage von $\\overline{OS}$ zur Grundfläche $OAB$? Welche Formel gilt für das Volumen einer Pyramide?}}\n\\teil{a)}\n\\rechnung{\\ov{OA}\\cdot\\ov{OB}&=8\\cdot0+6\\cdot0+0\\cdot10=0\\quad\\Rightarrow\\quad\\ov{OA}\\perp\\ov{OB}\\\\\n|\\ov{OA}|&=\\sqrt{64+36+0}=\\sqrt{100}=10,\\qquad|\\ov{OB}|=\\sqrt{0+0+100}=10}\n\\antwort{Das Dreieck $OAB$ hat bei $O$ einen rechten Winkel, beide Katheten sind $10$ Längeneinheiten lang.}\n\\teil{b)}\n\\nebeneinander[.6]{\n\\idee{$\\ov{OS}$ steht senkrecht auf $\\ov{OA}$ und auf $\\ov{OB}$, also senkrecht auf der Grundfläche $OAB$. Dann ist $\\overline{OS}$ die Höhe $h$ der Pyramide.}\n\\rechnung{G&=\\tfrac12\\cdot10\\cdot10=50\\\\\nV&=\\tfrac13\\cdot G\\cdot h\\\\\n100&=\\tfrac13\\cdot50\\cdot h\\quad\\Leftrightarrow\\quad h=6}\n}{\n\\centering\n[Skizze]\\par\n\\raggedright\\idee{In der Skizze: $\\overline{OS}$ steht senkrecht auf der Grundfläche.}}\n\\antwort{$|\\ov{OS}|=6$ (LE).}",
+   "bild": {
+    "datei": "loesungen/s09/abi8.svg",
+    "b": 1596,
+    "h": 1779
+   }
+  },
+  {
+   "id": "abi9",
+   "titel": "Abituraufgabe A9 · Zentralabitur 2026, Prüfungsteil A eA, Q5",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\nebeneinander[.66]{\nBetrachtet werden die Dreiecke \\(AB_sC_t\\) mit \\(A(0\\mid0\\mid0)\\), \\(B_s(4s\\mid3s\\mid0)\\) und \\(C_t(0\\mid0\\mid t)\\) mit\n\\(s,t\\in\\mathbb R^+\\).\n\\begin{enumerate}\n\\item[a)] Begründen Sie, dass jedes Dreieck \\(AB_sC_t\\) im Punkt \\(A\\) rechtwinklig ist. \\hfill\\mbox{[2 BE]}\n\\item[b)] Zu jedem Wert von \\(s\\) gibt es einen Wert von \\(t\\), so dass das Dreieck \\(AB_sC_t\\) gleichschenklig ist.\nZeigen Sie, dass die zugehörigen Punkte \\((s\\mid t)\\) auf der in der Abbildung dargestellten Gerade liegen. \\hfill\\mbox{[3 BE]}\n\\end{enumerate}}{\n\\centering\\includegraphics[width=.75\\linewidth]{Serie 9 - Abiturauszüge/Abitur 2026 Q5.pdf}}",
+   "loesung": "\\leitfragen{\\lf{a) In welcher Ebene bzw. auf welcher Achse liegen $\\overline{AB_s}$ und $\\overline{AC_t}$?}\n\\lf{b) Welche beiden Seiten müssen gleich lang sein, wenn der rechte Winkel bei $A$ liegt? Welche Gleichung hat die abgebildete Gerade?}}\n\\teil{a)}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{AB_s}\\cdot\\ov{AC_t}&=\\vek{4s\\\\3s\\\\0}\\cdot\\vek{0\\\\0\\\\t}=0+0+0=0}\n\\antwort{Die Seite $\\overline{AB_s}$ liegt in der $xy$-Ebene, die Seite $\\overline{AC_t}$ auf der $z$-Achse. Sie stehen senkrecht aufeinander, das Skalarprodukt ist $0$.}\n}{\n\\raggedright\\idee{„Begründen“: Die Lage der Seiten reicht schon als Begründung, die Rechnung bestätigt sie.}}\n\\teil{b)}\n\\nebeneinander[.6]{\n\\idee{Der rechte Winkel liegt bei $A$. Gleichschenklig heißt dann: Die Katheten $\\overline{AB_s}$ und $\\overline{AC_t}$ sind gleich lang.}\n\\rechnung{|\\ov{AB_s}|&=\\sqrt{(4s)^2+(3s)^2}=\\sqrt{25s^2}=5s\\\\\n|\\ov{AC_t}|&=t\\\\\n|\\ov{AB_s}|&=|\\ov{AC_t}|\\quad\\Leftrightarrow\\quad t=5s}\n}{\n\\raggedright\\idee{$\\sqrt{25s^2}=5s$, weil $s>0$ ist.}\n\\idee{Die abgebildete Gerade geht durch $(0\\mid0)$ und $(1\\mid5)$. Sie hat die Steigung $5$ und die Gleichung $t=5s$.}}\n\\antwort{Die Punkte $(s\\mid t)$ mit $t=5s$ liegen auf der abgebildeten Geraden mit der Gleichung $t=5s$.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/abi9.svg",
+    "b": 1596,
+    "h": 2005
+   }
+  },
+  {
+   "id": "abi10",
+   "titel": "Abituraufgabe A10 · Zentralabitur 2013, eA, Aufgabe 3B",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "\\nebeneinander[.52]{\nGegeben ist ein Würfel (Abbildung rechts) durch vier seiner Eckpunkte:\n\\(A(0\\mid0\\mid0)\\); \\(B(4\\mid0\\mid0)\\); \\(F(4\\mid0\\mid4)\\) und \\(H(0\\mid4\\mid4)\\).\n\\begin{enumerate}\n\\item[a)] Geben Sie die Koordinaten der Eckpunkte \\(D\\) und \\(G\\) an.\nZeigen Sie, dass die Gerade durch die Punkte \\(A\\) und \\(H\\) durch \\(g_1\\colon\\vec x=t\\cdot\\vek{0\\\\1\\\\1}\\) beschrieben wird.\n\\end{enumerate}}{\n\\includegraphics[width=\\linewidth]{Serie 9 - Abiturauszüge/Abitur 2013 3B.pdf}}\n\\begin{enumerate}\n\\item[] Leiten Sie eine Gleichung der Geraden \\(g_2\\) durch die Mittelpunkte der Seiten \\(\\overline{AB}\\) und \\(\\overline{FG}\\) her.\nUntersuchen Sie die Lagebeziehung der beiden Geraden \\(g_1\\) und \\(g_2\\). \\hfill\\mbox{(12 BE)}\n\\end{enumerate}\nFür \\(0\\le t\\le4\\) beschreibt die Gleichung für \\(g_1\\) alle Punkte \\(Q_t\\) auf der Strecke \\(\\overline{AH}\\).\nDurch die drei Punkte \\(B\\), \\(F\\) und \\(Q_t\\) ist immer ein Dreieck gegeben.\n\\begin{enumerate}\n\\item[b)] Zeigen Sie, dass dieses für \\(t=2\\) gleichschenklig ist.\nZeichnen Sie das Dreieck für \\(t=2\\) und die Höhe zur Seite \\(\\overline{BF}\\) in das oben stehende Koordinatensystem.\nBestimmen Sie für \\(t=2\\) alle Innenwinkel des Dreiecks. \\hfill\\mbox{(10 BE)}\n\\item[c)] Bestimmen Sie den Wert für \\(t\\) so, dass die Seitenhalbierende zur Seite \\(\\overline{BF}\\) im Dreieck \\(BFQ_t\\) die Länge\n5 LE hat.\nZeigen Sie, dass die Mittelpunkte der Höhen auf \\(\\overline{BF}\\) für alle Dreiecke \\(BFQ_t\\) auf einer Geraden liegen.\n\\hfill\\mbox{(8 BE)}\n\\end{enumerate}",
+   "loesung": "\\leitfragen{\\lf{a) Wie liest man fehlende Ecken eines achsenparallelen Würfels ab? Woran erkennt man, dass zwei Richtungsvektoren dieselbe Gerade beschreiben können?}\n\\lf{a) Wie berechnet man den Mittelpunkt einer Strecke? Welche zwei Schritte gehören zur Lagebeziehung?}\n\\lf{b) Welche Seiten müssen gleich lang sein? Welche Vektoren beginnen am jeweiligen Scheitel?}\n\\lf{c) Wo endet die Seitenhalbierende zu $\\overline{BF}$? Wo liegt der Fußpunkt der Höhe von $Q_t$ auf $\\overline{BF}$?}}\n\\newcommand{\\wuerfelabi}[1]{[Skizze]}\n\\teil{a)}\n\\nebeneinander[.6]{\n\\rechnung{\\ergebnis{D(0\\mid4\\mid0)},\\qquad\\ergebnis{G(4\\mid4\\mid4)}}\n\\idee{$D$ liegt unter $H$ in der $x_1x_2$-Ebene, $G$ liegt über $C(4\\mid4\\mid0)$, beide $4$ hoch.}\n\\rechnung{\\ov{AH}&=\\vek{0\\\\4\\\\4}=4\\cdot\\vek{0\\\\1\\\\1}}\n\\idee{$g_1$ geht durch $A$, denn $A$ ist der Ursprung ($t=0$), und $g_1$ hat dieselbe Richtung wie $\\ov{AH}$. Also beschreibt $g_1$ die Gerade durch $A$ und $H$.}\n}{\n\\centering\\wuerfelabi{\\draw[Blue,line width=1.2pt] (0,0,0) -- (0,4,4);\n  \\draw[Blue,line width=1.2pt] (2,0,0) -- (4,2,4);\n  \\node[pkt,label={[inner sep=1pt]below:{\\scriptsize$M_1$}}] at (2,0,0) {};\n  \\node[pkt,label={[inner sep=1pt]above:{\\scriptsize$M_2$}}] at (4,2,4) {};\n  \\node[left,inner sep=2pt] at (0,1.2,1.2) {\\scriptsize$g_1$};\n  \\node[right,inner sep=2pt] at (3,1,2) {\\scriptsize$g_2$};}\n\\par\\raggedright\\idee{In der Skizze: $g_1$ durch $A$ und $H$, $g_2$ durch die Mittelpunkte $M_1$ von $\\overline{AB}$ und $M_2$ von $\\overline{FG}$.}}\n\\nebeneinander[.6]{\n\\rechnung{M_1(2\\mid0\\mid0),\\qquad M_2(4\\mid2\\mid4)\\\\\ng_2\\colon\\vec x&=\\ov{OM_1}+s\\cdot\\ov{M_1M_2}\\\\\ng_2\\colon\\vec x&=\\ergebnis{\\vek{2\\\\0\\\\0}+s\\cdot\\vek{2\\\\2\\\\4}}}\n}{\n\\raggedright\\idee{Mittelpunkt: Koordinaten der Endpunkte mitteln, z.\\,B. $M_2=\\left(\\frac{4+4}{2}\\,\\middle|\\,\\frac{0+4}{2}\\,\\middle|\\,\\frac{4+4}{2}\\right)$.}}\n\\ue{Lagebeziehung}\n\\nebeneinander[.6]{\n\\rechnung{\\vek{2\\\\2\\\\4}&=c\\cdot\\vek{0\\\\1\\\\1}:\\qquad 2=c\\cdot0\\fA}\n\\idee{Die Richtungsvektoren sind nicht kollinear: $g_1$ und $g_2$ sind nicht parallel. Sie schneiden sich oder sind windschief.}\n}{\n\\raggedright\\idee{Erst die Richtungsvektoren auf Kollinearität prüfen, dann gleichsetzen (zwei Wege, Serie 8).}}\n\\nebeneinander[.6]{\n\\rechnung{t\\cdot\\vek{0\\\\1\\\\1}&=\\vek{2\\\\0\\\\0}+s\\cdot\\vek{2\\\\2\\\\4}}\n\\lgs{lrcrcrl}{\n&0&=&2&+&2s&\\quad\\Leftrightarrow\\quad s=-1\\\\\n&t&=&&&2s&\\quad\\Rightarrow\\quad t=-2\\\\\n\\Pm\\ \\ &t&=&&&4s&\\quad\\Rightarrow\\quad -2=-4\\fA}\n}{\n\\raggedright\\idee{$g_1=g_2$: Die erste Zeile liefert $s$ sofort, die zweite dann $t$. Die dritte Zeile ist die Probe. Sie geht nicht auf: kein Schnittpunkt.}}\n\\antwort{$g_1$ und $g_2$ sind nicht parallel und haben keinen Schnittpunkt. Sie sind windschief.}\n\n\\teil{b)}\n\\nebeneinander[.6]{\n\\rechnung{Q_2(0\\mid2\\mid2):\\qquad\\ov{BQ_2}&=\\vek{-4\\\\2\\\\2},\\qquad\\ov{FQ_2}=\\vek{-4\\\\2\\\\-2}\\\\\n|\\ov{BQ_2}|&=\\sqrt{16+4+4}=\\sqrt{24}=|\\ov{FQ_2}|}\n\\antwort{$|\\ov{BQ_2}|=|\\ov{FQ_2}|$: Das Dreieck $BFQ_2$ ist gleichschenklig.}\n\\idee{Die Basis ist $\\overline{BF}$. Die Höhe zur Basis geht von $Q_2$ zum Mittelpunkt $M(4\\mid0\\mid2)$ von $\\overline{BF}$.}\n}{\n\\centering\\wuerfelabi{\\fill[Blue!12] (4,0,0) -- (4,0,4) -- (0,2,2) -- cycle;\n  \\draw[Blue,line width=1.2pt] (4,0,0) -- (4,0,4) -- (0,2,2) -- cycle;\n  \\draw[Blue,dashed,line width=1pt] (0,2,2) -- (4,0,2);\n  \\node[pkt,label={[inner sep=1pt]above:{\\scriptsize$Q_2$}}] at (0,2,2) {};\n  \\node[pkt,label={[inner sep=1pt]left:{\\scriptsize$M$}}] at (4,0,2) {};}\n\\par\\raggedright\\idee{In der Skizze: Dreieck $BFQ_2$ und die Höhe $\\overline{Q_2M}$ (gestrichelt).}}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{BF}&=\\vek{0\\\\0\\\\4},\\qquad|\\ov{BF}|=4\\\\\n\\beta&=\\cos^{-1}\\left(\\frac{\\ov{BF}\\cdot\\ov{BQ_2}}{|\\ov{BF}|\\cdot|\\ov{BQ_2}|}\\right)=\\cos^{-1}\\left(\\frac{8}{4\\cdot\\sqrt{24}}\\right)\\\\ &\\approx\\ergebnis{65{,}9^\\circ}\\\\\n\\varphi&=\\beta\\approx\\ergebnis{65{,}9^\\circ},\\qquad\\gamma\\approx180^\\circ-2\\cdot65{,}9^\\circ=\\ergebnis{48{,}2^\\circ}}\n}{\n\\raggedright\\idee{$\\beta$ bei $B$: Beide Vektoren beginnen in $B$.}\n\\idee{Gleichschenklig: Die Basiswinkel bei $B$ und $F$ sind gleich. Den Winkel $\\gamma$ bei $Q_2$ liefert die Winkelsumme.}}\n\\antwort{Die Innenwinkel betragen bei $B$ und $F$ etwa $65{,}9^\\circ$, bei $Q_2$ etwa $48{,}2^\\circ$.}\n\n\\teil{c)}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{Q_tM}&=\\vek{4-0\\\\0-t\\\\2-t}=\\vek{4\\\\-t\\\\2-t}\\\\\n|\\ov{Q_tM}|&=5\\quad\\Leftrightarrow\\quad16+t^2+(2-t)^2=25\\\\\n&\\Leftrightarrow\\quad 2t^2-4t-5=0\\\\\n&\\Leftrightarrow\\quad t=1+\\sqrt{3{,}5}\\approx\\ergebnis{2{,}87}\\\\ &\\phantom{\\Leftrightarrow}\\quad\\vee\\ \\ t=1-\\sqrt{3{,}5}\\approx-0{,}87}\n}{\n\\raggedright\\idee{Die Seitenhalbierende zu $\\overline{BF}$ verbindet $Q_t(0\\mid t\\mid t)$ mit dem Mittelpunkt $M(4\\mid0\\mid2)$ von $\\overline{BF}$.}\n\\idee{Mit Quadraten rechnen, dann $t^2-2t-2{,}5=0$ mit der $pq$-Formel.}\n\\idee{$t\\approx-0{,}87$ liegt nicht in $0\\le t\\le4$.}}\n\\antwort{Für $t\\approx2{,}87$ hat die Seitenhalbierende zu $\\overline{BF}$ die Länge 5 Längeneinheiten.}\n\\idee{Der Fußpunkt $L$ der Höhe liegt auf $\\overline{BF}$, also $L(4\\mid0\\mid z)$. Die Höhe steht senkrecht auf $\\overline{BF}$: Daraus folgt $z=t$. $M_t$ ist der Mittelpunkt der Höhe $\\overline{Q_tL}$.}\n\\rechnung{L(4\\mid0\\mid z):\\quad\\ov{Q_tL}\\cdot\\ov{BF}&=\\vek{4\\\\-t\\\\z-t}\\cdot\\vek{0\\\\0\\\\4}=4(z-t)=0\\quad\\Leftrightarrow\\quad z=t\\\\[1mm]\n\\ov{OM_t}&=\\tfrac12\\bigl(\\ov{OQ_t}+\\ov{OL}\\bigr)=\\tfrac12\\left(\\vek{0\\\\t\\\\t}+\\vek{4\\\\0\\\\t}\\right)=\\vek{2\\\\\\frac t2\\\\t}=\\vek{2\\\\0\\\\0}+t\\cdot\\vek{0\\\\\\frac12\\\\1}}\n\\antwort{Die Mittelpunkte $M_t$ der Höhen liegen alle auf der Geraden $\\vec x=\\vek{2\\\\0\\\\0}+t\\cdot\\vek{0\\\\\\frac12\\\\1}$.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/abi10.svg",
+    "b": 1596,
+    "h": 6539
+   }
+  },
+  {
+   "id": "abi11",
+   "titel": "Abituraufgabe A11 · Zentralabitur 2014, Wahlteil eA, Aufgabe 3B",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)",
+    "c)"
+   ],
+   "aufgabe": "Eine Gruppe Bergsteiger gerät am Berg in Not und funkt nach Hilfe. In einem passenden Koordinatensystem befindet sich die\nBergwacht im Ursprung \\(O(0\\mid0\\mid0)\\). Ein Hubschrauber befindet sich im Punkt \\(H(-4\\mid6\\mid1)\\). Alle Koordinaten\nhaben die Einheit km.\n\\begin{enumerate}\n\\item[a)] Der Notruf der Bergsteiger wird von der Bergwacht aus der Richtung \\(\\vec u=\\vek{1\\\\-3\\\\2}\\) aufgenommen.\nDer Hubschrauber nimmt den Notruf aus der Richtung \\(\\vec v=\\vek{2\\\\-4\\\\1}\\) auf.\nBerechnen Sie die Koordinaten des Punktes \\(N\\), in dem sich die Bergsteigergruppe aufhält.\n(Zur Kontrolle: \\(N(2\\mid-6\\mid4)\\))\nDer Hubschrauber fliegt sofort zum Aufenthaltsort der Bergsteigergruppe. Vereinfachend wird angenommen, dass seine\nGeschwindigkeit konstant \\(250\\,\\frac{\\mathrm{km}}{\\mathrm h}\\) beträgt.\nBerechnen Sie seine Flugzeit bis zum Eintreffen im Punkt \\(N\\) in Minuten. \\hfill\\mbox{(9 BE)}\n\\end{enumerate}\nDer Hubschrauber nimmt die Bergsteigergruppe auf und fliegt vom Aufenthaltsort in Punkt \\(N\\) zur Bergwacht. Dabei fliegt er\ndie Bergwacht jedoch nicht direkt an, sondern er fliegt zunächst zu einem Punkt \\(P\\) und von dort weiter zur Bergwacht.\n\\begin{enumerate}\n\\item[b)] Der Hubschrauber fliegt vom Punkt \\(N\\) aus zunächst mit dem Kurs \\(\\vec k=\\vek{-1\\\\0\\\\-2}\\) bis zum Punkt \\(P\\) und\nändert dort seinen Kurs zu \\(\\vec m=\\vek{-0{,}5\\\\2\\\\-1}\\).\nBestimmen Sie die Koordinaten des Punktes \\(P\\). (Zur Kontrolle: \\(P(1{,}5\\mid-6\\mid3)\\))\nBerechnen Sie den Winkel, unter dem der Hubschrauber seinen Kurs im Punkt \\(P\\) ändert. \\hfill\\mbox{(8 BE)}\n\\item[c)] Der Pilot überlegt eine alternative Route von \\(N\\) über einen Punkt \\(P_z(1{,}5\\mid-6\\mid z)\\) zur Bergwacht.\nEr möchte so fliegen, dass er seinen Kurs in \\(P_z\\) unter einem Winkel von \\(90^\\circ\\) ändert.\nUntersuchen Sie, ob es entsprechende Werte für \\(z\\) gibt. \\hfill\\mbox{(7 BE)}\n\\end{enumerate}",
+   "loesung": "\\leitfragen{\\lf{a) Auf welchen beiden Geraden liegt $N$? Wie lang ist der Flug von $H$ nach $N$, und wie hängen Weg, Zeit und Geschwindigkeit zusammen?}\n\\lf{b) Welcher Vektorzug führt von $N$ über $P$ nach $O$?}\n\\lf{b) Zwischen welchen Vektoren liegt der Winkel der Kursänderung?}\n\\lf{c) Welche beiden Vektoren müssen in $P_z$ senkrecht aufeinander stehen?}}\n\\teil{a)}\n\\nebeneinander[.6]{\n\\rechnung{g_O\\colon\\vec x&=r\\cdot\\vek{1\\\\-3\\\\2},\\qquad g_H\\colon\\vec x=\\vek{-4\\\\6\\\\1}+s\\cdot\\vek{2\\\\-4\\\\1}}\n\\ue{$g_O=g_H$}\n\\rechnung{r\\cdot\\vek{1\\\\-3\\\\2}-s\\cdot\\vek{2\\\\-4\\\\1}&=\\vek{-4\\\\6\\\\1}}\n\\lgs{lrcrcrl}{\n&r&-&2s&=&-4&\\op{n1}{\\cdot(-2)}\\\\\n\\Pm\\ \\ &-3r&+&4s&=&6&\\\\\n&2r&-&s&=&1&\\ziel{n1}}\n\\zpfeil{n1}\n\\rechnung{3s&=9\\quad\\Leftrightarrow\\quad s=3\\\\ r-6&=-4\\quad\\Leftrightarrow\\quad r=2\\\\\n\\Pm\\ \\ -6+12&=6\\wA}\n}{\n\\raggedright\\idee{$N$ liegt auf der Peilgeraden der Bergwacht (Stützpunkt $O$, Richtung $\\vec u$) und auf der des Hubschraubers (Stützpunkt $H$, Richtung $\\vec v$). $N$ ist ihr Schnittpunkt.}\n\\idee{Die erste Zeile mal $(-2)$ zur dritten addieren: $r$ fällt heraus. Die zweite Zeile ist die Probe.}}\n\\rechnung{\\ov{ON}&=2\\cdot\\vek{1\\\\-3\\\\2}=\\vek{2\\\\-6\\\\4}\\quad\\Rightarrow\\quad\\ergebnis{N(2\\mid-6\\mid4)}}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{HN}&=\\vek{6\\\\-12\\\\3}\\\\ |\\ov{HN}|&=\\sqrt{36+144+9}=\\sqrt{189}\\approx13{,}75\\\\[1mm]\nt&=\\frac{13{,}75}{250}\\approx0{,}055\\quad(\\mathrm h)\\\\\n0{,}055\\,\\mathrm h&=0{,}055\\cdot60\\,\\mathrm{min}\\approx\\ergebnis{3{,}3}\\quad(\\mathrm{min})}\n}{\n\\raggedright\\idee{Zeit $=\\frac{\\text{Weg}}{\\text{Geschwindigkeit}}$. Mit km und km/h kommt die Zeit in Stunden heraus.}\n\\idee{Umrechnen: $1\\,\\mathrm h=60\\,\\mathrm{min}$.}}\n\\antwort{Der Hubschrauber trifft nach etwa 3,3 Minuten bei den Bergsteigern ein.}\n\n\\teil{b)}\n\\nebeneinander[.58]{\n\\ansatz{\\ov{NO}=t\\cdot\\vec k+u\\cdot\\vec m}\n\\rechnung{\\vek{-2\\\\6\\\\-4}&=t\\cdot\\vek{-1\\\\0\\\\-2}+u\\cdot\\vek{-0{,}5\\\\2\\\\-1}}\n\\lgs{lrcrcrl}{\n\\Pm\\ \\ &-t&-&0{,}5u&=&-2&\\\\\n&&&2u&=&6&\\quad\\Leftrightarrow\\quad u=3\\\\\n&-2t&-&u&=&-4&\\quad\\Rightarrow\\quad t=0{,}5}\n\\rechnung{\\Pm\\ \\ -0{,}5-1{,}5&=-2\\wA}\n}{\n\\centering\n[Skizze]\\par\n\\raggedright\\idee{In der Skizze: Der Vektorzug $N\\to P\\to O$ ersetzt den direkten Weg $\\ov{NO}$.}\n\\idee{Die zweite Zeile liefert $u$ sofort, die dritte dann $t$. Die erste ist die Probe.}}\n\\rechnung{\\ov{OP}&=\\ov{ON}+0{,}5\\cdot\\vec k=\\vek{2\\\\-6\\\\4}+0{,}5\\cdot\\vek{-1\\\\0\\\\-2}=\\vek{1{,}5\\\\-6\\\\3}\\quad\\Rightarrow\\quad\\ergebnis{P(1{,}5\\mid-6\\mid3)}}\n\\nebeneinander[.6]{\n\\rechnung{\\vec k\\cdot\\vec m&=0{,}5+0+2=2{,}5\\\\\n|\\vec k|&=\\sqrt5,\\qquad|\\vec m|=\\sqrt{0{,}25+4+1}=\\sqrt{5{,}25}\\\\\n\\alpha&=\\cos^{-1}\\left(\\frac{2{,}5}{\\sqrt5\\cdot\\sqrt{5{,}25}}\\right)\\approx\\ergebnis{60{,}8^\\circ}}\n}{\n\\raggedright\\idee{Die Kursänderung ist der Winkel zwischen dem alten Kurs $\\vec k$ und dem neuen Kurs $\\vec m$, also zwischen den beiden Richtungsvektoren.}}\n\\antwort{Der Hubschrauber ändert seinen Kurs in $P$ um etwa $60{,}8^\\circ$.}\n\n\\teil{c)}\n\\nebeneinander[.75]{\n\\ansatz{\\ov{NP_z}\\cdot\\ov{P_zO}=0}\n\\rechnung{\\ov{NP_z}&=\\vek{-0{,}5\\\\0\\\\z-4},\\qquad\\ov{P_zO}=\\vek{-1{,}5\\\\6\\\\-z}\\\\\n\\ov{NP_z}\\cdot\\ov{P_zO}&=0{,}75+0-z(z-4)=0\\\\\n&\\Leftrightarrow\\quad z^2-4z-0{,}75=0\\\\\n&\\Leftrightarrow\\quad z=2+\\sqrt{4{,}75}\\approx\\ergebnis{4{,}18}\\ \\vee\\ z=2-\\sqrt{4{,}75}\\approx\\ergebnis{-0{,}18}}\n}{\n\\raggedright\\idee{Kurs vor $P_z$: $\\ov{NP_z}$, Kurs nach $P_z$: $\\ov{P_zO}$. Ein Kurswechsel um $90^\\circ$ heißt: Diese Vektoren stehen senkrecht aufeinander.}\n\\idee{$pq$-Formel mit $p=-4$, $q=-0{,}75$.}}\n\\antwort{Ja, für $z\\approx4{,}18$ und für $z\\approx-0{,}18$ ändert der Hubschrauber seinen Kurs in $P_z$ um $90^\\circ$.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/abi11.svg",
+    "b": 1596,
+    "h": 6174
+   }
+  },
+  {
+   "id": "abi12",
+   "titel": "Abituraufgabe A12 · Zentralabitur 2016, Wahlteil eA, Aufgabe 3B a), b)",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "Von einer Pyramide sind folgende Eckpunkte gegeben: \\(A(2\\mid0\\mid1)\\), \\(B(4\\mid2\\mid1)\\), \\(C(2\\mid4\\mid1)\\) und \\(S(2\\mid2\\mid6)\\).\n\\begin{enumerate}\n\\item[a)] Zeigen Sie: Das Dreieck \\(ABC\\) ist gleichschenklig und rechtwinklig mit dem rechten Winkel im Punkt \\(B\\).\nBerechnen Sie die Koordinaten des vierten Punktes \\(D\\) so, dass \\(A\\), \\(B\\), \\(C\\) und \\(D\\) Eckpunkte eines Quadrats sind.\nBerechnen Sie den Winkel zwischen der Strecke \\(\\overline{AS}\\) und der Diagonalen \\(\\overline{AC}\\). \\hfill\\mbox{(9 BE)}\n\\item[b)] Untersuchen Sie, ob es Punkte auf der Strecke \\(\\overline{AS}\\) gibt, die zu \\(C\\) den Abstand \\(4{,}5\\) haben.\nAuf jeder Seitenkante der Pyramide gibt es einen Punkt, der die Strecke von \\(S\\) zum jeweiligen Eckpunkt im Verhältnis\n\\(a:b\\) teilt. Diese Punkte bilden ein Quadrat.\nBestimmen Sie den Flächeninhalt dieses Quadrats. \\hfill\\mbox{(8 BE)}\n\\end{enumerate}",
+   "loesung": "\\leitfragen{\\lf{a) Welche Vektoren beginnen in $B$? Welcher Vektorzug führt von $O$ zu $D$?}\n\\lf{b) Wie beschreibt man alle Punkte der Strecke $\\overline{AS}$ mit einem Parameter? Welche Werte darf er annehmen?}\n\\lf{b) Wie entsteht das kleine Quadrat aus dem Grundquadrat, von $S$ aus gesehen?}}\n\\teil{a)}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{BA}&=\\vek{-2\\\\-2\\\\0},\\qquad\\ov{BC}=\\vek{-2\\\\2\\\\0}\\\\\n\\ov{BA}\\cdot\\ov{BC}&=4-4+0=0\\quad\\Rightarrow\\quad\\ov{BA}\\perp\\ov{BC}\\\\\n|\\ov{BA}|&=\\sqrt{4+4}=\\sqrt8=|\\ov{BC}|}\n\\antwort{Das Dreieck $ABC$ ist rechtwinklig mit dem rechten Winkel bei $B$ und gleichschenklig.}\n\\rechnung{\\ov{OD}&=\\ov{OA}+\\ov{BC}=\\vek{2\\\\0\\\\1}+\\vek{-2\\\\2\\\\0}=\\vek{0\\\\2\\\\1}\\\\&\\Rightarrow\\quad\\ergebnis{D(0\\mid2\\mid1)}}\n}{\n\\centering\n[Skizze]\\par\n\\raggedright\\idee{In der Skizze: Grundquadrat $ABCD$, Spitze $S$, der Winkel $\\alpha$ zwischen $\\overline{AS}$ und $\\overline{AC}$.}\n\\idee{Im Quadrat $ABCD$ ist $\\ov{AD}=\\ov{BC}$. Für $\\alpha$: $\\ov{AS}$ und $\\ov{AC}$ beginnen beide in $A$.}}\n\\rechnung{\\ov{AS}&=\\vek{0\\\\2\\\\5},\\qquad\\ov{AC}=\\vek{0\\\\4\\\\0}:\\qquad\\alpha=\\cos^{-1}\\left(\\frac{0+8+0}{\\sqrt{29}\\cdot4}\\right)\\approx\\ergebnis{68{,}2^\\circ}}\n\\antwort{Die Strecke $\\overline{AS}$ und die Diagonale $\\overline{AC}$ schließen einen Winkel von etwa $68{,}2^\\circ$ ein.}\n\n\\teil{b)}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{OT_r}&=\\ov{OA}+r\\cdot\\ov{AS}=\\vek{2\\\\2r\\\\1+5r},\\quad0\\le r\\le1\\\\\n\\ov{CT_r}&=\\vek{0\\\\2r-4\\\\5r}\\\\\n|\\ov{CT_r}|&=4{,}5\\quad\\Leftrightarrow\\quad(2r-4)^2+25r^2=20{,}25\\\\\n&\\Leftrightarrow\\quad29r^2-16r-4{,}25=0\\\\\n&\\Leftrightarrow\\quad r\\approx0{,}75\\ \\ \\vee\\ \\ r\\approx-0{,}20}\n}{\n\\raggedright\\idee{Strecke statt Gerade: Der Parameter läuft nur von $0$ (Punkt $A$) bis $1$ (Punkt $S$).}\n\\idee{Mit Quadraten rechnen, Gleichung mit dem GTR lösen.}\n\\idee{$r\\approx-0{,}20$ liegt nicht auf der Strecke.}}\n\\rechnung{r\\approx0{,}75:\\quad\\ov{OT}&\\approx\\vek{2\\\\1{,}50\\\\4{,}74}\\quad\\Rightarrow\\quad\\ergebnis{T(2\\mid1{,}50\\mid4{,}74)}}\n\\antwort{Ja, genau ein Punkt der Strecke $\\overline{AS}$ hat von $C$ den Abstand 4,5, nämlich etwa $T(2\\mid1{,}50\\mid4{,}74)$.}\n\\ue{Flächeninhalt des Quadrats}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{OP}&=\\ov{OS}+\\tfrac{a}{a+b}\\cdot\\ov{SA},\\qquad\\ov{OQ}=\\ov{OS}+\\tfrac{a}{a+b}\\cdot\\ov{SB}\\\\\n\\ov{PQ}&=\\tfrac{a}{a+b}\\cdot\\bigl(\\ov{SB}-\\ov{SA}\\bigr)=\\tfrac{a}{a+b}\\cdot\\ov{AB}\\\\\n|\\ov{PQ}|&=\\tfrac{a}{a+b}\\cdot\\sqrt8\\\\\nA_{\\square}&=\\left(\\tfrac{a}{a+b}\\cdot\\sqrt8\\right)^2=\\ergebnis{8\\cdot\\left(\\tfrac{a}{a+b}\\right)^2}\\quad(\\mathrm{FE})}\n}{\n\\raggedright\\idee{Teilt $P$ die Strecke von $S$ nach $A$ im Verhältnis $a:b$, so liegt $P$ nach dem Anteil $\\frac{a}{a+b}$ der Strecke.}\n\\idee{Ebenso $Q$ auf $\\overline{SB}$. Die Seite $\\overline{PQ}$ des kleinen Quadrats ist dann eine verkleinerte Kopie von $\\overline{AB}$.}}\n\\antwort{Das Quadrat hat den Flächeninhalt $8\\cdot\\left(\\frac{a}{a+b}\\right)^2$ Flächeneinheiten.}\n\n\\newpage",
+   "bild": {
+    "datei": "loesungen/s09/abi12.svg",
+    "b": 1596,
+    "h": 3850
+   }
+  },
+  {
+   "id": "abi13",
+   "titel": "Abituraufgabe A13 · Zentralabitur 2012, eA, Aufgabe 3B a), b)",
+   "schritt": "s9-16",
+   "teile": [
+    "a)",
+    "b)"
+   ],
+   "aufgabe": "\\nebeneinander[.5]{\nGegeben sind \\(O(0\\mid0\\mid0)\\), \\(A(2\\mid0\\mid8)\\), \\(C(-2\\mid4\\mid4)\\) und \\(D(6\\mid8\\mid0)\\) als Eckpunkte des in der\nAbbildung dargestellten Spats.}{\n\\includegraphics[width=\\linewidth]{Serie 9 - Abiturauszüge/Abitur 2012 3B.pdf}}\n\\begin{enumerate}\n\\item[a)] Weisen Sie nach, dass für alle \\(k\\in\\mathbb R\\) gilt: \\(\\overrightarrow{AC}\\ne k\\cdot\\overrightarrow{CD}\\).\nInterpretieren Sie diesen Sachverhalt im Hinblick auf die gegenseitige Lage der Punkte \\(A\\), \\(C\\) und \\(D\\).\nBestimmen Sie die Größe des von den Kantenvektoren \\(\\vec c\\) und \\(\\vec d\\) eingeschlossenen Winkels.\nDer in der Abbildung eingezeichnete Punkt \\(T\\) teilt die Flächendiagonale \\(\\overline{CD}\\) im Verhältnis \\(1:3\\).\nErmitteln Sie die Koordinaten von \\(T\\) sowie die des Eckpunktes \\(F\\) des Spats.\n\\item[b)] Weisen Sie nach, dass der Punkt \\(M(2\\mid6\\mid2)\\) die Strecke \\(\\overline{CD}\\) halbiert.\nZeigen Sie, dass die Gerade durch \\(A\\) und \\(M\\) die Raumdiagonale \\(\\overline{OF}\\) des Spats schneidet, und bestimmen Sie\ndie Koordinaten des Schnittpunktes \\(S\\).\nBegründen Sie, dass keine andere Gerade, die durch \\(A\\) und einen beliebigen Punkt der Strecke \\(\\overline{CD}\\) verläuft,\neinen Schnittpunkt mit \\(\\overline{OF}\\) besitzt.\n\\end{enumerate}",
+   "loesung": "\\leitfragen{\\lf{a) Was bedeutet es für drei Punkte, wenn zwei ihrer Verbindungsvektoren nicht kollinear sind?}\n\\lf{a) Welcher Vektorzug führt von $O$ nach $T$ bzw. nach $F$?}\n\\lf{b) In welcher Fläche liegen alle Geraden durch $A$ und einen Punkt von $\\overline{CD}$? Wie oft kann $\\overline{OF}$ diese Fläche treffen?}}\n\\teil{a)}\n\\nebeneinander[.6]{\n\\rechnung{\\ov{AC}&=\\vek{-4\\\\4\\\\-4},\\qquad\\ov{CD}=\\vek{8\\\\4\\\\-4}\\\\\n\\vek{-4\\\\4\\\\-4}&=k\\cdot\\vek{8\\\\4\\\\-4}\\\\ \\text{1. Zeile: }k&=-\\tfrac12,\\qquad\\text{2. Zeile: }k=1\\fA}\n\\antwort{$\\ov{AC}$ und $\\ov{CD}$ sind für kein $k$ Vielfache voneinander. Die Punkte $A$, $C$ und $D$ liegen also nicht auf einer Geraden, sie bilden ein Dreieck.}\n}{\n\\raggedright\\idee{Zum Nachweis von Nicht-Kollinearität das LGS aufschreiben und zum Widerspruch führen: Zwei Zeilen liefern verschiedene $k$.}\n\\idee{Lägen $A$, $C$, $D$ auf einer Geraden, wären $\\ov{AC}$ und $\\ov{CD}$ kollinear.}}\n\\nebeneinander[.6]{\n\\rechnung{\\vec c\\cdot\\vec d&=-12+32+0=20\\\\ |\\vec c|&=\\sqrt{4+16+16}=6,\\qquad|\\vec d|=\\sqrt{36+64}=10\\\\\n\\gamma&=\\cos^{-1}\\left(\\frac{20}{6\\cdot10}\\right)=\\cos^{-1}\\left(\\frac13\\right)\\approx\\ergebnis{70{,}5^\\circ}}\n}{\n\\raggedright\\idee{$\\vec c=\\ov{OC}$ und $\\vec d=\\ov{OD}$ beginnen beide in $O$.}}\n\\nebeneinander[.7]{\n\\rechnung{\\ov{OT}&=\\vec c+\\tfrac14\\cdot\\ov{CD}=\\vek{-2\\\\4\\\\4}+\\tfrac14\\cdot\\vek{8\\\\4\\\\-4}=\\vek{0\\\\5\\\\3}\\\\ &\\Rightarrow\\quad\\ergebnis{T(0\\mid5\\mid3)}\\\\\n\\ov{OF}&=\\vec a+\\vec c+\\vec d=\\vek{2\\\\0\\\\8}+\\vek{-2\\\\4\\\\4}+\\vek{6\\\\8\\\\0}=\\vek{6\\\\12\\\\12}\\\\ &\\Rightarrow\\quad\\ergebnis{F(6\\mid12\\mid12)}}\n}{\n\\raggedright\\idee{Verhältnis $1:3$: $T$ liegt nach einem Viertel der Strecke von $C$ nach $D$.}\n\\idee{$F$ ist die Ecke gegenüber von $O$: Man erreicht sie über die drei Kanten $\\vec a$, $\\vec c$, $\\vec d$.}}\n\n\\teil{b)}\n\\nebeneinander[.6]{\n\\rechnung{\\tfrac12\\bigl(\\vec c+\\vec d\\bigr)&=\\tfrac12\\cdot\\vek{4\\\\12\\\\4}=\\vek{2\\\\6\\\\2}=\\ov{OM}}\n\\antwort{$M(2\\mid6\\mid2)$ ist der Mittelpunkt von $\\overline{CD}$.}\n}{\n\\raggedright\\idee{Der Mittelpunkt hat den Ortsvektor $\\frac12(\\ov{OC}+\\ov{OD})$.}}\n\\nebeneinander[.6]{\n\\rechnung{g_{AM}\\colon\\vec x&=\\ov{OA}+r\\cdot\\ov{AM}=\\vek{2\\\\0\\\\8}+r\\cdot\\vek{0\\\\6\\\\-6}\\\\\ng_{OF}\\colon\\vec x&=s\\cdot\\vek{6\\\\12\\\\12}}\n\\lgs{lrcrcrl}{\n&2&=&6s&&&\\quad\\Leftrightarrow\\quad s=\\tfrac13\\\\\n&6r&=&12s&&&\\quad\\Rightarrow\\quad r=\\tfrac23\\\\\n\\Pm\\ \\ &8-6r&=&12s&&&\\quad\\Rightarrow\\quad 4=4\\wA}\n\\rechnung{\\ov{OS}&=\\tfrac13\\cdot\\vek{6\\\\12\\\\12}=\\vek{2\\\\4\\\\4}\\quad\\Rightarrow\\quad\\ergebnis{S(2\\mid4\\mid4)}}\n}{\n\\raggedright\\idee{$g_{AM}=g_{OF}$ zeilenweise: Die erste Zeile liefert $s$ sofort, die zweite dann $r$, die dritte ist die Probe.}\n\\idee{$s=\\frac13$ liegt zwischen $0$ und $1$: $S$ liegt auf der Strecke $\\overline{OF}$, nicht nur auf der Geraden.}}\n\\antwort{Die Gerade durch $A$ und $M$ schneidet die Raumdiagonale $\\overline{OF}$ im Punkt $S(2\\mid4\\mid4)$.}\n\\idee{Begründung (ohne Rechnung): $A$, $C$, $D$ liegen nicht auf einer Geraden (a). Alle Geraden durch $A$ und einen Punkt von $\\overline{CD}$ liegen deshalb in der Fläche des Dreiecks $ACD$, genauer in der Ebene durch $A$, $C$, $D$. Die Raumdiagonale $\\overline{OF}$ liegt nicht in dieser Ebene, denn $O$ liegt nicht darin. Also trifft $\\overline{OF}$ die Ebene nur in einem Punkt, und das ist $S$.}\n\\antwort{Jede Gerade durch $A$, die $\\overline{OF}$ schneidet, muss durch $S$ gehen. Durch $A$ und $S$ geht nur die Gerade $g_{AM}$. Darum schneidet keine andere dieser Geraden die Raumdiagonale $\\overline{OF}$.}",
+   "bild": {
+    "datei": "loesungen/s09/abi13.svg",
+    "b": 1596,
+    "h": 4880
    }
   }
  ]
