@@ -147,6 +147,7 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
   .kopf nav a { flex-direction: column; gap: 3px; font-size: .72rem; padding: .5rem 0; justify-content: center; }
   .kopf nav a svg { width: 22px; height: 22px; }
   body { padding-bottom: 84px; }
+  body:has(.kopf nav a:nth-child(5)) { padding-bottom: 150px; } /* zweite Reiterzeile (Tester/Lehrkraft) */
   .m-raster { grid-template-columns: 1fr 1fr; gap: 12px; }
   .m-held { height: 240px; }
   .m-detail { padding-left: 12px; }
@@ -458,3 +459,56 @@ nav a.hat-neues::after { content: ''; position: absolute; top: .35rem; right: .4
 .m-kt-tabelle { border-collapse: collapse; width: 100%; font-size: .9rem; }
 .m-kt-tabelle th, .m-kt-tabelle td { border-bottom: 1px solid var(--line2); padding: .3rem .4rem; text-align: left; }
 /* Klausurtraining – Ende */
+/* Feedback (Andreas 15.12.2026): Briefkasten im Stil eines Chats, nur Tester und Lehrkraft */
+.m-fb { display: grid; gap: .8rem; max-width: 760px; }
+.m-fb-hinweis { margin: 0; padding: .8rem 1rem; border-radius: var(--r-md); background: var(--green-pale); color: var(--ink); line-height: 1.45; }
+.m-fb-info { border-radius: var(--r-md); background: var(--green-pale); border: 1px solid var(--line2); }
+.m-fb-info summary { padding: .7rem 1rem; font-weight: 600; color: var(--green-dark); cursor: pointer; }
+.m-fb-info ul { margin: 0; padding: 0 1.2rem .8rem 2.2rem; display: grid; gap: .4rem; line-height: 1.45; }
+.m-fb-info b { color: var(--green-dark); font-weight: 600; }
+.m-fb-kopf { display: flex; align-items: center; gap: .8rem; }
+.m-fb-kopf .m-knopf.klein { margin-top: 0; }
+.m-fb-kopf strong { font-size: 1.15rem; color: var(--green-dark); }
+.m-fb-verlauf { display: grid; gap: .45rem; align-content: start; min-height: 40vh; max-height: 62vh; overflow-y: auto; padding: .9rem .8rem; border-radius: var(--r-md);
+  background: var(--canvas); border: 1px solid var(--line2); -webkit-overflow-scrolling: touch; }
+.m-fb-leer { margin: auto; color: var(--muted); text-align: center; }
+.m-fb-tag { text-align: center; margin: .5rem 0 .2rem; }
+.m-fb-tag span { display: inline-block; padding: .15rem .7rem; border-radius: 999px; background: #fff; border: 1px solid var(--line2); color: var(--muted); font-size: .82rem; }
+.m-fb-zeile { display: flex; }
+.m-fb-zeile.eigen { justify-content: flex-end; }
+.m-fb-blase { max-width: min(80%, 560px); padding: .5rem .8rem .35rem; border-radius: 16px; background: #fff; border: 1px solid var(--line2); box-shadow: var(--shadow-s); color: #1d2a24; line-height: 1.4; }
+.m-fb-zeile.eigen .m-fb-blase { background: var(--green-soft); border-color: #cfe7d9; border-bottom-right-radius: 5px; }
+.m-fb-zeile.andere .m-fb-blase { border-bottom-left-radius: 5px; }
+.m-fb-blase p { margin: .1rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.m-fb-wer { font-size: .82rem; font-weight: 700; color: var(--orange); }
+.m-fb-fuss { margin-top: .15rem; text-align: right; font-size: .75rem; color: var(--muted); }
+.m-fb-zurueck { border: 0; background: none; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.m-fb-ton { display: flex; align-items: center; gap: .4rem; }
+.m-fb-ton audio { height: 36px; max-width: 240px; }
+.m-fb-ton span { font-size: .8rem; color: var(--muted); }
+.m-fb-ton-weg { font-size: .85rem; color: var(--muted); }
+.m-fb-abschrift { font-style: italic; }
+.m-fb-eingabe { display: flex; align-items: flex-end; gap: .5rem; }
+.m-fb-eingabe textarea { flex: 1; min-height: 2.8rem; max-height: 220px; resize: none; box-sizing: border-box; padding: .7rem 1rem; border-radius: 22px; border: 1px solid var(--line2);
+  font: inherit; font-size: 1.05rem; line-height: 1.35; background: #fff; }
+.m-fb-eingabe textarea:focus { outline: 2px solid var(--teal); outline-offset: 0; }
+.m-fb-rund { flex: none; width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 0; background: var(--grau-soft); font-size: 1.2rem; cursor: pointer; }
+.m-fb-rund.senden { background: var(--green); color: #fff; }
+.m-fb-rund[disabled] { opacity: .5; cursor: default; }
+.m-fb-eingabe.aufnahme { align-items: center; flex-wrap: wrap; padding: .5rem .7rem; border-radius: 22px; background: #fff; border: 1px solid var(--line2); }
+.m-fb-eingabe.aufnahme audio { height: 36px; flex: 1; min-width: 180px; }
+.m-fb-eingabe.aufnahme .m-knopf { padding: .45rem .9rem; }
+.m-fb-rot { width: 12px; height: 12px; border-radius: 50%; background: var(--rot); animation: m-fb-puls 1s infinite; }
+@keyframes m-fb-puls { 50% { opacity: .25; } }
+.m-fb-zeit { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+.m-fb-max { flex: 1; font-size: .8rem; color: var(--muted); }
+.m-fb-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.m-fb-liste button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: .15rem .8rem; padding: .75rem 1rem; text-align: left; border-radius: var(--r-md);
+  background: #fff; border: 1px solid var(--line2); box-shadow: var(--shadow-s); font: inherit; cursor: pointer; }
+.m-fb-name { font-weight: 700; color: var(--ink); }
+.m-fb-wann { font-size: .8rem; color: var(--muted); }
+.m-fb-vorschau { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-fb-marken { display: flex; gap: .3rem; align-items: center; }
+.m-fb-zahl { min-width: 1.4rem; height: 1.4rem; display: grid; place-items: center; padding: 0 .3rem; border-radius: 999px; background: var(--orange); color: #fff; font-size: .8rem; font-weight: 700; }
+.m-fb-offen { font-size: .75rem; color: var(--muted); }
+/* Feedback – Ende */

@@ -13,6 +13,11 @@ export const TESTLABOR = {
       '**Vorab heißt unfertig:** Fehler sind erlaubt, genau die suchen wir. Jeder gefundene Fehler hilft dem ganzen Kurs.',
       '**Rückmeldung:** direkt bei der Aufgabe oder beim Video. Deine Rückmeldungen sind für deine Lehrkraft mit 🧪 markiert.',
     ] },
+    { titel: 'Neu: Reiter „Feedback“', zeilen: [
+      '**Dein direkter Draht zu mir:** Schreib oder sprich (🎤, bis 3 Minuten), was dir auffällt, wie in einem Messenger.',
+      '**Kein Live-Chat:** Ich lese alles regelmäßig und antworte, wenn es nötig ist. Sprachnachrichten werden abgeschrieben und danach gelöscht.',
+      '**Die News** siehst ab jetzt nur noch ihr Tester; für den Kurs reicht der Fahrplan.',
+    ] },
     { titel: 'Jetzt testen: Serie 9, Abschnitte 2 bis 4', zeilen: [
       '**Bis Mi 16.12., 11 Uhr** siehst nur du die ganze Serie 9, danach alle.',
       '**Achte auf:** Ist jede Aufgabe verständlich? Stimmen die Ergebnisse? Fehlt in einer Musterlösung ein Schritt? Passen die Videos zu den Beispielen?',
