@@ -94,6 +94,23 @@ export const HINTERGRUND = {
   },
 };
 
+// Leitideen „So lernst du mit der App“, aufklappbar oben in jedem Thema (Andreas 16.12.2026, abgenommen: Wortlaut nicht ändern).
+// Jeder Punkt: fetter Anfang, Text; link (freiwillig) steht direkt dahinter.
+export const SO_LERNST_DU = {
+  titel: 'So lernst du mit der App',
+  punkte: [
+    { fett: 'Plane.', text: 'Der Fahrplan zeigt, wie lange eine Serie läuft. Mach jeden Tag ein bisschen, nicht an wenigen Tagen viel.' },
+    { fett: 'Lerne zu zweit.', text: 'Such dir mindestens einen Lernpartner.' },
+    { fett: 'Wissen:', text: 'Erkläre es deinem Lernpartner so einfach, dass er es versteht (Feynman-Methode). So wird aus Chauffeur-Wissen Planck-Wissen.', link: { text: 'Video dazu', url: 'https://youtu.be/l9Qs0P8CfKw' } },
+    { fett: 'Beispiele:', text: 'Löse sie erst selbst. Schau dir danach Video und Musterlösung an und überarbeite deine Lösung. In deiner Schrift und deinen Worten lernst du mehr als mit jeder fremden Lösung.' },
+    { fett: 'Übungen', text: 'festigen die Grundlagen. Nicht jeder muss jede lösen, aber jeder sollte jede lösen können. Ein Fahrschüler fährt auch nicht jede Straße, kann aber jede fahren.' },
+    { fett: 'Abituraufgaben', text: 'sind das Wichtigste. Hier kombinierst du alles, genau wie in Klausur und Abitur.' },
+    { fett: 'Entdecken', text: 'geht über den Unterricht hinaus. Es hilft dir bei schweren Aufgaben (AFB III) und schlägt eine Brücke zum Studium.' },
+    { fett: 'Erst selbst, dann Hilfe:', text: 'Kommst du nicht weiter, hol dir einen Anstoß. Hast du eine Lösung, nutze „Lösung prüfen“ und das Gespräch mit dem Mentor. Die Musterlösung kommt zuletzt. Fehler gehören dazu.' },
+    { fett: 'Test:', text: '80\u00a0% der Punkte stammen aus Aufgaben der Serie. Wer die Serie ernsthaft bearbeitet, schafft zweistellig.' },
+  ],
+};
+
 // Themen, die noch kommen (nur Ankündigung): Frage, die das Thema später wirklich beantwortet
 export const BALD = [
   { phase: 'Q', titel: 'Raumanschauung II', unter: 'Ebenen, Abstände, Winkel', bild: '1549310786-a634d453e653', frage: 'Wie steil ist das Glasdach?' },
