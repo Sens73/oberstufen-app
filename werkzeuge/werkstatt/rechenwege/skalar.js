@@ -289,3 +289,39 @@ export function normaleWeg(u, v, namen = null) {
   w.ergebnis(`Der Vektor ${m(row(nVek, mo('='), spalte(n)))} ist zu ${A} und zu ${B} orthogonal.`);
   return { n, t: T, bloecke: w.bloecke };
 }
+
+// ---------- Bild (Stufe 2, Andreas 16.12.2026) ----------
+// Winkel im 3D-Bild wie im Wissenskasten: beide Pfeile vom gemeinsamen Anfangspunkt, Winkelbogen als getönter
+// Sektor mit Beschriftung; bei 90° ein Rechter-Winkel-Zeichen. Zahlen statt Brüche (nur zum Zeichnen).
+// u, v: Zahlen-Arrays (3D); von: Anfangspunkt; pfeile: [{ name, farbe }] oder null (bei Geraden keine Pfeile);
+// r: Radius des Bogens; text: Beschriftung, z. B. „α ≈ 99,3°“.
+export function winkelBild({ u, v, von = [0, 0, 0], pfeile = null, farbe, r = null, text = '' }) {
+  const len = (a) => Math.hypot(...a), mal = (k, a) => a.map((x) => k * x), plus = (a, b) => a.map((x, i) => x + b[i]);
+  const lu = len(u), lv = len(v);
+  if (lu < 1e-9 || lv < 1e-9) return [];
+  const eu = mal(1 / lu, u), ev = mal(1 / lv, v);
+  const c = Math.max(-1, Math.min(1, eu.reduce((s, x, i) => s + x * ev[i], 0)));
+  const alpha = Math.acos(c);
+  const aus = [];
+  if (pfeile) pfeile.forEach((p, i) => aus.push({ art: 'vektor', von, v: i ? v : u, name: p.name, farbe: p.farbe }));
+  const rad = r ?? 0.3 * Math.min(lu, lv);
+  // Richtung senkrecht zu eu in der Ebene von u und v
+  let w = plus(ev, mal(-c, eu));
+  if (len(w) < 1e-9) { // parallel oder antiparallel: irgendeine Senkrechte
+    w = Math.abs(eu[0]) < 0.9 ? [0, -eu[2], eu[1]] : [-eu[1], eu[0], 0];
+    w = [eu[1] * w[2] - eu[2] * w[1], eu[2] * w[0] - eu[0] * w[2], eu[0] * w[1] - eu[1] * w[0]];
+  }
+  w = mal(1 / len(w), w);
+  const richtung = (phi) => plus(mal(Math.cos(phi), eu), mal(Math.sin(phi), w));
+  if (alpha < 1e-6) return aus;
+  if (Math.abs(alpha - Math.PI / 2) < 1e-9) {
+    const q = 0.75 * rad, A = plus(von, mal(q, eu)), B = plus(von, mal(q, ev)), D = plus(A, mal(q, ev));
+    aus.push({ art: 'vieleck', punkte: [von, A, D, B], farbe, frei: true });
+    aus.push({ art: 'punkt', p: plus(von, plus(mal(q / 2, eu), mal(q / 2, ev))), farbe, klein: true, frei: true });
+  } else {
+    const n = Math.max(8, Math.ceil(alpha / 0.1));
+    aus.push({ art: 'vieleck', punkte: [von, ...Array.from({ length: n + 1 }, (_, k) => plus(von, mal(rad, richtung((alpha * k) / n))))], farbe, frei: true });
+  }
+  if (text) aus.push({ art: 'etikett', p: plus(von, mal(rad * 1.45, richtung(alpha / 2))), name: text, farbe, frei: true });
+  return aus;
+}

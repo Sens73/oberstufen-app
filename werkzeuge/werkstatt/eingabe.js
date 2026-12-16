@@ -440,6 +440,13 @@ function zwei(rest) {
 function skalarWinkel(roh, z, U) {
   let m, a;
   const t = z.replace(/∘/g, '*');
+  // Betragsquadrat (R4): |a|², |a|^2, a², a^2 → |a|² = a·a; angezeigt wird immer |a|² (Stufe 2, Andreas 16.12.2026)
+  if ((m = /^(?:\|(.+)\||(.+?))\s*(?:²|\^\s*\{\s*2\s*\}|\^\s*\(\s*2\s*\)|\^\s*2)$/.exec(t))) {
+    const innen = (m[1] ?? m[2]).trim();
+    let u = null;
+    try { u = vektorOder(innen, U); } catch { u = null; }
+    if (u) return { art: 'skalarprodukt', name: `|${innen}|²`, texte: [innen, innen], u, v: u, quadrat: true };
+  }
   // Winkel / Schnittwinkel
   if ((m = /^(?:der\s+)?(?:schnitt)?winkel\s*(?:zwischen|von)?\s*(.+)$/i.exec(t)) || (m = /^∠\s*(.+)$/.exec(t))) {
     if ((a = zwei(m[1]))) {

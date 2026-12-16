@@ -3,7 +3,7 @@
 import { muster } from './muster.js';
 import { hilfeFiltern, REGELN, vorschlagListe, katalogEintraege } from './hilfe.js';
 import { spurpunkte, spurBefunde, sML } from './rechenwege/spur.js';
-import { winkelWeg, normaleWeg } from './rechenwege/skalar.js';
+import { winkelWeg, normaleWeg, winkelBild } from './rechenwege/skalar.js';
 import { zeigeRechenweg } from '../../kern/darstellung.js';
 import { zahlen, kollinear } from '../../kern/vektor.js';
 import { math, row, mi, mo, mn, mtext, zahl, spalte, pfeil, punkt, linear, mitDezimal } from '../../kern/mathml.js';
@@ -227,6 +227,34 @@ export default {
       }
       return null;
     }
+    // Winkel, Orthogonalität (Vektoren im Raum) und Schnittwinkel sich schneidender Geraden im 3D-Bild
+    function winkelImBild(o) {
+      if ((o.art === 'winkel' || (o.art === 'orthogonal' && !o.objekte)) && o.u.length === 3) return !W.istNull(o.u) && !W.istNull(o.v);
+      if (o.art !== 'schnittwinkel') return false;
+      const g = objekt(o.a), h = objekt(o.b);
+      return g?.art === 'gerade' && h?.art === 'gerade' && g.stuetz.length === 3 && h.stuetz.length === 3 && schnittGeradeGerade(g, h).art === 'punkt';
+    }
+    function winkelBildVon(o) {
+      const f = farbe(o);
+      const zahlText = (gr) => (Math.abs(gr - Math.round(gr)) < 1e-9 ? `= ${Math.round(gr)}°` : `≈ ${W.grad(gr)}`);
+      if (o.art === 'schnittwinkel') {
+        const g = objekt(o.a), h = objekt(o.b), S = zahlen(schnittGeradeGerade(g, h).p);
+        const u = zahlen(g.richtung), v0 = zahlen(h.richtung), v = u.reduce((s, x, i) => s + x * v0[i], 0) < 0 ? v0.map((x) => -x) : v0;
+        return winkelBild({ u, v, von: S, farbe: f, r: (raum.ausdehnung || 6) * 0.2, text: `γ ${zahlText(W.schnittwinkelGrad(g.richtung, h.richtung))}` });
+      }
+      // Anfangspunkt: A bei „AB“, sonst der Ursprung; beide Pfeile von dort
+      const paar = /^(O|[A-Z]\d?'?)([A-Z]\d?'?)$/.exec(o.texte[0].replace(/\s/g, ''));
+      const A = paar && paar[1] !== 'O' ? objekt(paar[1]) : null;
+      const von = A?.art === 'punkt' ? zahlen(A.p) : [0, 0, 0];
+      const pfeilVon = (t) => {
+        const k = t.replace(/\s/g, ''), einfach = /^([a-z]\d?|(O|[A-Z]\d?'?)[A-Z]\d?'?)$/.test(k);
+        const eigen = objekt(k);
+        return { name: einfach ? `${k}⃗` : '', farbe: eigen && eigen.art === 'vektor' ? farbe(eigen) : f };
+      };
+      const gr = W.winkelGrad(o.u, o.v), u = zahlen(o.u), v = zahlen(o.v);
+      const kurz = Math.min(Math.hypot(...u), Math.hypot(...v)), r = Math.min(0.6 * kurz, Math.max(0.3 * kurz, (raum.ausdehnung || 6) * 0.15));
+      return winkelBild({ u, v, von, pfeile: o.texte.map(pfeilVon), farbe: f, r, text: Math.abs(gr - 90) < 1e-9 ? '' : `α ${zahlText(gr)}` });
+    }
     // Skalarprodukt und Winkel (Serie 9): Ergebnis sofort, Lösungsweg für Winkel und Normalenvektor auf Knopfdruck
     function winkelHTML(o) {
       const arg = (t) => (objekt(t) && ['gerade', 'ebene'].includes(objekt(t).art) ? mi(t) : ausdruckML(t));
@@ -236,6 +264,7 @@ export default {
       switch (o.art) {
         case 'skalarprodukt': {
           const s = W.skalar(o.u, o.v);
+          if (o.quadrat) return m(row(`<msup>${row(mo('|'), arg(o.texte[0]), mo('|'))}<mn>2</mn></msup>`, mo('='), arg(o.texte[0]), mo('·'), arg(o.texte[0]), mo('='), zahl(s)));
           return m(row(arg(o.texte[0]), mo('·'), arg(o.texte[1]), mo('='), zahl(s))) + (s.null ? grau('orthogonal') : grau(s.negativ ? 'stumpfer Winkel' : 'spitzer Winkel'));
         }
         case 'orthogonal': {
@@ -290,7 +319,7 @@ export default {
         if (o.leer) return '';
         if (bearbeite === i) return `<li class="obj bearbeiten"><form data-edit="${i}"><input value="${esc(o.zeile)}" spellcheck="false"><button>OK</button></form></li>`;
         if (o.fehler) return `<li class="obj fehlerhaft"><span class="kreis aus"></span><span class="inhalt" data-bearbeite="${i}"><code>${esc(o.zeile)}</code><br><small>${esc(o.fehler)}</small></span><button class="mini" data-weg="${i}" aria-label="löschen">×</button></li>`;
-        const f = farbe(o), an = !versteckt.has(o.name), zeichenbar = !['zahl', 'probe', 'betrag', 'skalarprodukt', 'winkel', 'schnittwinkel', 'orthogonal', 'normale', 'wert', 'grenzwert', 'ungleichung', 'mengelogik'].includes(o.art) && !(o.art === 'integral' && !(o.ergebnis && o.ergebnis.grenzen)) && !(o.art === 'gleichung' && !(o.marken && o.marken.length)) && !(o.art === 'funktion' && o.offen && o.offen.length);
+        const f = farbe(o), an = !versteckt.has(o.name), zeichenbar = winkelImBild(o) || !['zahl', 'probe', 'betrag', 'skalarprodukt', 'winkel', 'schnittwinkel', 'orthogonal', 'normale', 'wert', 'grenzwert', 'ungleichung', 'mengelogik'].includes(o.art) && !(o.art === 'integral' && !(o.ergebnis && o.ergebnis.grenzen)) && !(o.art === 'gleichung' && !(o.marken && o.marken.length)) && !(o.art === 'funktion' && o.offen && o.offen.length);
         const pars = ortslinie !== o.name || !praesAn('punkt') ? [] : o.art === 'gerade' ? [o.parameter] : (o.art === 'ebene' ? (o.parameter || ['r', 's']) : []);
         const parRegler = pars.map((p, k) => {
           // Bereich so, dass X im sichtbaren Würfel bleibt
@@ -476,6 +505,11 @@ export default {
         });
         const l = o.loesung;
         if (l.art === 'eindeutig') obj.push({ art: 'punkt', p: ['x1', 'x2', 'x3'].map((u) => l.werte[u].zahl()), name: 'L', farbe: '#151915' });
+      }
+      // Winkel im Bild (Stufe 2): Pfeile vom gemeinsamen Anfangspunkt, Winkelbogen, rechter Winkel
+      for (const o of objekte) {
+        if (o.fehler || versteckt.has(o.name) || !winkelImBild(o)) continue;
+        for (const x of winkelBildVon(o)) obj.push(x);
       }
       raum.zeige(obj);
       // Ebene oder Raum? Beides da: Umschalter

@@ -269,6 +269,8 @@ export class Raum {
           this.stab(enden[0], enden[1], f, dicke * 0.85, this.inhalt, true, 'inhalt', false, { material: { transparent: true, depthFunc: THREE.GreaterDepth }, reihe: 1 });
         } else this.stab(enden[0], enden[1], f, dicke, this.inhalt, o.gestrichelt);
         if (o.name) this.etikett(o.name, add(enden[0], mul(0.88, sub(enden[1], enden[0]))), f, 'inhalt', 'gerade', o.u);
+      } else if (o.art === 'etikett') { // nur Beschriftung, z. B. Winkel am Winkelbogen
+        this.etikett(o.name, o.p, f, 'inhalt', 'punkt');
       } else if (o.art === 'strecke') {
         this.stab(o.a, o.b, f, e * 0.004, this.inhalt, o.gestrichelt);
         if (o.name) this.etikett(o.name, mul(0.5, add(o.a, o.b)), f, 'inhalt', 'gerade', sub(o.b, o.a));
