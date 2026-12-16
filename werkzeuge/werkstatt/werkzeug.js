@@ -3,8 +3,9 @@
 import { muster } from './muster.js';
 import { hilfeFiltern, REGELN, vorschlagListe, katalogEintraege } from './hilfe.js';
 import { spurpunkte, spurBefunde, sML } from './rechenwege/spur.js';
+import { winkelWeg, normaleWeg } from './rechenwege/skalar.js';
 import { zeigeRechenweg } from '../../kern/darstellung.js';
-import { zahlen } from '../../kern/vektor.js';
+import { zahlen, kollinear } from '../../kern/vektor.js';
 import { math, row, mi, mo, mn, mtext, zahl, spalte, pfeil, punkt, linear, mitDezimal } from '../../kern/mathml.js';
 import { wurzel, wurzelML, ungefaehr } from '../../kern/wurzel.js';
 import * as W from '../../kern/winkel.js';
@@ -212,7 +213,21 @@ export default {
       }
     }
 
-    // Skalarprodukt und Winkel (Serie 9): nur das Ergebnis, kein Rechenweg
+    // Lösungsweg auf Knopfdruck (Stufe 1, Andreas 16.12.2026): Winkel zwischen Vektoren, Schnittwinkel zweier
+    // sich schneidender oder windschiefer Geraden, Normalenvektor zu zwei Vektoren; sonst null
+    function skalarWeg(o) {
+      if (o.art === 'winkel') return winkelWeg(o.u, o.v, o.texte.map(ausdruckML));
+      if (o.art === 'normale' && !o.ebene) return normaleWeg(o.u, o.v, o.texte.map(ausdruckML));
+      if (o.art === 'schnittwinkel') {
+        const g = objekt(o.a), h = objekt(o.b);
+        if (g?.art !== 'gerade' || h?.art !== 'gerade') return null;
+        const r = g.stuetz.length === 3 && h.stuetz.length === 3 ? schnittGeradeGerade(g, h) : { art: kollinear(g.richtung, h.richtung) ? 'parallel' : 'punkt' };
+        if (r.art === 'parallel' || r.art === 'identisch') return null;
+        return winkelWeg(g.richtung, h.richtung, [mi(g.name), mi(h.name)], { geraden: true, windschief: r.art === 'windschief' });
+      }
+      return null;
+    }
+    // Skalarprodukt und Winkel (Serie 9): Ergebnis sofort, Lösungsweg für Winkel und Normalenvektor auf Knopfdruck
     function winkelHTML(o) {
       const arg = (t) => (objekt(t) && ['gerade', 'ebene'].includes(objekt(t).art) ? mi(t) : ausdruckML(t));
       const paar = (a, b) => row(mo('('), arg(a), mo(','), arg(b), mo(')'));
@@ -240,9 +255,9 @@ export default {
           return `${m(row(mo('∠'), paar(o.texte[0], o.texte[1]), mo('≈'), mn(W.grad(w).slice(0, -1)), mo('°')))}${grau(m(cosML(o.u, o.v, 'α')))}`;
         }
         case 'normale': {
-          const n = o.ebene ? W.kuerzen(o.n) : W.normalenvektor(o.u, o.v);
+          const n = o.ebene ? W.kuerzen(o.n) : normaleWeg(o.u, o.v)?.n; // wie im Lösungsweg (Bsp. 2.1: (14|9|6))
           if (!n) return `${m(paar(o.texte[0], o.texte[1]))} <span class="nein">kollinear</span>${grau('Dazu gibt es unendlich viele Normalenrichtungen.')}`;
-          return `${m(row(pfeil('n'), mo('='), spalte(n)))}${grau(o.ebene ? `Normalenvektor von ${esc(o.ebene)}` : `orthogonal zu beiden; jedes Vielfache ≠ 0⃗ ebenso`)}`;
+          return `${m(row(pfeil('n'), mo('='), spalte(n)))}${grau(o.ebene ? `Normalenvektor von ${esc(o.ebene)}` : `orthogonal zu beiden; jedes Vielfache ≠ ${m('<mover accent="true"><mn>0</mn><mo stretchy="false">→</mo></mover>')} ebenso`)}`;
         }
         case 'schnittwinkel': {
           const g = objekt(o.a), h = objekt(o.b);
@@ -251,10 +266,10 @@ export default {
           const rich = (x) => (x.art === 'gerade' ? x.richtung : x.n);
           const winkel = (u, v, sym, sinus) => { const w = W.schnittwinkelGrad(u, v), phi = sinus ? 90 - w : w; return `${m(row(mi(sym), mo('≈'), mn(W.grad(phi).slice(0, -1)), mo('°')))}${grau(m(row(mi(sinus ? 'sin' : 'cos'), mi(sym), mo('='), wurzelML(W.kosinus(u, v).w))))}`; };
           if (g.art === 'gerade' && h.art === 'gerade') {
-            if (g.stuetz.length !== 3 || h.stuetz.length !== 3) return `${kopf} ${winkel(g.richtung, h.richtung, 'φ')}`;
+            if (g.stuetz.length !== 3 || h.stuetz.length !== 3) return `${kopf} ${winkel(g.richtung, h.richtung, 'γ')}`;
             const r = schnittGeradeGerade(g, h);
             if (r.art === 'identisch' || r.art === 'parallel') return `${kopf} <span class="nein">${r.art === 'identisch' ? 'identisch' : 'parallel'}</span>${grau('kein Schnittwinkel')}`;
-            return `${kopf} ${winkel(g.richtung, h.richtung, 'φ')}${r.art === 'windschief' ? grau('windschief: Winkel zwischen den Richtungen') : ''}`;
+            return `${kopf} ${winkel(g.richtung, h.richtung, 'γ')}${r.art === 'windschief' ? grau('windschief: Winkel zwischen den Richtungen') : ''}`;
           }
           if (g.art === 'ebene' && h.art === 'ebene') {
             const r = schnittEbeneEbene(g, h);
@@ -289,7 +304,7 @@ export default {
         const regler = PRAES[o.art] ? `${olKnopf}${auswahl}${parRegler ? `<div class="parzeile">${parRegler}</div>` : ''}` : (o.art === 'zahl' ? `<input type="range" min="${Math.min(-5, Math.floor(o.wert.zahl()) - (o.wert.zahl() < -5 ? 5 : 0))}" max="${Math.max(5, Math.ceil(o.wert.zahl()) + (o.wert.zahl() > 5 ? 5 : 0))}" step="0.1" value="${o.wert.zahl()}" data-regler="${i}" aria-label="Regler ${esc(o.name)}">` : '');
         const spurKnopf = o.art === 'gleichung' && o.marken && o.marken.length && objekte.some((z) => z.art === 'zahl' && !z.ohneName) ? `<label class="haken mini-haken"><input type="checkbox" data-spur="${esc(o.name)}" ${spuren.has(o.name) ? 'checked' : ''}> Spur</label>` : '';
         const spurSchalter = o.art === 'spurpunkte' ? `<label class="haken mini-haken"><input type="checkbox" data-spur-ebenen="${esc(o.gerade)}" ${spurOpt(o.gerade).ebenen ? 'checked' : ''}> Koordinatenebenen</label>` : '';
-        const weg = spurKnopf + spurSchalter + (o.art === 'probe' || o.art === 'spurpunkte' ? `<button class="mini weg" data-weg-zeigen="p${i}">${offenerWeg === 'p' + i ? 'Lösungsweg ausblenden' : 'Lösungsweg'}</button>` : '');
+        const weg = spurKnopf + spurSchalter + (o.art === 'probe' || o.art === 'spurpunkte' || skalarWeg(o) ? `<button class="mini weg" data-weg-zeigen="p${i}">${offenerWeg === 'p' + i ? 'Lösungsweg ausblenden' : 'Lösungsweg'}</button>` : '');
         const wegHTML = offenerWeg === 'p' + i ? '<div class="rechenweg eingebettet" data-wegfeld></div>' : '';
         return `<li class="obj">
           ${zeichenbar ? `<button class="kreis ${an ? '' : 'aus'}" style="--f:${f}" data-auge="${esc(o.name)}" aria-pressed="${an}" title="${an ? 'ausblenden' : 'einblenden'}"></button>` : '<span class="kreis leer"></span>'}
@@ -299,7 +314,7 @@ export default {
       const feld = $('[data-wegfeld]');
       if (feld) {
         const i = Number(offenerWeg.slice(1)), o = objekte[i];
-        wegZeigen(feld, o.art === 'spurpunkte' ? spurpunkte(objekt(o.gerade)).bloecke : probeWeg(o.punkt, objekt(o.punkt).p, objekt(o.ziel)).bloecke, offenerWeg);
+        wegZeigen(feld, o.art === 'spurpunkte' ? spurpunkte(objekt(o.gerade)).bloecke : skalarWeg(o) ? skalarWeg(o).bloecke : probeWeg(o.punkt, objekt(o.punkt).p, objekt(o.ziel)).bloecke, offenerWeg);
       }
       const editFeld = $('[data-liste] form input');
       if (editFeld && formelModul) {
