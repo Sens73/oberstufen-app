@@ -7,6 +7,8 @@ export const WERKZEUGE = [
   { id: 'kurs', titel: 'Kurs', laden: () => import('../kurs/werkzeug.js') },
   { id: 'werkstatt', titel: 'Werkstatt', laden: () => import('./werkstatt/werkzeug.js') },
   { id: 'fahrplan', titel: 'Fahrplan', laden: () => import('../kurs/fahrplan.js') },
+  // Lernen (Andreas 16.12.2026): Lernstrategien für alle Themen, zuerst „So lernst du mit der App“
+  { id: 'lernen', titel: 'Lernen', laden: () => import('../kurs/lernen.js') },
   // Klausurtraining (Andreas 11.12.2026): nur sichtbar, wenn es eine freigeschaltete Klausur gibt (Lehrkraft/Tester: immer)
   { id: 'klausurtraining', titel: 'Klausurtraining', laden: () => import('../kurs/klausurtraining.js'), sichtbar: gibtEs },
   // News und Feedback (Andreas 15.12.2026): nur Tester und Lehrkraft; Schüler sehen nur vollständige Serien, ihnen reicht der Fahrplan

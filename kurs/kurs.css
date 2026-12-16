@@ -139,15 +139,24 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 16px; }
 .m-video-platz { aspect-ratio: 16 / 9; border-radius: 16px; background: var(--green-soft); color: var(--green); display: grid; place-items: center; align-content: center; gap: .3rem; font-size: 2.4rem; }
 .m-video-titel { margin: 1rem 0 .4rem; font-weight: 600; color: var(--green); }
+.m-video-titel small { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); }
+/* Reiter „Lernen“ (Andreas 16.12.2026): Karten mit Lernstrategien; im Thema nur eine Verweiszeile */
+.m-lernen { background: #fff; border-radius: var(--r-lg); box-shadow: var(--shadow-s); padding: 12px 20px; margin: 14px 0; }
+.m-lernen summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; color: var(--green-dark); }
+.m-lernen ol { margin: .6rem 0 .2rem; padding-left: 1.3rem; }
+.m-lernen li { margin: .45rem 0; line-height: 1.5; }
+.m-lernen b { color: var(--green-dark); }
+.m-lernen a { color: var(--green); font-weight: 600; }
+.m-lernen-link { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding: 12px 20px; border-radius: var(--r-lg); background: var(--green-pale); border: 1px solid var(--green-soft); color: var(--green-dark); font-weight: 600; text-decoration: none; }
 .m-video-platz span { font-size: .9rem; color: var(--muted); }
 
 /* Handy: Leiste unten wie in der MO-Ni-App */
 @media (max-width: 760px) {
-  .kopf nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: #fff; border-top: 1px solid var(--line2); padding: 8px 8px max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .kopf nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: #fff; border-top: 1px solid var(--line2); padding: 8px 8px max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(var(--reiter, 4), 1fr); gap: 4px; }
   .kopf nav a { flex-direction: column; gap: 3px; font-size: .72rem; padding: .5rem 0; justify-content: center; }
   .kopf nav a svg { width: 22px; height: 22px; }
   body { padding-bottom: 84px; }
-  body:has(.kopf nav a:nth-child(5)) { padding-bottom: 150px; } /* zweite Reiterzeile (Tester/Lehrkraft) */
+  body:has(.kopf nav a:nth-child(6)) { padding-bottom: 150px; } /* zweite Reiterzeile ab sechs Reitern (Tester/Lehrkraft) */
   .m-raster { grid-template-columns: 1fr 1fr; gap: 12px; }
   .m-held { height: 240px; }
   .m-detail { padding-left: 12px; }

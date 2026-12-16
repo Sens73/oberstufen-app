@@ -180,6 +180,7 @@ export default {
           <span class="m-held-text"><small>${PHASEN[k.phase]} · ${k.niveau} · ${schritte.filter((s) => alle[s.id]).length} von ${schritte.length} erledigt</small>
             <b>${esc(k.titel)}</b>${balken(anteil(k))}</span>
         </section>
+        <a class="m-lernen-link" href="#lernen">So lernst du mit der App <span aria-hidden="true">›</span></a>
         ${k.einleitung ? `
         <section class="m-thema-einf">
           ${k.einleitung.map((p) => `<p>${esc(p)}</p>`).join('')}
@@ -233,7 +234,7 @@ export default {
       const bilderHTML = (x.bilder || []).map((b) => `<a class="m-blatt-link" href="kurs/${b.datei}" target="_blank" rel="noopener" title="Groß ansehen"><img class="m-blatt" src="kurs/${b.datei}" width="${b.b}" height="${b.h}" alt="${esc(x.titel)}" loading="lazy"></a>`).join('');
       let videosHTML = '';
       for (const v of (VIDEOS[x.id] || []).filter(videoSichtbar)) {
-        videosHTML += `<p class="m-video-titel">▶ ${esc(v.titel)}</p>` + (v.youtube
+        videosHTML += `<p class="m-video-titel">▶ ${esc(v.titel)}${x.art === 'beispiel' ? '<small>Erst selbst lösen, dann ansehen.</small>' : ''}</p>` + (v.youtube
           ? `<div class="m-video"><iframe src="${VR.playerSrc(v.youtube)}" data-vrm-player="${esc(v.youtube)}" title="${esc(v.titel)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${VR.feld(v.youtube, x.id)}`
           : '<div class="m-video-platz">▶<span>Das Video erscheint hier, sobald es auf YouTube liegt.</span></div>');
       }
