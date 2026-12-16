@@ -3,7 +3,7 @@
 // Serienkopf wie in der Serie (seriengeruest.sty): Inhalte mit Kästchen, Einstieg mit Bild links und Leitfrage.
 // Farben wie in den Serien, höchstens drei Akzente: Rotbraun = Wissen, Grün = Üben, Orange = Neugier;
 // alles andere grau, unterschieden über Rahmen und Symbol (Andreas, 30.11.2026). Anrede in der App „du“, Texte aus den Serien und Themen bleiben „Sie“ (Andreas, 03.12.2026).
-import { KURSE, PHASEN, BALD, FOTO, PHASENBILD, HINTERGRUND, SO_LERNST_DU, serienPdf } from './kurse.js';
+import { KURSE, PHASEN, BALD, FOTO, PHASENBILD, HINTERGRUND, serienPdf } from './kurse.js';
 import * as F from './fortschritt.js';
 import * as R from './reihenfolge.js';
 import * as P from './pruefen.js';
@@ -180,7 +180,7 @@ export default {
           <span class="m-held-text"><small>${PHASEN[k.phase]} · ${k.niveau} · ${schritte.filter((s) => alle[s.id]).length} von ${schritte.length} erledigt</small>
             <b>${esc(k.titel)}</b>${balken(anteil(k))}</span>
         </section>
-        ${soLernstDu()}
+        <a class="m-lernen-link" href="#lernen">So lernst du mit der App <span aria-hidden="true">›</span></a>
         ${k.einleitung ? `
         <section class="m-thema-einf">
           ${k.einleitung.map((p) => `<p>${esc(p)}</p>`).join('')}
@@ -222,13 +222,6 @@ export default {
       const ziel = panel.querySelector('.m-schritt.offen') || (params.get('z') && panel.querySelector(`[data-schritt="${params.get('z')}"]`));
       if (ziel && !stillZeichnen) setTimeout(() => ziel.scrollIntoView({ block: 'start' }), 60);
       gefeiert = null; stillZeichnen = false;
-    }
-
-    // Leitideen „So lernst du mit der App“: zugeklappt oben im Thema, jederzeit erreichbar (Andreas 16.12.2026)
-    function soLernstDu() {
-      const L = SO_LERNST_DU;
-      return `<details class="m-lernen"><summary>${esc(L.titel)}</summary><ol>${L.punkte.map((p) =>
-        `<li><b>${esc(p.fett)}</b> ${esc(p.text)}${p.link ? ` <a href="${esc(p.link.url)}" target="_blank" rel="noopener">${esc(p.link.text)}</a>` : ''}</li>`).join('')}</ol></details>`;
     }
 
     function detail(k, x) {
