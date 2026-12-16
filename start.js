@@ -24,6 +24,7 @@ const SYMBOLE = {
   neu: '<path d="M5 5h14v11H9l-4 4z"/><path d="M9 9h6M9 12h4"/>',
   feedback: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 4v-4H6a2 2 0 0 1-2-2z"/><path d="M9 8.5v3M12 7v6M15 8.5v3"/>',
   lernen: '<path d="M12 4a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9z"/><path d="M10 18h4M10.5 20.5h3"/>',
+  lehrerzimmer: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M9 5v14"/>',
   klausurtraining: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 13.5l2.5 2.5 4.5-5"/>',
 };
 // Reiter neu zeichnen (beim Start und nach An-/Abmelden, denn News und Feedback hängen an der Rolle)
@@ -97,7 +98,7 @@ function zeichneAnmeldung() {
         <p>Deine Häkchen werden über IServ gespeichert und sind auf jedem Gerät da.</p>
         ${A.rolle() === 'tester' ? '<p>🧪 Du bist App-Tester: Du siehst neue Serien und Funktionen vorab. Was gerade zu testen ist, steht oben in den News.</p>' : ''}
         ${A.rolle() === 'lehrer' ? `<p>${A.testerGruppe() ? '🧪 Tester-Gruppe erkannt.' : 'Tester-Gruppe nicht erkannt. Zum Prüfen einmal ab- und wieder anmelden.'}</p>` : ''}
-        ${A.rolle() === 'lehrer' ? '<button data-aktion="uebersicht">Kursstand ansehen</button>' : ''}
+        ${A.rolle() === 'lehrer' ? '<button data-aktion="uebersicht">Lehrerzimmer öffnen</button>' : ''}
         <button data-aktion="abmelden">Abmelden</button>
         <button data-aktion="loeschen" class="leise">Meine gespeicherten Daten löschen</button></div></details>`
     : `<details><summary>Anmelden</summary><div class="anmeldung-menue">
@@ -116,7 +117,8 @@ anm.addEventListener('click', async (e) => {
   }
   if (b.dataset.aktion === 'uebersicht') {
     anm.querySelector('details')?.removeAttribute('open');
-    return (await import('./kurs/uebersicht.js')).zeige();
+    location.hash = '#lehrerzimmer'; // Lehrerzimmer (16.12.2026) ersetzt die frühere Übersicht
+    return;
   }
   if (b.dataset.aktion === 'abmelden') {
     await A.abmelden();
