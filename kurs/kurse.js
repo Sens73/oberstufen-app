@@ -66,7 +66,7 @@ export const loesungFrei = (nr, id) => { const f = teilFreiAktiv(nr); return !f 
 
 // Serie als PDF (Andreas 06.12.2026): die Fassung neben der Quelle, beim Hochladen nach kurs/serien/pdf/sNN.pdf gelegt.
 // Sichtbar wie die Serie; ist die Serie neu gefasst (NEU), erst ab NEU_AB, damit PDF und Schritte zusammenpassen.
-const PDF_SERIEN = [1, 2, 3, 4, 5, 6, 7, 8];  // Andreas 06.12.2026: Serien 1–7 neu gesetzt und abgenommen; Serie 9 ohne PDF
+const PDF_SERIEN = [1, 2, 3, 4, 5, 6, 7, 8, 9];  // Andreas 06.12.2026: Serien 1–7 neu gesetzt und abgenommen; 16.12.2026: Serie 9 dazu
 export const serienPdf = (nr) => PDF_SERIEN.includes(nr) && sichtbar(nr) && (!NEU[nr] || neuSichtbar())
   ? `kurs/serien/pdf/s${String(nr).padStart(2, '0')}.pdf` : null;
 

@@ -268,6 +268,36 @@ export default {
 
     function zeichne() { if (kursId) kurs(); else if (waehlen) auswahl(); else themen(); }
 
+    // Serie als PDF (Andreas 16.12.2026: „Achte darauf, dass man wieder zurück zur App kommt.“): In der App auf dem
+    // Home-Bildschirm ersetzt eine geöffnete PDF die App ohne Zurück. Auf Tablet/Handy deshalb das Teilen-Menü
+    // (In GoodNotes öffnen, In Dateien sichern, Drucken); man bleibt in der App. Am Computer normal herunterladen.
+    const pdfCache = new Map();
+    const pdfLaden = (url) => { if (!pdfCache.has(url)) pdfCache.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).catch((f) => { pdfCache.delete(url); throw f; })); return pdfCache.get(url); };
+    const eigeneApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    const perTeilen = () => !!navigator.canShare && (eigeneApp() || matchMedia('(any-pointer: coarse)').matches);
+    panel.addEventListener('pointerdown', (e) => { const a = e.target.closest('a.m-pdf'); if (a && perTeilen()) pdfLaden(a.getAttribute('href')).catch(() => {}); });
+    panel.addEventListener('click', async (e) => {
+      const a = e.target.closest('a.m-pdf');
+      if (!a || !(perTeilen() || eigeneApp())) return;   // Computer im Browser: normaler Download über den Link
+      e.preventDefault();
+      const url = a.getAttribute('href'), name = a.getAttribute('download') || 'Serie.pdf', text = a.dataset.text || (a.dataset.text = a.textContent);
+      try {
+        a.textContent = 'PDF wird geladen …';
+        const datei = new File([await pdfLaden(url)], name, { type: 'application/pdf' });
+        if (perTeilen() && navigator.canShare({ files: [datei] })) {
+          await navigator.share({ files: [datei], title: name.replace(/\.pdf$/, '') });
+        } else {   // ältere Geräte ohne Teilen: als Datei sichern statt öffnen, damit die App stehen bleibt
+          const l = document.createElement('a');
+          l.href = URL.createObjectURL(new Blob([datei], { type: 'application/octet-stream' })); l.download = name;
+          document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4000);
+        }
+        a.textContent = text;
+      } catch (f) {
+        if (f && f.name === 'AbortError') { a.textContent = text; return; }        // Teilen-Menü geschlossen
+        if (f && f.name === 'NotAllowedError') { a.textContent = 'PDF ist bereit – noch einmal tippen'; return; }   // Laden dauerte zu lange
+        a.textContent = 'PDF gerade nicht erreichbar – später noch einmal';
+      }
+    });
     panel.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
