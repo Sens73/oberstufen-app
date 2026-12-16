@@ -126,6 +126,9 @@ a.m-karte:hover, button.m-karte:hover { transform: translateY(-2px); box-shadow:
 .m-hintergrund ul { margin: .5rem 0 .2rem; padding-left: 1.1rem; }
 .m-hintergrund li { margin: .35rem 0; }
 .m-hintergrund small { display: block; color: #5b6b66; }
+.m-werkstatt { margin: .5rem 0; color: #5b6b66; font-size: .95rem; }
+.m-werkstatt a { color: #176b4d; text-decoration: none; }
+.m-werkstatt code { padding: .1rem .4rem; border: 1px solid #cfe3dc; border-radius: 6px; background: #f6fbf9; white-space: nowrap; }
 .m-hilfe { background: var(--grau-soft); border-radius: 14px; padding: .6rem .8rem; margin: .4rem 0; }
 .m-hilfe b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); }
 .m-hilfe.loesung { background: var(--green-soft); }

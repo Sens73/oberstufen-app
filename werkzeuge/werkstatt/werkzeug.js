@@ -82,11 +82,14 @@ export default {
     let zeilen;
     try { zeilen = adresse.get('s') ? JSON.parse(decodeURIComponent(escape(atob(adresse.get('s').replace(/ /g, '+'))))) : JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch { zeilen = null; }
     if (tab) zeilen = [...tab.zeilen];
+    // Beispiel per Link (s=…) oder Tableau: die eigenen Eingaben bleiben über „Rückgängig“ erreichbar
+    const eigene = (() => { try { return JSON.parse(localStorage.getItem(SPEICHER) || 'null'); } catch { return null; } })();
+    const vonAussen = (adresse.get('s') || tab) && Array.isArray(eigene) && eigene.length && JSON.stringify(eigene) !== JSON.stringify(zeilen);
     if (!Array.isArray(zeilen)) zeilen = []; // erster Besuch: leer; danach bleiben die eigenen Eingaben auf dem Gerät
     // Formelfeld (MathLive): Eingabe, Vorschläge und Bearbeiten als Formel; ohne MathLive bleibt alles Text
     let formel = null, formelModul = null;
     const formelText = (x, ohneCode) => { const mm = formelModul && formelModul.alsMathML(x); return mm || (ohneCode ? esc(x) : `<code>${esc(x)}</code>`); };
-    let versteckt = new Set(), verlauf = [], bearbeite = null, offenerWeg = null, schnitteZeigen = true;
+    let versteckt = new Set(), verlauf = vonAussen ? [eigene] : [], bearbeite = null, offenerWeg = null, schnitteZeigen = true;
     let objekte = [], farben = new Map();
     const ebene = raum.ebene2d || (raum.ebene2d = new Ebene(raum.huelle));
     let ansichtWahl = null; // 'raum' | 'ebene', nur wichtig, wenn beides da ist

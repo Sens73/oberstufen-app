@@ -94,6 +94,15 @@ export const HINTERGRUND = {
   },
 };
 
+// Werkstatt-Hinweis unter einem Wissenskasten (Andreas 16.12.2026): eine Zeile „In der Werkstatt: …“,
+// der Tipp öffnet die Werkstatt mit genau diesem Beispiel. Nur bei Wissen, nie bei Übungen; eigene Zahlen, nicht die der Beispiele.
+export const WERKSTATT = {
+  's9-02': { zeigt: ['a·b', 'a ⊥ b'], zeilen: ['a = (2|1|-2)', 'b = (1|2|2)', 'a·b', 'a ⊥ b'] },
+  's9-05': { zeigt: ['normalenvektor(a, b)'], zeilen: ['a = (1|2|0)', 'b = (0|1|3)', 'normalenvektor(a, b)'] },
+  's9-07': { zeigt: ['winkel(a, b)'], zeilen: ['a = (1|2|2)', 'b = (2|0|1)', 'winkel(a, b)'] },
+  's9-27': { zeigt: ['Winkel zwischen g und h'], zeilen: ['g: x = (1|2|0) + t·(1|1|1)', 'h: x = (1|2|0) + s·(0|1|2)', 'Winkel zwischen g und h'] },
+};
+
 // Themen, die noch kommen (nur Ankündigung): Frage, die das Thema später wirklich beantwortet
 export const BALD = [
   { phase: 'Q', titel: 'Raumanschauung II', unter: 'Ebenen, Abstände, Winkel', bild: '1549310786-a634d453e653', frage: 'Wie steil ist das Glasdach?' },
