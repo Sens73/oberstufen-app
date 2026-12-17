@@ -49,6 +49,35 @@ export function uebungen(k, e) {
   return { stark: false, liste };
 }
 
+// Rückmeldung nach Teilaufgaben sortieren (Max' Feedback 17.12.2026): je Teilaufgabe ihre Bewertungspunkte (Kennung „4b-2“ → 4b)
+// und ihre Fehlerstellen. Die KI schreibt den Teil einer Stelle frei („b)“, „4b“, „a), b)“); Stellen zu mehreren Teilen oder ohne Teil
+// stehen danach unter „uebrig“. Nur Anzeige: gespeicherte Ergebnisse erscheinen ohne neue Korrektur neu sortiert.
+export const teilName = (id, key) => (key.startsWith(id) && key.length > id.length ? `${key.slice(id.length)})` : key === id ? '' : key);
+export function teileVonStelle(id, text, keys) {
+  const out = new Set();
+  for (const m of String(text || '').toLowerCase().matchAll(/(?<![a-zäöüß])(\d+)?\s*([a-z])(?![a-zäöüß])/g)) {
+    const k = (m[1] || id) + m[2];
+    if (keys.includes(k)) out.add(k);
+  }
+  return [...out];
+}
+export function nachTeilen(a) {
+  const keys = Object.keys(a.teile || {});
+  const gruppen = keys.map((key) => ({ key, name: teilName(a.id, key), w: a.teile[key], kriterien: [], stellen: [] }));
+  const ohneTeil = { key: '', name: '', w: null, kriterien: [], stellen: [] };
+  const gruppe = (key) => gruppen.find((g) => g.key === key) || ohneTeil;
+  for (const c of a.kriterien || []) gruppe(String(c.kennung).split('-')[0]).kriterien.push(c);
+  const uebrig = [];
+  for (const x of a.stellen || []) {
+    const ks = teileVonStelle(a.id, x.teil, keys);
+    if (ks.length === 1) gruppe(ks[0]).stellen.push(x);
+    else if (!ks.length && keys.length === 1) gruppen[0].stellen.push(x);
+    else uebrig.push(x);
+  }
+  if (ohneTeil.kriterien.length) gruppen.push(ohneTeil);
+  return { gruppen, uebrig };
+}
+
 export const frei = (k, jetzt = Date.now()) => rolle() === 'lehrer' || jetzt >= Date.parse(k.frei_ab);
 export const sichtbare = () => KLAUSUREN.filter((k) => frei(k));
 export const gibtEs = () => sichtbare().length > 0;

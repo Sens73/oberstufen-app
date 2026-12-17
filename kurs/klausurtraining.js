@@ -8,7 +8,7 @@
 // Seiten werden schon beim Hinzufügen hochgeladen (Entwurf auf dem Server), damit nichts verloren geht, wenn die App neu lädt.
 import * as A from './anmeldung.js';
 import * as G from '../rechenwerk/rechenwerk.js';
-import { KLAUSUREN, ARTEN, frei, sichtbare, uebungen, STARK_TEXT, KEINE_TEXT } from './klausuren.js';
+import { KLAUSUREN, ARTEN, frei, sichtbare, uebungen, nachTeilen, STARK_TEXT, KEINE_TEXT } from './klausuren.js';
 
 const FUNKTION = 'https://mgkfxffktcemlwayqzbn.supabase.co/functions/v1/klausur';
 const ORDNER = 'kurs/klausuren/';
@@ -287,17 +287,24 @@ function rueckmeldungHtml(k, s) {
     <p class="m-lw-info klein">Die KI korrigiert in der Testphase. Wenn dir eine Bewertung falsch vorkommt, tippe bei der Aufgabe auf „Das stimmt nicht“. Deine Lehrkraft prüft das.</p>`;
   const aufg = e.aufgaben.map((a) => {
     const teile = Object.entries(a.teile).map(([t, w]) => `<span class="m-kt-teil${w.erreicht === w.moeglich ? ' voll' : ''}">${esc(t)} ${w.erreicht}${w.offen ? `(+${w.offen}?)` : ''}/${w.moeglich}</span>`).join('');
-    const stellen = (a.stellen || []).map((x) => `<li><span class="m-kt-art">${esc(x.art)}</span> ${x.teil ? `<b>${esc(x.teil)}</b> ` : ''}${x.zitat ? `„${setzen(x.zitat)}“ ` : ''}${x.seite ? `<small>(Seite ${x.seite})</small> ` : ''}<br>${setzen(x.hinweis)}</li>`).join('');
-    const kriterien = a.kriterien.map((c) => `<li class="u-${c.urteil}"><span class="m-kt-urteil" title="${URTEIL[c.urteil][1]}">${URTEIL[c.urteil][0]}</span>
-      <span><b>${esc(c.kennung)}</b> ${setzen(c.text)}${c.begruendung ? `<br><small>${setzen(c.begruendung)}${c.folgefehler_aus ? ` (Folgefehler aus ${esc(c.folgefehler_aus)} berücksichtigt)` : ''}</small>` : ''}</span></li>`).join('');
+    const stelleLi = (x, mitTeil) => `<li><span class="m-kt-art">${esc(x.art)}</span> ${mitTeil && x.teil ? `<b>${esc(x.teil)}</b> ` : ''}${x.zitat ? `„${setzen(x.zitat)}“ ` : ''}${x.seite ? `<small>(Seite ${x.seite})</small> ` : ''}<br>${setzen(x.hinweis)}</li>`;
+    const kriteriumLi = (c) => `<li class="u-${c.urteil}"><span class="m-kt-urteil" title="${URTEIL[c.urteil][1]}">${URTEIL[c.urteil][0]}</span>
+      <span><b>${esc(c.kennung)}</b> ${setzen(c.text)}${c.begruendung ? `<br><small>${setzen(c.begruendung)}${c.folgefehler_aus ? ` (Folgefehler aus ${esc(c.folgefehler_aus)} berücksichtigt)` : ''}</small>` : ''}</span></li>`;
+    // Je Teilaufgabe: Kopf mit BE, dann Bewertungspunkte, dann Fehlerstellen (Max' Feedback 17.12.2026)
+    const { gruppen, uebrig } = nachTeilen(a);
+    const bloecke = gruppen.map((g) => `<div class="m-kt-tblock">
+      ${g.name ? `<p class="m-kt-tkopf">${g.name ? `<b>${esc(g.name)}</b> ` : ''}${g.w ? `<span class="m-kt-teil${g.w.erreicht === g.w.moeglich ? ' voll' : ''}">${g.w.erreicht}${g.w.offen ? ` (+${g.w.offen}?)` : ''} von ${g.w.moeglich} BE</span>` : ''}</p>` : ''}
+      ${g.kriterien.length ? `<ul class="m-kt-kriterien">${g.kriterien.map(kriteriumLi).join('')}</ul>` : ''}
+      ${g.stellen.length ? `<p class="m-kt-unter">Fehlerstellen</p><ul class="m-kt-stellen">${g.stellen.map((x) => stelleLi(x, false)).join('')}</ul>` : ''}
+    </div>`).join('');
     const g = s.gespraeche[a.id];
     return `<details class="m-kt-aufgabe" ${s.offenAufgabe === a.id ? 'open' : ''} data-kt-aufgabe="${esc(a.id)}"><summary><b>Aufgabe ${esc(a.id)}</b> <span>${a.erreicht}${a.offen ? ` (+${a.offen}?)` : ''} von ${a.be} BE</span></summary>
       <div class="m-kt-teile">${teile}</div>
       ${a.fund && a.fund !== 'gefunden' ? `<p class="m-lw-info">${a.fund === 'nicht_gefunden' ? 'Zu dieser Aufgabe hat die KI auf deinen Seiten nichts gefunden.' : 'Die KI war nicht sicher, welche Stellen zu dieser Aufgabe gehören.'}</p>` : ''}
       ${a.gut ? `<p class="m-kt-gut"><b>Gut:</b> ${setzen(a.gut)}</p>` : ''}
-      ${stellen ? `<p><b>Fehlerstellen</b></p><ul class="m-kt-stellen">${stellen}</ul>` : ''}
+      ${bloecke}
+      ${uebrig.length ? `<div class="m-kt-tblock"><p class="m-kt-tkopf"><b>${gruppen.length > 1 ? 'Mehrere Teilaufgaben' : 'Weitere Fehlerstellen'}</b></p><ul class="m-kt-stellen">${uebrig.map((x) => stelleLi(x, true)).join('')}</ul></div>` : ''}
       ${(a.schreibweise || []).length ? `<p><b>Schreibweise</b></p><ul class="m-kt-stellen">${a.schreibweise.map((x) => `<li>„${setzen(x.zitat)}“: ${setzen(x.hinweis)}</li>`).join('')}</ul>` : ''}
-      <details class="m-kt-raster"><summary>Alle Bewertungspunkte (${a.kriterien.length})</summary><ul>${kriterien}</ul></details>
       <div class="m-kt-knoepfe"><button type="button" class="m-knopf hell" data-kt="sprechen" data-a="${esc(a.id)}">💬 Darüber sprechen</button>
         <button type="button" class="m-knopf hell" data-kt="melden" data-a="${esc(a.id)}">⚑ Das stimmt nicht</button></div>
       ${g ? gespraechHtml(a.id, g) : ''}

@@ -2,7 +2,7 @@
 // Fehlerstellen mit Art, alle Bewertungspunkte, Übungsempfehlungen mit Links. Erstellt im Gerät (pdf-lib, Schrift
 // DejaVu Sans), geteilt wie „Als Bild sichern“ (iPad: Teilen-Menü → Dateien, GoodNotes …), sonst heruntergeladen.
 // Formeln ($…$) setzt ein kleiner Formelsatz hier selbst: Vektorpfeile, Spaltenvektoren, Hoch- und Tiefzahlen, Brüche als a/b.
-import { uebungen, STARK_TEXT, KEINE_TEXT } from './klausuren.js';
+import { uebungen, nachTeilen, STARK_TEXT, KEINE_TEXT } from './klausuren.js';
 const V = new URL('./vendor/', import.meta.url).href;
 const APP = 'https://sens73.github.io/oberstufen-app/';
 let lib = null;
@@ -205,17 +205,29 @@ export async function erstelle(k, daten, e) {
     absatz(`Aufgabe ${a.id}: ${a.erreicht}${a.offen ? ` (+${a.offen}?)` : ''} von ${a.be} BE`, { g: 13, fettAn: true, farbe: GRUEN, vor: 10 });
     if (a.fund && a.fund !== 'gefunden') absatz(a.fund === 'nicht_gefunden' ? 'Zu dieser Aufgabe hat die KI auf deinen Seiten nichts gefunden.' : 'Die KI war nicht sicher, welche Stellen zu dieser Aufgabe gehören.', { farbe: ORANGE });
     if (a.gut) absatz(`Gut: ${a.gut}`, { farbe: GRUEN, zeichen: '+', einzug: 12 });
-    if ((a.stellen || []).length) {
-      absatz('Fehlerstellen', { g: 10, fettAn: true, vor: 2, nach: 2 });
-      for (const x of a.stellen) absatz(`${x.art}${x.teil ? `, ${x.teil}` : ''}${x.seite ? `, Seite ${x.seite}` : ''}: ${x.zitat ? `„${x.zitat}“ – ` : ''}${x.hinweis}`, { einzug: 12, zeichen: '•', zeichenFarbe: ROT });
+    // Je Teilaufgabe: Kopf mit BE, Bewertungspunkte, Fehlerstellen (Max' Feedback 17.12.2026)
+    const stelle = (x, mitTeil) => absatz(`${x.art}${mitTeil && x.teil ? `, ${x.teil}` : ''}${x.seite ? `, Seite ${x.seite}` : ''}: ${x.zitat ? `„${x.zitat}“ – ` : ''}${x.hinweis}`, { einzug: 24, zeichen: '•', zeichenFarbe: ROT });
+    const { gruppen, uebrig } = nachTeilen(a);
+    for (const g of gruppen) {
+      if (g.name) { // eine Aufgabe ohne Teilaufgaben: BE stehen schon in der Aufgabenzeile
+        platz(40);
+        absatz(`${g.name ? `${g.name}  ` : ''}${g.w ? `${g.w.erreicht}${g.w.offen ? ` (+${g.w.offen}?)` : ''} von ${g.w.moeglich} BE` : ''}`, { g: 11, fettAn: true, vor: 6, nach: 2 });
+      }
+      for (const c of g.kriterien) {
+        const [z, f] = { erreicht: ['✓', GRUEN], nicht_erreicht: ['✗', ROT], unklar: ['?', ORANGE] }[c.urteil];
+        absatz(`${c.kennung}  ${c.text}`, { einzug: 14, zeichen: z, zeichenFarbe: f, nach: c.begruendung ? 0 : 2 });
+        if (c.begruendung) absatz(c.begruendung + (c.folgefehler_aus ? ` (Folgefehler aus ${c.folgefehler_aus} berücksichtigt)` : ''), { einzug: 14, g: 8.5, farbe: GRAU, nach: 3 });
+      }
+      if (g.stellen.length) {
+        absatz('Fehlerstellen', { g: 9.5, fettAn: true, einzug: 14, vor: 2, nach: 1 });
+        for (const x of g.stellen) stelle(x, false);
+      }
     }
-    for (const x of (a.schreibweise || [])) absatz(`Schreibweise: „${x.zitat}“ – ${x.hinweis}`, { einzug: 12, zeichen: '•', zeichenFarbe: ORANGE });
-    absatz('Bewertungspunkte', { g: 10, fettAn: true, vor: 2, nach: 2 });
-    for (const c of a.kriterien) {
-      const [z, f] = { erreicht: ['✓', GRUEN], nicht_erreicht: ['✗', ROT], unklar: ['?', ORANGE] }[c.urteil];
-      absatz(`${c.kennung}  ${c.text}`, { einzug: 14, zeichen: z, zeichenFarbe: f, nach: c.begruendung ? 0 : 2 });
-      if (c.begruendung) absatz(c.begruendung + (c.folgefehler_aus ? ` (Folgefehler aus ${c.folgefehler_aus} berücksichtigt)` : ''), { einzug: 14, g: 8.5, farbe: GRAU, nach: 3 });
+    if (uebrig.length) {
+      absatz(gruppen.length > 1 ? 'Mehrere Teilaufgaben' : 'Weitere Fehlerstellen', { g: 11, fettAn: true, vor: 6, nach: 2 });
+      for (const x of uebrig) stelle(x, true);
     }
+    for (const x of (a.schreibweise || [])) absatz(`Schreibweise: „${x.zitat}“ – ${x.hinweis}`, { einzug: 12, zeichen: '•', zeichenFarbe: ORANGE, vor: 4 });
   }
 
   const { stark, liste: ueben } = uebungen(k, e);

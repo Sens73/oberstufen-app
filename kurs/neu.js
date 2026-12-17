@@ -6,8 +6,13 @@ import { vorab } from './anmeldung.js';
 // Testlabor (Andreas 09.12.2026): nur für Tester und Lehrkraft, oben in den News. Was gerade vorab zu testen ist
 // und worauf geachtet werden soll; neuester Stand ersetzt den alten (datum, punkte mit titel und zeilen).
 export const TESTLABOR = {
-  datum: '2026-12-15',
+  datum: '2026-12-17',
   punkte: [
+    { titel: 'Neu durch euer Feedback (17.12.)', zeilen: [
+      '**Bilder im Feedback:** Mit 📷 hängst du Screenshots oder Fotos an, bis zu 20 je Nachricht. Am Rechner geht auch Einfügen.',
+      '**Minuszeichen in Vektoren:** Auf iPhone und iPad stand die Zahl hinter einem Minus außerhalb der Klammer. Behoben, bitte im Training zu Serie 9 und in der Werkstatt nachsehen.',
+      '**Rückmeldung zur Probeklausur:** jetzt nach Teilaufgaben sortiert, mit Bewertungspunkten und Fehlerstellen je Teil (App und PDF).',
+    ] },
     { titel: 'Willkommen im Testlabor', zeilen: [
       'Du siehst neue Serien und Funktionen **vor allen anderen**. Hier steht immer, was gerade neu ist und worauf du achten sollst.',
       '**Vorab heißt unfertig:** Fehler sind erlaubt, genau die suchen wir. Jeder gefundene Fehler hilft dem ganzen Kurs.',

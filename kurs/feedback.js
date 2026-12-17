@@ -7,6 +7,8 @@ import { vorab, rolle, angemeldet } from './anmeldung.js';
 const FUNKTION = 'https://mgkfxffktcemlwayqzbn.supabase.co/functions/v1/feedback';
 const SEK_MAX = 180;
 const ENTWURF = 'oberstufen-feedback-entwurf';
+const BILDER_MAX = 20;   // je Nachricht (Andreas 17.12.2026: mindestens 15)
+const BILD_PX = 2000;    // längste Seite nach dem Verkleinern; Screenshots bleiben lesbar
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fett = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -39,8 +41,22 @@ export async function ungelesen() {
 const TESTER_KOPF = [
   'Hier erreichst du mich direkt: **Fehler, Wünsche, Ideen, Lob.** Schreib oder sprich einfach los.',
   '**Kein Live-Chat:** Ich lese alles regelmäßig und antworte, wenn es nötig ist.',
+  '**Screenshots und Fotos** kannst du mit 📷 anhängen (bis zu 20 je Nachricht), am Rechner auch einfach einfügen.',
   '**Sprachnachrichten** werden abgeschrieben und danach gelöscht, nur der Text bleibt. Beim Auswerten hilft mir eine KI (Claude); sie sieht deinen Namen nicht.',
 ];
+
+// Bild im Gerät verkleinern (JPEG); spart Datenvolumen und Speicher, Text auf Screenshots bleibt lesbar
+async function verkleinern(datei) {
+  let quelle;
+  try { quelle = await createImageBitmap(datei, { imageOrientation: 'from-image' }); } catch {
+    quelle = await new Promise((ok, fehl) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fehl(new Error('Dieses Bild lässt sich nicht öffnen.')); i.src = URL.createObjectURL(datei); });
+  }
+  const b = quelle.width, h = quelle.height, f = Math.min(1, BILD_PX / Math.max(b, h));
+  const c = document.createElement('canvas'); c.width = Math.round(b * f); c.height = Math.round(h * f);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(quelle, 0, 0, c.width, c.height);
+  quelle.close?.();
+  return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
+}
 
 function tonTyp() {
   if (typeof MediaRecorder === 'undefined') return null;
@@ -55,7 +71,7 @@ export default {
   eigeneSeite: true,
   montiere(panel) {
     const lehrer = rolle() === 'lehrer';
-    const z = { person: null, name: '', nachrichten: [], gespraeche: null, fehler: '', laedt: true, senden: false, aufnahme: null, ton: null, frage: null };
+    const z = { person: null, name: '', nachrichten: [], gespraeche: null, fehler: '', laedt: true, senden: false, aufnahme: null, ton: null, frage: null, bilder: [], fortschritt: '' };
     let takt = null;
 
     if (!angemeldet() || !vorab()) {
@@ -83,6 +99,7 @@ export default {
       if (m.audio) inhalt += `<div class="m-fb-ton">🎤 <audio controls preload="none" src="${esc(m.audio)}"></audio><span>${mmss(m.dauer || 0)}</span></div>`;
       else if (m.typ || m.abschrift) inhalt += `<div class="m-fb-ton-weg">🎤 Sprachnachricht${m.dauer ? ` (${mmss(m.dauer)})` : ''}${m.abschrift ? ', abgeschrieben:' : ''}</div>`;
       if (m.abschrift) inhalt += `<p class="m-fb-abschrift">${esc(m.abschrift)}</p>`;
+      if (m.bilder?.length) inhalt += `<div class="m-fb-bilder">${m.bilder.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" loading="lazy" alt="Bild ${i + 1}"></a>`).join('')}</div>`;
       if (m.text) inhalt += `<p>${esc(m.text)}</p>`;
       const status = eigen ? (m.gelesen ? '✓✓ gelesen' : '✓ gesendet') : '';
       const ausw = lehrer && m.von === 'tester' && m.ausgewertet ? ' · ausgewertet' : '';
@@ -116,7 +133,10 @@ export default {
       }
       const mikro = !lehrer && tonTyp() !== null && navigator.mediaDevices?.getUserMedia;
       let entwurf = ''; try { entwurf = sessionStorage.getItem(`${ENTWURF}-${z.person ?? 'ich'}`) || ''; } catch { /* egal */ }
-      return `<div class="m-fb-eingabe">
+      const vorschau = z.bilder.length ? `<div class="m-fb-anhang">${z.bilder.map((b, i) => `<span><img src="${esc(b.url)}" alt="Bild ${i + 1}"><button type="button" data-fb-bild-weg="${i}" aria-label="Bild entfernen" ${z.senden ? 'disabled' : ''}>×</button></span>`).join('')}
+        <small>${z.fortschritt || `${z.bilder.length} von höchstens ${BILDER_MAX} Bildern`}</small></div>` : '';
+      return `${vorschau}<div class="m-fb-eingabe">
+        <label class="m-fb-rund" title="Screenshot oder Foto anhängen" aria-label="Screenshot oder Foto anhängen">📷<input type="file" accept="image/*" multiple data-fb-datei hidden></label>
         <textarea data-fb-text rows="1" maxlength="2000" placeholder="${lehrer ? 'Antwort schreiben …' : 'Nachricht schreiben …'}">${esc(entwurf)}</textarea>
         ${mikro ? '<button type="button" class="m-fb-rund" data-fb="aufnahme" aria-label="Sprachnachricht aufnehmen" title="Sprachnachricht aufnehmen">🎤</button>' : ''}
         <button type="button" class="m-fb-rund senden" data-fb="senden" aria-label="Senden" title="Senden" ${z.senden ? 'disabled' : ''}>➤</button></div>`;
@@ -149,7 +169,7 @@ export default {
 
     // Fingerabdruck ohne die (bei jedem Laden neuen) Tonlinks: nur neu zeichnen, wenn sich wirklich etwas geändert hat
     const zug = () => JSON.stringify(lehrer && z.person == null ? z.gespraeche
-      : z.nachrichten.map((m) => [m.id, m.gelesen, m.ausgewertet, m.abschrift, !!m.audio]));
+      : z.nachrichten.map((m) => [m.id, m.gelesen, m.ausgewertet, m.abschrift, !!m.audio, m.bilder?.length || 0]));
 
     function groesse(t) { t.style.height = 'auto'; t.style.height = `${Math.min(t.scrollHeight, 220)}px`; }
 
@@ -191,6 +211,20 @@ export default {
       zeichne();
     }
 
+    async function bilderDazu(dateien) {
+      const bilder = [...dateien].filter((d) => d.type.startsWith('image/'));
+      if (!bilder.length) return;
+      const platz = BILDER_MAX - z.bilder.length;
+      if (bilder.length > platz) z.fehler = `Höchstens ${BILDER_MAX} Bilder je Nachricht. Schick den Rest einfach in einer zweiten Nachricht.`;
+      for (const d of bilder.slice(0, Math.max(platz, 0))) {
+        try { const blob = await verkleinern(d); z.bilder.push({ blob, url: URL.createObjectURL(blob) }); } catch (e) { z.fehler = e.message; }
+      }
+      const t = panel.querySelector('[data-fb-text]'); const text = t?.value;
+      zeichne();
+      const t2 = panel.querySelector('[data-fb-text]'); if (t2 && text != null) { t2.value = text; groesse(t2); }
+    }
+    function bilderLeeren() { z.bilder.forEach((b) => URL.revokeObjectURL(b.url)); z.bilder = []; }
+
     const base64 = (blob) => new Promise((ok, fehl) => {
       const r = new FileReader();
       r.onload = () => ok(String(r.result).split(',')[1]);
@@ -198,6 +232,15 @@ export default {
       r.readAsDataURL(blob);
     });
 
+    panel.addEventListener('change', (e) => {
+      const f = e.target.closest('[data-fb-datei]'); if (!f) return;
+      bilderDazu(f.files); f.value = '';
+    });
+    panel.addEventListener('paste', (e) => {
+      const dateien = [...(e.clipboardData?.files || [])].filter((d) => d.type.startsWith('image/'));
+      if (!dateien.length) return;
+      e.preventDefault(); bilderDazu(dateien);
+    });
     panel.addEventListener('input', (e) => {
       const t = e.target.closest('[data-fb-text]'); if (!t) return;
       groesse(t);
@@ -214,13 +257,38 @@ export default {
         try { await rufe('zurueckziehen', { id }); z.nachrichten = z.nachrichten.filter((m) => m.id !== id); } catch (err) { z.fehler = err.message; }
         zeichne(); return;
       }
+      const bw = e.target.closest('[data-fb-bild-weg]');
+      if (bw && !z.senden) {
+        const [weg] = z.bilder.splice(Number(bw.dataset.fbBildWeg), 1); if (weg) URL.revokeObjectURL(weg.url);
+        const t = panel.querySelector('[data-fb-text]'); const text = t?.value; zeichne();
+        const t2 = panel.querySelector('[data-fb-text]'); if (t2 && text != null) { t2.value = text; groesse(t2); }
+        return;
+      }
       const b = e.target.closest('[data-fb]'); if (!b) return;
       const was = b.dataset.fb;
       if (was === 'zurueck') { z.person = null; z.laedt = true; zeichne(); await holen(); zeichne(); }
       if (was === 'senden') {
         const t = panel.querySelector('[data-fb-text]');
-        const text = t?.value.trim(); if (!text || z.senden) return;
-        if (await senden({ text })) { try { sessionStorage.removeItem(`${ENTWURF}-${z.person ?? 'ich'}`); } catch { /* egal */ } }
+        const text = t?.value.trim(); if ((!text && !z.bilder.length) || z.senden) return;
+        let pfade = [];
+        if (z.bilder.length) {
+          // Bilder einzeln hochladen (kleine Anfragen, auch im Mobilnetz), danach die Nachricht mit allen Bildern senden
+          z.senden = true;
+          try {
+            for (let i = 0; i < z.bilder.length; i++) {
+              const bild = z.bilder[i];
+              z.fortschritt = `Bild ${i + 1} von ${z.bilder.length} wird hochgeladen …`; zeichne();
+              const tt = panel.querySelector('[data-fb-text]'); if (tt) tt.value = text;
+              bild.pfad ||= (await rufe('bild', { bild: await base64(bild.blob), typ: 'image/jpeg' })).pfad;
+              pfade.push(bild.pfad);
+            }
+          } catch (err) { z.fehler = err.message; z.senden = false; z.fortschritt = ''; zeichne(); const t3 = panel.querySelector('[data-fb-text]'); if (t3) t3.value = text; return; }
+          z.senden = false; z.fortschritt = '';
+        }
+        if (await senden({ text, ...(pfade.length ? { bilder: pfade } : {}) })) {
+          try { sessionStorage.removeItem(`${ENTWURF}-${z.person ?? 'ich'}`); } catch { /* egal */ }
+          bilderLeeren();
+        }
         zeichne();
         if (z.fehler) { const t2 = panel.querySelector('[data-fb-text]'); if (t2) t2.value = text; }
       }
@@ -260,6 +328,7 @@ export default {
       clearInterval(takt);
       if (z.aufnahme) { z.aufnahme.verwerfen = true; z.aufnahme.rec.stop(); }
       if (z.ton) URL.revokeObjectURL(z.ton.url);
+      bilderLeeren();
     };
   },
 };

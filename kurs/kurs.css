@@ -462,6 +462,13 @@ nav a.hat-neues::after { content: ''; position: absolute; top: .35rem; right: .4
 .u-nicht_erreicht .m-kt-urteil { color: var(--rot); }
 .u-unklar .m-kt-urteil { color: var(--orange); }
 .m-kt-raster small { color: var(--muted); }
+.m-kt-tblock { border-top: 1px solid var(--line2); padding: .45rem 0 .2rem; }
+.m-kt-tkopf { display: flex; align-items: center; gap: .5rem; margin: .1rem 0 .3rem; }
+.m-kt-tkopf > b { font-size: 1.05rem; }
+.m-kt-kriterien { list-style: none; padding: 0; margin: .2rem 0; }
+.m-kt-kriterien li { display: flex; gap: .5rem; margin: .35rem 0; }
+.m-kt-kriterien small { color: var(--muted); }
+.m-kt-unter { font-weight: 600; margin: .4rem 0 .1rem; }
 .m-kt-knoepfe { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
 .m-kt-gespraech { border-top: 1px dashed var(--line2); padding: .5rem 0; }
 .m-kt-gespraech p.ich { background: var(--canvas); border-radius: 10px; padding: .4rem .7rem; margin-left: 2rem; }
@@ -499,6 +506,14 @@ nav a.hat-neues::after { content: ''; position: absolute; top: .35rem; right: .4
 .m-fb-ton audio { height: 36px; max-width: 240px; }
 .m-fb-ton span { font-size: .8rem; color: var(--muted); }
 .m-fb-ton-weg { font-size: .85rem; color: var(--muted); }
+.m-fb-bilder { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .3rem; margin: .2rem 0 .3rem; max-width: 360px; }
+.m-fb-bilder img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; background: var(--canvas); }
+.m-fb-anhang { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-bottom: .4rem; }
+.m-fb-anhang span { position: relative; }
+.m-fb-anhang img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; display: block; border: 1px solid var(--line2); }
+.m-fb-anhang button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: var(--ink, #333); color: #fff; font-size: .85rem; line-height: 1; cursor: pointer; }
+.m-fb-anhang small { color: var(--muted); }
+label.m-fb-rund { display: inline-flex; align-items: center; justify-content: center; }
 .m-fb-abschrift { font-style: italic; }
 .m-fb-eingabe { display: flex; align-items: flex-end; gap: .5rem; }
 .m-fb-eingabe textarea { flex: 1; min-height: 2.8rem; max-height: 220px; resize: none; box-sizing: border-box; padding: .7rem 1rem; border-radius: 22px; border: 1px solid var(--line2);

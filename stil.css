@@ -104,6 +104,8 @@ nav a[aria-current="page"] { background: var(--tinte); color: #fff; }
 @font-face { font-family: "App TeX Math"; src: url("schrift/latinmodern-math.woff2") format("woff2"); font-display: swap; }
 /* Spaltenvektoren rechtsbündig (wie pmatrix*[r]): Ziffern untereinander, Minus davor */
 mtable.vek > mtr > mtd { text-align: right; text-align: -webkit-right; } /* Chrome rechnet „right“ in Formeln falsch, „-webkit-right“ stimmt */
+/* Safari (iPhone/iPad/Mac) schiebt bei -webkit-right die Zahl hinter einem Minus aus der Klammer; die Zeile selbst links setzen hilft, Chrome bleibt gleich (Max' Feedback 17.12.2026) */
+mtable.vek > mtr > mtd > mrow { text-align: left; text-align: -webkit-left; }
 math { font-family: "App TeX Math", "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
 .punktfeld { display: inline-flex; align-items: center; gap: .2rem; font-family: "Times New Roman", serif; font-size: 1.15rem; }
 .punktfeld .strich { color: var(--grau); }
