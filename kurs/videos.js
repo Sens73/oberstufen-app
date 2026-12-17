@@ -13,4 +13,12 @@ export const VIDEOS = {
   's9-31': [{ titel: 'Video zu Beispiel 3.1: Winkel zwischen zwei Vektoren', youtube: 'Mz6J5SWwMMQ', ab: '2026-12-16T11:00:00+01:00' }],
   's9-32': [{ titel: 'Video zu Beispiel 3.2: Winkel in einer Pyramide', youtube: 'wAEEi2ihp_4', ab: '2026-12-16T11:00:00+01:00' }],
   's9-33': [{ titel: 'Video zu Beispiel 3.3: Aufschlag beim Tennis', youtube: 'Rkyeczu_vU8', ab: '2026-12-16T11:00:00+01:00' }],
+  // Serie 9, Abschnitt 4 und Entdecken (Andreas 17.12.2026)
+  's9-28': [{ titel: 'Video zu Beispiel 4.1: Schnittwinkel zweier Geraden', youtube: 'NNRbPbC6PDs' }],
+  's9-34': [{ titel: 'Video zu Beispiel 4.2: Bohrkanal einer Geothermieanlage', youtube: '94sul0ThH10' }],
+  's9-15': [
+    { titel: 'Video zu E1: Warum ist das Skalarprodukt orthogonaler Vektoren null?', youtube: '7GOkw61BEHE' },
+    { titel: 'Video zu E2: Ein Skalarprodukt, zwei Wege', youtube: '3D1M9cPOGks' },
+    { titel: 'Video zu E3: Die Cauchy-Schwarz-Ungleichung', youtube: 'v6TOyIarTVM' },
+  ],
 };
