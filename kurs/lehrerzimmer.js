@@ -19,8 +19,17 @@ const PREISE = [
 ];
 const dollar = (z) => {
   const p = PREISE.find(([m]) => m.test(z.modell || ''))[1];
-  return (z.ein * p.ein + z.aus * p.aus + z.cache_lesen * p.lesen + z.cache_5m * p.ein * 1.25 + z.cache_1h * p.ein * 2) / 1e6;
+  return (Number(z.ein) * p.ein + Number(z.aus) * p.aus + Number(z.cache_lesen) * p.lesen + Number(z.cache_5m) * p.ein * 1.25 + Number(z.cache_1h) * p.ein * 2) / 1e6;
 };
+// Kosten vor der Mitschrift: Tageswerte aus der Anthropic-Konsole (alle Aufrufe zusammen, ohne Aufteilung).
+// Ab MITSCHRIFT_AB zählt nur noch die Mitschrift (am 17.12. abends lief sie schon, der Tag steht aber ganz in der Konsole).
+const MITSCHRIFT_AB = '2026-12-18';
+const KONSOLE = { '2026-12-04': 0.43, '2026-12-05': 0.49, '2026-12-08': 14.95, '2026-12-09': 0.98, '2026-12-10': 0.93, '2026-12-11': 2.07,
+  '2026-12-12': 0.70, '2026-12-13': 0.33, '2026-12-15': 2.68, '2026-12-16': 0.98 };
+const KONSOLE_FEHLT = ['2026-12-17']; // noch aus der Konsole nachzutragen
+// Abrechnungszeitraum des API-Guthabens (Andreas 18.12.2026: entscheidend): jeweils vom 19. bis zum 18. des Folgemonats, 200 $ je Zeitraum
+const ABRECHNUNG_TAG = 19;
+const GUTHABEN = 200;
 const geld = (d) => (d < 0.995 ? `${Math.round(d * 100)} ct` : `${d.toFixed(2).replace('.', ',')} $`);
 const token = () => JSON.parse(localStorage.getItem('oberstufen-sitzung') || 'null')?.token;
 async function rufeFunktion(url, aktion, daten = {}) {
@@ -213,29 +222,54 @@ export default {
     function kostenSeite() {
       if (z.kosten === undefined) return '<p class="lz-hinweis">Lade die Kosten …</p>';
       if (z.kosten === null) return '<p class="lz-hinweis">Die Kosten ließen sich nicht laden.</p>';
-      const { zeilen, heute, seit } = z.kosten;
-      if (!zeilen.length) return '<p class="lz-hinweis">Noch keine KI-Aufrufe aufgezeichnet.</p>';
+      const { heute } = z.kosten;
+      const zeilen = z.kosten.zeilen.filter((x) => x.tag >= MITSCHRIFT_AB);
+      const monate = (z.kosten.monate || []).filter((x) => x.monat >= MITSCHRIFT_AB.slice(0, 7));
+      // Monatssummen des Startmonats enthalten auch Tage vor MITSCHRIFT_AB: diese aus den Tageszeilen abziehen geht nicht immer,
+      // darum Startmonat aus Tageszeilen (40 Tage) nehmen, solange sie reichen, sonst Monatssumme (kleiner Überhang)
+      const startMonat = MITSCHRIFT_AB.slice(0, 7);
+      const tagesReichtBis = new Date(Date.parse(heute) - 40 * 864e5).toISOString().slice(0, 10) <= `${startMonat}-01`;
       const tester = new Set(z.daten.personen.filter((p) => p.tester).map((p) => String(p.id)));
       const gruppe = (x) => (x.rolle === 'lehrer' ? 'lehrer' : tester.has(String(x.person)) ? 'tester' : 'schueler');
-      const zeit = [['heute', (x) => x.tag === heute], ['7 Tage', (x) => tageZwischen(x.tag, heute) < 7], ['seit Beginn', () => true]];
-      const zelle = (l) => { const a = summe(l); return `<td>${a.n ? `${geld(a.d)} <span class="lz-hinweis">(${a.n})</span>` : '–'}</td>`; };
+      const d = new Date(Date.parse(heute)); const wt = (d.getUTCDay() + 6) % 7;
+      const montag = new Date(Date.parse(heute) - wt * 864e5).toISOString().slice(0, 10);
+      const jahr = heute.slice(0, 4);
+      const [hj, hm, ht] = heute.split('-').map(Number);
+      const ab = new Date(Date.UTC(hj, hm - 1 - (ht < ABRECHNUNG_TAG ? 1 : 0), ABRECHNUNG_TAG)).toISOString().slice(0, 10);
+      // Zeitbereiche: Zeilen der Mitschrift + Konsolentage davor
+      const ausMonaten = (f) => !z.kosten.monate ? zeilen.filter((x) => f(x.tag.slice(0, 7))) : [...monate.filter((x) => f(x.monat) && !(x.monat === startMonat && tagesReichtBis)),
+        ...(tagesReichtBis && f(startMonat) ? zeilen.filter((x) => x.tag.startsWith(startMonat)) : [])];
+      const zeit = [
+        ['heute', zeilen.filter((x) => x.tag === heute), (t) => t === heute],
+        ['diese Woche', zeilen.filter((x) => x.tag >= montag), (t) => t >= montag],
+        [`Abrechnung seit ${datum(ab)}`, zeilen.filter((x) => x.tag >= ab), (t) => t >= ab],
+        [jahr, ausMonaten((m) => m.startsWith(jahr)), (t) => t.startsWith(jahr)],
+        ['gesamt', ausMonaten(() => true), () => true],
+      ];
+      const konsole = (f) => Object.entries(KONSOLE).filter(([t]) => f(t)).reduce((a, [, v]) => a + v, 0);
+      const zelle = (a) => `<td>${a.n || a.d ? `${geld(a.d)}${a.n ? ` <span class="lz-hinweis">(${a.n})</span>` : ''}` : '–'}</td>`;
       const tabelle = (titel, reihen) => `<table><thead><tr><th>${titel}</th>${zeit.map(([t]) => `<th>${t}</th>`).join('')}</tr></thead><tbody>
-        ${reihen.map(([t, f]) => `<tr><td>${t}</td>${zeit.map(([, g]) => zelle(zeilen.filter((x) => f(x) && g(x)))).join('')}</tr>`).join('')}
-        <tr class="lz-summe"><td>Summe</td>${zeit.map(([, g]) => zelle(zeilen.filter(g))).join('')}</tr></tbody></table>`;
+        ${reihen.map(([t, f]) => `<tr><td>${t}</td>${zeit.map(([, l]) => zelle(summe(l.filter(f)))).join('')}</tr>`).join('')}
+        <tr><td>vor der Mitschrift <span class="lz-hinweis">(Konsole)</span></td>${zeit.map(([, , k]) => zelle({ d: konsole(k), n: 0 })).join('')}</tr>
+        <tr class="lz-summe"><td>Summe</td>${zeit.map(([, l, k]) => { const a = summe(l); return zelle({ d: a.d + konsole(k), n: a.n }); }).join('')}</tr></tbody></table>`;
       const tage = [];
-      for (let i = 13; i >= 0; i--) { const d = new Date(Date.parse(heute) - i * 864e5).toISOString().slice(0, 10); if (d >= String(seit).slice(0, 10)) tage.push(d); }
+      for (let i = 13; i >= 0; i--) tage.push(new Date(Date.parse(heute) - i * 864e5).toISOString().slice(0, 10));
       const tagTabelle = `<table><thead><tr><th>Tag</th><th>Schüler</th><th>Tester</th><th>Lehrkraft</th><th>Summe</th></tr></thead><tbody>
-        ${tage.reverse().map((d) => { const l = zeilen.filter((x) => x.tag === d); return `<tr><td>${datum(d)}</td>${['schueler', 'tester', 'lehrer'].map((g) => zelle(l.filter((x) => gruppe(x) === g))).join('')}${zelle(l)}</tr>`; }).join('')}</tbody></table>`;
+        ${tage.reverse().map((t) => {
+          if (t < MITSCHRIFT_AB) { const k = KONSOLE[t]; return `<tr><td>${datum(t)}</td><td colspan="3" class="lz-hinweis">${KONSOLE_FEHLT.includes(t) ? 'Konsolenwert folgt' : 'Konsole, ohne Aufteilung'}</td>${zelle({ d: k || 0, n: 0 })}</tr>`; }
+          const l = zeilen.filter((x) => x.tag === t); return `<tr><td>${datum(t)}</td>${['schueler', 'tester', 'lehrer'].map((g) => zelle(summe(l.filter((x) => gruppe(x) === g)))).join('')}${zelle(summe(l))}</tr>`; }).join('')}</tbody></table>`;
       // Kosten je Klausurabgabe: Korrektur der Schüler und Tester seit Beginn der Mitschrift / Abgaben seitdem
-      const abg = (z.klausur?.liste || []).filter((x) => x.abgegeben && Date.parse(x.abgegeben) >= Date.parse(seit)).length;
-      const korr = summe(zeilen.filter((x) => x.funktion === 'klausur' && ['korrigieren', 'giac'].includes(x.aktion) && x.rolle !== 'lehrer'));
+      const abg = (z.klausur?.liste || []).filter((x) => x.abgegeben && x.abgegeben >= MITSCHRIFT_AB).length;
+      const korr = summe(zeit[4][1].filter((x) => x.funktion === 'klausur' && ['korrigieren', 'giac'].includes(x.aktion) && x.rolle !== 'lehrer'));
       return `<section class="lz-person lz-kosten">
           <div>${tabelle('Wer', [['Schüler', (x) => gruppe(x) === 'schueler'], ['Tester 🧪', (x) => gruppe(x) === 'tester'], ['Lehrkraft (Tests)', (x) => gruppe(x) === 'lehrer']])}</div>
           <div>${tabelle('Wofür', ZWECK)}</div>
-          ${abg && korr.n ? `<p>Klausurkorrektur: ≈ ${geld(korr.d / abg)} je Abgabe (${abg} ${abg === 1 ? 'Abgabe' : 'Abgaben'} seit Beginn der Mitschrift).</p>` : ''}
-          <div><b>Die letzten Tage</b>${tagTabelle}</div>
-          <p class="lz-hinweis">In Klammern: Zahl der KI-Aufrufe. Die Beträge sind eine Schätzung aus den Listenpreisen; maßgeblich sind die Zahlen in der Anthropic-Konsole (dort auch das Guthaben).
-            Aufgezeichnet seit ${uhr(seit)} Uhr.</p>
+          ${(() => { const v = summe(zeit[2][1]).d + konsole(zeit[2][2]); return `<p>Abrechnungszeitraum seit ${datum(ab)}: ≈ ${geld(v)} von ${GUTHABEN} $ verbraucht, Rest ≈ ${geld(Math.max(GUTHABEN - v, 0))}.</p>`; })()}
+          ${abg && korr.n ? `<p>Klausurkorrektur: ≈ ${geld(korr.d / abg)} je Abgabe (${abg} ${abg === 1 ? 'Abgabe' : 'Abgaben'} seit ${datum(MITSCHRIFT_AB)}).</p>` : ''}
+          <div><b>Die letzten 14 Tage</b>${tagTabelle}</div>
+          <p class="lz-hinweis">In Klammern: Zahl der KI-Aufrufe. Ab ${datum(MITSCHRIFT_AB)} schreibt die App jeden KI-Aufruf mit und schätzt die Kosten aus den Listenpreisen;
+            davor stehen die Tageswerte aus der Anthropic-Konsole (ohne Aufteilung nach Wer und Wofür).${KONSOLE_FEHLT.length ? ` Noch nachzutragen: ${KONSOLE_FEHLT.map(datum).join(', ')}` : ''}
+            Maßgeblich bleibt die Konsole, dort steht auch das Guthaben.</p>
         </section>`;
     }
     const kostenVon = (p) => (z.kosten ? summe(z.kosten.zeilen.filter((x) => String(x.person) === String(p.id))) : null);
