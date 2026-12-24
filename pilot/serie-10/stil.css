@@ -1,0 +1,141 @@
+/* Farben und Formen wie in der Oberstufen-App (kurs.css): Mintgrund, Grün, runde weiße Karten.
+   Rollen in den Bildern: Schwarz = gegeben, Blau = dazu, Grün = Ergebnis, Orange = Frage/Vermutung, Rotbraun = Wissen. */
+:root {
+  color-scheme: light;
+  --green: #176b4d; --green-dark: #2f7055; --green-soft: #e7f4ed; --green-pale: #f2f9f5; --teal: #67b99a;
+  --orange: #c85f12; --orange-soft: #fdeee2; --rotbraun: #a8432c; --rotbraun-soft: #fbefec;
+  --gold-soft: #fff4d8; --gold: #7a5a00;
+  --ink: #24473b; --muted: #55695f; --linie: #dfe9e3; --grund: #f3f8f5;
+  --blau: #095ae8; --tinte: #1b1f1d; --gitter: #dde3e0;
+  --schatten: 0 8px 20px rgba(18, 79, 57, .08);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--grund); }
+body { margin: 0; background: var(--grund); color: var(--ink); font: 17px/1.5 "Avenir Next", Avenir, "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+button, input, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.innen { max-width: 820px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+header { padding: 18px 0 0; }
+.serie { margin: 0; color: var(--muted); font-size: 15px; }
+h1 { margin: 0 0 12px; font-size: clamp(26px, 5vw, 34px); line-height: 1.1; font-weight: 600; color: var(--green-dark); }
+nav { display: flex; gap: 6px; }
+nav a { padding: 10px 18px; border-radius: 16px; color: var(--muted); text-decoration: none; font-weight: 600; }
+nav a[aria-current] { background: var(--green-soft); color: var(--green-dark); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+/* Weg mit sieben Schritten */
+#weg { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 16px 0 12px; padding: 0; }
+#weg button { width: 100%; min-height: 58px; padding: 0 2px; border: 0; background: none; cursor: pointer; display: grid; justify-items: center; align-content: start; gap: 4px; font-size: 13px; line-height: 1.15; color: var(--muted); position: relative; }
+#weg li + li button::before { content: ''; position: absolute; top: 15px; left: calc(-50% + 18px); right: calc(50% + 18px); height: 3px; border-radius: 3px; background: var(--linie); }
+#weg li.offen + li.offen button::before { background: var(--teal); }
+#weg i { font-style: normal; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--linie); font-weight: 600; font-size: 15px; }
+#weg .fertig i { background: var(--green-soft); border-color: var(--green-soft); color: var(--green); }
+#weg .jetzt i { background: var(--green); border-color: var(--green); color: #fff; }
+#weg .jetzt button { color: var(--green-dark); font-weight: 600; }
+#weg button:disabled { cursor: default; opacity: .6; }
+@media (max-width: 620px) { #weg span { display: none; } #weg button { min-height: 44px; } }
+
+/* Karte */
+.karte { background: #fff; border-radius: 24px; box-shadow: var(--schatten); padding: clamp(16px, 3vw, 26px); }
+.kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.kopf b { color: var(--green); font-weight: 600; }
+.orange .kopf b { color: var(--orange); } .rot .kopf b { color: var(--rotbraun); }
+.punkte { display: flex; gap: 5px; }
+.punkte span { width: 22px; height: 6px; border-radius: 4px; background: var(--linie); }
+.punkte .war { background: var(--teal); } .punkte .ist { background: var(--green); }
+h2 { margin: 2px 0 8px; font-size: clamp(20px, 3.4vw, 25px); line-height: 1.22; font-weight: 600; color: var(--ink); text-wrap: balance; }
+.orange h2 { color: var(--orange); }
+p { margin: 0 0 10px; max-width: 66ch; }
+.leise { color: var(--muted); font-size: 15px; }
+.szene { display: grid; gap: 8px; margin: 12px 0; }
+@media (min-width: 640px) { .szene.zwei { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: end; } }
+@media (max-width: 639px) { .szene.zwei .becken { order: -1; max-width: 230px; margin-inline: auto; width: 100%; } }
+svg { display: block; width: 100%; height: auto; }
+svg text { font-family: inherit; }
+.griff { cursor: ew-resize; touch-action: none; } .griff.hoch { cursor: ns-resize; }
+.griff:focus { outline: none; } .griff:focus-visible .ring { stroke: var(--teal); stroke-width: 5; }
+.ziehflaeche { touch-action: pan-y; cursor: ew-resize; }
+
+/* Kärtchen einsetzen */
+.rechnung { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 14px 0 10px; font-size: 20px; }
+.feld { min-width: 92px; min-height: 48px; padding: 0 12px; border: 2px dashed #b9c9c1; border-radius: 12px; background: var(--grund); font-size: 19px; font-weight: 600; cursor: pointer; }
+.feld.voll { border-style: solid; border-color: var(--blau); background: #fff; color: var(--blau); }
+.feld.klein { min-width: 74px; }
+.feld.gut { border-color: var(--green); color: var(--green); background: var(--green-pale); }
+.vorrat, .wahl { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0; }
+.teil { min-height: 48px; padding: 0 16px; border: 1px solid #c4d4cc; border-bottom-width: 3px; border-radius: 12px; background: #fff; font-size: 18px; font-weight: 600; cursor: pointer; }
+@media (hover: hover) { .teil:hover:not(:disabled) { border-color: var(--green); } }
+.teil:disabled { opacity: .35; cursor: default; }
+.wahl { flex-direction: column; align-items: stretch; }
+.wahl.quer { flex-direction: row; }
+.wahl .teil { text-align: left; font-weight: 500; padding: 10px 16px; line-height: 1.35; }
+.wahl.quer .teil { flex: 1 1 200px; text-align: center; }
+.wahl .teil[aria-pressed=true] { border-color: var(--blau); background: #f1f6ff; }
+.wahl .teil.gut { border-color: var(--green); background: var(--green-soft); opacity: 1; }
+.wahl .teil.nein { border-color: #e2c77d; background: var(--gold-soft); opacity: 1; }
+.satz { font-size: 19px; line-height: 1.5; margin: 14px 0 4px; }
+.satz b { color: var(--blau); border-bottom: 2px solid var(--blau); font-weight: 600; } .satz b:empty { display: inline-block; min-width: 110px; border-bottom-style: dashed; }
+.eingabe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.eingabe label { display: flex; align-items: center; gap: 8px; }
+.eingabe input { width: 92px; height: 48px; text-align: center; border: 1px solid #b9c9c1; border-radius: 12px; background: #fff; font-size: 19px; }
+.eingabe input.gut { border-color: var(--green); background: var(--green-pale); }
+.eingabe input.nein { border-color: #dcb54e; background: var(--gold-soft); }
+textarea { width: 100%; min-height: 92px; padding: 12px; border: 1px solid #b9c9c1; border-radius: 12px; resize: vertical; }
+
+/* Rückmeldung und Knöpfe */
+.rueck { border-radius: 14px; padding: 12px 16px; margin: 12px 0 0; }
+.rueck p { margin: 0; } .rueck p + p { margin-top: 6px; }
+.rueck.ja { background: var(--green-soft); color: #14523c; }
+.rueck.noch { background: var(--gold-soft); color: #5f4600; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.knoepfe button, .los { min-height: 48px; padding: 0 22px; border: 0; border-radius: 14px; background: var(--green); color: #fff; font-weight: 600; cursor: pointer; }
+.knoepfe button.hell { background: #e9efec; color: var(--ink); }
+.knoepfe button:disabled { background: #dfe6e2; color: #6d7b74; cursor: default; }
+.link { border: 0; background: none; padding: 10px 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 15px; }
+
+/* Film */
+.film { border-radius: 18px; overflow: hidden; background: #10231b; color: #fff; }
+.film .bild { background: #fff; position: relative; }
+.film .text { min-height: 84px; padding: 12px 18px; display: grid; place-items: center; text-align: center; font-size: 18px; line-height: 1.4; }
+.film .leiste { display: flex; align-items: center; gap: 12px; padding: 0 14px 12px; }
+.film .leiste button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--teal); color: #10231b; font-size: 17px; cursor: pointer; }
+.film .bahn { flex: 1; height: 8px; border-radius: 8px; background: #38554a; overflow: hidden; }
+.film .bahn i { display: block; height: 100%; width: 0; background: var(--teal); }
+.film .halt { position: absolute; inset: 0; background: rgba(255,255,255,.95); display: grid; align-content: center; justify-items: center; gap: 10px; padding: 16px; color: var(--ink); text-align: center; overflow: auto; }
+.film .halt p { font-size: 20px; font-weight: 600; color: var(--orange); margin: 0; }
+.film .halt .wahl { flex-direction: row; margin: 0; } .film .halt .teil { flex: 0 1 auto; text-align: center; }
+
+/* Wissen */
+.wissen { border: 2px solid var(--rotbraun); border-radius: 18px; background: var(--rotbraun-soft); padding: 0 18px 14px; margin-top: 18px; }
+.wissen h3 { display: inline-block; margin: 0 0 10px -2px; padding: 6px 14px; background: var(--rotbraun); color: #fff; border-radius: 0 0 12px 12px; font-size: 17px; font-weight: 600; }
+.wissen h4 { margin: 12px 0 2px; color: var(--rotbraun); font-size: 17px; font-weight: 600; }
+.wissen .spalten { display: grid; gap: 14px; } @media (min-width: 640px) { .wissen .spalten { grid-template-columns: 1fr 1fr; } }
+.wissen .bild2 { background: #fff; border-radius: 12px; padding: 6px; }
+.formel { background: #fff; border: 1.5px solid var(--rotbraun); border-radius: 12px; padding: 10px; margin: 8px 0; display: grid; grid-template-columns: repeat(7, auto); justify-content: center; gap: 2px 9px; text-align: center; align-items: center; }
+.formel span { font-size: 16px; } .formel em { font-family: "Times New Roman", serif; font-size: 20px; }
+@media (max-width: 639px) { .formel { grid-template-columns: auto 1fr auto; justify-content: stretch; text-align: left; } .formel em { text-align: right; } }
+
+/* Papier und Üben */
+.blatt { width: 100%; border-radius: 12px; border: 1px solid var(--linie); background: #fff; display: block; margin: 10px 0; }
+.stapel > details, #test { background: #fff; border-radius: 18px; box-shadow: var(--schatten); margin: 0 0 12px; padding: 0 18px; }
+summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--green-dark); }
+summary::after { content: '+'; margin-left: auto; font-size: 24px; font-weight: 400; color: var(--muted); } details[open] > summary::after { content: '–'; }
+details > :last-child { margin-bottom: 18px; }
+.stapel h2 { margin: 18px 0 10px; }
+.loesung { margin: 0; padding: 0; } .loesung summary { font-size: 16px; }
+.platz { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2px dashed #ecc7a8; border-radius: 14px; color: var(--orange); margin: 10px 0; }
+.platz svg { width: 34px; flex: none; }
+#test { margin-top: 26px; background: #eef2f0; box-shadow: none; } #test summary { color: var(--muted); font-weight: 500; font-size: 15px; }
+#t-zeit { font-size: 15px; color: var(--muted); margin-top: 10px; }
+.held { border-radius: 18px; overflow: hidden; margin-bottom: 14px; }
+.auf { animation: auf .35s ease-out; } @keyframes auf { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .auf { animation: none; } }
+.wissen .spalten .bild2 { align-self: start; }
+.lupe { overflow-x: auto; overscroll-behavior-x: contain; border-radius: 10px; }
+.lupe .blatt { width: 860px; max-width: none; }
+.tipp { display: none; }
+@media (max-width: 640px) { .tipp { display: block; } .film .halt p { font-size: 1rem; line-height: 1.3; } .film .halt .teil { padding-block: 6px; font-size: .95rem; } }
+
+/* Einbau in die Oberstufen-App: Rückweg */
+.zurueck { margin: 0 0 6px; }
+.zurueck a { display: inline-flex; align-items: center; min-height: 44px; color: var(--green-dark); font-weight: 600; text-decoration: none; }

@@ -7,7 +7,7 @@
 // Plätze für Videos, Lösungen und Hilfen folgen; leere Plätze zeigt die App nicht an.
 import { SERIEN as BISHER } from './serien/serien.js';
 import { NEU } from './serien/neu/serien.js';
-import { vorab } from './anmeldung.js';
+import { vorab, rolle } from './anmeldung.js';
 
 const THEMEN = [
   {
@@ -110,6 +110,11 @@ export const BALD = [
   { phase: 'Q', titel: 'Daten und Zufall I', unter: 'Bedingte Wahrscheinlichkeiten', bild: '1599493758596-fe2b083e3f0f', frage: 'Wie sicher ist ein positiver Schnelltest?' },
   { phase: 'EP', titel: 'Funktionen', unter: 'Ableitung und Kurvenuntersuchung', bild: '1627035983655-0ceec61bb733', frage: 'Wo ist die Achterbahn am steilsten – und wie steil?' },
 ];
+
+// Pilotseiten nur für die Lehrkraft, auch nicht für Tester (Andreas 24.12.2026): Serie 10, Abschnitt 1 als eigene Seite
+// unter pilot/serie-10/. Die Ankündigungskarte des Themas (BALD, gleicher Titel) wird für die Lehrkraft zum Link.
+const PILOTE = { 'Von der Änderung zum Bestand': { url: 'pilot/serie-10/index.html?v=8b2c4611e8', unter: 'Pilot Serie 10 · nur für dich sichtbar' } };
+export const pilot = (b) => (rolle() === 'lehrer' && PILOTE[b.titel]) || null;
 
 // Fotos von Unsplash (Unsplash-Lizenz), lokal abgelegt, damit beim Öffnen keine Anfragen an fremde Server gehen
 export const FOTO = (id) => `kurs/fotos/${id}.jpg`;

@@ -3,7 +3,7 @@
 // Serienkopf wie in der Serie (seriengeruest.sty): Inhalte mit Kästchen, Einstieg mit Bild links und Leitfrage.
 // Farben wie in den Serien, höchstens drei Akzente: Rotbraun = Wissen, Grün = Üben, Orange = Neugier;
 // alles andere grau, unterschieden über Rahmen und Symbol (Andreas, 30.11.2026). Anrede in der App „du“, Texte aus den Serien und Themen bleiben „Sie“ (Andreas, 03.12.2026).
-import { KURSE, PHASEN, BALD, FOTO, PHASENBILD, HINTERGRUND, WERKSTATT, serienPdf } from './kurse.js';
+import { KURSE, PHASEN, BALD, pilot, FOTO, PHASENBILD, HINTERGRUND, WERKSTATT, serienPdf } from './kurse.js';
 import * as F from './fortschritt.js';
 import * as R from './reihenfolge.js';
 import * as P from './pruefen.js';
@@ -153,7 +153,11 @@ export default {
               ${bild(k.bild, 500)}${griff('themen', '')}<span class="m-frage">${esc(k.frage)}</span>
               <span class="m-unten"><b>${esc(k.kurz || k.titel)}</b><span>${k.serien.length} Serien · ${schritteVon(k).length} Schritte</span>${balken(anteil(k))}</span>
             </a>`).join('')}
-          ${bald.map((b) => `
+          ${bald.map((b) => pilot(b) ? `
+            <a class="m-karte foto thema" href="${pilot(b).url}">
+              ${bild(b.bild, 500)}<span class="m-frage">${esc(b.frage)}</span>
+              <span class="m-unten"><b>${esc(b.titel)}</b><span>${esc(pilot(b).unter)}</span></span>
+            </a>` : `
             <div class="m-karte foto thema bald" aria-label="${esc(b.titel)}, demnächst">
               <img src="${FOTO(b.bild, 500)}" alt="" loading="lazy"><span class="m-frage">${esc(b.frage)}</span>
               <span class="m-unten"><b>${esc(b.titel)}</b><span>${esc(b.unter)} · demnächst</span></span>

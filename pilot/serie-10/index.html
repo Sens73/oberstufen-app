@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script>
+// Pilot nur für den Lehrer-Account (Andreas 24.12.2026): alle anderen Rollen landen im Kurs. Ausgeblendet, nicht geschützt.
+(function () {
+  var r = null;
+  try { r = JSON.parse(localStorage.getItem('oberstufen-sitzung') || 'null').rolle; } catch (e) { /* nicht angemeldet */ }
+  if (r !== 'lehrer') { document.documentElement.style.display = 'none'; location.replace('../../#kurs'); }
+})();
+</script>
+<title>Serie 10 Pilot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="stil.css?v=71438eb094">
+</head>
+<body>
+<header>
+  <div class="innen">
+    <p class="zurueck"><a href="../../#kurs">‹ Zurück zur App</a></p>
+    <p class="serie">Serie 10 · Bestand und Integral</p>
+    <h1>Vom Ändern zum Bestand</h1>
+    <nav aria-label="Bereiche">
+      <a href="#verstehen">Verstehen</a>
+      <a href="#ueben">Üben</a>
+    </nav>
+  </div>
+</header>
+<main class="innen">
+  <section id="s-verstehen">
+    <ol id="weg" aria-label="Die sieben Schritte"></ol>
+    <div id="karte"></div>
+  </section>
+  <section id="s-ueben" hidden></section>
+  <details id="test">
+    <summary>Zum Testen (sieht später kein Schüler)</summary>
+    <div class="knoepfe">
+      <button type="button" class="hell" id="t-auf">Alle Schritte öffnen</button>
+      <button type="button" class="hell" id="t-neu">Von vorn beginnen</button>
+    </div>
+    <div id="t-zeit"></div>
+  </details>
+</main>
+<script src="bilder.js?v=377aa603ca"></script>
+<script src="film.js?v=1920f2e91c"></script>
+<script src="aufgaben.js?v=b4e61ad0ae"></script>
+<script src="ablauf.js?v=098fbe4b54"></script>
+</body>
+</html>
