@@ -1,77 +1,93 @@
-// Ablauf: ein Schritt schaltet den nächsten frei, Geschafftes bleibt offen, Üben ist immer offen.
+// Ablauf: Übersicht der Serie, in jedem Teil ein Weg aus Schritten (einer schaltet den nächsten frei), Üben ist immer offen.
+// Teil: { id, kurz, titel, unter, schluessel, schritte, ueben, schluss: { titel, text, knopf } }
 'use strict';
 {
-  const SCHLUESSEL = 'serie10-abschnitt1-v2', $ = (q) => document.querySelector(q);
-  let z = { offen: 0, jetzt: 0, aufgabe: 0, fertig: {}, merk: {}, zeit: {} };
-  try { z = { ...z, ...JSON.parse(localStorage.getItem(SCHLUESSEL) || '{}') }; } catch { /* ohne Speicher geht es auch */ }
-  const sichern = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(z)); } catch { /* egal */ } };
+  const $ = (q) => document.querySelector(q), LEER = () => ({ offen: 0, jetzt: 0, aufgabe: 0, fertig: {}, merk: {}, zeit: {}, fehl: {} });
+  const lies = (T) => { let z = LEER(); try { z = { ...z, ...JSON.parse(localStorage.getItem(T.schluessel) || '{}') }; } catch { /* ohne Speicher geht es auch */ } return z; };
+  let T = null, z = LEER();
+  const sichern = () => { try { localStorage.setItem(T.schluessel, JSON.stringify(z)); } catch { /* egal */ } };
+  const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function wegZeigen() {
-    $('#weg').innerHTML = SCHRITTE.map((s, i) => `<li class="${i <= z.offen ? 'offen' : ''} ${z.fertig[s.id] ? 'fertig' : ''} ${i === z.jetzt ? 'jetzt' : ''}"><button type="button" data-s="${i}" ${i > z.offen ? 'disabled' : ''} ${i === z.jetzt ? 'aria-current="step"' : ''} aria-label="Schritt ${i + 1}: ${s.kurz}${i > z.offen ? ', noch zu' : ''}"><i>${z.fertig[s.id] && i !== z.jetzt ? '✓' : i + 1}</i><span>${s.kurz}</span></button></li>`).join('');
+  /* ---------- Übersicht ---------- */
+  function uebersicht() {
+    const stand = TEILE.map((t) => { if (!t.schritte) return null; const s = lies(t); return t.schritte.filter((x) => s.fertig[x.id]).length; });
+    const dran = TEILE.findIndex((t, i) => t.schritte && !t.frei && stand[i] < t.schritte.length);
+    $('#s-uebersicht').innerHTML = `<ol class="teile">${TEILE.map((t, i) => {
+      const n = t.schritte?.length, f = stand[i], voll = n && f === n;
+      return `<li class="${voll ? 'fertig' : ''} ${i === dran ? 'dran' : ''}"><a href="#${t.id}"><i>${voll ? '✓' : t.nr || ''}</i><span><b>${t.titel}</b><small>${t.unter}</small></span>${n > 1 ? `<span class="punkte" role="img" aria-label="${f} von ${n} Schritten geschafft">${t.schritte.map((_, j) => `<span class="${j < f ? 'war' : ''}"></span>`).join('')}</span>` : ''}</a></li>`;
+    }).join('')}</ol>`;
   }
-  function gehe(i, a = 0, oben = true) { const y = $('#weg').getBoundingClientRect().top + scrollY - 10, hoch = oben && scrollY > y;
+
+  /* ---------- Verstehen: der Weg ---------- */
+  function wegZeigen() {
+    const w = $('#weg'); w.hidden = T.schritte.length < 2; w.style.setProperty('--n', T.schritte.length);
+    w.innerHTML = T.schritte.map((s, i) => `<li class="${i <= z.offen ? 'offen' : ''} ${z.fertig[s.id] ? 'fertig' : ''} ${i === z.jetzt ? 'jetzt' : ''}"><button type="button" data-s="${i}" ${i > z.offen ? 'disabled' : ''} ${i === z.jetzt ? 'aria-current="step"' : ''} aria-label="Schritt ${i + 1}: ${s.kurz}${i > z.offen ? ', noch zu' : ''}"><i>${z.fertig[s.id] && i !== z.jetzt ? '✓' : i + 1}</i><span>${s.kurz}</span></button></li>`).join('');
+  }
+  function gehe(i, a = 0, oben = true) {
+    const y = $('#s-verstehen').getBoundingClientRect().top + scrollY - 10, hoch = oben && scrollY > y;
     z.jetzt = i; z.aufgabe = a; sichern(); zeigen();
     if (hoch) { scrollTo({ top: y }); requestAnimationFrame(() => requestAnimationFrame(() => scrollTo({ top: y }))); } // die Bilder entstehen erst nach dem ersten Zeichnen
   }
-
-  const insBild = (el) => { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight) scrollBy({ top: r.bottom - innerHeight + 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const insBild = (el) => { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight) scrollBy({ top: r.bottom - innerHeight + 16, behavior: ruhig() ? 'auto' : 'smooth' }); };
   function zeigen() {
     wegZeigen();
-    const s = SCHRITTE[z.jetzt], a = s.aufgaben[z.aufgabe] || s.aufgaben[0], n = s.aufgaben.length;
+    const s = T.schritte[z.jetzt] || T.schritte[0], a = s.aufgaben[z.aufgabe] || s.aufgaben[0], n = s.aufgaben.length, marke = `${s.id}-${z.aufgabe}`;
     const haupt = s.aufgaben.map((x, i) => i).filter((i) => !s.aufgaben[i].teil), ist = haupt.filter((i) => i <= z.aufgabe).length - 1; // Teile einer Aufgabe teilen sich einen Punkt
     const karte = $('#karte'); karte.innerHTML = '';
     const d = document.createElement('div'); d.className = `karte auf ${a.art || s.art || ''}`;
-    d.innerHTML = `<div class="kopf"><b>${s.kurz}</b>${haupt.length > 1 ? `<span class="punkte" role="img" aria-label="Aufgabe ${ist + 1} von ${haupt.length}">${haupt.map((_, i) => `<span class="${i < ist ? 'war' : i === ist ? 'ist' : ''}"></span>`).join('')}</span>` : ''}</div><h2>${a.titel}</h2><div class="text"></div><div class="root"></div><div class="melde" aria-live="polite"></div>`;
+    d.innerHTML = `<div class="kopf"><b>${s.kurz}</b>${haupt.length > 1 ? `<span class="punkte" role="img" aria-label="Aufgabe ${ist + 1} von ${haupt.length}">${haupt.map((_, i) => `<span class="${i < ist ? 'war' : i === ist ? 'ist' : ''}"></span>`).join('')}</span>` : ''}</div>${a.titel ? `<h2>${a.titel}</h2>` : ""}<div class="text"></div><div class="root"></div><div class="melde" aria-live="polite"></div>`;
     karte.append(d);
-    const melde = d.querySelector('.melde');
+    const melde = d.querySelector('.melde'); z.fehl[marke] = 0;
     const k = {
-      root: d.querySelector('.root'), merk: z.merk, merke(n, v) { z.merk[n] = v; sichern(); },
+      root: d.querySelector('.root'), merk: z.merk, fehl: z.fehl, merke(n, v) { z.merk[n] = v; sichern(); },
       text(t) { d.querySelector('.text').innerHTML = `<p>${t}</p>`; }, vor(h) { d.insertAdjacentHTML('afterbegin', h); },
       still() { if (melde.dataset.noch) { melde.innerHTML = ''; delete melde.dataset.noch; } },
-      noch(h, halb) { melde.dataset.noch = 1; melde.innerHTML = `<div class="rueck ${halb ? 'ja' : 'noch'} auf">${h}</div>`; insBild(melde); },
+      noch(h, halb) { if (!halb) z.fehl[marke]++; melde.dataset.noch = 1; melde.innerHTML = `<div class="rueck ${halb ? 'ja' : 'noch'} auf">${h}</div>`; insBild(melde); },
       geloest(h) { this.fertig(h, true); },
+      // knopf: nur weitergehen, ohne Rückmeldung (h leer)
       fertig(h, geloest) {
-        delete melde.dataset.noch;
+        delete melde.dataset.noch; sichern();
         const letzte = z.aufgabe >= n - 1;
-        melde.innerHTML = `<div class="rueck ${geloest ? 'geloest' : 'ja'} auf"><p>${geloest ? '<b>Lösung:</b> ' : ''}${h}</p></div><div class="knoepfe"><button type="button" data-w>${letzte && z.jetzt === SCHRITTE.length - 1 ? 'Abschließen' : 'Weiter'}</button></div>`;
-        const w = melde.querySelector('[data-w]'); w.addEventListener('click', () => { letzte ? schrittFertig() : gehe(z.jetzt, z.aufgabe + 1); }); w.focus({ preventScroll: true }); insBild(w);
+        melde.innerHTML = `${h ? `<div class="rueck ${geloest ? 'geloest' : 'ja'} auf"><p>${geloest ? '<b>Lösung:</b> ' : ''}${h}</p></div>` : ''}<div class="knoepfe"><button type="button" data-w>${letzte && z.jetzt === T.schritte.length - 1 ? 'Abschließen' : 'Weiter'}</button></div>`;
+        const w = melde.querySelector('[data-w]'); w.addEventListener('click', () => { letzte ? schrittFertig() : gehe(z.jetzt, z.aufgabe + 1); }); w.focus({ preventScroll: true }); if (h) insBild(w);
       },
     };
     a.baue(k); window.pilot = { k, z };
   }
   function schrittFertig() {
-    const s = SCHRITTE[z.jetzt];
+    const s = T.schritte[z.jetzt];
     z.fertig[s.id] = true;
-    if (z.jetzt < SCHRITTE.length - 1) { z.offen = Math.max(z.offen, z.jetzt + 1); return gehe(z.jetzt + 1); }
-    schluss('Abschnitt 1 ist geschafft.', 'Du kommst jetzt vom Graphen der Änderungsrate zum Bestand. Weiter geht es mit den Übungen zu Abschnitt 1.');
+    if (z.jetzt < T.schritte.length - 1) { z.offen = Math.max(z.offen, z.jetzt + 1); return gehe(z.jetzt + 1); }
+    schluss();
   }
-  function schluss(h, t) {
-    sichern(); wegZeigen();
-    $('#karte').innerHTML = `<div class="karte auf"><h2>${h}</h2><p>${t}</p><div class="knoepfe"><button type="button">Zu den Übungen</button></div></div>`;
-    $('#karte button').addEventListener('click', () => { location.hash = 'ueben'; });
+  function schluss() {
+    z.jetzt = 0; z.aufgabe = 0; sichern(); wegZeigen();
+    const s = typeof T.schluss === 'function' ? T.schluss(z) : T.schluss;
+    $('#karte').innerHTML = `<div class="karte auf"><h2>${s.titel}</h2>${s.text}<div class="knoepfe">${s.knoepfe.map(([ziel, t], i) => `<button type="button" data-z="${ziel}" class="${i ? 'hell' : ''}">${t}</button>`).join('')}</div></div>`;
+    $('#karte .knoepfe').addEventListener('click', (e) => { const b = e.target.closest('[data-z]'); if (b) location.hash = b.dataset.z; });
+    if (scrollY > 200) scrollTo(0, 0);
   }
   $('#weg').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b && !b.disabled) gehe(Number(b.dataset.s)); });
 
-  // Üben
-  const UEBEN = [
-    ['b12', 'Beispiel 1.2: Fahrradfahrt', '', ['l12a', 'l12b', 'l12c'], 'Video 1.2'],
-    ['u1', '1.1 Infusion', 'a) 10 min, 5 ml; b) 2,5; 5; 4; 3; 2; 1; 0 (in ml)'],
-    ['u2', '1.2 Jonas und Achim', 'Beide Wege führen auf 150 Millionen Liter Zunahme. Jonas fehlt die Einheit, beiden der Anfangsbestand.'],
-    ['u3', '1.3 Navigationssystem', 'a) 600 km; b) etwa 6,65 h (6 h 39 min)'],
-    ['u4', '1.4 Energiespeicher', 'b) 2075 MWh'],
-    ['u5', '1.5 Fehlerdetektiv: Marina', 'Die Änderung ist −1800 m³, nicht die Wassermenge selbst. Vorher müssen mindestens 1800 m³ im Becken gewesen sein.'],
-    ['u6', '1.6 Zulauf und Ablauf', 'a) Zunahme von 0 bis 7 h, Abnahme von 7 bis 10 h; b) nach 7 h, 56,5 m³; c) zwei gleich große Dreiecke (je 4,5 m³) links und rechts vom Schnittpunkt; d) 40, 52, 56,5 und 52 m³ nach 0, 4, 7 und 10 h'],
-    ['u7', '1.7 Graphen zuordnen', 'A gehört zu 3, B zu 1, C zu 2.'],
-    ['u8', '1.8 Aussagen beurteilen', 'a) richtig; b) falsch, der Bestand hat dort ein Maximum; c) richtig; d) falsch, der Bestand nimmt desto schneller ab'],
-  ];
-  const eintrag = ([b, t, erg, ml, vid]) => `<details><summary>${t}</summary><div><img class="blatt" loading="lazy" src="bild/${b}.png" alt="${t}"><details class="loesung"><summary>${ml ? 'Musterlösung vergleichen' : 'Ergebnis vergleichen'}</summary><div>${ml ? ml.map((x) => `<img class="blatt" loading="lazy" src="bild/${x}.png" alt="Musterlösung zu ${t}">`).join('') + platz(vid) : `<p>${erg}</p>`}</div></details></div></details>`;
-  $('#s-ueben').innerHTML = `<div class="stapel"><h2>Noch ein Beispiel</h2><p class="leise tipp">Tippe ein Bild an, um es zu vergrößern.</p>${eintrag(UEBEN[0])}<h2>Übungen zu Abschnitt 1</h2>${UEBEN.slice(1).map(eintrag).join('')}</div>`;
-  function bereich() {
-    const u = location.hash === '#ueben'; $('#s-ueben').hidden = !u; $('#s-verstehen').hidden = u;
-    document.querySelectorAll('nav a').forEach((a) => { a.hash === (u ? '#ueben' : '#verstehen') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-    $('#test').hidden = u; scrollTo(0, 0);
+  /* ---------- Üben ---------- */
+  // Eintrag: { bild, titel, fragen, hilfen, ergebnis, ml, video }
+  const auf = (t, h, art = '') => `<details class="loesung ${art}"><summary>${t}</summary><div>${h}</div></details>`;
+  const kette = (hs, i = 0) => auf(`Hilfe ${i + 1}`, `<p>${hs[i]}</p>${hs[i + 1] ? kette(hs, i + 1) : ''}`); // die nächste Hilfe erscheint erst in der vorigen
+  const eintrag = (e) => `<details><summary>${e.titel}</summary><div>${[].concat(e.bild).map((b) => blatt(b, e.titel)).join('')}${e.fragen ? auf('Fragen, die dir weiterhelfen', `<ul>${e.fragen.map((f) => `<li>${f}</li>`).join('')}</ul>`) : ''}${e.hilfen ? kette(e.hilfen) : ''}${auf(e.ergebnis ? 'Ergebnis vergleichen' : 'Musterlösung vergleichen', `${e.ergebnis ? `<p>${e.ergebnis}</p>${auf('Musterlösung ansehen', musterloesung(e.ml, e.titel))}` : musterloesung(e.ml, e.titel)}${e.video ? platz(e.video) : ''}`)}</div></details>`;
+  const uebenZeigen = () => { $('#s-ueben').innerHTML = `<div class="stapel">${T.ueben.map((g) => `<h2>${g.titel}</h2>${g.text ? `<p>${g.text}</p>` : ''}${g.liste.map(eintrag).join('')}`).join('')}<p class="leise tipp">Tippe ein Bild an, um es zu vergrößern.</p></div>`; };
+
+  /* ---------- Adresse: #teil oder #teil/ueben ---------- */
+  function seite() {
+    const [id, zweig] = location.hash.slice(1).split('/'); T = TEILE.find((t) => t.id === id) || null;
+    const nurUeben = T && !T.schritte, u = T && (nurUeben || (zweig === 'ueben' && T.ueben));
+    $('#s-uebersicht').hidden = !!T; $('#zurueck').hidden = !T; $('#s-ueben').hidden = !u; $('#s-verstehen').hidden = !T || u; $('#test').hidden = !T || u;
+    $('h1').textContent = T ? T.titel : 'Bestand und Integral'; $('.serie').textContent = T ? 'Serie 10 · Bestand und Integral' : 'Serie 10';
+    const nav = $('nav'); nav.hidden = !(T?.schritte && T.ueben);
+    if (!nav.hidden) nav.innerHTML = [['', 'Verstehen'], ['/ueben', 'Üben']].map(([w, t]) => `<a href="#${T.id}${w}" ${!!w === !!u ? 'aria-current="page"' : ''}>${t}</a>`).join('');
+    if (!T) uebersicht(); else if (u) uebenZeigen(); else { z = lies(T); zeigen(); }
+    scrollTo(0, 0);
   }
-  addEventListener('hashchange', bereich);
+  addEventListener('hashchange', seite);
   // Aufgabenbilder: antippen vergrößert, danach mit dem Finger verschieben
   document.addEventListener('click', (e) => {
     const b = e.target.closest('img.blatt'); if (!b) return;
@@ -80,11 +96,12 @@
     const l = document.createElement('div'); l.className = 'lupe'; b.replaceWith(l); l.append(b);
   });
 
-  // Nur zum Testen
-  const zeitZeigen = () => { $('#t-zeit').textContent = `Deine Zeit bisher: ${SCHRITTE.map((s) => `${s.kurz} ${zahl(Math.round((z.zeit[s.id] || 0) / 6) / 10)} min`).join(', ')}. Zusammen ${zahl(Math.round(SCHRITTE.reduce((x, s) => x + (z.zeit[s.id] || 0), 0) / 6) / 10)} min.`; };
-  setInterval(() => { if (document.hidden || !document.hasFocus() || $('#s-verstehen').hidden) return; const id = SCHRITTE[z.jetzt].id; z.zeit[id] = (z.zeit[id] || 0) + 5; sichern(); if ($('#test').open) zeitZeigen(); }, 5000);
+  /* ---------- Nur zum Testen ---------- */
+  const min = (s) => zahl(Math.round(s / 6) / 10);
+  const zeitZeigen = () => { if (T?.schritte) $('#t-zeit').textContent = `Deine Zeit bisher: ${T.schritte.map((s) => `${s.kurz} ${min(z.zeit[s.id] || 0)} min`).join(', ')}. Zusammen ${min(T.schritte.reduce((x, s) => x + (z.zeit[s.id] || 0), 0))} min.`; };
+  setInterval(() => { if (!T?.schritte || document.hidden || !document.hasFocus() || $('#s-verstehen').hidden) return; const id = T.schritte[z.jetzt].id; z.zeit[id] = (z.zeit[id] || 0) + 5; sichern(); if ($('#test').open) zeitZeigen(); }, 5000);
   $('#test').addEventListener('toggle', zeitZeigen);
-  $('#t-auf').addEventListener('click', () => { z.offen = SCHRITTE.length - 1; sichern(); wegZeigen(); });
-  $('#t-neu').addEventListener('click', () => { z = { offen: 0, jetzt: 0, aufgabe: 0, fertig: {}, merk: {}, zeit: {} }; sichern(); zeitZeigen(); gehe(0); });
-  zeigen(); bereich();
+  $('#t-auf').addEventListener('click', () => { z.offen = T.schritte.length - 1; sichern(); wegZeigen(); });
+  $('#t-neu').addEventListener('click', () => { z = LEER(); sichern(); zeitZeigen(); gehe(0); });
+  seite();
 }

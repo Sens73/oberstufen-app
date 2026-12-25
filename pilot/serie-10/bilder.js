@@ -5,7 +5,7 @@ const mitVz = (n) => (n > 0 ? '+' : '') + zahl(n);
 const klemme = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // Koordinatensystem der Breite W. ml: Rand links für die Zahlen.
-function system({ W, H, x: [x0, x1], y: [y0, y1], xs, ys, xl, yl, gx = 1, gy = 1, ml = 40, mr = 14, mo = 38, mu = 26 }) {
+function system({ W, H, x: [x0, x1], y: [y0, y1], xs, ys, xl, yl, gx = 1, gy = 1, ml = 40, mr = 14, mo = 38, mu = 26, ohneY = false }) {
   const X = (t) => ml + (t - x0) / (x1 - x0) * (W - ml - mr);
   const Y = (v) => mo + (y1 - v) / (y1 - y0) * (H - mo - mu);
   let g = '';
@@ -13,7 +13,7 @@ function system({ W, H, x: [x0, x1], y: [y0, y1], xs, ys, xl, yl, gx = 1, gy = 1
   for (let v = y0; v <= y1 + 1e-9; v += gy) g += `<path d="M${X(x0)} ${Y(v)}H${X(x1)}"/>`;
   const hinten = `<g stroke="var(--gitter)" stroke-width="1">${g}</g>`;
   const halo = 'paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"';
-  const vorn = `<g stroke="var(--tinte)" stroke-width="1.5" fill="none"><path d="M${X(x0) - 4} ${Y(0)}H${X(x1) + 9}"/><path d="M${X(x1) + 3} ${Y(0) - 4}l7 4l-7 4"/><path d="M${X(x0)} ${Y(y0)}V${mo - 13}"/><path d="M${X(x0) - 4} ${mo - 7}l4 -7l4 7"/></g>
+  const vorn = `<g stroke="var(--tinte)" stroke-width="1.5" fill="none"><path d="M${X(x0) - 4} ${Y(0)}H${X(x1) + 9}"/><path d="M${X(x1) + 3} ${Y(0) - 4}l7 4l-7 4"/>${ohneY ? '' : `<path d="M${X(x0)} ${Y(y0)}V${mo - 13}"/><path d="M${X(x0) - 4} ${mo - 7}l4 -7l4 7"/>`}</g>
     <g fill="var(--tinte)" font-size="14" ${halo}>
     ${xs.map((t) => `<text x="${X(Array.isArray(t) ? t[0] : t)}" y="${Y(0) + 18}" text-anchor="middle">${Array.isArray(t) ? t[1] : zahl(t)}</text>`).join('')}
     ${ys.map((v) => `<text x="${X(x0) - 8}" y="${Y(v) + 5}" text-anchor="end">${zahl(v)}</text>`).join('')}
@@ -122,3 +122,24 @@ const seeBild = () => `<svg class="held" viewBox="0 0 800 190" preserveAspectRat
   <path d="M646 120C700 112 750 116 800 126V190H690C668 168 654 140 646 120Z" fill="#4f7d67"/><path d="M690 190C720 180 760 178 800 182V190Z" fill="#5f9bb4"/>
   <path d="M90 34c-22 0-24-24-2-24c6-16 34-14 38 0c20-4 28 24 4 24ZM330 30c-24 0-26-22-4-24c8-14 38-14 42 2c24-2 26 22 2 22ZM560 40c-22 0-24-22-2-24c8-16 36-12 40 2c20-2 24 22 2 22Z" fill="#eef3f3"/>
   <g stroke="#f4f8f8" stroke-width="2" stroke-linecap="round" stroke-opacity=".75">${Array.from({ length: 42 }, (_, i) => { const x = 20 + (i * 97) % 770, y = 44 + (i * 53) % 80; return `<path d="M${x} ${y}l-5 15"/>`; }).join('')}</g></svg>`;
+
+/* ---------- Gekrümmte Graphen und Streifen ---------- */
+// Glatte Kurve durch Stützen [x, y, Steigung]
+const glatt = (st) => (t) => {
+  let i = 0; while (i < st.length - 2 && t > st[i + 1][0]) i++;
+  const [a, p, m] = st[i], [b, q, n] = st[i + 1], h = b - a, u = (t - a) / h;
+  return (1 + 2 * u) * (1 - u) ** 2 * p + u * (1 - u) ** 2 * h * m + u * u * (3 - 2 * u) * q + u * u * (u - 1) * h * n;
+};
+const linie = (d, f = 'var(--tinte)', b = 3.2, rest = '') => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${b}" stroke-linejoin="round" ${rest}/>`;
+const graph = (f, a, b, s, farbe, breit) => linie(kurve(f, a, b, s, (b - a) / 90), farbe, breit);
+// Fläche zwischen Graph und Achse, oberhalb blau, unterhalb orange schraffiert
+const flaecheUnter = (f, a, b, s) => [[Math.max, 'fill="var(--blau)" fill-opacity=".2"'], [Math.min, 'fill="url(#weg-muster)"']].map(([m, art]) => {
+  let da = false; const g = (x) => { const v = m(f(x), 0); if (Math.abs(v) > 1e-6) da = true; return v; }, d = kurve(g, a, b, s, (b - a) / 240);
+  return da ? `<path d="${d}L${s.X(b)} ${s.Y(0)}L${s.X(a)} ${s.Y(0)}Z" ${art}/>` : '';
+}).join('');
+const strecken = (pt) => (t) => { let i = 0; while (i < pt.length - 2 && t > pt[i + 1][0]) i++; const [a, p] = pt[i], [b, q] = pt[i + 1]; return p + (q - p) * (t - a) / (b - a); };
+// Kleinster und größter Funktionswert in [u; v], dazu die Stelle
+const extrem = (f, u, v) => { let k = [u, f(u)], g = [u, f(u)]; for (let i = 1; i <= 60; i++) { const x = u + (v - u) * i / 60, y = f(x); if (y < k[1] - 1e-9) k = [x, y]; if (y > g[1] + 1e-9) g = [x, y]; } return { min: k, max: g }; };
+const streifen = (a, b, n) => Array.from({ length: n }, (_, i) => [a + (b - a) * i / n, a + (b - a) * (i + 1) / n]);
+const RAND = 'stroke="var(--blau)" stroke-width="1.6"';
+const saeulen = (hs, a, b, s, art = '') => hs.map((h, i) => rechteck(s, a + (b - a) * i / hs.length, a + (b - a) * (i + 1) / hs.length, h, art || (h < 0 ? 'fill="url(#weg-muster)" stroke="var(--abfluss)" stroke-width="1.6"' : `fill="var(--blau)" fill-opacity=".2" ${RAND}`))).join('');

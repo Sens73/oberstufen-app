@@ -23,8 +23,8 @@ nav a { padding: 10px 18px; border-radius: 16px; color: var(--muted); text-decor
 nav a[aria-current] { background: var(--green-soft); color: var(--green-dark); }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 
-/* Weg mit sieben Schritten */
-#weg { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 16px 0 12px; padding: 0; }
+/* Weg mit Schritten */
+#weg { list-style: none; display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); gap: 4px; margin: 16px 0 12px; padding: 0; }
 #weg button { width: 100%; min-height: 58px; padding: 0 2px; border: 0; background: none; cursor: pointer; display: grid; justify-items: center; align-content: start; gap: 4px; font-size: 13px; line-height: 1.15; color: var(--muted); position: relative; }
 #weg li + li button::before { content: ''; position: absolute; top: 15px; left: calc(-50% + 18px); right: calc(50% + 18px); height: 3px; border-radius: 3px; background: var(--linie); }
 #weg li.offen + li.offen button::before { background: var(--teal); }
@@ -150,6 +150,56 @@ details > :last-child { margin-bottom: 18px; }
 @media (max-width: 640px) { .tipp { display: block; } .film .halt p { font-size: 1rem; line-height: 1.3; } .film .halt .teil { padding-block: 6px; font-size: .95rem; } }
 @media (max-width: 639px) { .szene.eng .becken { display: none; } }
 
-/* Einbau in die Oberstufen-App: Rückweg */
-.zurueck { margin: 0 0 6px; }
-.zurueck a { display: inline-flex; align-items: center; min-height: 44px; color: var(--green-dark); font-weight: 600; text-decoration: none; }
+/* Übersicht der Serie */
+#zurueck { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0 0 -4px; padding: 0 4px; color: var(--green); font-weight: 600; text-decoration: none; }
+#s-uebersicht, #s-verstehen, #s-ueben { padding-top: 6px; }
+.teile { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
+.teile a { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 14px; min-height: 76px; padding: 12px 20px 12px 16px; background: #fff; border: 2px solid transparent; border-radius: 20px; box-shadow: var(--schatten); color: inherit; text-decoration: none; }
+.teile i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 600; font-size: 18px; background: var(--green-pale); color: var(--green); }
+.teile b { display: block; font-size: 19px; font-weight: 600; line-height: 1.25; } .teile small { color: var(--muted); font-size: 15px; }
+.teile .dran a { border-color: var(--teal); } .teile .dran i { background: var(--green); color: #fff; } .teile .fertig i { background: var(--green-soft); }
+.teile .punkte span { width: 14px; }
+@media (max-width: 480px) { .teile a { grid-template-columns: 36px 1fr; gap: 4px 12px; } .teile i { width: 36px; height: 36px; } .teile .punkte { grid-column: 2; } }
+
+/* Schreibweisen: Brüche, Grenzen am Integral */
+.bruch { display: inline-grid; justify-items: center; vertical-align: middle; line-height: 1.15; font-size: .86em; } .bruch > :first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+.grenzen { display: inline-grid; gap: 34px; } .intzeichen { font: 400 92px/1 "Times New Roman", serif; margin: 0 -4px 6px 0; }
+.term.integral { align-items: center; gap: 8px; }
+.karte-teil.aus, .luecke.aus { --g: #e6ecef; --r: #a5b4bd; --s: #2a3a44; --b: 74px; }
+.satz .luecke.aus { --b: 74px; }
+.int { display: inline-flex; align-items: center; white-space: nowrap; font-family: "Times New Roman", serif; font-size: 1.15em; vertical-align: middle; } .int > i { font-style: normal; font-size: 1.7em; line-height: 1; } .int > span { display: inline-grid; font-size: .66em; line-height: 1.1; gap: .75em; margin-right: 4px; } .int em { white-space: pre; }
+em { font-family: "Times New Roman", serif; font-size: 1.08em; }
+sub { font-size: .7em; line-height: 0; }
+
+/* Regler und Schalter */
+.regler { display: grid; gap: 8px; margin: 10px 0 4px; } .regler input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--blau); }
+.regler .zeile { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; } .regler output { font-weight: 600; }
+.schalter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.schalter .teil { min-width: 56px; padding: 0 12px; } .schalter .teil[aria-pressed=true] { background: var(--blau); border-color: var(--blau); color: #fff; }
+.schalter .wurf { margin-left: auto; background: var(--green); border-color: var(--green-dark); color: #fff; }
+.stand { font-size: 19px; font-weight: 600; text-align: center; margin: 4px 0; max-width: none; }
+.zweier { display: grid; gap: 14px; margin: 12px 0; } @media (min-width: 600px) { .zweier { grid-template-columns: 1fr 1fr; } }
+.zweier figure { margin: 0; } .zweier figcaption { text-align: center; font-weight: 600; margin-bottom: 4px; }
+.zweier.klein figcaption { font-weight: 500; margin: 6px 0 0; color: var(--muted); } .zweier img { width: 100%; display: block; border-radius: 16px; }
+.gross { font-size: clamp(26px, 5.4vw, 40px); font-weight: 600; color: var(--orange); line-height: 1.2; text-align: center; margin: 26px auto 14px; max-width: 22ch; text-wrap: balance; }
+.idee { border-left: 4px solid var(--teal); padding: 4px 0 4px 14px; margin: 14px 0; }
+.teil-l { border-top: 1px solid var(--linie); } .teil-l summary { min-height: 48px; }
+.film textarea { max-width: 520px; min-height: 64px; } .film .halt .knoepfe { margin: 0; }
+details ul { padding-left: 22px; margin: 0; } details li + li { margin-top: 6px; }
+.umbau { display: flex; justify-content: center; align-items: center; gap: 6px; font: 34px/1.2 "Times New Roman", serif; margin: 18px 0; flex-wrap: wrap; }
+.umbau button { font: inherit; min-height: 74px; padding: 4px 14px; border: 1px solid #c4d4cc; border-bottom-width: 3px; border-radius: 14px; background: #fff; cursor: pointer; transition: background .4s, color .4s; } .umbau button.neu { background: var(--rotbraun-soft); border-color: var(--rotbraun); color: var(--rotbraun); }
+.umbau .summe { font-size: 52px; line-height: 1; } .umbau small { display: block; font-size: 15px; line-height: 1.1; } 
+.dreier { display: grid; gap: 14px; margin: 12px 0; } @media (min-width: 640px) { .dreier { grid-template-columns: repeat(3, 1fr); } }
+.dreier figure { margin: 0; background: #fff; border-radius: 12px; padding: 8px 8px 10px; text-align: center; } .dreier svg { max-width: 260px; margin: 0 auto; } .dreier figcaption { font-size: 15px; line-height: 1.35; } .dreier figcaption > b:first-child { display: block; color: var(--blau); font-size: 16px; }
+.sigma { display: inline-grid; justify-items: center; vertical-align: middle; font-size: 1.5em; line-height: .9; font-style: normal; margin: 0 2px; } .sigma small { font-size: .42em; line-height: 1.1; font-style: italic; }
+.wissen .stand { font-weight: 500; } .regler label { display: grid; gap: 2px; }
+.lim { display: inline-grid; justify-items: center; vertical-align: middle; line-height: 1; font-size: .9em; } .lim small { font-size: .62em; }
+.namen { max-width: 420px; margin: 4px auto; background: #fff; border-radius: 12px; } .wissen > .bild2 { max-width: 440px; margin: 0 auto 10px; }
+.blatt { height: auto; } .zweier { align-items: end; }
+.bilanz { padding-left: 0; list-style: none; display: grid; gap: 6px; margin: 12px 0; } .bilanz li { padding: 8px 12px 8px 40px; border-radius: 10px; background: #eef7f2; position: relative; } .bilanz li::before { content: "✓"; position: absolute; left: 14px; font-weight: 700; color: var(--green); } .bilanz li.noch { background: var(--gold-soft); } .bilanz li.noch::before { content: "↻"; color: var(--orange); }
+.term.zeilen { display: grid; justify-content: start; justify-items: start; gap: 4px; } @media (min-width: 560px) { .term.zeilen { grid-template-columns: auto auto; gap: 8px 12px; align-items: center; } }
+.umbau .summe { display: block; margin-bottom: 4px; }
+
+/* Einbau in die Oberstufen-App: Rückweg auf der Übersicht; in den Teilen führt „‹ Übersicht“ zurück */
+#zur-app { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0 0 -4px; padding: 0 4px; color: var(--green); font-weight: 600; text-decoration: none; }
+#zurueck:not([hidden]) + #zur-app { display: none; }

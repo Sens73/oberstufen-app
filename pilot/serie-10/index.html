@@ -11,29 +11,28 @@
   if (r !== 'lehrer') { document.documentElement.style.display = 'none'; location.replace('../../#kurs'); }
 })();
 </script>
-<title>Serie 10 Pilot</title>
+<title>Serie 10: Bestand und Integral</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="stil.css?v=4c5bbde7c3">
+<link rel="stylesheet" href="stil.css?v=d0adf17053">
 </head>
 <body>
 <header>
   <div class="innen">
-    <p class="zurueck"><a href="../../#kurs">‹ Zurück zur App</a></p>
-    <p class="serie">Serie 10 · Bestand und Integral</p>
-    <h1>Vom Ändern zum Bestand</h1>
-    <nav aria-label="Bereiche">
-      <a href="#verstehen">Verstehen</a>
-      <a href="#ueben">Üben</a>
-    </nav>
+    <a id="zurueck" href="#" hidden>‹ Übersicht</a>
+    <a id="zur-app" href="../../#kurs">‹ Zurück zur App</a>
+    <p class="serie">Serie 10</p>
+    <h1>Bestand und Integral</h1>
+    <nav aria-label="Bereiche" hidden></nav>
   </div>
 </header>
 <main class="innen">
-  <section id="s-verstehen">
-    <ol id="weg" aria-label="Die sieben Schritte"></ol>
+  <section id="s-uebersicht"></section>
+  <section id="s-verstehen" hidden>
+    <ol id="weg" aria-label="Die Schritte"></ol>
     <div id="karte"></div>
   </section>
   <section id="s-ueben" hidden></section>
-  <details id="test">
+  <details id="test" hidden>
     <summary>Zum Testen (sieht später kein Schüler)</summary>
     <div class="knoepfe">
       <button type="button" class="hell" id="t-auf">Alle Schritte öffnen</button>
@@ -42,9 +41,15 @@
     <div id="t-zeit"></div>
   </details>
 </main>
-<script src="bilder.js?v=b067839f1d"></script>
-<script src="film.js?v=bb9c2162c7"></script>
-<script src="aufgaben.js?v=db705d6385"></script>
-<script src="ablauf.js?v=3ce9dcbd45"></script>
+<script src="bilder.js?v=5eff77b063"></script>
+<script src="bilder-liste.js?v=10b0382cbc"></script>
+<script src="bausteine.js?v=72228597f7"></script>
+<script src="video.js?v=f271eb9bfd"></script>
+<script src="teil-start.js?v=0110521365"></script>
+<script src="teil-1.js?v=2629437117"></script>
+<script src="teil-2.js?v=6718756f63"></script>
+<script src="teil-3.js?v=6bcff6f631"></script>
+<script src="teil-schluss.js?v=4e2bfd43d3"></script>
+<script src="ablauf.js?v=b88291505c"></script>
 </body>
 </html>
