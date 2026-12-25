@@ -94,7 +94,7 @@ function film(huelle, { gesehen, onEnde }) {
   };
   const lauf = (n) => {
     if (!laeuft || !huelle.isConnected) return;
-    const alt = t; t = Math.min(FILM.dauer, t + Math.min(.25, (n - letzt) / 1000) * (film.tempo || 1)); letzt = n;
+    const alt = t; t = Math.min(FILM.dauer, t + klemme((n - letzt) / 1000, 0, .25) * (film.tempo || 1)); letzt = n;
     const h = FILM.halte.find((x) => alt < x.t && t >= x.t && !beantwortet.has(x.t));
     if (h) { t = h.t - .01; return halt(h); }
     weit = Math.max(weit, t);
