@@ -5,7 +5,7 @@ const mitVz = (n) => (n > 0 ? '+' : '') + zahl(n);
 const klemme = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // Koordinatensystem der Breite W. ml: Rand links für die Zahlen.
-function system({ W, H, x: [x0, x1], y: [y0, y1], xs, ys, xl, yl, gx = 1, gy = 1, ml = 40, mr = 14, mo = 30, mu = 26 }) {
+function system({ W, H, x: [x0, x1], y: [y0, y1], xs, ys, xl, yl, gx = 1, gy = 1, ml = 40, mr = 14, mo = 38, mu = 26 }) {
   const X = (t) => ml + (t - x0) / (x1 - x0) * (W - ml - mr);
   const Y = (v) => mo + (y1 - v) / (y1 - y0) * (H - mo - mu);
   let g = '';
@@ -18,24 +18,31 @@ function system({ W, H, x: [x0, x1], y: [y0, y1], xs, ys, xl, yl, gx = 1, gy = 1
     ${xs.map((t) => `<text x="${X(Array.isArray(t) ? t[0] : t)}" y="${Y(0) + 18}" text-anchor="middle">${Array.isArray(t) ? t[1] : zahl(t)}</text>`).join('')}
     ${ys.map((v) => `<text x="${X(x0) - 8}" y="${Y(v) + 5}" text-anchor="end">${zahl(v)}</text>`).join('')}
     <text x="${W - 2}" y="${Y(0) - 9}" text-anchor="end">${xl}</text>
-    <text x="${X(x0) + 10}" y="${Math.min(mo - 12, 17)}">${yl}</text></g>`;
+    <text x="${Math.max(2, X(x0) - 34)}" y="${mo - 21}">${yl}</text></g>`; // steht direkt über der Pfeilspitze
   return { X, Y, W, H, x0, x1, y0, y1, hinten, vorn };
 }
-const MUSTER = '<defs><pattern id="weg-muster" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--blau)" fill-opacity=".09"/><path d="M0 0V8" stroke="var(--blau)" stroke-opacity=".38" stroke-width="2.4"/></pattern></defs>';
+// Farben der Flächen: Blau = kommt dazu, Orange mit Schraffur = fließt ab. Zart = noch nicht erreicht.
+const schraffur = (id, f, grund, strich) => `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${f}" fill-opacity="${grund}"/><path d="M0 0V8" stroke="${f}" stroke-opacity="${strich}" stroke-width="2.4"/></pattern>`;
+const MUSTER = `<defs>${schraffur('weg-muster', 'var(--abfluss)', .2, .5)}${schraffur('weg-zart', 'var(--blau)', .05, .12)}</defs>`;
 const rahmen = (s, inhalt, extra = '') => `<svg viewBox="0 0 ${s.W} ${s.H}" role="img" ${extra}>${MUSTER}${s.hinten}${inhalt}</svg>`;
 
 // Stückweise konstante Rate: [{ a, b, r }]
 const aenderung = (st, t) => st.reduce((s, q) => s + q.r * klemme(t - q.a, 0, q.b - q.a), 0);
 const stufenBild = (st, s) => `<g stroke="var(--tinte)" stroke-width="3.2" stroke-linecap="round">${st.map((q) => `<path d="M${s.X(q.a)} ${s.Y(q.r)}H${s.X(q.b)}"/>`).join('')}</g>`;
-// Flächen bis zur Stelle t; zeige: Inhalte anschreiben
-function flaechen(st, t, s, zeige = false) {
+const rechteck = (s, a, b, r, art) => { const y = Math.min(s.Y(0), s.Y(r)), h = Math.abs(s.Y(0) - s.Y(r)); return `<rect x="${s.X(a)}" y="${y}" width="${s.X(b) - s.X(a)}" height="${h}" ${art}/>`; };
+// Flächen bis zur Stelle t; grund: bis dorthin ist alles schon zart gefärbt
+function flaechen(st, t, s, grund = 0) {
   return st.map((q) => {
-    const e = Math.min(t, q.b); if (e <= q.a || !q.r) return '';
-    const y = Math.min(s.Y(0), s.Y(q.r)), h = Math.abs(s.Y(0) - s.Y(q.r)), w = s.X(e) - s.X(q.a), i = q.r * (e - q.a);
-    return `<rect x="${s.X(q.a)}" y="${y}" width="${w}" height="${h}" fill="${q.r > 0 ? 'var(--blau)' : 'url(#weg-muster)'}" ${q.r > 0 ? 'fill-opacity=".17"' : ''}/>` +
-      (zeige ? marke(s.X(q.a) + w / 2, y + h / 2, mitVz(i)) : '');
+    if (!q.r) return ''; const e = klemme(t, q.a, q.b), z = klemme(grund, q.a, q.b);
+    return (z > e ? rechteck(s, e, z, q.r, q.r > 0 ? 'fill="var(--blau)" fill-opacity=".07"' : 'fill="url(#weg-zart)"') : '') +
+      (e > q.a ? rechteck(s, q.a, e, q.r, q.r > 0 ? 'fill="var(--blau)" fill-opacity=".2"' : 'fill="url(#weg-muster)"') : '');
   }).join('');
 }
+// Inhalte der Flächen bis zur Stelle t; nur: Nummern der Abschnitte
+const inhalte = (st, t, s, vz = true, nur = null) => st.map((q, i) => {
+  const e = Math.min(t, q.b); if (e <= q.a || !q.r || (nur && !nur.includes(i))) return '';
+  const v = q.r * (e - q.a); return marke(s.X(q.a) + (s.X(e) - s.X(q.a)) / 2, (s.Y(0) + s.Y(q.r)) / 2, vz ? mitVz(v) : zahl(Math.abs(v)), v > 0 ? 'var(--blau)' : 'var(--abfluss-text)');
+}).join('');
 const marke = (x, y, t, f = 'var(--blau)') => `<g><rect x="${x - 7 - t.length * 5}" y="${y - 13}" width="${14 + t.length * 10}" height="26" rx="8" fill="#fff" fill-opacity=".92"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="600" fill="${f}">${t}</text></g>`;
 
 // Senkrechte Linie mit Griff an der Zeitachse
@@ -68,8 +75,15 @@ function ziehbar(huelle, { lies, setze, vonX, schritt, min, max, name }) {
   an(); return an;
 }
 
-// Becken im Schnitt: stand 0…1, rate bestimmt Zulauf oder Ablauf
-function becken({ stand, rate = 0, verdeckt = false, linie = null, text = '' }) {
+// Kleine Bewegung von a nach b, ohne Bewegung bei „Bewegung reduzieren“
+function laufe(a, b, ms, zeig) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return zeig(b);
+  const t0 = performance.now(), los = (n) => { const u = klemme((n - t0) / ms, 0, 1); zeig(a + (b - a) * u); if (u < 1) requestAnimationFrame(los); };
+  requestAnimationFrame(los);
+}
+
+// Becken im Schnitt: stand 0…1, rate bestimmt Zulauf oder Ablauf; linie: Marke für einen früheren Stand
+function becken({ stand, rate = 0, linie = null, linienText = '', text = '' }) {
   const oben = 62, unten = 166, y = unten - stand * (unten - oben);
   const kacheln = Array.from({ length: 10 }, (_, i) => `<path d="M${34 + i * 17} 56V172"/>`).join('') + Array.from({ length: 7 }, (_, i) => `<path d="M22 ${66 + i * 17}H198"/>`).join('');
   return `<svg class="becken" viewBox="0 0 240 206" role="img" aria-label="Becken im Querschnitt"><defs><linearGradient id="wasser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6db9ee"/><stop offset="1" stop-color="#2f7fc6"/></linearGradient></defs>
@@ -82,8 +96,7 @@ function becken({ stand, rate = 0, verdeckt = false, linie = null, text = '' }) 
     <path d="M170 56V120M186 56V120M170 78H186M170 96H186M170 114H186M170 56C170 40 178 40 178 48M186 56C186 40 194 40 194 48" fill="none" stroke="#7d8984" stroke-width="3"/>
     <rect x="196" y="160" width="44" height="14" fill="#6c7772"/><rect x="194" y="156" width="8" height="22" rx="2" fill="#56605b"/>
     ${rate < 0 ? '<path d="M206 167H230M224 161l7 6l-7 6" stroke="#9fd4f5" stroke-width="3" fill="none"/>' : ''}
-    ${linie != null ? `<path d="M18 ${unten - linie * (unten - oben)}H202" stroke="var(--orange)" stroke-width="2.5" stroke-dasharray="6 5"/>` : ''}
-    ${verdeckt ? '<rect x="18" y="56" width="184" height="122" fill="#dfe6e2"/><text x="110" y="130" text-anchor="middle" font-size="44" font-weight="600" fill="#6d7b74">?</text>' : ''}
+    ${linie != null ? `<path d="M18 ${unten - linie * (unten - oben)}H202" stroke="var(--marke)" stroke-width="2.5" stroke-dasharray="6 5"/>${linienText ? `<text x="24" y="${unten - linie * (unten - oben) - 6}" font-size="14" font-weight="600" fill="var(--marke)" paint-order="stroke" stroke="#fff" stroke-width="4">${linienText}</text>` : ''}` : ''}
     ${text ? `<text x="110" y="200" text-anchor="middle" font-size="15" font-weight="600" fill="#24473b">${text}</text>` : ''}</svg>`;
 }
 

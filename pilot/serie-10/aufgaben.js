@@ -1,293 +1,390 @@
 // Die sieben Schritte zu Abschnitt 1. Jede Aufgabe baut sich in k.root auf und meldet k.fertig(Text).
+// Regeln für Rückmeldungen: richtig = kurz bestätigen. 1. Fehler = nur die Folge oder eine Gegenfrage. 2. Fehler = größere Hilfe. 3. Fehler = „Lösung zeigen“.
 'use strict';
 const BECKEN = [{ a: 0, b: 2, r: 5 }, { a: 2, b: 5, r: 2 }, { a: 5, b: 9, r: -4 }];
 const anteil = (t, start = 6) => (start + aenderung(BECKEN, t)) / 25;
+const SCHMAL = 480;
 
-const breite = (el) => klemme(Math.round(el.clientWidth || 520), 290, 760);
+const breite = (el) => klemme(Math.round(el.clientWidth || 520), 280, 760);
 function beckenSystem(el, bis) {
-  const W = breite(el);
+  const W = breite(el), schmal = W < SCHMAL;
   return bis === 5
-    ? system({ W, H: 250, x: [0, 5], y: [0, 6], xs: [1, 2, 3, 4, 5], ys: [2, 5], xl: 't in h', yl: 'Änderungsrate in m³/h', mu: 40, mr: 30, mo: 50 })
-    : system({ W, H: 320, mo: 50, x: [0, 9], y: [-5, 6], xs: [2, 5, 9], ys: [-4, 2, 5], xl: 't in h', yl: 'Änderungsrate in m³/h', mu: 28, mr: 30 });
+    ? system({ W, H: schmal ? 205 : 250, x: [0, 5], y: [0, 6], xs: [1, 2, 3, 4, 5], ys: [2, 5], xl: 't in h', yl: 'Änderungsrate in m³/h', mu: 40, mr: 30, mo: 50 })
+    : system({ W, H: schmal ? 270 : 320, mo: 50, x: [0, 9], y: [-5, 6], xs: [2, 3, 5, 9], ys: [-4, 2, 5], xl: 't in h', yl: 'Änderungsrate in m³/h', mu: 28, mr: 30 });
 }
 // Zeichnet neu, wenn sich die Breite ändert
 function passe(el, zeichne) { let w = 0; const beob = new ResizeObserver(() => { if (Math.abs(el.clientWidth - w) > 4) { w = el.clientWidth; zeichne(); } }); beob.observe(el); }
 
 /* ---------- Bausteine ---------- */
-// Prüfen mit zwei Versuchen, dann Hilfe und Lösung
-function pruefen(k, { bereit = () => true, pruefe, hilfe, loese, wort = 'Prüfen' }) {
-  let versuche = 0;
+// Prüfen mit gestuften Hilfen. pruefe() liefert { ok, text } oder { halb, text } (stimmt, führt aber noch nicht zum Ziel).
+function pruefen(k, { bereit = () => true, pruefe, hilfe = '', loese, wort = 'Prüfen' }) {
+  let fehler = 0;
   const z = document.createElement('div'); z.className = 'knoepfe';
   z.innerHTML = `<button type="button" data-p>${wort}</button>`;
   k.root.append(z);
   const p = z.querySelector('[data-p]');
   const frisch = () => { p.disabled = !bereit(); };
   p.addEventListener('click', () => {
-    const r = pruefe();
-    if (r.ok) { z.remove(); k.fertig(r.text, versuche === 0); return; }
-    versuche++;
-    k.noch(`<p>${r.text}</p>${versuche >= 2 ? `<p><b>Hilfe:</b> ${hilfe}</p>` : ''}`);
-    if (versuche >= 2 && !z.querySelector('[data-l]')) {
+    const r = pruefe(fehler + 1);
+    if (r.ok) { z.remove(); k.fertig(r.text || 'Richtig.'); return; }
+    if (r.halb) { k.noch(`<p>${r.text}</p>`, true); frisch(); return; }
+    fehler++;
+    const h = fehler >= 2 ? (typeof hilfe === 'function' ? hilfe() : hilfe) : '';
+    k.noch(`<p>${r.text}</p>${h && h !== r.text ? `<p>${h}</p>` : ''}`);
+    if (fehler >= 3 && !z.querySelector('[data-l]')) {
       const l = document.createElement('button'); l.type = 'button'; l.className = 'hell'; l.dataset.l = ''; l.textContent = 'Lösung zeigen'; z.append(l);
-      l.addEventListener('click', () => { z.remove(); k.fertig(loese(), false); });
+      l.addEventListener('click', () => { z.remove(); k.geloest(loese()); });
     }
-    r.danach?.(); frisch();
+    frisch();
   });
   frisch(); return { frisch, aendern() { k.still(); frisch(); } };
 }
-// Auswahl: antippen und prüfen in einem
-function auswahl(k, { wahl, ok, texte, hilfe, quer = false, danach }) {
+// Auswahl: antippen und prüfen in einem. ohneHilfe: Beim ersten Fehler kommt nur „stimmt noch nicht“ (Kurzcheck).
+function auswahl(k, { wahl, ok, texte, quer = false, ohneHilfe = false, danach }) {
   const d = document.createElement('div'); d.className = `wahl${quer ? ' quer' : ''}`;
   d.innerHTML = wahl.map((w, i) => `<button type="button" class="teil" data-i="${i}">${w}</button>`).join('');
-  k.root.append(d); let versuche = 0;
+  k.root.append(d); let fehler = 0;
   d.addEventListener('click', (e) => {
     const b = e.target.closest('[data-i]'); if (!b || b.disabled) return;
-    const i = Number(b.dataset.i); versuche++;
-    if (i === ok) { b.classList.add('gut'); for (const x of d.children) x.disabled = true; danach?.(); k.fertig(texte[i], versuche === 1); return; }
-    b.classList.add('nein'); b.disabled = true;
-    k.noch(`<p>${texte[i]}</p>${versuche >= 2 && hilfe ? `<p><b>Hilfe:</b> ${hilfe}</p>` : ''}`);
+    const i = Number(b.dataset.i);
+    if (i === ok) { b.classList.add('gut'); for (const x of d.children) x.disabled = true; danach?.(); k.fertig('Richtig.'); return; }
+    b.classList.add('nein'); b.disabled = true; fehler++;
+    k.noch(`<p>${ohneHilfe && fehler === 1 ? NOCH_NICHT : texte[i]}</p>`);
   });
 }
-// Rechnung aus Kärtchen
-function kaertchen(k, { vorn = '', felder, zwischen, hinten = '', teile, ...rest }) {
-  const inhalt = Array(felder).fill(null);
-  const d = document.createElement('div');
-  d.innerHTML = `<div class="rechnung"></div><div class="vorrat"></div>`; k.root.append(d);
+const NOCH_NICHT = 'Das stimmt noch nicht.';
+// Kärtchen in Lücken: ziehen oder antippen. muster: Text oder { art }, Unterlisten bleiben in einer Zeile zusammen.
+// vorrat: [{ art, werte }]. Jedes Kärtchen darf mehrfach benutzt werden und passt nur in Lücken seiner Art.
+const ARTEN = { zahl: 'eine Zahl', einheit: 'eine Einheit', zeichen: 'ein Rechenzeichen', wort: 'einen Satzteil', tempo: 'einen Satzteil' };
+function kaertchen(k, { muster, vorrat, pruefe, loese, geaendert, ...rest }) {
+  const arten = []; const sammle = (m) => m.forEach((x) => { if (Array.isArray(x)) sammle(x); else if (x.art) arten.push(x.art); }); sammle(muster);
+  const inhalt = arten.map(() => null); let nein = new Set(), zu = false;
+  const d = document.createElement('div'); d.innerHTML = '<div class="term"></div><div class="vorrat"></div>'; k.root.append(d);
   const [r, v] = d.children;
+  if (arten.includes('wort')) r.classList.add('satz');
+  v.innerHTML = vorrat.map((g) => `<div>${g.werte.map((w) => `<button type="button" class="karte-teil ${g.art}" data-art="${g.art}" data-wert="${w}">${w}</button>`).join('')}</div>`).join('');
   const zeichne = () => {
-    r.innerHTML = vorn + inhalt.map((x, i) => `${i ? `<span>${zwischen}</span>` : ''}<button type="button" class="feld ${x != null ? 'voll' : ''}" data-f="${i}" aria-label="Feld ${i + 1}${x != null ? ', wieder leeren' : ', leer'}">${x != null ? teile[x] : ''}</button>`).join('') + hinten;
-    v.innerHTML = teile.map((t, i) => `<button type="button" class="teil" data-t="${i}" ${inhalt.includes(i) ? 'disabled' : ''}>${t}</button>`).join('');
+    let n = 0;
+    const teil = (x) => { if (Array.isArray(x)) return `<span class="zusammen">${x.map(teil).join('')}</span>`; if (!x.art) return `<span>${x}</span>`;
+      const i = n++, w = inhalt[i]; return `<button type="button" class="luecke ${x.art} ${w != null ? 'voll' : ''} ${nein.has(i) ? 'nein' : ''} ${zu ? 'gut' : ''}" data-f="${i}" ${zu ? 'disabled' : ''} aria-label="Lücke für ${ARTEN[x.art]}${w != null ? `: ${w}${nein.has(i) ? ', passt noch nicht' : ''}. Antippen leert sie.` : ', leer'}">${w ?? ''}</button>`; };
+    r.innerHTML = muster.map(teil).join('');
   };
-  const p = pruefen(k, { ...rest, bereit: () => inhalt.every((x) => x != null), pruefe: () => rest.pruefe(inhalt.map((i) => teile[i])), loese: () => rest.loese((ts) => { ts.forEach((t, i) => { inhalt[i] = teile.indexOf(t); }); zeichne(); fest(); }) });
-  const fest = () => { for (const b of d.querySelectorAll('button')) { b.disabled = true; if (b.dataset.f) b.classList.add('gut'); } };
-  d.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-t]'), f = e.target.closest('[data-f]');
-    if (t) { const i = inhalt.indexOf(null); if (i < 0) return; inhalt[i] = Number(t.dataset.t); }
-    else if (f && inhalt[f.dataset.f] != null) inhalt[f.dataset.f] = null; else return;
-    zeichne(); p.aendern(); rest.geaendert?.();
+  const legen = (i, wert) => { inhalt[i] = wert; nein.delete(i); zeichne(); p.aendern(); geaendert?.(); };
+  const frei = (art) => { const f = arten.map((a, i) => (a === art ? i : -1)).filter((i) => i >= 0); return f.find((i) => inhalt[i] == null) ?? f.find((i) => nein.has(i)) ?? (f.length === 1 ? f[0] : -1); };
+  const schliesse = () => { zu = true; nein = new Set(); zeichne(); v.hidden = true; };
+  const p = pruefen(k, { ...rest, bereit: () => inhalt.every((x) => x != null),
+    pruefe: (n) => { const e = pruefe([...inhalt], n); nein = new Set(e.nein || []); if (e.ok) schliesse(); else zeichne(); return e; },
+    loese: () => { const e = loese(); e.werte.forEach((w, i) => { inhalt[i] = w; }); schliesse(); return e.text; } });
+  // Ziehen: ab 6 Pixeln Weg, sonst zählt es als Antippen
+  let zug = null, gezogen = false;
+  const nah = (x, y, art) => { let best = null, weit = 46; for (const l of r.querySelectorAll(`.luecke.${art}`)) { const q = l.getBoundingClientRect(), dx = Math.max(q.left - x, 0, x - q.right), dy = Math.max(q.top - y, 0, y - q.bottom), e = Math.hypot(dx, dy); if (e < weit) { weit = e; best = l; } } return best; };
+  d.addEventListener('pointerdown', (e) => {
+    gezogen = false; if (zu || e.button) return; const b = e.target.closest('.karte-teil, .luecke.voll'); if (!b) return;
+    const von = b.dataset.f != null ? Number(b.dataset.f) : null;
+    zug = { b, von, art: von != null ? arten[von] : b.dataset.art, wert: von != null ? inhalt[von] : b.dataset.wert, x: e.clientX, y: e.clientY, bild: null, id: e.pointerId };
   });
-  zeichne(); return { fest, inhalt: () => inhalt.map((i) => teile[i]) };
+  const bewege = (e) => {
+    if (!zug || e.pointerId !== zug.id) return;
+    if (!zug.bild) {
+      if (Math.hypot(e.clientX - zug.x, e.clientY - zug.y) < 6) return;
+      const q = zug.b.getBoundingClientRect(); zug.dx = zug.x - q.left; zug.dy = zug.y - q.top; gezogen = true;
+      zug.bild = document.createElement('div'); zug.bild.className = `karte-teil fliegt ${zug.art}`; zug.bild.textContent = zug.wert; zug.bild.style.width = `${q.width}px`; zug.bild.style.height = `${q.height}px`; document.body.append(zug.bild);
+      r.querySelectorAll(`.luecke.${zug.art}`).forEach((l) => l.classList.add('ziel')); zug.b.classList.add('unterwegs');
+    }
+    e.preventDefault(); zug.bild.style.transform = `translate(${e.clientX - zug.dx}px, ${e.clientY - zug.dy}px) rotate(-2deg)`;
+    const l = nah(e.clientX, e.clientY, zug.art); r.querySelectorAll('.luecke').forEach((x) => x.classList.toggle('drueber', x === l));
+  };
+  const ende = (e) => {
+    if (!zug || e.pointerId !== zug.id) return; const y = zug; zug = null; if (!y.bild) return;
+    y.bild.remove(); y.b.classList.remove('unterwegs'); const l = e.type === 'pointerup' ? nah(e.clientX, e.clientY, y.art) : null;
+    if (y.von != null && e.type === 'pointerup') { inhalt[y.von] = null; nein.delete(y.von); }
+    if (l) legen(Number(l.dataset.f), y.wert); else { zeichne(); p.aendern(); if (y.von != null) geaendert?.(); }
+    setTimeout(() => { gezogen = false; }, 0);
+  };
+  const los = new AbortController(), mit = { signal: los.signal };
+  addEventListener('pointermove', (e) => { if (!d.isConnected) return los.abort(); bewege(e); }, mit); addEventListener('pointerup', ende, mit); addEventListener('pointercancel', ende, mit);
+  d.addEventListener('click', (e) => {
+    if (gezogen || zu) return;
+    const t = e.target.closest('.karte-teil'), f = e.target.closest('.luecke');
+    if (t) { const i = frei(t.dataset.art); if (i >= 0) legen(i, t.dataset.wert); }
+    else if (f && inhalt[f.dataset.f] != null) legen(Number(f.dataset.f), null);
+  });
+  zeichne();
 }
+const KARTEN_TEXT = 'Ziehe die Kärtchen in die Lücken oder tippe sie an.';
+// Eine Zahl eintragen: „Nach ▭ Stunden.“
+function zahlFeld(k, { vor, nach, name, ...rest }) {
+  const e = document.createElement('div'); e.className = 'eingabe'; e.innerHTML = `<label>${vor} <input inputmode="decimal" autocomplete="off" aria-label="${name}"> ${nach}</label>`; k.root.append(e);
+  const x = e.querySelector('input');
+  const p = pruefen(k, { ...rest, bereit: () => x.value.trim(), pruefe(n) { const w = zahlAus(x.value), r = Number.isNaN(w) ? { ok: false, text: 'Trage eine Zahl ein.' } : rest.pruefe(w, n); x.className = r.ok ? 'gut' : 'nein'; x.disabled = !!r.ok; return r; },
+    loese() { const r = rest.loese(); x.value = zahl(r.wert); x.className = 'gut'; x.disabled = true; return r.text; } });
+  x.addEventListener('input', () => { x.className = ''; p.aendern(); });
+  x.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') k.root.querySelector('[data-p]:not(:disabled)')?.click(); });
+}
+const zahlAus = (s) => { const t = s.trim().replace(',', '.').replace('−', '-'); return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN; };
 const szene = (k, zwei = true) => { const d = document.createElement('div'); d.className = `szene${zwei ? ' zwei' : ''}`; d.innerHTML = `<div class="graph"></div>${zwei ? '<div class="becken"></div>' : ''}`; k.root.append(d); return [d.children[0], d.children[1]]; };
-const satz = (k, html) => { const p = document.createElement('p'); p.className = 'satz'; p.innerHTML = html; k.root.append(p); return p; };
+const GRAU = { farbe: 'var(--marke)', griff: false };
 
 /* ---------- Stausee (Anfang und Schluss) ---------- */
-function seeAufgabe(k, { start, zusatz = () => '', unten = false, bewegt }) {
-  const [g] = szene(k, false); let t = start, extra = '', nachher = false;
-  const sys = () => system({ W: breite(g), H: 285, mo: 50, x: [0, 24], y: [-4, 7], xs: [4, 8, 12, 16, 20, 24], ys: [-2, 2, 4, 6], xl: 'Uhrzeit', yl: 'Änderungsrate in 1000 m³/h', gx: 2, mu: 28, mr: 24 });
+function seeAufgabe(k, { start, bewegt }) {
+  const [g] = szene(k, false); let t = start, faerben = false, nachher = false, unten = false;
+  const sys = () => system({ W: breite(g), H: breite(g) < SCHMAL ? 250 : 285, mo: 50, x: [0, 24], y: [-4, 7], xs: [4, 8, 12, 16, 20, 24], ys: [-2, 2, 4, 6], xl: 'Uhrzeit', yl: 'Änderungsrate in 1000 m³/h', gx: 2, mu: 28, mr: 24 });
   const zeichne = () => {
-    const s = sys(); let bild = rahmen(s, `${extra ? extra(s) : ''}${zusatz(s)}<path d="${kurve(seeRate, 0, 24, s)}" fill="none" stroke="var(--tinte)" stroke-width="3.2"/>${s.vorn}${schieber(s, t, { farbe: nachher ? 'var(--green)' : 'var(--orange)', text: `${uhr(t)}` })}`);
-    if (nachher && unten) {
+    const s = sys(), bis = unten ? 24 : t; let bild = rahmen(s, `${faerben ? seeFlaeche(0, Math.min(bis, 14), s, true) + (bis > 14 ? seeFlaeche(14, bis, s, false) : '') : ''}<path d="${kurve(seeRate, 0, 24, s)}" fill="none" stroke="var(--tinte)" stroke-width="3.2"/>${s.vorn}${schieber(s, t, { farbe: nachher ? 'var(--green)' : 'var(--blau)', text: uhr(t), griff: !nachher })}`);
+    if (unten) {
       const f = system({ W: s.W, H: 200, x: [0, 24], y: [0, 60], xs: [4, 8, 12, 16, 20, 24], ys: [], xl: 'Uhrzeit', yl: 'Wassermenge im See', gx: 2, gy: 10, mr: 24 });
       bild += rahmen(f, `<path d="${kurve((x) => SEE[Math.round(x * 10)] + 4, 0, 24, f)}" fill="none" stroke="var(--green)" stroke-width="3.6"/>${f.vorn}<path d="M${f.X(14)} 0V${f.Y(0)}" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="${f.X(14)}" cy="${f.Y(SEE[140] + 4)}" r="6.5" fill="var(--green)"/>`);
     }
     g.innerHTML = bild;
   };
-  let an = null, s0 = null; passe(g, () => { zeichne(); s0 = sys(); an ? an() : an = ziehbar(g, { lies: () => t, setze: (v) => { t = v; zeichne(); k.still(); bewegt?.(); }, vonX: (x) => { s0 = sys(); return (x - s0.X(0)) / (s0.X(24) - s0.X(0)) * 24; }, schritt: .5, min: 0, max: 24, name: 'Uhrzeit' }); });
-  return { t: () => t, fest(neu, ex) { if (neu != null) t = neu; extra = ex; nachher = true; g.dataset.fest = 1; zeichne(); } };
+  let an = null; passe(g, () => { zeichne(); an ? an() : an = ziehbar(g, { lies: () => t, setze: (v) => { t = v; zeichne(); k.still(); bewegt?.(); }, vonX: (x) => { const s = sys(); return (x - s.X(0)) / (s.X(24) - s.X(0)) * 24; }, schritt: .5, min: 0, max: 24, name: 'Uhrzeit' }); });
+  return { t: () => t, faerbe() { faerben = true; zeichne(); an(); }, fest(aufloesung) { nachher = true; if (aufloesung) { t = 14; faerben = true; unten = true; } g.dataset.fest = 1; zeichne(); } };
 }
-const uhr = (t) => `${Math.floor(t)}${t % 1 ? ':30' : ''} Uhr`;
-const seeFlaeche = (a, b, s, f) => `<path d="${kurve(seeRate, a, b, s)}L${s.X(b)} ${s.Y(0)}L${s.X(a)} ${s.Y(0)}Z" fill="${f}" ${f.startsWith('url') ? '' : 'fill-opacity=".17"'}/>`;
+const uhr = (t) => `${Math.floor(t)}${t % 1 ? ':30' : ''} Uhr`;
+const seeFlaeche = (a, b, s, dazu) => a >= b ? '' : `<path d="${kurve(seeRate, a, b, s, .1)}L${s.X(b)} ${s.Y(0)}L${s.X(a)} ${s.Y(0)}Z" ${dazu ? 'fill="var(--blau)" fill-opacity=".2"' : 'fill="url(#weg-muster)"'}/>`;
 
-/* ---------- Ziehen im Beckenbild ---------- */
-function ziehAufgabe(k, { bis, ziel, start = 0, verdeckt = false, linie = null, hilfe, richtig, falsch, loesung }) {
-  const [g, b] = szene(k); let t = start, zeige = false, offen = !verdeckt;
+/* ---------- Ziehen im Beckenbild: Fläche und Becken laufen mit ---------- */
+function ziehAufgabe(k, { bis, ziel, start = 0, grund = 0, linie = null, falsch, hilfe, loesung }) {
+  const [g, b] = szene(k); let t = start, zahlen = false, betont = null;
   const st = BECKEN.filter((q) => q.a < bis), rate = () => t <= 0 ? 0 : st.find((q) => t <= q.b).r;
   const zeichne = () => {
     const s = beckenSystem(g, bis);
-    g.innerHTML = rahmen(s, `${flaechen(st, t, s, false)}${stufenBild(st, s)}${s.vorn}${linie != null ? schieber(s, linie, { farbe: 'var(--orange)', griff: false }) : ''}${zeige ? flaechen(st, t, s, true).replace(/<rect[^>]*fill="(var\(--blau\)|url\(#weg-muster\))"[^>]*\/>/g, '') : ''}${schieber(s, t, { text: `${zahl(t)} h` })}`);
-    b.innerHTML = becken({ stand: anteil(t), rate: rate(), verdeckt: !offen, linie: offen && linie != null ? anteil(linie) : null, text: `nach ${zahl(t)} h` });
+    g.innerHTML = rahmen(s, `${flaechen(st, t, s, grund)}${betont ? rechteck(s, ...betont, 'fill="none" stroke="var(--marke)" stroke-width="3"') : ''}${stufenBild(st, s)}${s.vorn}${linie != null ? schieber(s, linie, GRAU) : ''}${zahlen ? inhalte(st, t, s, false) : ''}${schieber(s, t, { text: t ? `${zahl(t)} h` : '' })}`);
+    b.innerHTML = becken({ stand: anteil(t), rate: rate(), linie: linie != null ? anteil(linie) : null, linienText: linie != null ? `nach ${zahl(linie)} h` : '', text: `nach ${zahl(t)} h` });
   };
   let an = null;
-  passe(g, () => { zeichne(); an ? an() : an = ziehbar(g, { lies: () => t, setze: (v) => { t = v; zeige = false; if (verdeckt) offen = false; zeichne(); p.aendern(); }, vonX: (x) => { const s = beckenSystem(g, bis); return (x - s.X(0)) / (s.X(bis) - s.X(0)) * bis; }, schritt: .5, min: 0, max: bis, name: 'Zeit in Stunden' }); });
+  passe(g, () => { zeichne(); an ? an() : an = ziehbar(g, { lies: () => t, setze: (v) => { t = v; zahlen = false; zeichne(); p.aendern(); }, vonX: (x) => { const s = beckenSystem(g, bis); return (x - s.X(0)) / (s.X(bis) - s.X(0)) * bis; }, schritt: .5, min: 0, max: bis, name: 'Zeit in Stunden' }); });
   const p = pruefen(k, {
-    bereit: () => t > 0,
-    pruefe: () => { zeige = true; offen = true; zeichne(); an(); const ok = t === ziel; if (ok) g.dataset.fest = 1; return { ok, text: ok ? richtig : falsch(t) }; },
-    hilfe, loese: () => { t = ziel; zeige = true; offen = true; zeichne(); g.dataset.fest = 1; return loesung; },
+    bereit: () => t !== start,
+    pruefe: () => { if (t === ziel) { g.dataset.fest = 1; return { ok: true }; } return { ok: false, text: falsch(t) }; },
+    hilfe: () => hilfe({ zeigeZahlen() { zahlen = true; zeichne(); an(); }, betone(...x) { betont = x; zeichne(); an(); } }),
+    loese: () => { t = ziel; zahlen = true; zeichne(); g.dataset.fest = 1; return loesung; },
   });
 }
-const summe = (t) => { const s = BECKEN.map((q) => q.r * klemme(t - q.a, 0, q.b - q.a)).filter(Boolean); return s.map((v, i) => i ? (v < 0 ? ' − ' : ' + ') + zahl(Math.abs(v)) : zahl(v)).join('') + (s.length > 1 ? ` = ${zahl(aenderung(BECKEN, t))}` : ''); };
+
+/* ---------- Der Term zur ersten Aufgabe ---------- */
+const WORT = { 'm³': 'm³', 'm³/h': 'm³/h', h: 'Stunden', min: 'Minuten' };
+const TERM_ZIELE = [['5', 'm³/h', '·', '2', 'h', '10', 'm³'], ['2', 'h', '·', '5', 'm³/h', '10', 'm³']];
+function pruefeTerm(w) {
+  const [z1, e1, op, z2, e2, z3, e3] = w, abw = TERM_ZIELE.map((q) => q.map((x, i) => (x === w[i] ? -1 : i)).filter((i) => i >= 0)).sort((a, b) => a.length - b.length)[0];
+  if (!abw.length) return { ok: true, recht: [2, 5] };
+  if (w.join() === '5,m³,+,5,m³,10,m³') return { halb: true, text: 'Das stimmt. Findest du auch einen Term, in dem die Änderungsrate vorkommt?' };
+  const nein = (...i) => i.filter((x) => abw.includes(x)), zeit = (e) => e === 'h' || e === 'min', f = (text, n, recht) => ({ ok: false, text, nein: n.length ? n : abw, recht });
+  const raten = e1 === 'm³/h' && e2 === 'm³/h', zeiten = zeit(e1) && zeit(e2);
+  if (op === '+' || op === '−') {
+    if (raten) return f('Wo steht in deinem Term, wie lange das Wasser läuft?', [2]);
+    if (zeiten) return f('Wo steht in deinem Term, wie viel Wasser in einer Stunde kommt?', [2]);
+    if (e1 === e2) return f(op === '+' ? `Kommen erst ${z1} m³ und dann noch ${z2} m³ dazu?` : 'Wird das Wasser im Becken weniger?', nein(0, 1, 2, 3, 4));
+    return f(`Kann man ${WORT[e1]} und ${WORT[e2]} ${op === '+' ? 'addieren' : 'subtrahieren'}?`, [2]);
+  }
+  if (raten) return f('Wo steht in deinem Term, wie lange das Wasser läuft?', nein(1, 4));
+  if (zeiten) return f('Wo steht in deinem Term, wie viel Wasser in einer Stunde kommt?', nein(1, 4));
+  if (e1 === 'm³' || e2 === 'm³') return f(`Welche Einheit entsteht, wenn man ${WORT[e1]} ${op === '·' ? 'mit' : 'durch'} ${WORT[e2]} ${op === '·' ? 'multipliziert' : 'teilt'}?`, nein(1, 4));
+  if (op === ':') return f('Wird es mehr oder weniger Wasser, wenn es länger läuft?', [2]);
+  if (e1 === 'min' || e2 === 'min') return f('Der Graph zeigt, wie viel in einer Stunde dazukommt. Passen dazu Minuten?', nein(1, 4));
+  const [r, h] = e1 === 'm³/h' ? [z1, z2] : [z2, z1];
+  if (r !== '5' || h !== '2') return f(`Dein Term bedeutet: ${h} Stunden lang kommen ${r} m³ pro Stunde dazu. Zeigt das der Graph?`, nein(0, 3), [zahlAus(h), zahlAus(r)]);
+  if (e3 !== 'm³') return f('Gesucht ist eine Wassermenge. Welche Einheit hat sie?', [6], [2, 5]);
+  return f('Stimmt die Zahl hinter dem Gleichheitszeichen?', [5], [2, 5]);
+}
 
 /* ---------- Die Schritte ---------- */
+// neu: der eine neue Gedanke der Aufgabe (nur für uns). teil: gehört zur Aufgabe davor und bekommt keinen eigenen Punkt.
 const SCHRITTE = [
   { id: 'frage', kurz: 'Frage', art: 'orange', aufgaben: [
-    { titel: 'Wann ist am meisten Wasser im Stausee?', baue(k) {
-      k.vor(seeBild()); k.text('Ein Regentag am Stausee. Das Bild zeigt, wie schnell sich die Wassermenge ändert. Ziehe die Linie an die Stelle, die du für richtig hältst.');
+    { titel: 'Wann ist am meisten Wasser im Stausee?', neu: 'Neugier: Die eigene Vermutung festhalten.', baue(k) {
+      k.vor(seeBild()); k.text('Ein Regentag am Stausee. Das Bild zeigt die Änderungsrate der Wassermenge. Ziehe die blaue Linie an die Stelle, die du für richtig hältst.');
       const z = document.createElement('div'); z.className = 'knoepfe';
       const a = seeAufgabe(k, { start: k.merk.vermutung ?? 2, bewegt() { z.firstChild.disabled = false; } });
       z.innerHTML = `<button type="button" ${k.merk.vermutung == null ? 'disabled' : ''}>Das ist meine Vermutung</button>`; k.root.append(z);
-      z.firstChild.addEventListener('click', () => { k.merke('vermutung', a.t()); z.remove(); a.fest(null, () => ''); k.fertig(`Gemerkt: ${uhr(a.t())}. Ob das stimmt, findest du in diesem Abschnitt selbst heraus. Am Ende kommst du zu diesem Bild zurück.`, true); });
+      z.firstChild.addEventListener('click', () => { k.merke('vermutung', a.t()); z.remove(); a.fest(false); k.fertig(`Gemerkt: ${uhr(a.t())}. Ob das stimmt, findest du in diesem Abschnitt selbst heraus. Am Ende kommst du zu diesem Bild zurück.`); });
     } },
   ] },
   { id: 'dazu', kurz: 'Ausprobieren', aufgaben: [
-    { titel: 'Wie viel Wasser kommt in den ersten 2 Stunden dazu?', baue(k) {
-      k.text('Ein Schwimmbecken wird gefüllt. Der Graph zeigt, wie schnell. Baue die Rechnung: Tippe zwei Kärtchen an.');
-      const [g, b] = szene(k); let recht = null, gut = false;
-      const wert = { '5 m³/h': [0, 5], '2 m³/h': [0, 2], '2 h': [1, 2], '5 h': [1, 5] };
+    { titel: 'Wie viel Wasser kommt in den ersten 2 Stunden dazu?', neu: 'Änderungsrate mal Zeit ergibt eine Menge, auch in den Einheiten.', baue(k) {
+      k.text(`Ein Schwimmbecken wird gefüllt. Der Graph zeigt die Änderungsrate der Wassermenge.</p><p><b>Stelle einen Term auf, mit dem man die Wassermenge berechnen kann.</b> ${KARTEN_TEXT}`);
+      const [g, b] = szene(k); g.parentElement.classList.add('eng'); let recht = null, t = 0, gut = false;
       const zeichne = () => {
-        const s = beckenSystem(g, 5), st = BECKEN.slice(0, 2);
-        const r = recht ? `<rect x="${s.X(0)}" y="${s.Y(recht[1])}" width="${s.X(recht[0]) - s.X(0)}" height="${s.Y(0) - s.Y(recht[1])}" fill="${gut ? 'var(--blau)' : 'var(--orange)'}" fill-opacity=".17" stroke="${gut ? 'var(--blau)' : 'var(--orange)'}" stroke-width="2" ${gut ? '' : 'stroke-dasharray="6 5"'}/>` : '';
-        g.innerHTML = rahmen(s, `${r}${stufenBild(st, s)}${s.vorn}${gut ? marke(s.X(1), s.Y(2.5), '10') : ''}`);
-        b.innerHTML = becken({ stand: anteil(gut ? 2 : 0), rate: 5, text: gut ? 'nach 2 h' : 'am Anfang' });
+        const s = beckenSystem(g, 5), h = recht && [Math.min(recht[0], 5), Math.min(recht[1], 6)];
+        g.innerHTML = rahmen(s, `${h ? rechteck(s, 0, h[0], h[1], gut ? 'fill="var(--blau)" fill-opacity=".2"' : 'fill="var(--marke)" fill-opacity=".12" stroke="var(--marke)" stroke-width="2" stroke-dasharray="6 5"') : ''}${stufenBild(BECKEN.slice(0, 2), s)}${s.vorn}`);
+        b.innerHTML = becken({ stand: anteil(t), rate: 5, text: t ? `nach ${zahl(Math.round(t))} h` : 'am Anfang' });
       };
+      const fuelle = () => { gut = true; recht = [2, 5]; zeichne(); laufe(0, 2, 1200, (x) => { t = x; zeichne(); }); };
       passe(g, zeichne);
-      const ka = kaertchen(k, { felder: 2, zwischen: '·', hinten: '', teile: ['5 m³/h', '2 h', '2 m³/h', '5 h'], geaendert: () => { recht = null; zeichne(); },
-        pruefe([x, y]) {
-          const [p, q] = [wert[x], wert[y]];
-          if (p[0] === q[0]) return { ok: false, text: p[0] ? 'Stunden mal Stunden: Das ergibt kein Wasser. Welche Einheiten müssen zusammenkommen, damit m³ übrig bleiben?' : 'Du hast zwei Raten multipliziert. Es fehlt, wie lange das Wasser läuft.' };
-          const h = p[0] ? p[1] : q[1], r = p[0] ? q[1] : p[1]; recht = [h, r]; gut = h === 2 && r === 5; zeichne();
-          if (gut) { ka.fest(); return { ok: true, text: '5 m³/h · 2 h = 10 m³. Im Bild steckt deine Rechnung als Rechteck: 5 hoch, 2 breit.' }; }
-          return { ok: false, text: `Das orange Rechteck zeigt, womit du gerechnet hast: ${h} Stunden lang ${r} m³/h. Vergleiche es mit dem Graphen.` };
+      kaertchen(k, {
+        muster: [[{ art: 'zahl' }, { art: 'einheit' }, { art: 'zeichen' }, { art: 'zahl' }, { art: 'einheit' }], ['=', { art: 'zahl' }, { art: 'einheit' }]],
+        vorrat: [{ art: 'zahl', werte: ['2', '2,5', '5', '7', '10'] }, { art: 'einheit', werte: ['m³', 'm³/h', 'h', 'min'] }, { art: 'zeichen', werte: ['+', '−', '·', ':'] }],
+        geaendert: () => { if (recht) { recht = null; zeichne(); } },
+        pruefe(w) { const r = pruefeTerm(w); if (r.ok) fuelle(); else { recht = r.recht || null; zeichne(); } return r; },
+        hilfe: 'Wie viel Wasser kommt in der ersten Stunde dazu? Und in der zweiten?',
+        loese() { fuelle(); return { werte: TERM_ZIELE[0], text: 'In jeder der 2 Stunden kommen 5 m³ dazu, zusammen 10 m³.' }; } });
+    } },
+    { titel: 'Nach 2 Stunden fällt die Änderungsrate von 5 m³/h auf 2 m³/h. Was geschieht mit dem Wasserstand?', neu: 'Die Höhe des Graphen sagt, wie schnell sich der Bestand ändert, nicht wie groß er ist.', baue(k) {
+      k.text(KARTEN_TEXT);
+      const [g, b] = szene(k); let t = 2;
+      const zeichne = () => { const s = beckenSystem(g, 5); g.innerHTML = rahmen(s, `${stufenBild(BECKEN.slice(0, 2), s)}${s.vorn}${schieber(s, t, GRAU)}`);
+        b.innerHTML = becken({ stand: anteil(t), rate: t < 2 ? 5 : 2, text: `nach ${zahl(Math.round(t))} h` }); };
+      const zeige = (von) => laufe(von, 5, (5 - von) * 700, (x) => { t = x; zeichne(); });
+      passe(g, zeichne);
+      kaertchen(k, {
+        muster: ['Der Wasserstand', { art: 'wort' }, 'von da an', [{ art: 'tempo' }, '.']],
+        vorrat: [{ art: 'wort', werte: ['steigt', 'sinkt'] }, { art: 'tempo', werte: ['schneller als vorher', 'genauso schnell wie vorher', 'langsamer als vorher'] }],
+        pruefe([r, s]) {
+          const nein = [...(r === 'steigt' ? [] : [0]), ...(s === 'langsamer als vorher' ? [] : [1])];
+          if (!nein.length) { zeige(2); return { ok: true }; }
+          return { ok: false, nein, text: nein[0] === 0 ? 'Läuft nach 2 Stunden Wasser aus dem Becken heraus?' : 'Wie viel Wasser kam vorher in einer Stunde dazu, und wie viel jetzt?' };
         },
-        hilfe: 'Lies am Graphen ab, wie hoch er in den ersten 2 Stunden liegt.',
-        loese(setze) { setze(['5 m³/h', '2 h']); recht = [2, 5]; gut = true; zeichne(); return '5 m³/h · 2 h = 10 m³. Im Bild steckt die Rechnung als Rechteck: 5 hoch, 2 breit.'; } });
+        hilfe() { zeige(0); return 'Beobachte das Becken von Anfang an.'; },
+        loese() { zeige(2); return { werte: ['steigt', 'langsamer als vorher'], text: 'Es kommt weiter Wasser dazu, aber nur noch 2 m³ statt 5 m³ in jeder Stunde.' }; } });
     } },
-    { titel: 'Wann sind genau 14 m³ dazugekommen?', baue(k) {
-      k.text('Ziehe die Linie nach rechts und beobachte beide Bilder.');
-      ziehAufgabe(k, { bis: 5, ziel: 4, hilfe: 'In den ersten 2 Stunden sind es 10 m³. Wie viel fehlt noch, und wie viel kommt danach in jeder Stunde dazu?',
-        richtig: '10 + 4 = 14. Nach 4 Stunden sind 14 m³ dazugekommen.', loesung: '10 m³ kommen in den ersten 2 Stunden dazu, 4 m³ in den nächsten 2 Stunden. Das sind nach 4 Stunden 14 m³.',
-        falsch: (t) => `Bis hier sind es ${summe(t)} m³.` });
+    { titel: 'Nach wie vielen Stunden sind genau 14 m³ dazugekommen?', neu: 'Mengen aus mehreren Abschnitten werden addiert.', baue(k) {
+      k.text('Ziehe die blaue Linie an die gesuchte Stelle.');
+      ziehAufgabe(k, { bis: 5, ziel: 4, falsch: (t) => { const m = aenderung(BECKEN, t); return `Nach ${zahl(t)} ${t === 1 ? 'Stunde' : 'Stunden'} sind es ${m < 14 ? 'erst' : 'schon'} ${zahl(m)} m³.`; },
+        hilfe: (z) => { z.zeigeZahlen(); return ''; }, loesung: 'In den ersten 2 Stunden kommen 10 m³ dazu. Für die restlichen 4 m³ braucht es noch 2 Stunden. Also nach 4 Stunden.' });
     } },
-    { titel: 'Was hast du beim Ziehen gesammelt?', baue(k) {
-      const s = satz(k, 'Wie viel dazugekommen ist, verrät <b></b> dem Graphen der Änderungsrate.');
-      auswahl(k, { quer: true, wahl: ['die Höhe von', 'die Steigung von', 'die Fläche unter'], ok: 2, danach: () => { s.querySelector('b').textContent = 'die Fläche unter'; },
-        texte: ['Die Höhe sagt dir nur, wie schnell das Wasser gerade läuft. Wie lange es läuft, fehlt darin.', 'Die Stufen liegen waagerecht, ihre Steigung ist überall 0. Trotzdem kommt Wasser dazu.', 'Genau. Höhe mal Breite ist Rate mal Zeit, und das ist die Wassermenge, die dazukommt.'], hilfe: 'Denk an das Rechteck aus deiner ersten Rechnung.' });
-    } },
-    { titel: 'Nach 2 Stunden fällt die Rate von 5 auf 2. Was macht das Wasser?', baue(k) {
-      const [g, b] = szene(k); passe(g, () => { const s = beckenSystem(g, 5); g.innerHTML = rahmen(s, `${stufenBild(BECKEN.slice(0, 2), s)}${s.vorn}${schieber(s, 2, { farbe: 'var(--orange)', griff: false })}`); });
-      b.innerHTML = becken({ stand: anteil(2), rate: 2, text: 'nach 2 h' });
-      auswahl(k, { wahl: ['Es sinkt.', 'Es bleibt gleich hoch.', 'Es steigt langsamer weiter.'], ok: 2, danach: () => { b.innerHTML = becken({ stand: anteil(5), rate: 2, linie: anteil(2), text: 'nach 5 h' }); },
-        texte: ['Nur der Graph der Rate fällt. Läuft nach 2 Stunden noch Wasser hinein oder läuft es heraus?', 'Gleich hoch bliebe es bei der Rate 0. Hier ist die Rate 2.', 'Genau. Solange die Rate positiv ist, kommt Wasser dazu, nur eben langsamer.'], hilfe: 'Jede Stunde kommen noch 2 m³ dazu.' });
+    { titel: 'Woran erkennt man am Graphen, wie viel Wasser dazugekommen ist?', neu: 'Verallgemeinerung: Es ist die Fläche.', baue(k) {
+      k.text(KARTEN_TEXT);
+      const [g] = szene(k, false); let f = false; const zeichne = () => { const s = beckenSystem(g, 5), st = BECKEN.slice(0, 2); g.innerHTML = rahmen(s, `${f ? flaechen(st, 4, s) : ''}${stufenBild(st, s)}${s.vorn}${schieber(s, 4, { griff: false, text: '4 h' })}`); };
+      passe(g, zeichne);
+      const W = ['der Höhe des Graphen', 'der Steigung des Graphen', 'der Fläche unter dem Graphen'];
+      kaertchen(k, { muster: ['Man erkennt es an', [{ art: 'wort' }, '.']], vorrat: [{ art: 'wort', werte: W }],
+        pruefe([w]) { if (w === W[2]) { f = true; zeichne(); return { ok: true }; }
+          return { ok: false, nein: [0], text: w === W[0] ? 'Nach 1 Stunde und nach 2 Stunden ist der Graph gleich hoch. Ist auch gleich viel Wasser dazugekommen?' : 'Die Steigung ist hier überall 0. Kommt also kein Wasser dazu?' }; },
+        hilfe: 'Was wird im Bild größer, wenn die Linie nach rechts wandert?',
+        loese() { f = true; zeichne(); return { werte: [W[2]], text: 'Je weiter die Linie nach rechts wandert, desto größer wird die Fläche und desto mehr Wasser ist dazugekommen.' }; } });
     } },
   ] },
   { id: 'weg', kurz: 'Abpumpen', aufgaben: [
-    { titel: 'Wann ist wieder genauso viel Wasser im Becken wie nach 3 Stunden?', baue(k) {
-      k.text('Nach 5 Stunden wird abgepumpt. Die orange Linie steht bei 3 Stunden. Ziehe die blaue Linie an die gesuchte Stelle. Das Becken siehst du erst nach dem Prüfen.');
-      ziehAufgabe(k, { bis: 9, ziel: 6, start: 5, verdeckt: true, linie: 3, hilfe: 'Zwischen 3 und 5 Stunden kommen noch 4 m³ dazu. Wie lange braucht die Pumpe für 4 m³?',
-        richtig: 'Von 3 bis 5 Stunden kommen 4 m³ dazu, von 5 bis 6 Stunden verschwinden 4 m³. Danach ist es wieder so viel wie vorher.', loesung: 'Von 3 bis 5 Stunden kommen 2 · 2 = 4 m³ dazu. Die Pumpe schafft 4 m³ in einer Stunde. Also nach 6 Stunden.',
-        falsch: (t) => t === 3 ? 'Dort steht schon die orange Linie. Gesucht ist die zweite Stelle.' : `Bis hier hat sich die Menge um ${summe(t)} m³ geändert. Nach 3 Stunden waren es 10 + 2 = 12.` });
+    { titel: 'Nach wie vielen Stunden ist wieder genauso viel Wasser im Becken wie nach 3 Stunden?', neu: 'Eine Fläche unterhalb der Achse gleicht eine Fläche oberhalb aus. Erst sehen, …', baue(k) {
+      k.text('Nach 5 Stunden wird Wasser abgepumpt. Ziehe die blaue Linie an die gesuchte Stelle.');
+      ziehAufgabe(k, { bis: 9, ziel: 6, start: 5, grund: 9, linie: 3,
+        falsch: (t) => t === 3 ? 'Das ist die graue Linie selbst. Gesucht ist eine spätere Stelle.' : `Nach ${zahl(t)} ${t === 1 ? 'Stunde' : 'Stunden'} steht das Wasser ${aenderung(BECKEN, t) > aenderung(BECKEN, 3) ? 'höher' : 'tiefer'} als nach 3 Stunden.`,
+        hilfe: (z) => { z.betone(3, 5, 2); return 'Wie viel Wasser kommt nach 3 Stunden noch dazu?'; }, loesung: 'Von 3 bis 5 Stunden kommen 4 m³ dazu. Die Pumpe schafft 4 m³ in einer Stunde. Also nach 6 Stunden.' });
     } },
-    { titel: 'Um wie viel hat sich die Wassermenge nach 9 Stunden geändert?', baue(k) {
-      k.text('Setze die drei passenden Kärtchen ein.');
-      const [g, b] = szene(k); let fertig = false;
-      const zeichne = () => { const s = beckenSystem(g, 9); g.innerHTML = rahmen(s, `${flaechen(BECKEN, 9, s)}${stufenBild(BECKEN, s)}${s.vorn}${fertig ? flaechen(BECKEN, 9, s, true).replace(/<rect[^>]*fill="(var\(--blau\)|url\(#weg-muster\))"[^>]*\/>/g, '') : ''}`); b.innerHTML = becken({ stand: anteil(9), rate: -4, linie: fertig ? anteil(0) : null, verdeckt: !fertig, text: 'nach 9 h' }); };
-      passe(g, zeichne);
-      const ka = kaertchen(k, { felder: 3, zwischen: '', hinten: '<span>m³</span>', teile: ['+10', '+6', '−16', '+16', '−4', '+2'],
-        pruefe(x) {
-          if ([...x].sort().join() === ['+10', '+6', '−16'].sort().join()) { fertig = true; zeichne(); ka.fest(); return { ok: true, text: '10 + 6 − 16 = 0. Es sind 32 m³ geflossen, und trotzdem ist es am Ende genauso viel wie am Anfang (orange Linie).' }; }
-          if (x.includes('+16')) return { ok: false, text: 'Das dritte Rechteck hat den Inhalt 4 · 4 = 16. Aber kommt dieses Wasser dazu?' };
-          if (x.includes('−4') || x.includes('+2')) return { ok: false, text: 'Mindestens ein Kärtchen ist eine Rate. Gesucht sind Wassermengen: Wie lange läuft es jeweils so?' };
-          return { ok: false, text: 'Noch nicht. Rechne jedes der drei Rechtecke einzeln aus.' };
-        }, hilfe: 'Die Rechtecke sind 2, 3 und 4 Stunden breit. Beim letzten verschwindet Wasser.',
-        loese(setze) { fertig = true; zeichne(); setze(['+10', '+6', '−16']); return '5 · 2 = 10 und 2 · 3 = 6 kommen dazu, 4 · 4 = 16 verschwinden. Zusammen ist die Änderung 0.'; } });
+    { teil: true, titel: 'Angenommen, die Pumpe schafft nur 2 m³ pro Stunde. Nach wie vielen Stunden ist dann wieder genauso viel Wasser im Becken wie nach 3 Stunden?', neu: '… dann ohne fertiges Bild begründen.', baue(k) {
+      const [g] = szene(k, false), st = [...BECKEN.slice(0, 2), { a: 5, b: 9, r: -2 }]; let bis = 5, linie = 0;
+      const zeichne = () => { const s = beckenSystem(g, 9), da = st.filter((q) => q.a < bis); g.innerHTML = rahmen(s, `${flaechen(da, linie || 5, s, bis)}${stufenBild(da, s)}${s.vorn}${schieber(s, 3, GRAU)}${linie ? schieber(s, linie, { farbe: 'var(--green)', griff: false, text: `${linie} h` }) : ''}`); };
+      passe(g, zeichne); const zeige = () => { bis = 9; linie = 7; zeichne(); };
+      zahlFeld(k, { vor: 'Nach', nach: 'Stunden.', name: 'Stunden',
+        pruefe(w) { if (w === 7) { zeige(); return { ok: true }; } if (w === 3) return { ok: false, text: 'Gesucht ist eine spätere Stelle.' };
+          return { ok: false, text: w < 0 || w > 9 ? 'So weit reicht das Bild nicht.' : `Nach ${zahl(w)} ${w === 1 ? 'Stunde' : 'Stunden'} steht das Wasser dann ${aenderung(st, w) > 12 ? 'höher' : 'tiefer'} als nach 3 Stunden.` }; },
+        hilfe() { bis = 9; zeichne(); return 'Wie viel Wasser muss die Pumpe wieder herausholen?'; },
+        loese() { zeige(); return { wert: 7, text: 'Von 3 bis 5 Stunden kommen 4 m³ dazu. Dafür braucht diese Pumpe 2 Stunden. Also nach 7 Stunden.' }; } });
     } },
-    { titel: 'Wie viel Wasser ist nach diesen 9 Stunden im Becken?', baue(k) {
-      k.text('Du weißt: 10 + 6 − 16 = 0. Schau noch einmal auf den Graphen.');
-      const [g] = szene(k, false); passe(g, () => { const s = beckenSystem(g, 9); g.innerHTML = rahmen(s, `${flaechen(BECKEN, 9, s, true)}${stufenBild(BECKEN, s)}${s.vorn}`); });
-      auswahl(k, { wahl: ['Gar keins, 0 m³.', '16 m³.', 'Das verrät der Graph nicht.'], ok: 2, texte: ['Die 0 ist die Änderung. Ein volles Becken kann nach 9 Stunden wieder genauso voll sein.', '16 m³ sind bis zur 5. Stunde dazugekommen. Danach wird aber abgepumpt.', 'Genau. Was dir noch fehlt, siehst du im nächsten Schritt.'], hilfe: 'Der Graph sagt dir, was dazukommt und was verschwindet. Reicht das?' });
+    { titel: 'Wie viel Wasser ist nach 9 Stunden im Becken?', neu: 'Der Graph verrät nur die Änderung, der Anfangsbestand fehlt. Erst merken, …', baue(k) {
+      k.text('Die Pumpe schafft wieder 4 m³ pro Stunde. Reicht der Graph, um das anzugeben?');
+      const [g] = szene(k, false); passe(g, () => { const s = beckenSystem(g, 9); g.innerHTML = rahmen(s, `${flaechen(BECKEN, 9, s)}${stufenBild(BECKEN, s)}${s.vorn}`); });
+      auswahl(k, { quer: true, wahl: ['Ja, es sind 0 m³.', 'Ja, es sind 16 m³.', 'Nein, es fehlt die Wassermenge am Anfang.', 'Nein, es fehlt die Größe des Beckens.'], ok: 2,
+        texte: ['Angenommen, am Anfang waren 50 m³ im Becken. Wären es nach 9 Stunden dann 0 m³?', 'Was geschieht zwischen 5 und 9 Stunden?', '', 'Angenommen, das Becken fasst 100 m³. Weißt du dann, wie viel Wasser nach 9 Stunden darin ist?'] });
+    } },
+    { teil: true, titel: 'Am Anfang waren 30 m³ im Becken. Wie viel Wasser ist es nach 9 Stunden?', neu: '… dann damit rechnen.', baue(k) {
+      const [g] = szene(k, false); let nur = []; const zeichne = () => { const s = beckenSystem(g, 9); g.innerHTML = rahmen(s, `${flaechen(BECKEN, 9, s)}${stufenBild(BECKEN, s)}${s.vorn}${nur.length ? inhalte(BECKEN, 9, s, nur.length > 1, nur) : ''}`); };
+      passe(g, zeichne); const alle = () => { nur = [0, 1, 2]; zeichne(); };
+      zahlFeld(k, { vor: 'Es sind', nach: 'm³.', name: 'Wassermenge in m³',
+        pruefe(w) { if (w === 30) { alle(); return { ok: true }; }
+          return { ok: false, text: { 0: 'Dann wäre das Becken leer. Hat die Pumpe so viel geschafft?', 62: 'Kommt zwischen 5 und 9 Stunden Wasser dazu?', 46: 'Was geschieht zwischen 5 und 9 Stunden?', 33: 'Wie lange kommen 5 m³ pro Stunde dazu?', 31: 'Wie lange kommen 5 m³ pro Stunde dazu?' }[w] || `Dann hätte sich die Wassermenge um ${zahl(Math.abs(w - 30))} m³ ${w > 30 ? 'vergrößert' : 'verringert'}. Passt das zu den Flächen?` }; },
+        hilfe() { nur = [0]; zeichne(); return 'Das erste Rechteck steht für 10 m³. Wofür stehen die anderen beiden?'; },
+        loese() { alle(); return { wert: 30, text: '30 + 10 + 6 − 16 = 30. Es sind wieder 30 m³.' }; } });
     } },
   ] },
-  { id: 'film', kurz: 'Film und Wissen', art: 'rot', aufgaben: [
-    { titel: 'Wie viel ist dazugekommen, und wie viel ist da?', baue(k) {
-      k.text('Der Film hält dreimal an und fragt dich etwas. Danach öffnet sich der Wissenskasten.');
+  { id: 'film', kurz: 'Video und Wissen', art: 'rot', aufgaben: [
+    { titel: 'Wie viel ist dazugekommen, und wie viel ist da?', neu: 'Das Gefundene bekommt Namen: Änderungsrate, Bestand, orientierter Flächeninhalt.', baue(k) {
+      k.text('Das Video hält dreimal an und stellt dir eine Frage. Danach öffnet sich der Wissenskasten.');
       const f = document.createElement('div'), w = document.createElement('div'); k.root.append(f, w);
-      k.root.insertAdjacentHTML('beforeend', '<p class="leise" style="margin-top:10px">Platzhalter für den Test: stumm, nach dem Sprechskript zu Video 1. Später steht hier das gesprochene Video.</p>');
+      f.insertAdjacentHTML('afterend', '<p class="leise" style="margin-top:10px">Platzhalter für den Test: stumm, nach dem Sprechskript zu Video 1. Später steht hier das gesprochene Video.</p>');
       const auf = () => { w.innerHTML = wissen(); wissenBilder(w); };
-      if (k.merk.film) auf();
-      k.film = film(f, { gesehen: k.merk.film, onEnde() { if (!w.innerHTML) { auf(); w.firstElementChild.classList.add('auf'); } k.merke('film', true); k.fertig('Der Wissenskasten bleibt ab jetzt offen. Du musst beim ersten Lesen nicht alles behalten.', true); } });
-      if (k.merk.film) k.fertig('Den Film hast du schon gesehen.', true);
+      if (k.merk.video) auf();
+      k.film = film(f, { gesehen: k.merk.video, onEnde() { if (!w.innerHTML) { auf(); w.firstElementChild.classList.add('auf'); } k.merke('video', true); k.fertig('Der Wissenskasten bleibt ab jetzt offen. Du musst beim ersten Lesen nicht alles behalten.'); } });
+      if (k.merk.video) k.fertig('Das Video hast du schon gesehen.');
     } },
   ] },
   { id: 'beide', kurz: 'Zwei Graphen', aufgaben: [
-    { titel: 'Baue zum oberen Graphen den passenden unteren.', baue(k) {
-      k.text('Am Anfang sind 6 m³ im Becken. Ziehe die drei Punkte nach oben oder unten.');
+    { titel: 'Wie sieht der Graph der Wassermenge aus?', neu: 'Eine Fläche oben ist ein Höhenunterschied unten, die Änderungsrate ist die Steigung.', baue(k) {
+      k.text('Oben siehst du die Änderungsrate. Diesmal sind am Anfang 6 m³ im Becken. Ziehe unten die drei Punkte an die richtigen Stellen.');
       const d = document.createElement('div'); k.root.append(d); d.className = 'szene'; d.innerHTML = '<div></div><div></div>';
-      const [o, u] = d.children, zeiten = [2, 5, 9], ziel = [16, 22, 6]; let y = [6, 6, 6], wahl = 0, falsch = -1, fertig = false;
-      const su = () => system({ W: breite(u), H: 290, x: [0, 9], y: [0, 26], xs: [2, 5, 9], ys: [6, 10, 16, 22], xl: 't in h', yl: 'Wassermenge in m³', gy: 2, mr: 30 });
+      const [o, u] = d.children, zeiten = [2, 5, 9], ziel = [16, 22, 6]; let y = [6, 6, 6], falsch = -1, betont = -1, fertig = false;
+      const su = () => system({ W: breite(u), H: breite(u) < SCHMAL ? 250 : 290, x: [0, 9], y: [0, 25], xs: [2, 5, 9], ys: [5, 10, 15, 20, 25], xl: 't in h', yl: 'Wassermenge in m³', gy: 5, mr: 30 });
       const zeichne = () => {
-        const s = beckenSystem(o, 9); o.innerHTML = rahmen(s, `${flaechen(BECKEN, 9, s, fertig)}${stufenBild(BECKEN, s)}${s.vorn}`);
+        const s = beckenSystem(o, 9), q = BECKEN[betont]; o.innerHTML = rahmen(s, `${flaechen(BECKEN, 9, s)}${q ? rechteck(s, q.a, q.b, q.r, 'fill="none" stroke="var(--marke)" stroke-width="3"') : ''}${stufenBild(BECKEN, s)}${s.vorn}${fertig ? inhalte(BECKEN, 9, s) : ''}`);
         const f = su(), pt = [[0, 6], ...zeiten.map((t, i) => [t, y[i]])];
-        u.innerHTML = rahmen(f, `${f.vorn}${pt.slice(1).map((q, i) => `<path d="M${f.X(pt[i][0])} ${f.Y(pt[i][1])}L${f.X(q[0])} ${f.Y(q[1])}" stroke="${i === falsch ? 'var(--orange)' : 'var(--green)'}" stroke-width="3.6"/>`).join('')}
-          <circle cx="${f.X(0)}" cy="${f.Y(6)}" r="6" fill="var(--tinte)"/>${zeiten.map((t, i) => `<g class="griff hoch" data-g="${i}" tabindex="${fertig ? -1 : 0}" role="slider" aria-label="Wassermenge nach ${t} Stunden" aria-valuenow="${y[i]}" aria-valuemin="0" aria-valuemax="26"><circle cx="${f.X(t)}" cy="${f.Y(y[i])}" r="24" fill="transparent"/><circle class="ring" cx="${f.X(t)}" cy="${f.Y(y[i])}" r="${fertig ? 7 : 13}" fill="${fertig ? 'var(--green)' : '#fff'}" stroke="var(--green)" stroke-width="3"/>${marke(klemme(f.X(t), 30, f.W - 44) + (i === 2 ? 0 : 34), f.Y(y[i]) + (y[i] < 4 ? -26 : i === 2 ? -28 : 20), `${y[i]}`, 'var(--green)')}</g>`).join('')}`);
+        u.innerHTML = rahmen(f, `${f.vorn}${pt.slice(1).map((q, i) => `<path d="M${f.X(pt[i][0])} ${f.Y(pt[i][1])}L${f.X(q[0])} ${f.Y(q[1])}" stroke="${i === falsch ? 'var(--marke)' : 'var(--green)'}" stroke-width="3.6" ${i === falsch ? 'stroke-dasharray="8 6"' : ''}/>`).join('')}
+          <circle cx="${f.X(0)}" cy="${f.Y(6)}" r="6" fill="var(--tinte)"/>${zeiten.map((t, i) => `<g class="griff hoch" data-g="${i}" tabindex="${fertig ? -1 : 0}" role="slider" aria-label="Wassermenge nach ${t} Stunden" aria-valuenow="${y[i]}" aria-valuemin="0" aria-valuemax="25"><circle cx="${f.X(t)}" cy="${f.Y(y[i])}" r="24" fill="transparent"/><circle class="ring" cx="${f.X(t)}" cy="${f.Y(y[i])}" r="${fertig ? 7 : 13}" fill="${fertig ? 'var(--green)' : '#fff'}" stroke="var(--green)" stroke-width="3"/>${marke(klemme(f.X(t), 30, f.W - 44) + (i === 2 ? 0 : 34), f.Y(y[i]) + (y[i] < 4 ? -26 : i === 2 ? -28 : 20), `${y[i]}`, 'var(--green)')}</g>`).join('')}`);
       };
       passe(d, zeichne); let zieht = null;
-      const setze = (i, v) => { v = klemme(Math.round(v), 0, 26); if (v === y[i]) return; y[i] = v; falsch = -1; zeichne(); p.aendern(); };
+      const setze = (i, v) => { v = klemme(Math.round(v), 0, 25); if (v === y[i]) return; y[i] = v; falsch = -1; zeichne(); p.aendern(); };
       u.addEventListener('pointerdown', (e) => { const g = e.target.closest('[data-g]'); if (!g || fertig) return; zieht = Number(g.dataset.g); u.setPointerCapture(e.pointerId); e.preventDefault(); });
-      u.addEventListener('pointermove', (e) => { if (zieht == null) return; const r = u.querySelector('svg').getBoundingClientRect(), f = su(), py = (e.clientY - r.top) * f.H / r.height; setze(zieht, 26 * (f.Y(0) - py) / (f.Y(0) - f.Y(26))); });
+      u.addEventListener('pointermove', (e) => { if (zieht == null) return; const r = u.querySelector('svg').getBoundingClientRect(), f = su(), py = (e.clientY - r.top) * f.H / r.height; setze(zieht, 25 * (f.Y(0) - py) / (f.Y(0) - f.Y(25))); });
       for (const n of ['pointerup', 'pointercancel']) u.addEventListener(n, () => { zieht = null; });
       u.addEventListener('keydown', (e) => { const g = e.target.closest('[data-g]'), dd = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (!g || !dd || fertig) return; e.preventDefault(); const i = Number(g.dataset.g); setze(i, y[i] + dd); u.querySelector(`[data-g="${i}"]`).focus(); });
       const p = pruefen(k, { bereit: () => y.some((v) => v !== 6), pruefe() {
         const vor = [6, ...y]; falsch = zeiten.findIndex((_, i) => vor[i + 1] - vor[i] !== BECKEN[i].r * (BECKEN[i].b - BECKEN[i].a));
-        if (falsch < 0) { fertig = true; zeichne(); return { ok: true, text: 'Passt. Jede Fläche oben ist unten ein Höhenunterschied: +10, +6 und −16.' }; }
-        zeichne(); const q = BECKEN[falsch], diff = vor[falsch + 1] - vor[falsch], pro = diff / (q.b - q.a);
-        return { ok: false, text: `Schau auf das orange Stück von ${q.a} bis ${q.b} Stunden. Dein Graph ${diff === 0 ? 'bleibt dort gleich' : `${diff > 0 ? 'steigt' : 'fällt'} dort um ${zahl(Math.abs(pro))} m³ pro Stunde`}. Oben steht ${zahl(q.r)}.` };
-      }, hilfe: 'Rechne Stück für Stück: Womit startet der Abschnitt, und welche Fläche kommt oben dazu oder geht weg?',
-      loese() { y = [...ziel]; falsch = -1; fertig = true; zeichne(); return '6 + 10 = 16, dann 16 + 6 = 22 und 22 − 16 = 6.'; } });
+        if (falsch < 0) { fertig = true; betont = -1; zeichne(); return { ok: true }; }
+        betont = -1; zeichne(); const q = BECKEN[falsch], diff = vor[falsch + 1] - vor[falsch];
+        return { ok: false, text: `Zwischen ${q.a} und ${q.b} Stunden ${diff === 0 ? 'bleibt die Wassermenge bei dir gleich' : `${diff > 0 ? 'steigt' : 'sinkt'} die Wassermenge bei dir um ${zahl(Math.abs(diff))} m³`}. Passt das zum oberen Graphen?` };
+      }, hilfe() { betont = falsch; zeichne(); return falsch === 2 ? 'Wie viel Wasser wird in diesem Abschnitt abgepumpt?' : 'Wie viel Wasser kommt in diesem Abschnitt dazu?'; },
+      loese() { y = [...ziel]; falsch = betont = -1; fertig = true; zeichne(); return '6 + 10 = 16, dann 16 + 6 = 22 und 22 − 16 = 6.'; } });
     } },
-    { titel: 'Oben springt der Graph nach 5 Stunden. Springt unten auch das Wasser?', baue(k) {
+    { titel: 'Oben springt der Graph nach 5 Stunden. Warum springt er unten nicht?', neu: 'Die Änderungsrate kann springen, der Bestand braucht Zeit: oben Sprung, unten Knick.', baue(k) {
       const d = document.createElement('div'); d.className = 'szene'; d.innerHTML = '<div></div><div></div>'; k.root.append(d);
-      passe(d, () => { const s = beckenSystem(d.children[0], 9); d.children[0].innerHTML = rahmen(s, `${stufenBild(BECKEN, s)}${s.vorn}${schieber(s, 5, { farbe: 'var(--orange)', griff: false })}`);
-        const f = system({ W: s.W, H: 220, mo: 32, x: [0, 9], y: [0, 26], xs: [2, 5, 9], ys: [6, 16, 22], xl: 't in h', yl: 'Wassermenge in m³', gy: 2, mr: 30 });
-        d.children[1].innerHTML = rahmen(f, `<path d="M${f.X(0)} ${f.Y(6)}L${f.X(2)} ${f.Y(16)}L${f.X(5)} ${f.Y(22)}L${f.X(9)} ${f.Y(6)}" fill="none" stroke="var(--green)" stroke-width="3.6"/>${f.vorn}${schieber(f, 5, { farbe: 'var(--orange)', griff: false })}`); });
-      auswahl(k, { wahl: ['Ja, von 22 auf 6 m³.', 'Nein, der Graph hat dort nur einen Knick.', 'Nein, die Wassermenge ist dort 0.'], ok: 1, texte: ['Von 22 auf 6 m³ braucht die Pumpe 4 Stunden.', 'Genau. Die Rate kann von einem Moment zum nächsten wechseln, die Wassermenge nicht.', 'Lies unten bei 5 Stunden ab.'], hilfe: 'Verfolge den unteren Graphen von links nach rechts mit dem Finger.' });
+      passe(d, () => { const s = beckenSystem(d.children[0], 9); d.children[0].innerHTML = rahmen(s, `${stufenBild(BECKEN, s)}${s.vorn}${schieber(s, 5, GRAU)}`);
+        const f = system({ W: s.W, H: 210, x: [0, 9], y: [0, 25], xs: [2, 5, 9], ys: [5, 10, 15, 20, 25], xl: 't in h', yl: 'Wassermenge in m³', gy: 5, mr: 30 });
+        d.children[1].innerHTML = rahmen(f, `<path d="M${f.X(0)} ${f.Y(6)}L${f.X(2)} ${f.Y(16)}L${f.X(5)} ${f.Y(22)}L${f.X(9)} ${f.Y(6)}" fill="none" stroke="var(--green)" stroke-width="3.6"/>${f.vorn}${schieber(f, 5, GRAU)}`); });
+      auswahl(k, { wahl: ['Weil die Pumpe nicht alles Wasser abpumpt.', 'Weil die Pumpe für jeden Kubikmeter Zeit braucht.', 'Weil die Pumpe immer gleich schnell arbeitet.'], ok: 1,
+        texte: ['Angenommen, sie pumpt das Becken ganz leer. Springt der untere Graph dann?', '', 'Angenommen, sie arbeitet mal schneller und mal langsamer. Springt der untere Graph dann?'] });
     } },
   ] },
   { id: 'papier', kurz: 'Auf Papier', aufgaben: [
-    { titel: 'Jetzt du, auf Papier.', baue(k) {
+    { titel: 'Jetzt du, auf Papier.', neu: 'Selbst aufschreiben. In c) neu: der größte Bestand am Graphen der Änderungsrate.', baue(k) {
       k.text('Löse Beispiel 1.1 ganz auf Papier, auch b) und c). Trage danach deine Ergebnisse aus a) ein.');
-      k.root.insertAdjacentHTML('beforeend', '<p class="leise tipp">Tippe das Bild an, um es zu vergrößern.</p><img class="blatt" src="bild/b11.png" alt="Beispiel 1.1, Regenrückhaltebecken: Anfangs 200 m³, Rate 30 bis 4 h, 10 bis 6 h, minus 40 bis 10 h">');
+      k.root.insertAdjacentHTML('beforeend', '<p class="leise tipp">Tippe das Bild an, um es zu vergrößern.</p><img class="blatt" src="bild/b11.png" alt="Beispiel 1.1, Follower: Ein Kanal hat zu Beginn 200 Follower. Die Änderungsrate beträgt 30 Follower pro Tag bis Tag 4, 10 bis Tag 6 und minus 40 bis Tag 10.">');
       const e = document.createElement('div'); e.className = 'eingabe';
-      e.innerHTML = [4, 6, 10].map((t) => `<label>nach ${t} h <input id="b11-${t}" inputmode="decimal" autocomplete="off"> m³</label>`).join(''); k.root.append(e);
-      const f = [...e.querySelectorAll('input')], wert = () => f.map((x) => Number(x.value.replace(',', '.').replace('−', '-').trim() || NaN)), soll = [320, 340, 180];
+      e.innerHTML = [4, 6, 10].map((t) => `<label>nach ${t} Tagen <input id="b11-${t}" inputmode="decimal" autocomplete="off" aria-label="Follower nach ${t} Tagen"></label>`).join(''); k.root.append(e);
+      const f = [...e.querySelectorAll('input')], wert = () => f.map((x) => zahlAus(x.value)), soll = [320, 340, 180];
       e.addEventListener('input', () => { f.forEach((x) => x.classList.remove('nein', 'gut')); p.aendern(); });
-      const loesung = () => { k.root.insertAdjacentHTML('beforeend', `<div class="stapel auf"><p style="margin-top:14px">Vergleiche jetzt auch b) und c) mit der Musterlösung.</p><img class="blatt" src="bild/l11a.png" alt="Musterlösung zu Teil a"><img class="blatt" src="bild/l11b.png" alt="Musterlösung zu Teil b und c">${platz('Video 1.1')}</div>`); };
+      const loesung = () => { k.root.insertAdjacentHTML('beforeend', `<div class="stapel auf"><p style="margin-top:14px">Vergleiche jetzt auch b) und c) mit der Musterlösung.</p><img class="blatt" src="bild/l11a.png" alt="Musterlösung zu Teil a"><img class="blatt" src="bild/l11b.png" alt="Musterlösung zu Teil b"><img class="blatt" src="bild/l11c.png" alt="Musterlösung zu Teil c">${platz('Video 1.1')}</div>`); };
       const p = pruefen(k, { wort: 'Vergleichen', bereit: () => f.every((x) => x.value.trim()), pruefe() {
-        const w = wert(); f.forEach((x, i) => x.classList.add(w[i] === soll[i] ? 'gut' : 'nein'));
-        if (w.every((x, i) => x === soll[i])) { loesung(); return { ok: true, text: 'Teil a) stimmt.' }; }
-        const text = w.join() === '120,140,-20' ? 'Du hast ausgerechnet, um wie viel sich die Menge ändert. Womit ging es los?' : w[2] === 500 ? 'Im letzten Abschnitt liegt der Graph unterhalb der Achse. Kommt dieses Wasser dazu?' : w.join() === '120,20,160' || w.join() === '120,20,-160' ? 'Das sind die einzelnen Flächen. Gefragt ist, wie viel Wasser jeweils im Becken ist.' : 'Die gelben Felder stimmen noch nicht. Schau noch einmal auf dein Blatt.';
-        return { ok: false, text };
-      }, hilfe: 'Neuer Bestand = Anfangsbestand + alles, was dazukommt − alles, was verschwindet. Beginne mit 200 + 4 · 30.',
-      loese() { f.forEach((x, i) => { x.value = soll[i]; x.className = 'gut'; }); loesung(); return '320, 340 und 180 m³. Den ganzen Weg zeigt die Musterlösung.'; } });
+        const w = wert(), s = w.join(); f.forEach((x, i) => x.classList.add(w[i] === soll[i] ? 'gut' : 'nein'));
+        if (s === soll.join()) { loesung(); return { ok: true }; }
+        return { ok: false, text: s === '120,140,-20' ? 'Nach 10 Tagen hätte der Kanal dann −20 Follower. Kann das sein?' : w[2] === 500 ? 'Kommen nach 6 Tagen noch Follower dazu?' : /^120,20,-?160$/.test(s) ? 'Hat der Kanal nach 6 Tagen wirklich nur noch 20 Follower?' : 'Die gelben Felder stimmen noch nicht.' };
+      }, hilfe: 'Mit wie vielen Followern startet der Kanal? Und wie viele kommen in den ersten 4 Tagen dazu?',
+      loese() { f.forEach((x, i) => { x.value = soll[i]; x.className = 'gut'; }); loesung(); return 'Es sind 320, 340 und 180 Follower. Den ganzen Weg zeigt die Musterlösung.'; } });
     } },
   ] },
+  // Kurzcheck: Hier darf Bekanntes geprüft werden. Beim ersten Fehler gibt es noch keine Hilfe.
   { id: 'check', kurz: 'Kurzcheck', aufgaben: [
-    { titel: 'Wie viele Liter sind am Ende im Tank?', baue(k) {
-      k.text('In einem Tank sind 30 Liter. 5 Minuten lang fließen 4 Liter pro Minute hinein. Danach fließen 3 Minuten lang 6 Liter pro Minute heraus.');
-      const e = document.createElement('div'); e.className = 'eingabe'; e.innerHTML = '<label>Es sind <input id="tank" inputmode="decimal" autocomplete="off"> Liter.</label>'; k.root.append(e); const x = e.querySelector('input');
-      x.addEventListener('input', () => { x.className = ''; p.aendern(); });
-      const p = pruefen(k, { bereit: () => x.value.trim(), pruefe() { const w = Number(x.value.replace(',', '.')); x.className = w === 32 ? 'gut' : 'nein'; return w === 32 ? { ok: true, text: '30 + 20 − 18 = 32.' } : { ok: false, text: w === 2 ? 'Um 2 Liter hat sich die Menge geändert. Gefragt ist, wie viel im Tank ist.' : w === 68 ? 'Du hast alles addiert. Was passiert in den letzten 3 Minuten?' : w === 28 ? '4 und 6 sind Raten. Wie lange läuft es jeweils so?' : 'Noch nicht. Rechne erst aus, wie viel dazukommt und wie viel verschwindet.' }; },
-        hilfe: 'Es kommen 5 · 4 Liter dazu und 3 · 6 Liter verschwinden.', loese() { x.value = 32; x.className = 'gut'; return '30 + 5 · 4 − 3 · 6 = 30 + 20 − 18 = 32.'; } });
+    { titel: 'Wie viele Liter sind am Ende im Tank?', neu: 'Prüft Schritt 3 ohne Bild.', baue(k) {
+      k.text('In einem Tank sind 30 Liter. 5 Minuten lang fließen 4 Liter pro Minute hinein. Danach fließen 3 Minuten lang 6 Liter pro Minute heraus.');
+      const [g] = szene(k, false), st = [{ a: 0, b: 5, r: 4 }, { a: 5, b: 8, r: -6 }]; g.parentElement.hidden = true;
+      const zeige = () => { g.parentElement.hidden = false; const s = system({ W: breite(g), H: 230, x: [0, 8], y: [-7, 5], xs: [5, 8], ys: [-6, 4], xl: 't in min', yl: 'Änderungsrate in Liter pro Minute', mu: 14, mr: 34 }); g.innerHTML = rahmen(s, `${flaechen(st, 8, s)}${stufenBild(st, s)}${s.vorn}`); };
+      zahlFeld(k, { vor: 'Es sind', nach: 'Liter.', name: 'Liter im Tank',
+        pruefe: (w, n) => w === 32 ? { ok: true } : { ok: false, text: n < 2 ? NOCH_NICHT : { 2: 'Am Anfang waren es 30 Liter. Sind jetzt nur noch 2 Liter da?', 68: 'Fließt in den letzten 3 Minuten Wasser hinein?', 28: 'Wie viele Liter kommen in den ersten 5 Minuten dazu?', 50: 'Was geschieht in den letzten 3 Minuten?', 12: 'Was geschieht in den ersten 5 Minuten?' }[w] || NOCH_NICHT },
+        hilfe() { zeige(); return 'Hier siehst du die Änderungsrate. Wofür stehen die beiden Flächen?'; }, loese() { zeige(); return { wert: 32, text: '30 + 5 · 4 − 3 · 6 = 30 + 20 − 18 = 32' }; } });
     } },
-    { titel: 'Welcher Bestand gehört zu dieser Rate?', baue(k) {
+    { titel: 'Welcher Bestand gehört zu dieser Änderungsrate?', neu: 'Prüft Schritt 5, auch bei Änderungsrate 0.', baue(k) {
       const [g] = szene(k, false), R = [{ a: 0, b: 3, r: 2 }, { a: 3, b: 5, r: 0 }, { a: 5, b: 7, r: -3 }];
-      const kl = (W, H, y, ys, yl) => system({ W, H, x: [0, 7], y, xs: [3, 5, 7], ys, xl: '', yl, ml: 30, mr: 16 });
-      passe(g, () => { const s = system({ W: breite(g), H: 220, x: [0, 7], y: [-4, 3], xs: [3, 5, 7], ys: [-3, 2], xl: 't', yl: 'Änderungsrate', mr: 24, mu: 16 }); g.innerHTML = rahmen(s, `<g stroke="var(--tinte)" stroke-width="3.2">${R.map((q) => `<path d="M${s.X(q.a)} ${s.Y(q.r)}H${s.X(q.b)}"/>`).join('')}</g>${s.vorn}`); });
-      const f = kl(220, 170, [0, 15], [], 'Bestand'), linie = (p) => rahmen(f, `<path d="${p.map(([x, y], i) => `${i ? 'L' : 'M'}${f.X(x)} ${f.Y(y)}`).join('')}" fill="none" stroke="var(--green)" stroke-width="4" stroke-linejoin="round"/>${f.vorn}`);
-      const h = kl(220, 170, [-4, 11], [], 'Bestand'), stufen = rahmen(h, `<g stroke="var(--green)" stroke-width="4">${R.map((q) => `<path d="M${h.X(q.a)} ${h.Y(q.r * 1.3 + 3)}H${h.X(q.b)}"/>`).join('')}</g>${h.vorn}`);
-      auswahl(k, { quer: true, wahl: [linie([[0, 2], [3, 8], [5, 8], [7, 14]]), stufen, linie([[0, 2], [3, 8], [5, 8], [7, 2]])], ok: 2, texte: ['In den letzten 2 Stunden ist die Rate −3. Steigt der Bestand dann?', 'Dieser Graph sieht aus wie die Rate selbst. Bei der Rate 2 bleibt ein Bestand aber nicht stehen.', 'Genau: erst steigt der Bestand, bei der Rate 0 bleibt er gleich, dann fällt er.'], hilfe: 'Rate positiv: Der Bestand steigt. Rate 0: Er bleibt gleich. Rate negativ: Er fällt.' });
+      const kl = (y) => system({ W: 220, H: 170, x: [0, 7], y, xs: [3, 5, 7], ys: [], xl: '', yl: 'Bestand', ml: 30, mr: 16 });
+      passe(g, () => { const s = system({ W: breite(g), H: 215, x: [0, 7], y: [-4, 3], xs: [3, 5, 7], ys: [-3, 2], xl: 't', yl: 'Änderungsrate', mr: 24, mu: 16 }); g.innerHTML = rahmen(s, `${stufenBild(R, s)}${s.vorn}`); });
+      const f = kl([0, 15]), linie = (p) => rahmen(f, `<path d="${p.map(([x, y], i) => `${i ? 'L' : 'M'}${f.X(x)} ${f.Y(y)}`).join('')}" fill="none" stroke="var(--green)" stroke-width="4" stroke-linejoin="round"/>${f.vorn}`);
+      const h = kl([0, 15]), stufen = rahmen(h, `<g stroke="var(--green)" stroke-width="4">${[[0, 3, 12], [3, 5, 7], [5, 7, 2]].map(([a, b, y]) => `<path d="M${h.X(a)} ${h.Y(y)}H${h.X(b)}"/>`).join('')}</g>${h.vorn}`);
+      auswahl(k, { quer: true, ohneHilfe: true, wahl: [linie([[0, 2], [3, 8], [5, 8], [7, 14]]), linie([[0, 2], [3, 8], [5, 8], [7, 2]]), stufen], ok: 1,
+        texte: ['Was macht ein Bestand, solange die Änderungsrate −3 ist?', '', 'Was macht ein Bestand, solange die Änderungsrate 2 ist?'] });
     } },
-    { titel: 'Zurück zum Stausee: Wann ist am meisten Wasser im See?', art: 'orange', baue(k) {
-      const v = k.merk.vermutung; k.text(v == null ? 'Ziehe die Linie an die richtige Stelle.' : `Am Anfang hast du ${uhr(v)} vermutet. Bleibst du dabei?`);
-      const a = seeAufgabe(k, { start: v ?? 2, unten: true }), farben = (s) => seeFlaeche(0, 14, s, 'var(--blau)') + seeFlaeche(14, 24, s, 'url(#weg-muster)');
-      pruefen(k, { pruefe() { const t = a.t(); if (Math.abs(t - 14) <= .5) { a.fest(14, farben); return { ok: true, text: `14 Uhr.${v != null ? Math.abs(v - 14) <= .5 ? ' Deine Vermutung vom Anfang war richtig, und jetzt weißt du auch, warum.' : ` Am Anfang hattest du ${uhr(v)} vermutet.` : ''}` }; }
-        return { ok: false, text: t < 7 ? `Kommt nach ${uhr(t)} noch Wasser dazu?` : t < 13.5 ? `Um ${uhr(t)} ist die Rate ${zahl(Math.round(seeRate(t) * 10) / 10)}. Kommt danach noch Wasser dazu?` : `Zwischen 14 Uhr und ${uhr(t)} liegt der Graph unterhalb der Achse. Was passiert in dieser Zeit mit dem Wasser?` }; },
-      hilfe: 'Verfolge die Fläche von links nach rechts: Solange der Graph oberhalb der Achse liegt, kommt Wasser dazu.',
-      loese() { a.fest(14, farben); return '14 Uhr. Bis dahin liegt der Graph oberhalb der Achse, es kommt also immer noch Wasser dazu. Danach verschwindet welches.'; } });
-    } },
-    { titel: 'Woran erkennst du das am Graphen der Rate?', art: 'orange', baue(k) {
-      k.text('Schreib es in einem Satz auf, so wie du es jemandem erklären würdest, der gefehlt hat.');
-      const t = document.createElement('textarea'); t.id = 'satz'; t.value = k.merk.satz || ''; t.setAttribute('aria-label', 'Dein Satz'); k.root.append(t);
-      t.addEventListener('input', () => { k.merke('satz', t.value); p.aendern(); });
-      const p = pruefen(k, { wort: 'Vergleichen', bereit: () => t.value.trim().length > 14, pruefe: () => ({ ok: true, text: 'Zum Vergleich: Am meisten ist da, wenn der Graph der Rate von oberhalb nach unterhalb der Achse wechselt. Vorher kommt etwas dazu, danach verschwindet etwas. Es ist nicht die Stelle, an der die Rate am größten ist.' }), hilfe: '', loese: () => '' });
+    { titel: 'Zurück zum Stausee: Wann ist am meisten Wasser im See?', art: 'orange', neu: 'Überträgt Beispiel 1.1 c) auf eine gekrümmte Kurve und löst die Frage vom Anfang auf.', baue(k) {
+      const v = k.merk.vermutung; k.text(v == null ? 'Ziehe die blaue Linie an die richtige Stelle.' : `Am Anfang hast du ${uhr(v)} vermutet. Bleibst du dabei?`);
+      const a = seeAufgabe(k, { start: v ?? 2 });
+      pruefen(k, { pruefe(n) { const t = a.t(); if (Math.abs(t - 14) <= .5) { a.fest(true); return { ok: true }; }
+        return { ok: false, text: n < 2 ? NOCH_NICHT : t < 14 ? `Kommt nach ${uhr(t)} noch Wasser dazu?` : `Kommt kurz vor ${uhr(t)} noch Wasser dazu?` }; },
+      hilfe() { a.faerbe(); return 'Ziehe die Linie noch einmal von links nach rechts und beobachte die Fläche.'; },
+      loese() { a.fest(true); return 'Um 14 Uhr. Bis dahin kommt immer noch Wasser dazu, danach fließt welches ab.'; } });
     } },
   ] },
 ];
 
 /* ---------- Wissen ---------- */
 const platz = (t) => `<div class="platz"><svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="var(--orange)"/><path d="M13 6l10 6l-10 6Z" fill="#fff"/></svg><span><b>${t}</b> kommt hierher, sobald es aufgenommen ist.</span></div>`;
-const wissen = () => `<div class="wissen"><h3>Wissen: Änderungsrate und Bestand</h3>
-  <div class="spalten"><div><h4>Änderungsrate und Bestand</h4><p>Der <b>Bestand</b> <em>F(x)</em> gibt an, wie viel von einer Größe vorhanden ist, zum Beispiel in m³. Die <b>Änderungsrate</b> <em>f(x)</em> gibt an, wie schnell er sich ändert, zum Beispiel in m³/h.</p>
-  <h4>Was die Fläche damit zu tun hat</h4><p>Der <b>orientierte Flächeninhalt</b> zwischen dem Graphen der Änderungsrate und der <em>x</em>-Achse gibt an, um wie viel sich der Bestand ändert.</p><p>Fläche <b>oberhalb</b> der Achse: positiv, der Bestand nimmt zu.<br>Fläche <b>unterhalb</b> der Achse: negativ, der Bestand nimmt ab.</p><p><b>Einheit:</b> m³/h · h = m³</p></div>
+const wissen = () => `<div class="wissen"><h3>Änderungsrate und Bestand</h3>
+  <div class="spalten"><div><h4>Was ist eine Änderungsrate, was ist ein Bestand?</h4><p>Der <b>Bestand</b> <em>F(x)</em> gibt an, wie viel von einer Größe vorhanden ist, zum Beispiel in m³. Die <b>Änderungsrate</b> <em>f(x)</em> gibt an, wie schnell er sich ändert, zum Beispiel in m³/h.</p>
+  <h4>Was hat die Fläche mit dem Bestand zu tun?</h4><p>Der <b>orientierte Flächeninhalt</b> zwischen dem Graphen der Änderungsrate und der <em>x</em>-Achse gibt an, um wie viel sich der Bestand ändert.</p><p>Fläche <b>oberhalb</b> der Achse: positiv, der Bestand nimmt zu.<br>Fläche <b>unterhalb</b> der Achse: negativ, der Bestand nimmt ab.</p><p><b>Einheit:</b> m³/h · h = m³</p></div>
   <div class="bild2"></div></div>
   <h4>So berechnest du den neuen Bestand</h4>
   <div class="formel">${breitGenug() ? '<span>neuer Bestand</span><span>=</span><span>Anfangsbestand</span><span>+</span><span>alles, was dazukommt</span><span>−</span><span>alles, was verschwindet</span><em>F(b)</em><span>=</span><em>F(a)</em><span>+</span><em>A₁ + A₂</em><span>−</span><em>A₃</em>'
@@ -299,6 +396,6 @@ function wissenBilder(w) {
   const b = w.querySelector('.bild2'), st = [{ a: 0, b: 2, r: 1.5 }, { a: 2, b: 3, r: .75 }, { a: 3, b: 5, r: -1 }];
   const s = system({ W: 340, H: 180, x: [0, 5], y: [-1.5, 2], xs: [[0, 'a'], [5, '']], ys: [], xl: 'x', yl: 'Änderungsrate f', ml: 40, mu: 10, gx: 9, gy: 9 }), f = system({ W: 340, H: 200, x: [0, 5], y: [0, 3.8], xs: [[0, 'a'], [5, 'b']], ys: [], xl: 'x', yl: 'Bestand F', ml: 40, gx: 9, gy: 9 });
   const P = [[0, .6], [2, 2.6], [3, 2.975], [5, 1.64]].map(([x, y]) => `${f.X(x)} ${f.Y(y)}`);
-  b.innerHTML = rahmen(s, `${flaechen(st, 5, s)}${stufenBild(st, s)}${s.vorn}${marke(s.X(1), s.Y(.75), '+A₁')}<text x="${s.X(2.5)}" y="${s.Y(.375) + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--blau)">+A₂</text>${marke(s.X(4), s.Y(-.5), '−A₃')}`)
+  b.innerHTML = rahmen(s, `${flaechen(st, 5, s)}${stufenBild(st, s)}${s.vorn}${marke(s.X(1), s.Y(.75), '+A₁')}<text x="${s.X(2.5)}" y="${s.Y(.375) + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--blau)">+A₂</text>${marke(s.X(4), s.Y(-.5), '−A₃', 'var(--abfluss-text)')}`)
     + rahmen(f, `<path d="M${P.join('L')}" fill="none" stroke="var(--green)" stroke-width="3.6"/><path d="M${f.X(0)} ${f.Y(.6)}H${f.X(2)}V${f.Y(2.6)}" fill="none" stroke="var(--blau)" stroke-width="1.8" stroke-dasharray="4 4"/>${f.vorn}<text x="${f.X(2) + 7}" y="${f.Y(1.4)}" font-size="15" font-weight="600" fill="var(--blau)">+A₁</text><circle cx="${f.X(0)}" cy="${f.Y(.6)}" r="5" fill="var(--green)"/><circle cx="${f.X(5)}" cy="${f.Y(1.64)}" r="5" fill="var(--green)"/><text x="${f.X(0) - 6}" y="${f.Y(.6) + 5}" text-anchor="end" font-size="14">F(a)</text><text x="${f.X(5) - 8}" y="${f.Y(1.64) + 20}" text-anchor="end" font-size="14">F(b)</text>`);
 }

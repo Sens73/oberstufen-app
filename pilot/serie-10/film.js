@@ -1,4 +1,4 @@
-// Stummer Vorfilm nach dem Sprechskript zu Video 1 (Handy-Akku). Später steht hier das gesprochene Video.
+// Platzhalter für das Video: stumm, nach dem Sprechskript zu Video 1 (Handy-Akku). Später steht hier das gesprochene Video.
 'use strict';
 const AKKU = [{ a: 0, b: 2, r: 30 }, { a: 2, b: 3, r: 10 }, { a: 3, b: 7, r: -15 }];
 const FILM = {
@@ -48,14 +48,14 @@ function filmBild(t) {
   if (t >= 94) { // beides gleichzeitig
     const p = sanft(t, 96, 98);
     return `<svg viewBox="0 0 ${W} ${H}">${handy(238, 50, 316, null, [p > .5 ? '+15 %' : ' ', p > .5 ? 'pro Stunde' : ''], true)}
-      <g font-size="26" font-weight="600" stroke-width="5" fill="none" stroke-linecap="round"><path d="M70 210H215M200 196l16 14l-16 14" stroke="var(--blau)"/><path d="M425 210H570M555 196l16 14l-16 14" stroke="var(--orange)"/></g>
-      <g font-size="26" font-weight="600" text-anchor="middle"><text x="140" y="185" fill="var(--blau)">+30 %</text><text x="498" y="185" fill="var(--orange)">−15 %</text><g font-size="17" font-weight="400" fill="var(--muted)"><text x="140" y="246">Kabel</text><text x="498" y="246">Videos</text></g></g></svg>`;
+      <g font-size="26" font-weight="600" stroke-width="5" fill="none" stroke-linecap="round"><path d="M70 210H215M200 196l16 14l-16 14" stroke="var(--blau)"/><path d="M425 210H570M555 196l16 14l-16 14" stroke="var(--abfluss)"/></g>
+      <g font-size="26" font-weight="600" text-anchor="middle"><text x="140" y="185" fill="var(--blau)">+30 %</text><text x="498" y="185" fill="var(--abfluss-text)">−15 %</text><g font-size="17" font-weight="400" fill="var(--muted)"><text x="140" y="246">Kabel</text><text x="498" y="246">Videos</text></g></g></svg>`;
   }
   const unten = sanft(t, 66.2, 68), hoch = 400 - 195 * unten;
   const s = system({ W: 470, H: hoch, x: [0, 7], y: [-20, 40], xs: [2, 3, 7], ys: [-15, 10, 30], xl: 't in h', yl: 'Änderungsrate in % pro Stunde', gy: 10, ml: 46, mr: 36, mu: 16 });
   const bis = t < 27 ? 0 : t < 40 ? 2 * sanft(t, 27, 31) : t < 46 ? 2 + sanft(t, 41, 43) : t < 52 ? 3 : 3 + 4 * sanft(t, 52.3, 56);
   const linien = AKKU.map((k, i) => { const e = [sanft(t, 21.5, 24), sanft(t, 40.2, 41.2), t < 52 ? 0 : sanft(t, 52, 53)][i]; return e ? { a: k.a, b: k.a + (k.b - k.a) * e, r: k.r } : null; }).filter(Boolean);
-  const inhalte = [[1, 15, '30 · 2 = 60', 31], [2.5, unten > .5 ? 20 : 5, '+10', 43], [5, -7.5, '−60', 56]].map(([x, y, w, ab], i) => t >= ab ? marke(s.X(x), s.Y(y), i === 0 && t >= 40 ? '+60' : w) : '').join('');
+  const zahlen = [[1, 15, '30 · 2 = 60', 31], [2.5, unten > .5 ? 20 : 5, '+10', 43], [5, -7.5, '−60', 56]].map(([x, y, w, ab], i) => t >= ab ? marke(s.X(x), s.Y(y), i === 0 && t >= 40 ? '+60' : w, i === 2 ? 'var(--abfluss-text)' : 'var(--blau)') : '').join('');
   let u = '';
   if (unten) {
     const f = system({ W: 470, H: 205, x: [0, 7], y: [0, 100], xs: [2, 3, 7], ys: [20, 80, 90, 30].filter((v, i) => t > [66, 76, 80, 85][i]).filter((v) => v !== 80 || t < 80.1).concat(), xl: 't in h', yl: 'Akkustand in %', gy: 20, ml: 46, mr: 36, mu: 24 });
@@ -67,7 +67,7 @@ function filmBild(t) {
   const zeile = t < 40 ? ['+30 %', 'pro Stunde'] : t < 46 ? ['+10 %', 'pro Stunde'] : t < 66 ? ['−15 %', 'pro Stunde'] : [mitVz(AKKU.find((k) => z <= k.b).r) + ' %', 'pro Stunde'];
   const einheit = t >= 34 && t < 40 ? `<text x="${s.X(2.3)}" y="${s.Y(24)}" font-size="18" font-weight="600" fill="var(--blau)">% pro Stunde · Stunden = %</text>` : '';
   const formel = t >= 86 ? '<g font-size="17" font-weight="600" text-anchor="middle"><text x="556" y="318" fill="var(--green)">20 + 60 + 10 − 60</text><text x="556" y="344" fill="var(--green)">= 30</text></g>' : '';
-  return `<svg viewBox="0 0 ${W} ${H}">${MUSTER}${s.hinten}${flaechen(AKKU, bis, s)}${stufenBild(linien, s)}${s.vorn}${inhalte}${einheit}${u}${handy(498, 56, 224, unten > .5 ? 20 + aenderung(AKKU, z) : null, zeile, t < 46 || (t >= 66 && z <= 3))}${formel}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}">${MUSTER}${s.hinten}${flaechen(AKKU, bis, s)}${stufenBild(linien, s)}${s.vorn}${zahlen}${einheit}${u}${handy(498, 56, 224, unten > .5 ? 20 + aenderung(AKKU, z) : null, zeile, t < 46 || (t >= 66 && z <= 3))}${formel}</svg>`;
 }
 
 // Abspielen: nur bis zur bisher gesehenen Stelle zurück, nicht vorspringen; am Ende onEnde
