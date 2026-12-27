@@ -62,6 +62,7 @@ function kaertchen(k, { muster, vorrat, pruefe, loese, geaendert, ...rest }) {
     const teil = (x) => { if (Array.isArray(x)) return `<span class="zusammen">${x.map(teil).join('')}</span>`; if (x.hoch) return `<span class="grenzen">${x.hoch.map(teil).join('')}</span>`; if (x.html) return x.html; if (!x.art) return `<span>${x}</span>`;
       const i = n++, w = inhalt[i]; return `<button type="button" class="luecke ${x.art} ${w != null ? 'voll' : ''} ${nein.has(i) ? 'nein' : ''} ${zu ? 'gut' : ''}" data-f="${i}" ${zu ? 'disabled' : ''} aria-label="Lücke für ${ARTEN[x.art]}${w != null ? `: ${w}${nein.has(i) ? ', passt noch nicht' : ''}. Antippen leert sie.` : ', leer'}">${w != null ? schau[w] ?? w : ''}</button>`; };
     r.innerHTML = muster.map(teil).join('');
+    for (const x of v.querySelectorAll('.karte-teil')) x.classList.toggle('benutzt', inhalt.some((w, i) => w === x.dataset.wert && arten[i] === x.dataset.art));
   };
   const legen = (i, wert) => { inhalt[i] = wert; nein.delete(i); zeichne(); p.aendern(); geaendert?.(); };
   const frei = (art) => { const f = arten.map((a, i) => (a === art ? i : -1)).filter((i) => i >= 0); return f.find((i) => inhalt[i] == null) ?? f.find((i) => nein.has(i)) ?? (f.length === 1 ? f[0] : -1); };
@@ -131,7 +132,13 @@ function felder(k, { felder: f, ...rest }) {
 const szene = (k, zwei = true) => { const d = document.createElement('div'); d.className = `szene${zwei ? ' zwei' : ''}`; d.innerHTML = `<div class="graph"></div>${zwei ? '<div class="becken"></div>' : ''}`; k.root.append(d); return [d.children[0], d.children[1]]; };
 const GRAU = { farbe: 'var(--marke)', griff: false };
 
-const platz = (t) => `<div class="platz"><svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="var(--orange)"/><path d="M13 6l10 6l-10 6Z" fill="#fff"/></svg><span><b>${t}</b> kommt hierher, sobald es aufgenommen ist.</span></div>`;
+// Gesprochene Videos: YouTube, nicht gelistet, eingebettet wie in den übrigen Serien (kurs/werkzeug.js). Fehlt eines, steht der Platzhalter da.
+const VIDEOS = {
+  'Video 1.1': { id: 'uoePBtgRsMw', titel: 'Video zu Beispiel 1.1: Follower' },
+  'Video 1.2': { id: 'h_WfOdIGb1Y', titel: 'Video zu Beispiel 1.2: Fahrradfahrt' },
+};
+const video = (t) => `<figure class="yt"><figcaption>${VIDEOS[t].titel}</figcaption><div><iframe src="https://www.youtube-nocookie.com/embed/${VIDEOS[t].id}?rel=0" title="${VIDEOS[t].titel}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></figure>`;
+const platz = (t) => VIDEOS[t] ? video(t) : `<div class="platz"><svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="var(--orange)"/><path d="M13 6l10 6l-10 6Z" fill="#fff"/></svg><span><b>${t}</b> kommt hierher, sobald es aufgenommen ist.</span></div>`;
 const breitGenug = () => matchMedia('(min-width: 640px)').matches;
 
 /* ---------- Aufgabenblätter und Musterlösungen aus der Serie ---------- */

@@ -12,77 +12,6 @@ function beckenSystem(el, bis) {
 }
 
 
-/* ---------- Video 1 ---------- */
-const AKKU = [{ a: 0, b: 2, r: 30 }, { a: 2, b: 3, r: 10 }, { a: 3, b: 7, r: -15 }];
-const VIDEO1 = {
-  dauer: 101,
-  texte: [
-    [0, 'Dein Handy lädt. Die Anzeige verrät dir nur, wie schnell: 30 Prozent pro Stunde.'],
-    [6, 'Das ist die Änderungsrate. Wissen möchtest du aber den Akkustand. Das ist der Bestand.'],
-    [12, 'Zwei Stunden lang lädt das Handy so.'],
-    [16, '30 Prozent pro Stunde mal 2 Stunden, das sind 60 Prozent.'],
-    [21, 'Zeichnen wir die Änderungsrate auf: Zwei Stunden lang liegt der Graph bei 30.'],
-    [27, 'Höhe 30, Breite 2. Was dazukommt, ist der Flächeninhalt dieses Rechtecks.'],
-    [34, 'Auch die Einheit passt: Prozent pro Stunde mal Stunden, übrig bleiben Prozent.'],
-    [40, 'In der dritten Stunde lädt der Akku langsamer. Es kommen nur noch 10 Prozent dazu.'],
-    [46, 'Dann ziehst du das Kabel heraus und schaust 4 Stunden lang Videos. In jeder Stunde verschwinden 15 Prozent.'],
-    [52, 'Unterhalb der Achse, bei −15. Auch dieses Rechteck hat den Inhalt 60. Aber die 60 Prozent verschwinden.'],
-    [59, 'Darum zählen Flächen oberhalb der Achse positiv und unterhalb negativ. Das heißt orientierter Flächeninhalt.'],
-    [66, 'Der Graph verrät nur die Änderung. Du musst auch wissen, womit es angefangen hat. Hier waren es 20 Prozent.'],
-    [73, '20 plus 60 sind 80 Prozent.'], [77, 'Dazu noch 10, das sind 90 Prozent.'], [81, 'Und 90 minus 60 sind 30 Prozent.'],
-    [86, 'Neuer Bestand = Anfangsbestand + alles, was dazukommt − alles, was verschwindet.'],
-    [94, 'Und wenn du lädst und gleichzeitig Videos schaust? Dann zählt der Unterschied: 30 − 15 = 15 Prozent pro Stunde.'],
-  ],
-  halte: [
-    { t: 16, frage: 'Wie viel kommt in den 2 Stunden dazu?', wahl: ['15 %', '32 %', '60 %'], ok: 2 },
-    { t: 52, frage: 'Wo liegt der Graph der Änderungsrate jetzt?', wahl: ['bei 15', 'bei 0', 'bei −15'], ok: 2 },
-    { t: 66, frage: 'Insgesamt +60 + 10 − 60 = +10. Steht der Akku jetzt bei 10 %?', wahl: ['Ja', 'Das weiß man noch nicht'], ok: 1 },
-  ],
-};
-
-function handy(x, y, h, stand, zeile, laedt) {
-  const w = h * .52, i = h * .06, voll = stand == null ? 0 : stand / 100;
-  return `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="${h * .09}" fill="#26312c"/><rect x="${i}" y="${i}" width="${w - 2 * i}" height="${h - 2 * i}" rx="${h * .05}" fill="#f3f8f5"/>
-    <rect x="${w * .28}" y="${h * .2}" width="${w * .44}" height="${h * .4}" rx="5" fill="#fff" stroke="#26312c" stroke-width="2.5"/><rect x="${w * .41}" y="${h * .165}" width="${w * .18}" height="${h * .035}" rx="2" fill="#26312c"/>
-    ${stand == null ? `<text x="${w / 2}" y="${h * .455}" text-anchor="middle" font-size="${h * .17}" font-weight="600" fill="#6d7b74">?</text>` : `<rect x="${w * .28 + 4}" y="${h * .6 - 4 - (h * .4 - 8) * voll}" width="${w * .44 - 8}" height="${(h * .4 - 8) * voll}" rx="3" fill="var(--teal)"/><text x="${w / 2}" y="${h * .445}" text-anchor="middle" font-size="${h * .078}" font-weight="600" fill="var(--ink)">${Math.round(stand)} %</text>`}
-    <text x="${w / 2}" y="${h * .76}" text-anchor="middle" font-size="${h * .088}" font-weight="600" fill="var(--tinte)">${zeile[0]}</text><text x="${w / 2}" y="${h * .86}" text-anchor="middle" font-size="${h * .062}" fill="var(--muted)">${zeile[1] || ''}</text>
-    ${laedt ? `<path d="M${w / 2} ${h}V${h + 40}" stroke="#26312c" stroke-width="5" stroke-linecap="round"/>` : ''}</g>`;
-}
-function videoBild1(t) {
-  const W = 640, H = 420;
-  const q = t < 40 ? AKKU[0] : t < 46 ? AKKU[1] : AKKU[2];
-  if (t < 21) { // Handy groß in der Mitte
-    const p = sanft(t, 16.2, 17.5);
-    return `<svg viewBox="0 0 ${W} ${H}">${handy(p ? 320 - 82 - 130 * p : 238, 40, 316, null, ['+30 %', 'pro Stunde'], true)}
-      ${t >= 6 ? `<g opacity="${sanft(t, 6, 7) * (1 - p)}"><text x="470" y="282" font-size="19" fill="var(--muted)">Änderungsrate</text><path d="M462 276H415" stroke="var(--muted)" stroke-width="2"/><text x="470" y="172" font-size="19" fill="var(--muted)">Bestand</text><path d="M462 166H400" stroke="var(--muted)" stroke-width="2"/></g>` : ''}
-      ${p ? `<g opacity="${p}" font-size="27" font-weight="600" text-anchor="middle"><text x="460" y="180" fill="var(--tinte)">30 % pro Stunde · 2 h</text><text x="460" y="232" fill="var(--blau)">= 60 %</text></g>` : ''}</svg>`;
-  }
-  if (t >= 94) { // beides gleichzeitig
-    const p = sanft(t, 96, 98);
-    return `<svg viewBox="0 0 ${W} ${H}">${handy(238, 50, 316, null, [p > .5 ? '+15 %' : ' ', p > .5 ? 'pro Stunde' : ''], true)}
-      <g font-size="26" font-weight="600" stroke-width="5" fill="none" stroke-linecap="round"><path d="M70 210H215M200 196l16 14l-16 14" stroke="var(--blau)"/><path d="M425 210H570M555 196l16 14l-16 14" stroke="var(--abfluss)"/></g>
-      <g font-size="26" font-weight="600" text-anchor="middle"><text x="140" y="185" fill="var(--blau)">+30 %</text><text x="498" y="185" fill="var(--abfluss-text)">−15 %</text><g font-size="17" font-weight="400" fill="var(--muted)"><text x="140" y="246">Kabel</text><text x="498" y="246">Videos</text></g></g></svg>`;
-  }
-  const unten = sanft(t, 66.2, 68), hoch = 400 - 195 * unten;
-  const s = system({ W: 470, H: hoch, x: [0, 7], y: [-20, 40], xs: [2, 3, 7], ys: [-15, 10, 30], xl: 't in h', yl: 'Änderungsrate in % pro Stunde', gy: 10, ml: 46, mr: 36, mu: 16 });
-  const bis = t < 27 ? 0 : t < 40 ? 2 * sanft(t, 27, 31) : t < 46 ? 2 + sanft(t, 41, 43) : t < 52 ? 3 : 3 + 4 * sanft(t, 52.3, 56);
-  const linien = AKKU.map((k, i) => { const e = [sanft(t, 21.5, 24), sanft(t, 40.2, 41.2), t < 52 ? 0 : sanft(t, 52, 53)][i]; return e ? { a: k.a, b: k.a + (k.b - k.a) * e, r: k.r } : null; }).filter(Boolean);
-  const zahlen = [[1, 15, '30 · 2 = 60', 31], [2.5, unten > .5 ? 20 : 5, '+10', 43], [5, -7.5, '−60', 56]].map(([x, y, w, ab], i) => t >= ab ? marke(s.X(x), s.Y(y), i === 0 && t >= 40 ? '+60' : w, i === 2 ? 'var(--abfluss-text)' : 'var(--blau)') : '').join('');
-  let u = '';
-  if (unten) {
-    const f = system({ W: 470, H: 205, x: [0, 7], y: [0, 100], xs: [2, 3, 7], ys: [20, 80, 90, 30].filter((v, i) => t > [66, 76, 80, 85][i]).filter((v) => v !== 80 || t < 80.1).concat(), xl: 't in h', yl: 'Akkustand in %', gy: 20, ml: 46, mr: 36, mu: 24 });
-    const z = t < 73 ? 0 : t < 77 ? 2 * sanft(t, 73, 75.5) : t < 81 ? 2 + sanft(t, 77, 79) : 3 + 4 * sanft(t, 81, 84);
-    let p = `M${f.X(0)} ${f.Y(20)}`; for (const k of AKKU) if (z > k.a) { const e = Math.min(z, k.b); p += `L${f.X(e)} ${f.Y(20 + aenderung(AKKU, e))}`; }
-    u = `<g transform="translate(0 205)" opacity="${unten}">${f.hinten}<path d="${p}" fill="none" stroke="var(--green)" stroke-width="4" stroke-linejoin="round"/><circle cx="${f.X(0)}" cy="${f.Y(20)}" r="6" fill="var(--green)"/><circle cx="${f.X(z)}" cy="${f.Y(20 + aenderung(AKKU, z))}" r="6" fill="var(--green)"/>${f.vorn}</g>`;
-  }
-  const z = t < 73 ? 0 : t < 77 ? 2 * sanft(t, 73, 75.5) : t < 81 ? 2 + sanft(t, 77, 79) : 3 + 4 * sanft(t, 81, 84);
-  const zeile = t < 40 ? ['+30 %', 'pro Stunde'] : t < 46 ? ['+10 %', 'pro Stunde'] : t < 66 ? ['−15 %', 'pro Stunde'] : [mitVz(AKKU.find((k) => z <= k.b).r) + ' %', 'pro Stunde'];
-  const einheit = t >= 34 && t < 40 ? `<text x="${s.X(2.3)}" y="${s.Y(24)}" font-size="18" font-weight="600" fill="var(--blau)">% pro Stunde · Stunden = %</text>` : '';
-  const formel = t >= 86 ? '<g font-size="17" font-weight="600" text-anchor="middle"><text x="556" y="318" fill="var(--green)">20 + 60 + 10 − 60</text><text x="556" y="344" fill="var(--green)">= 30</text></g>' : '';
-  return `<svg viewBox="0 0 ${W} ${H}">${MUSTER}${s.hinten}${flaechen(AKKU, bis, s)}${stufenBild(linien, s)}${s.vorn}${zahlen}${einheit}${u}${handy(498, 56, 224, unten > .5 ? 20 + aenderung(AKKU, z) : null, zeile, t < 46 || (t >= 66 && z <= 3))}${formel}</svg>`;
-}
-
-
 /* ---------- Stausee (Anfang und Schluss) ---------- */
 function seeAufgabe(k, { start, bewegt }) {
   const [g] = szene(k, false); let t = start, faerben = false, nachher = false, unten = false;
@@ -219,18 +148,16 @@ const SCHRITTE = [
         falsch: (t) => t === 3 ? 'Das ist die graue Linie selbst. Gesucht ist eine spätere Stelle.' : `Nach ${zahl(t)} ${t === 1 ? 'Stunde' : 'Stunden'} steht das Wasser ${aenderung(BECKEN, t) > aenderung(BECKEN, 3) ? 'höher' : 'tiefer'} als nach 3 Stunden.`,
         hilfe: (z) => { z.betone(3, 5, 2); return 'Wie viel Wasser kommt nach 3 Stunden noch dazu?'; }, loesung: 'Von 3 bis 5 Stunden kommen 4 m³ dazu. Die Pumpe schafft 4 m³ in einer Stunde. Also nach 6 Stunden.' });
     } },
-    { teil: true, titel: 'Angenommen, die Pumpe schafft nur 2 m³ pro Stunde. Nach wie vielen Stunden ist dann wieder genauso viel Wasser im Becken wie nach 3 Stunden?', neu: '… dann ohne fertiges Bild begründen.', baue(k) {
-      const [g] = szene(k, false), st = [...BECKEN.slice(0, 2), { a: 5, b: 9, r: -2 }]; let bis = 5, linie = 0;
-      const zeichne = () => { const s = beckenSystem(g, 9), da = st.filter((q) => q.a < bis); g.innerHTML = rahmen(s, `${flaechen(da, linie || 5, s, bis)}${stufenBild(da, s)}${s.vorn}${schieber(s, 3, GRAU)}${linie ? schieber(s, linie, { farbe: 'var(--green)', griff: false, text: `${linie} h` }) : ''}`); };
-      passe(g, zeichne); const zeige = () => { bis = 9; linie = 7; zeichne(); };
-      zahlFeld(k, { vor: 'Nach', nach: 'Stunden.', name: 'Stunden',
-        pruefe(w) { if (w === 7) { zeige(); return { ok: true }; } if (w === 3) return { ok: false, text: 'Gesucht ist eine spätere Stelle.' };
-          return { ok: false, text: w < 0 || w > 9 ? 'So weit reicht das Bild nicht.' : `Nach ${zahl(w)} ${w === 1 ? 'Stunde' : 'Stunden'} steht das Wasser dann ${aenderung(st, w) > 12 ? 'höher' : 'tiefer'} als nach 3 Stunden.` }; },
-        hilfe() { bis = 9; zeichne(); return 'Wie viel Wasser muss die Pumpe wieder herausholen?'; },
-        loese() { zeige(); return { wert: 7, text: 'Von 3 bis 5 Stunden kommen 4 m³ dazu. Dafür braucht diese Pumpe 2 Stunden. Also nach 7 Stunden.' }; } });
+    { teil: true, titel: 'Warum gerade nach 6 Stunden?', neu: '… dann begründen: Was dazukam, muss wieder heraus.', baue(k) {
+      const [g] = szene(k, false); let klar = false;
+      const zeichne = () => { const s = beckenSystem(g, 9), rand = (farbe) => `fill="none" stroke="${farbe}" stroke-width="3"`; g.innerHTML = rahmen(s, `${flaechen(BECKEN, 6, s)}${stufenBild(BECKEN, s)}${s.vorn}${schieber(s, 3, GRAU)}${schieber(s, 6, { farbe: 'var(--green)', griff: false, text: '6 h' })}${klar ? rechteck(s, 3, 5, 2, rand('var(--blau)')) + rechteck(s, 5, 6, -4, rand('var(--abfluss)')) + marke(s.X(4), s.Y(1), '+4 m³') + marke(s.X(5.5), s.Y(-2), '−4 m³', 'var(--abfluss-text)') : ''}`); };
+      passe(g, zeichne);
+      auswahl(k, { wahl: ['Die Pumpe hat bis dahin so viel Wasser herausgeholt, wie nach 3 Stunden noch dazukam.', 'Die Pumpe ist bis dahin so lange gelaufen, wie nach 3 Stunden noch Wasser dazukam.', 'Die Pumpe hat das Becken bis dahin geleert.'], ok: 0,
+        texte: ['', 'Nach 3 Stunden kam noch 2 Stunden lang Wasser dazu. Wie lange läuft die Pumpe bis dahin?', 'In den ersten 5 Stunden kamen 16 m³ dazu. Schafft die Pumpe so viel in einer Stunde?'],
+        danach() { klar = true; zeichne(); } });
     } },
     { titel: 'Wie viel Wasser ist nach 9 Stunden im Becken?', neu: 'Der Graph verrät nur die Änderung, der Anfangsbestand fehlt. Erst merken, …', baue(k) {
-      k.text('Die Pumpe schafft wieder 4 m³ pro Stunde. Reicht der Graph, um das anzugeben?');
+      k.text('Reicht der Graph, um das anzugeben?');
       const [g] = szene(k, false); passe(g, () => { const s = beckenSystem(g, 9); g.innerHTML = rahmen(s, `${flaechen(BECKEN, 9, s)}${stufenBild(BECKEN, s)}${s.vorn}`); });
       auswahl(k, { quer: true, wahl: ['Ja, es sind 0 m³.', 'Ja, es sind 16 m³.', 'Nein, es fehlt die Wassermenge am Anfang.', 'Nein, es fehlt die Größe des Beckens.'], ok: 2,
         texte: ['Angenommen, am Anfang waren 50 m³ im Becken. Wären es nach 9 Stunden dann 0 m³?', 'Was geschieht zwischen 5 und 9 Stunden?', '', 'Angenommen, das Becken fasst 100 m³. Weißt du dann, wie viel Wasser nach 9 Stunden darin ist?'] });
@@ -245,15 +172,10 @@ const SCHRITTE = [
         loese() { alle(); return { wert: 30, text: '30 + 10 + 6 − 16 = 30. Es sind wieder 30 m³.' }; } });
     } },
   ] },
-  { id: 'film', kurz: 'Video und Wissen', art: 'rot', aufgaben: [
+  { id: 'film', kurz: 'Wissen', art: 'rot', aufgaben: [ // kein Video zu diesem Kasten (Andreas 26.12.2026); Kennung bleibt wegen des Speicherstands
     { titel: 'Wie viel ist dazugekommen, und wie viel ist da?', neu: 'Das Gefundene bekommt Namen: Änderungsrate, Bestand, orientierter Flächeninhalt.', baue(k) {
-      k.text('Das Video hält dreimal an und stellt dir eine Frage. Danach öffnet sich der Wissenskasten.');
-      const f = document.createElement('div'), w = document.createElement('div'); k.root.append(f, w);
-      f.insertAdjacentHTML('afterend', '<p class="leise" style="margin-top:10px">Platzhalter für den Test: stumm, nach dem Sprechskript zu Video 1. Später steht hier das gesprochene Video.</p>');
-      const auf = () => { w.innerHTML = wissen(); wissenBilder(w); };
-      if (k.merk.video) auf();
-      k.film = film(f, VIDEO1, videoBild1, { gesehen: k.merk.video, onEnde() { if (!w.innerHTML) { auf(); w.firstElementChild.classList.add('auf'); } k.merke('video', true); k.fertig('Der Wissenskasten bleibt ab jetzt offen. Du musst beim ersten Lesen nicht alles behalten.'); } });
-      if (k.merk.video) k.fertig('Das Video hast du schon gesehen.');
+      k.root.innerHTML = wissen(); wissenBilder(k.root);
+      k.fertig('');
     } },
   ] },
   { id: 'beide', kurz: 'Zwei Graphen', aufgaben: [
