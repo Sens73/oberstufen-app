@@ -13,7 +13,7 @@ function system({ W, H, x: [x0, x1], y: [y0, y1], xs, ys, xl, yl, gx = 1, gy = 1
   for (let v = y0; v <= y1 + 1e-9; v += gy) g += `<path d="M${X(x0)} ${Y(v)}H${X(x1)}"/>`;
   const hinten = `<g stroke="var(--gitter)" stroke-width="1">${g}</g>`;
   const halo = 'paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"';
-  const vorn = `<g stroke="var(--tinte)" stroke-width="1.5" fill="none"><path d="M${X(x0) - 4} ${Y(0)}H${X(x1) + 9}"/><path d="M${X(x1) + 3} ${Y(0) - 4}l7 4l-7 4"/>${ohneY ? '' : `<path d="M${X(x0)} ${Y(y0)}V${mo - 13}"/><path d="M${X(x0) - 4} ${mo - 7}l4 -7l4 7"/>`}</g>
+  const vorn = `<g stroke="var(--tinte)" stroke-width="1.2" fill="none"><path d="M${X(x0) - 4} ${Y(0)}H${X(x1) + 9}"/><path d="M${X(x1) + 3} ${Y(0) - 4}l7 4l-7 4"/>${ohneY ? '' : `<path d="M${X(x0)} ${Y(y0)}V${mo - 13}"/><path d="M${X(x0) - 4} ${mo - 7}l4 -7l4 7"/>`}</g>
     <g fill="var(--tinte)" font-size="14" ${halo}>
     ${xs.map((t) => `<text x="${X(Array.isArray(t) ? t[0] : t)}" y="${Y(0) + 18}" text-anchor="middle">${Array.isArray(t) ? t[1] : zahl(t)}</text>`).join('')}
     ${ys.map((v) => `<text x="${X(x0) - 8}" y="${Y(v) + 5}" text-anchor="end">${zahl(v)}</text>`).join('')}
@@ -28,7 +28,12 @@ const rahmen = (s, inhalt, extra = '') => `<svg viewBox="0 0 ${s.W} ${s.H}" role
 
 // Stückweise konstante Rate: [{ a, b, r }]
 const aenderung = (st, t) => st.reduce((s, q) => s + q.r * klemme(t - q.a, 0, q.b - q.a), 0);
-const stufenBild = (st, s) => `<g stroke="var(--tinte)" stroke-width="3.2" stroke-linecap="round">${st.map((q) => `<path d="M${s.X(q.a)} ${s.Y(q.r)}H${s.X(q.b)}"/>`).join('')}</g>`;
+const stufenBild = (st, s) => `<g stroke="var(--graph)" stroke-width="2.2" stroke-linecap="round">${st.map((q) => `<path d="M${s.X(q.a)} ${s.Y(q.r)}H${s.X(q.b)}"/>`).join('')}</g>${sprungstellen(st, s)}`;
+// Sprungstelle: leerer Kreis, wo der alte Abschnitt endet, voller Punkt, wo der neue beginnt. So gehört zu jeder Stelle genau ein Funktionswert.
+const sprungstellen = (st, s) => st.slice(1).map((q, i) => {
+  const p = st[i], x = s.X(q.a); if (p.b !== q.a || p.r === q.r) return '';
+  return `<circle cx="${x}" cy="${s.Y(p.r)}" r="3.6" fill="#fff" stroke="var(--graph)" stroke-width="1.6"/><circle cx="${x}" cy="${s.Y(q.r)}" r="4.4" fill="var(--graph)"/>`;
+}).join('');
 const rechteck = (s, a, b, r, art) => { const y = Math.min(s.Y(0), s.Y(r)), h = Math.abs(s.Y(0) - s.Y(r)); return `<rect x="${s.X(a)}" y="${y}" width="${s.X(b) - s.X(a)}" height="${h}" ${art}/>`; };
 // Flächen bis zur Stelle t; grund: bis dorthin ist alles schon zart gefärbt
 function flaechen(st, t, s, grund = 0) {
@@ -130,12 +135,14 @@ const glatt = (st) => (t) => {
   const [a, p, m] = st[i], [b, q, n] = st[i + 1], h = b - a, u = (t - a) / h;
   return (1 + 2 * u) * (1 - u) ** 2 * p + u * (1 - u) ** 2 * h * m + u * u * (3 - 2 * u) * q + u * u * (u - 1) * h * n;
 };
-const linie = (d, f = 'var(--tinte)', b = 3.2, rest = '') => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${b}" stroke-linejoin="round" ${rest}/>`;
+const linie = (d, f = 'var(--graph)', b = 2.2, rest = '') => `<path d="${d}" fill="none" stroke="${f}" stroke-width="${b}" stroke-linejoin="round" ${rest}/>`;
 const graph = (f, a, b, s, farbe, breit) => linie(kurve(f, a, b, s, (b - a) / 90), farbe, breit);
-// Fläche zwischen Graph und Achse, oberhalb blau, unterhalb orange schraffiert
-const flaecheUnter = (f, a, b, s) => [[Math.max, 'fill="var(--blau)" fill-opacity=".2"'], [Math.min, 'fill="url(#weg-muster)"']].map(([m, art]) => {
+// Fläche zwischen Graph und Achse, oberhalb blau, unterhalb orange schraffiert.
+// neutral: beides grau, wenn das Vorzeichen erst zu finden ist (wie in den Übungen 3.4 und 3.6 der Serie)
+const GRAUFLAECHE = 'fill="var(--graph)" fill-opacity=".16"';
+const flaecheUnter = (f, a, b, s, neutral = false) => [[Math.max, 'fill="var(--blau)" fill-opacity=".2"'], [Math.min, 'fill="url(#weg-muster)"']].map(([m, farbe]) => {
   let da = false; const g = (x) => { const v = m(f(x), 0); if (Math.abs(v) > 1e-6) da = true; return v; }, d = kurve(g, a, b, s, (b - a) / 240);
-  return da ? `<path d="${d}L${s.X(b)} ${s.Y(0)}L${s.X(a)} ${s.Y(0)}Z" ${art}/>` : '';
+  return da ? `<path d="${d}L${s.X(b)} ${s.Y(0)}L${s.X(a)} ${s.Y(0)}Z" ${neutral ? GRAUFLAECHE : farbe}/>` : '';
 }).join('');
 const strecken = (pt) => (t) => { let i = 0; while (i < pt.length - 2 && t > pt[i + 1][0]) i++; const [a, p] = pt[i], [b, q] = pt[i + 1]; return p + (q - p) * (t - a) / (b - a); };
 // Kleinster und größter Funktionswert in [u; v], dazu die Stelle

@@ -1,12 +1,12 @@
 /* Farben und Formen wie in der Oberstufen-App (kurs.css): Mintgrund, Grün, runde weiße Karten.
-   Rollen in den Bildern: Schwarz = gegeben, Blau = kommt dazu, Orange mit Schraffur = fließt ab, Dunkelgrau = Merkstelle, Grün = Ergebnis. */
+   Rollen in den Bildern: Schwarz = Achsen, Anthrazit (dünn) = Graph, Blau = kommt dazu, Orange mit Schraffur = fließt ab, Dunkelgrau = Merkstelle, Grün = Ergebnis. */
 :root {
   color-scheme: light;
   --green: #176b4d; --green-dark: #2f7055; --green-soft: #e7f4ed; --green-pale: #f2f9f5; --teal: #67b99a;
   --orange: #c85f12; --orange-soft: #fdeee2; --rotbraun: #a8432c; --rotbraun-soft: #fbefec;
   --gold-soft: #fff4d8; --gold: #7a5a00;
   --ink: #24473b; --muted: #55695f; --linie: #dfe9e3; --grund: #f3f8f5;
-  --blau: #095ae8; --abfluss: #f0882a; --abfluss-text: #ad4c05; --marke: #46504b; --tinte: #1b1f1d; --gitter: #dde3e0;
+  --blau: #095ae8; --abfluss: #f0882a; --abfluss-text: #ad4c05; --marke: #46504b; --tinte: #1b1f1d; --graph: #454d55; --gitter: #dde3e0;
   --schatten: 0 8px 20px rgba(18, 79, 57, .08);
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -204,12 +204,13 @@ details ul { padding-left: 22px; margin: 0; } details li + li { margin-top: 6px;
 #zur-app { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0 0 -4px; padding: 0 4px; color: var(--green); font-weight: 600; text-decoration: none; }
 #zurueck:not([hidden]) + #zur-app { display: none; }
 
-/* Wissenskasten Abschnitt 1: Farben der Formel wie im Bild (gehört ans Ende von stil.css) */
-.formel .anfang { color: var(--green); } .formel .zu { color: var(--blau); } .formel .ab { color: var(--abfluss-text); }
-
 /* Eingebettete Videos */
 .yt { margin: 14px 0; } .yt figcaption { font-weight: 600; color: var(--green); margin-bottom: 6px; } .yt div { position: relative; padding-top: 56.25%; background: #10231b; border-radius: 16px; overflow: hidden; } .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* Kärtchen: ein benutztes Kärtchen lässt einen blassen Platz zurück, bleibt aber benutzbar */
 .karte-teil.benutzt { background: transparent; border-style: dashed; border-bottom-width: 2px; opacity: .38; }
 .term + .vorrat { margin-top: 30px; } .term:has(+ .vorrat[hidden]) { margin-bottom: 22px; }
+
+/* Wissenskästen (27.12.2026): Fachbegriffe kursiv in Rotbraun statt fett, Farben im Text und in der Formel wie im Bild */
+.wissen .begriff { font-style: italic; color: color-mix(in srgb, var(--rotbraun) 85%, #000); }
+.wissen .anfang { color: var(--green); } .wissen .zu { color: var(--blau); } .wissen .ab { color: var(--abfluss-text); }

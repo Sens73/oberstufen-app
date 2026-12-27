@@ -17,10 +17,10 @@ function seeAufgabe(k, { start, bewegt }) {
   const [g] = szene(k, false); let t = start, faerben = false, nachher = false, unten = false;
   const sys = () => system({ W: breite(g), H: breite(g) < SCHMAL ? 250 : 285, mo: 50, x: [0, 24], y: [-4, 7], xs: [4, 8, 12, 16, 20, 24], ys: [-2, 2, 4, 6], xl: 'Uhrzeit', yl: 'Änderungsrate in 1000 m³/h', gx: 2, mu: 28, mr: 24 });
   const zeichne = () => {
-    const s = sys(), bis = unten ? 24 : t; let bild = rahmen(s, `${faerben ? seeFlaeche(0, Math.min(bis, 14), s, true) + (bis > 14 ? seeFlaeche(14, bis, s, false) : '') : ''}<path d="${kurve(seeRate, 0, 24, s)}" fill="none" stroke="var(--tinte)" stroke-width="3.2"/>${s.vorn}${schieber(s, t, { farbe: nachher ? 'var(--green)' : 'var(--blau)', text: uhr(t), griff: !nachher })}`);
+    const s = sys(), bis = unten ? 24 : t; let bild = rahmen(s, `${faerben ? seeFlaeche(0, Math.min(bis, 14), s, true) + (bis > 14 ? seeFlaeche(14, bis, s, false) : '') : ''}<path d="${kurve(seeRate, 0, 24, s)}" fill="none" stroke="var(--graph)" stroke-width="2.2"/>${s.vorn}${schieber(s, t, { farbe: nachher ? 'var(--green)' : 'var(--blau)', text: uhr(t), griff: !nachher })}`);
     if (unten) {
       const f = system({ W: s.W, H: 200, x: [0, 24], y: [0, 60], xs: [4, 8, 12, 16, 20, 24], ys: [], xl: 'Uhrzeit', yl: 'Wassermenge im See', gx: 2, gy: 10, mr: 24 });
-      bild += rahmen(f, `<path d="${kurve((x) => SEE[Math.round(x * 10)] + 4, 0, 24, f)}" fill="none" stroke="var(--green)" stroke-width="3.6"/>${f.vorn}<path d="M${f.X(14)} 0V${f.Y(0)}" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="${f.X(14)}" cy="${f.Y(SEE[140] + 4)}" r="6.5" fill="var(--green)"/>`);
+      bild += rahmen(f, `<path d="${kurve((x) => SEE[Math.round(x * 10)] + 4, 0, 24, f)}" fill="none" stroke="var(--graph)" stroke-width="2.2"/>${f.vorn}<path d="M${f.X(14)} 0V${f.Y(0)}" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="${f.X(14)}" cy="${f.Y(SEE[140] + 4)}" r="6.5" fill="var(--green)"/>`);
     }
     g.innerHTML = bild;
   };
@@ -187,8 +187,8 @@ const SCHRITTE = [
       const zeichne = () => {
         const s = beckenSystem(o, 9), q = BECKEN[betont]; o.innerHTML = rahmen(s, `${flaechen(BECKEN, 9, s)}${q ? rechteck(s, q.a, q.b, q.r, 'fill="none" stroke="var(--marke)" stroke-width="3"') : ''}${stufenBild(BECKEN, s)}${s.vorn}${fertig ? inhalte(BECKEN, 9, s) : ''}`);
         const f = su(), pt = [[0, 6], ...zeiten.map((t, i) => [t, y[i]])];
-        u.innerHTML = rahmen(f, `${f.vorn}${pt.slice(1).map((q, i) => `<path d="M${f.X(pt[i][0])} ${f.Y(pt[i][1])}L${f.X(q[0])} ${f.Y(q[1])}" stroke="${i === falsch ? 'var(--marke)' : 'var(--green)'}" stroke-width="3.6" ${i === falsch ? 'stroke-dasharray="8 6"' : ''}/>`).join('')}
-          <circle cx="${f.X(0)}" cy="${f.Y(6)}" r="6" fill="var(--tinte)"/>${zeiten.map((t, i) => `<g class="griff hoch" data-g="${i}" tabindex="${fertig ? -1 : 0}" role="slider" aria-label="Wassermenge nach ${t} Stunden" aria-valuenow="${y[i]}" aria-valuemin="0" aria-valuemax="25"><circle cx="${f.X(t)}" cy="${f.Y(y[i])}" r="24" fill="transparent"/><circle class="ring" cx="${f.X(t)}" cy="${f.Y(y[i])}" r="${fertig ? 7 : 13}" fill="${fertig ? 'var(--green)' : '#fff'}" stroke="var(--green)" stroke-width="3"/>${marke(klemme(f.X(t), 30, f.W - 44) + (i === 2 ? 0 : 34), f.Y(y[i]) + (y[i] < 4 ? -26 : i === 2 ? -28 : 20), `${y[i]}`, 'var(--green)')}</g>`).join('')}`);
+        u.innerHTML = rahmen(f, `${f.vorn}${pt.slice(1).map((q, i) => `<path d="M${f.X(pt[i][0])} ${f.Y(pt[i][1])}L${f.X(q[0])} ${f.Y(q[1])}" stroke="${i === falsch ? 'var(--marke)' : 'var(--graph)'}" stroke-width="${i === falsch ? 3.6 : 2.2}" ${i === falsch ? 'stroke-dasharray="8 6"' : ''}/>`).join('')}
+          <circle cx="${f.X(0)}" cy="${f.Y(6)}" r="6" fill="var(--graph)"/>${zeiten.map((t, i) => `<g class="griff hoch" data-g="${i}" tabindex="${fertig ? -1 : 0}" role="slider" aria-label="Wassermenge nach ${t} Stunden" aria-valuenow="${y[i]}" aria-valuemin="0" aria-valuemax="25"><circle cx="${f.X(t)}" cy="${f.Y(y[i])}" r="24" fill="transparent"/><circle class="ring" cx="${f.X(t)}" cy="${f.Y(y[i])}" r="${fertig ? 7 : 13}" fill="${fertig ? 'var(--green)' : '#fff'}" stroke="var(--green)" stroke-width="3"/>${marke(klemme(f.X(t), 30, f.W - 44) + (i === 2 ? 0 : 34), f.Y(y[i]) + (y[i] < 4 ? -26 : i === 2 ? -28 : 20), `${y[i]}`, 'var(--green)')}</g>`).join('')}`);
       };
       passe(d, zeichne); let zieht = null;
       const setze = (i, v) => { v = klemme(Math.round(v), 0, 25); if (v === y[i]) return; y[i] = v; falsch = -1; zeichne(); p.aendern(); };
@@ -208,7 +208,7 @@ const SCHRITTE = [
       const d = document.createElement('div'); d.className = 'szene'; d.innerHTML = '<div></div><div></div>'; k.root.append(d);
       passe(d, () => { const s = beckenSystem(d.children[0], 9); d.children[0].innerHTML = rahmen(s, `${stufenBild(BECKEN, s)}${s.vorn}${schieber(s, 5, GRAU)}`);
         const f = system({ W: s.W, H: 210, x: [0, 9], y: [0, 25], xs: [2, 5, 9], ys: [5, 10, 15, 20, 25], xl: 't in h', yl: 'Wassermenge in m³', gy: 5, mr: 30 });
-        d.children[1].innerHTML = rahmen(f, `<path d="M${f.X(0)} ${f.Y(6)}L${f.X(2)} ${f.Y(16)}L${f.X(5)} ${f.Y(22)}L${f.X(9)} ${f.Y(6)}" fill="none" stroke="var(--green)" stroke-width="3.6"/>${f.vorn}${schieber(f, 5, GRAU)}`); });
+        d.children[1].innerHTML = rahmen(f, `<path d="M${f.X(0)} ${f.Y(6)}L${f.X(2)} ${f.Y(16)}L${f.X(5)} ${f.Y(22)}L${f.X(9)} ${f.Y(6)}" fill="none" stroke="var(--graph)" stroke-width="2.2"/>${f.vorn}${schieber(f, 5, GRAU)}`); });
       auswahl(k, { wahl: ['Weil die Pumpe nicht alles Wasser abpumpt.', 'Weil die Pumpe für jeden Kubikmeter Zeit braucht.', 'Weil die Pumpe immer gleich schnell arbeitet.'], ok: 1,
         texte: ['Angenommen, sie pumpt das Becken ganz leer. Springt der untere Graph dann?', '', 'Angenommen, sie arbeitet mal schneller und mal langsamer. Springt der untere Graph dann?'] });
     } },
@@ -237,9 +237,9 @@ const SCHRITTE = [
     { titel: 'Welcher Bestand gehört zu dieser Änderungsrate?', neu: 'Prüft Schritt 5, auch bei Änderungsrate 0.', baue(k) {
       const [g] = szene(k, false), R = [{ a: 0, b: 3, r: 2 }, { a: 3, b: 5, r: 0 }, { a: 5, b: 7, r: -3 }];
       const kl = (y) => system({ W: 220, H: 170, x: [0, 7], y, xs: [3, 5, 7], ys: [], xl: '', yl: 'Bestand', ml: 30, mr: 16 });
-      passe(g, () => { const s = system({ W: breite(g), H: 215, x: [0, 7], y: [-4, 3], xs: [3, 5, 7], ys: [-3, 2], xl: 't', yl: 'Änderungsrate', mr: 24, mu: 16 }); g.innerHTML = rahmen(s, `${stufenBild(R, s)}${s.vorn}`); });
-      const f = kl([0, 15]), linie = (p) => rahmen(f, `<path d="${p.map(([x, y], i) => `${i ? 'L' : 'M'}${f.X(x)} ${f.Y(y)}`).join('')}" fill="none" stroke="var(--green)" stroke-width="4" stroke-linejoin="round"/>${f.vorn}`);
-      const h = kl([0, 15]), stufen = rahmen(h, `<g stroke="var(--green)" stroke-width="4">${[[0, 3, 12], [3, 5, 7], [5, 7, 2]].map(([a, b, y]) => `<path d="M${h.X(a)} ${h.Y(y)}H${h.X(b)}"/>`).join('')}</g>${h.vorn}`);
+      passe(g, () => { const s = system({ W: breite(g), H: 215, x: [0, 7], y: [-4, 3], xs: [3, 5, 7], ys: [-3, 2], xl: 't', yl: 'Änderungsrate', mr: 24, mu: 16 }); g.innerHTML = rahmen(s, `${s.vorn}${stufenBild(R, s)}`); });
+      const f = kl([0, 15]), linie = (p) => rahmen(f, `<path d="${p.map(([x, y], i) => `${i ? 'L' : 'M'}${f.X(x)} ${f.Y(y)}`).join('')}" fill="none" stroke="var(--graph)" stroke-width="2.2" stroke-linejoin="round"/>${f.vorn}`);
+      const h = kl([0, 15]), stufen = rahmen(h, `${stufenBild([{ a: 0, b: 3, r: 12 }, { a: 3, b: 5, r: 7 }, { a: 5, b: 7, r: 2 }], h)}${h.vorn}`);
       auswahl(k, { quer: true, ohneHilfe: true, wahl: [linie([[0, 2], [3, 8], [5, 8], [7, 14]]), linie([[0, 2], [3, 8], [5, 8], [7, 2]]), stufen], ok: 1,
         texte: ['Was macht ein Bestand, solange die Änderungsrate −3 ist?', '', 'Was macht ein Bestand, solange die Änderungsrate 2 ist?'] });
     } },
@@ -256,31 +256,32 @@ const SCHRITTE = [
 
 /* ---------- Wissen ---------- */
 const wissen = () => `<div class="wissen"><h3>Änderungsrate und Bestand</h3>
-  <div class="spalten"><div><h4>Was ist eine Änderungsrate, was ist ein Bestand?</h4><p>Die <b>Änderungsrate</b> <em>f(x)</em> gibt an, wie schnell sich eine Größe ändert, zum Beispiel in m³/h.</p><p>Der <b>Bestand</b> <em>F(x)</em> gibt an, wie viel von dieser Größe vorhanden ist, zum Beispiel in m³.</p>
-  <h4>Was hat die Fläche mit dem Bestand zu tun?</h4><p>Der <b>orientierte Flächeninhalt</b> zwischen dem Graphen der Änderungsrate und der <em>x</em>-Achse gibt an, um wie viel sich der Bestand ändert.</p><p>Fläche <b>oberhalb</b> der <em>x</em>-Achse:<br>positiv, der Bestand nimmt zu.</p><p>Fläche <b>unterhalb</b> der <em>x</em>-Achse:<br>negativ, der Bestand nimmt ab.</p><p><b>Einheit:</b> m³/h · h = m³</p></div>
+  <div class="spalten"><div><h4>Was ist eine Änderungsrate, was ist ein Bestand?</h4><p>Die <i class="begriff">Änderungsrate</i> <em>f(x)</em> gibt an, wie schnell sich eine Größe ändert, zum Beispiel in m³/h.</p><p>Der <i class="begriff">Bestand</i> <em>F(x)</em> gibt an, wie viel von dieser Größe vorhanden ist, zum Beispiel in m³.</p>
+  <h4>Was hat die Fläche mit dem Bestand zu tun?</h4><p>Der <i class="begriff">orientierte Flächeninhalt</i> zwischen dem Graphen der Änderungsrate und der <em>x</em>-Achse gibt an, um wie viel sich der Bestand ändert.</p><p>Fläche <span class="zu">oberhalb</span> der <em>x</em>-Achse:<br>positiv, der Bestand nimmt zu.</p><p>Fläche <span class="ab">unterhalb</span> der <em>x</em>-Achse:<br>negativ, der Bestand nimmt ab.</p><p><i>Einheit:</i> m³/h · h = m³</p></div>
   <div class="bild2"></div></div>
   <h4>So berechnest du den neuen Bestand</h4>
   <div class="formel">${breitGenug() ? '<span>neuer Bestand</span><span>=</span><span class="anfang">Anfangsbestand</span><span>+</span><span class="zu">Zunahme</span><span>−</span><span class="ab">Abnahme</span><em>F(b)</em><span>=</span><em class="anfang">F(a)</em><span>+</span><em class="zu">A₁ + A₂</em><span>−</span><em class="ab">A₃</em>'
     : '<span></span><span>neuer Bestand</span><em>F(b)</em><span>=</span><span class="anfang">Anfangsbestand</span><em class="anfang">F(a)</em><span>+</span><span class="zu">Zunahme</span><em class="zu">A₁ + A₂</em><span>−</span><span class="ab">Abnahme</span><em class="ab">A₃</em>'}</div>
-  <p><b>Beachte:</b> Der Graph der Änderungsrate verrät nur die Änderung. Den Anfangsbestand muss man zusätzlich kennen.</p></div>`;
-/* Ein Bild für beide Diagramme, damit die gestrichelten Linien durchlaufen. Beide im selben Maßstab:
+  <p><i>Beachte:</i> Der Graph der Änderungsrate verrät nur die Änderung. Den Anfangsbestand muss man zusätzlich kennen.</p></div>`;
+/* Ein Bild für beide Diagramme: An jeder Sprungstelle läuft eine gestrichelte Linie über den Flächen bis zur
+   unteren x-Achse durch. Beide Diagramme im selben Maßstab:
    Die Stufenhöhen 1,5 | 0,75 | −1 sind genau die Steigungen unten (F: 1, 4, 4,75, 2,75). */
 function wissenBilder(w) {
-  const X = (x) => 48 + 50 * x, O = (y) => 108 - 40 * y, U = (y) => 424 - 40 * y;
+  const X = (x) => 48 + 50 * x, O = (y) => 108 - 40 * y, U = (y) => 466 - 40 * y;
   const st = [{ a: 0, b: 2, r: 1.5 }, { a: 2, b: 3, r: .75 }, { a: 3, b: 5, r: -1 }], F = [[0, 1], [2, 4], [3, 4.75], [5, 2.75]];
   const text = (x, y, t, mehr = '') => `<text x="${x}" y="${y}" font-size="15" fill="var(--tinte)" ${mehr}>${t}</text>`;
-  const achsen = (Y, unten, oben, name) => `<g stroke="var(--tinte)" stroke-width="1.6" fill="none"><path d="M38 ${Y(0)}H336M329 ${Y(0) - 5}l8 5l-8 5"/><path d="M48 ${unten}V${oben}M43 ${oben + 8}l5 -8l5 8"/></g>${text(60, oben + 9, name)}${text(334, Y(0) + 20, 'x', 'text-anchor="middle"')}${text(38, Y(0) + 18, 'a', 'text-anchor="middle"')}`;
-  w.querySelector('.bild2').innerHTML = `<svg viewBox="0 0 346 452" role="img" aria-label="Oben die Änderungsrate f mit drei Stufen: zwei Flächen oberhalb der x-Achse, plus A1 und plus A2, und eine Fläche unterhalb, minus A3. Darunter der Bestand F: Er beginnt bei F(a), steigt erst steil, dann flacher und fällt danach bis F(b).">
+  const achsen = (Y, unten, oben, name) => `<g stroke="var(--tinte)" stroke-width="1.2" fill="none"><path d="M38 ${Y(0)}H336M329 ${Y(0) - 5}l8 5l-8 5"/><path d="M48 ${unten}V${oben}M43 ${oben + 8}l5 -8l5 8"/></g>${text(60, oben + 9, name)}${text(334, Y(0) + 20, 'x', 'text-anchor="middle"')}${text(38, Y(0) + 18, 'a', 'text-anchor="middle"')}`;
+  w.querySelector('.bild2').innerHTML = `<svg viewBox="0 0 346 494" role="img" aria-label="Oben die Änderungsrate f mit drei Stufen: zwei Flächen oberhalb der x-Achse, plus A1 und plus A2, und eine Fläche unterhalb, minus A3. Darunter der Bestand F: Er beginnt bei F(a), steigt erst steil, dann flacher und fällt danach bis F(b).">
     <defs><pattern id="wk1-schraffur" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="var(--abfluss)" stroke-width="2.4" stroke-opacity=".6"/></pattern></defs>
     ${st.map((q) => { const p = `x="${X(q.a)}" y="${O(Math.max(q.r, 0))}" width="${X(q.b) - X(q.a)}" height="${40 * Math.abs(q.r)}"`; return q.r > 0 ? `<rect ${p} fill="var(--blau)" fill-opacity=".2"/>` : `<rect ${p} fill="var(--abfluss)" fill-opacity=".2"/><rect ${p} fill="url(#wk1-schraffur)"/>`; }).join('')}
-    <g stroke="#8a948f" stroke-width="1.4" stroke-dasharray="5 4">${[[2, 1.5], [3, .75], [5, 0]].map(([x, y]) => `<path d="M${X(x)} ${O(y)}V${U(0)}"/>`).join('')}</g>
-    ${achsen(O, 162, 14, 'Änderungsrate f')}${achsen(U, 434, 204, 'Bestand F')}
-    <g stroke="var(--tinte)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">${st.map((q) => `<path d="M${X(q.a)} ${O(q.r)}H${X(q.b)}"/>`).join('')}<path d="M${F.map(([x, y]) => `${X(x)} ${U(y)}`).join('L')}"/></g>
+    <g stroke="#6d7780" stroke-width="1.4" stroke-dasharray="5 4">${[[2, 1.5], [3, .75], [5, 0]].map(([x, y]) => `<path d="M${X(x)} ${O(y)}V${U(0)}"/>`).join('')}</g>
+    ${achsen(O, 162, 14, 'Änderungsrate f')}${achsen(U, 476, 246, 'Bestand F')}
+    ${stufenBild(st, { X, Y: O })}<path d="M${F.map(([x, y]) => `${X(x)} ${U(y)}`).join('L')}" fill="none" stroke="var(--graph)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="${X(1)}" y="${O(.75) + 6}" text-anchor="middle" font-size="17" font-weight="600" fill="var(--blau)">+A₁</text>
     <text x="${X(2.5)}" y="${O(.375) + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--blau)">+A₂</text>
     ${marke(X(4), O(-.5), '−A₃', 'var(--abfluss-text)')}
     ${text(X(5), O(0) - 7, 'b', 'text-anchor="middle"')}${text(X(5), U(0) + 18, 'b', 'text-anchor="middle"')}
-    <path d="M${X(0)} ${U(0)}V${U(1)}" stroke="var(--green)" stroke-width="6"/><circle cx="${X(0)}" cy="${U(1)}" r="5" fill="var(--green)"/><circle cx="${X(5)}" cy="${U(2.75)}" r="5" fill="var(--tinte)"/>
+    <path d="M${X(0)} ${U(0)}V${U(1)}" stroke="var(--green)" stroke-width="6"/><circle cx="${X(0)}" cy="${U(1)}" r="5" fill="var(--green)"/><circle cx="${X(5)}" cy="${U(2.75)}" r="5" fill="var(--graph)"/>
     <text x="${X(0) - 8}" y="${U(.75) + 5}" text-anchor="end" font-size="15" font-weight="600" fill="var(--green)">F(a)</text>${text(X(5) + 5, U(2.75) - 10, 'F(b)')}</svg>`;
 }
 
