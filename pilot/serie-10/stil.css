@@ -203,3 +203,6 @@ details ul { padding-left: 22px; margin: 0; } details li + li { margin-top: 6px;
 /* Einbau in die Oberstufen-App: Rückweg auf der Übersicht; in den Teilen führt „‹ Übersicht“ zurück */
 #zur-app { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0 0 -4px; padding: 0 4px; color: var(--green); font-weight: 600; text-decoration: none; }
 #zurueck:not([hidden]) + #zur-app { display: none; }
+
+/* Wissenskasten Abschnitt 1: Farben der Formel wie im Bild (gehört ans Ende von stil.css) */
+.formel .anfang { color: var(--green); } .formel .zu { color: var(--blau); } .formel .ab { color: var(--abfluss-text); }
