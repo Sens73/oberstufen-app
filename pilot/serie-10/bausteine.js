@@ -134,6 +134,7 @@ const GRAU = { farbe: 'var(--marke)', griff: false };
 
 // Gesprochene Videos: YouTube, nicht gelistet, eingebettet wie in den übrigen Serien (kurs/werkzeug.js). Fehlt eines, steht der Platzhalter da.
 const VIDEOS = {
+  'Video 0': { id: 'QENawoEXfKY', titel: 'Einstieg: Von der Änderung zum Bestand' },
   'Video 1.1': { id: 'uoePBtgRsMw', titel: 'Video zu Beispiel 1.1: Follower' },
   'Video 1.2': { id: 'h_WfOdIGb1Y', titel: 'Video zu Beispiel 1.2: Fahrradfahrt' },
 };
