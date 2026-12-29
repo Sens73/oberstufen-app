@@ -214,3 +214,9 @@ details ul { padding-left: 22px; margin: 0; } details li + li { margin-top: 6px;
 /* Wissenskästen (27.12.2026): Fachbegriffe kursiv in Rotbraun statt fett, Farben im Text und in der Formel wie im Bild */
 .wissen .begriff { font-style: italic; color: color-mix(in srgb, var(--rotbraun) 85%, #000); }
 .wissen .anfang { color: var(--green); } .wissen .zu { color: var(--blau); } .wissen .ab { color: var(--abfluss-text); }
+
+/* Wissenskasten als Bild */
+.kasten { display: block; margin: 6px 0 16px; } .kasten img { display: block; width: 100%; height: auto; }
+@media (max-width: 640px) { .kasten { margin-inline: -14px; } }
+/* Handy quer: Knopf neben statt auf dem Bild */
+@media (max-height: 500px) and (orientation: landscape) { .m-gross-sichern { left: auto !important; right: calc(12px + env(safe-area-inset-right)); transform: none !important; width: 104px; padding: 8px !important; font-size: 14px !important; } }

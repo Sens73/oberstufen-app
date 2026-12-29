@@ -174,7 +174,7 @@ const SCHRITTE = [
   ] },
   { id: 'film', kurz: 'Wissen', art: 'rot', aufgaben: [ // kein Video zu diesem Kasten (Andreas 26.12.2026); Kennung bleibt wegen des Speicherstands
     { titel: 'Wie viel ist dazugekommen, und wie viel ist da?', neu: 'Das Gefundene bekommt Namen: Änderungsrate, Bestand, orientierter Flächeninhalt.', baue(k) {
-      k.root.innerHTML = wissen(); wissenBilder(k.root);
+      k.root.innerHTML = kasten('wissen1', 'Wissensbox Änderungsrate und Bestand', [2201, 1618]);
       k.fertig('');
     } },
   ] },
@@ -253,37 +253,6 @@ const SCHRITTE = [
     } },
   ] },
 ];
-
-/* ---------- Wissen ---------- */
-const wissen = () => `<div class="wissen"><h3>Änderungsrate und Bestand</h3>
-  <div class="spalten"><div><h4>Was ist eine Änderungsrate, was ist ein Bestand?</h4><p>Die <i class="begriff">Änderungsrate</i> <em>f(x)</em> gibt an, wie schnell sich eine Größe ändert, zum Beispiel in m³/h.</p><p>Der <i class="begriff">Bestand</i> <em>F(x)</em> gibt an, wie viel von dieser Größe vorhanden ist, zum Beispiel in m³.</p>
-  <h4>Was hat die Fläche mit dem Bestand zu tun?</h4><p>Der <i class="begriff">orientierte Flächeninhalt</i> zwischen dem Graphen der Änderungsrate und der <em>x</em>-Achse gibt an, um wie viel sich der Bestand ändert.</p><p>Fläche <span class="zu">oberhalb</span> der <em>x</em>-Achse:<br>positiv, der Bestand nimmt zu.</p><p>Fläche <span class="ab">unterhalb</span> der <em>x</em>-Achse:<br>negativ, der Bestand nimmt ab.</p><p><i>Einheit:</i> m³/h · h = m³</p></div>
-  <div class="bild2"></div></div>
-  <h4>So berechnest du den neuen Bestand</h4>
-  <div class="formel">${breitGenug() ? '<span>neuer Bestand</span><span>=</span><span class="anfang">Anfangsbestand</span><span>+</span><span class="zu">Zunahme</span><span>−</span><span class="ab">Abnahme</span><em>F(b)</em><span>=</span><em class="anfang">F(a)</em><span>+</span><em class="zu">A₁ + A₂</em><span>−</span><em class="ab">A₃</em>'
-    : '<span></span><span>neuer Bestand</span><em>F(b)</em><span>=</span><span class="anfang">Anfangsbestand</span><em class="anfang">F(a)</em><span>+</span><span class="zu">Zunahme</span><em class="zu">A₁ + A₂</em><span>−</span><span class="ab">Abnahme</span><em class="ab">A₃</em>'}</div>
-  <p><i>Beachte:</i> Der Graph der Änderungsrate verrät nur die Änderung. Den Anfangsbestand muss man zusätzlich kennen.</p></div>`;
-/* Ein Bild für beide Diagramme: An jeder Sprungstelle läuft eine gestrichelte Linie über den Flächen bis zur
-   unteren x-Achse durch. Beide Diagramme im selben Maßstab:
-   Die Stufenhöhen 1,5 | 0,75 | −1 sind genau die Steigungen unten (F: 1, 4, 4,75, 2,75). */
-function wissenBilder(w) {
-  const X = (x) => 48 + 50 * x, O = (y) => 108 - 40 * y, U = (y) => 466 - 40 * y;
-  const st = [{ a: 0, b: 2, r: 1.5 }, { a: 2, b: 3, r: .75 }, { a: 3, b: 5, r: -1 }], F = [[0, 1], [2, 4], [3, 4.75], [5, 2.75]];
-  const text = (x, y, t, mehr = '') => `<text x="${x}" y="${y}" font-size="15" fill="var(--tinte)" ${mehr}>${t}</text>`;
-  const achsen = (Y, unten, oben, name) => `<g stroke="var(--tinte)" stroke-width="1.2" fill="none"><path d="M38 ${Y(0)}H336M329 ${Y(0) - 5}l8 5l-8 5"/><path d="M48 ${unten}V${oben}M43 ${oben + 8}l5 -8l5 8"/></g>${text(60, oben + 9, name)}${text(334, Y(0) + 20, 'x', 'text-anchor="middle"')}${text(38, Y(0) + 18, 'a', 'text-anchor="middle"')}`;
-  w.querySelector('.bild2').innerHTML = `<svg viewBox="0 0 346 494" role="img" aria-label="Oben die Änderungsrate f mit drei Stufen: zwei Flächen oberhalb der x-Achse, plus A1 und plus A2, und eine Fläche unterhalb, minus A3. Darunter der Bestand F: Er beginnt bei F(a), steigt erst steil, dann flacher und fällt danach bis F(b).">
-    <defs><pattern id="wk1-schraffur" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="var(--abfluss)" stroke-width="2.4" stroke-opacity=".6"/></pattern></defs>
-    ${st.map((q) => { const p = `x="${X(q.a)}" y="${O(Math.max(q.r, 0))}" width="${X(q.b) - X(q.a)}" height="${40 * Math.abs(q.r)}"`; return q.r > 0 ? `<rect ${p} fill="var(--blau)" fill-opacity=".2"/>` : `<rect ${p} fill="var(--abfluss)" fill-opacity=".2"/><rect ${p} fill="url(#wk1-schraffur)"/>`; }).join('')}
-    <g stroke="#6d7780" stroke-width="1.4" stroke-dasharray="5 4">${[[2, 1.5], [3, .75], [5, 0]].map(([x, y]) => `<path d="M${X(x)} ${O(y)}V${U(0)}"/>`).join('')}</g>
-    ${achsen(O, 162, 14, 'Änderungsrate f')}${achsen(U, 476, 246, 'Bestand F')}
-    ${stufenBild(st, { X, Y: O })}<path d="M${F.map(([x, y]) => `${X(x)} ${U(y)}`).join('L')}" fill="none" stroke="var(--graph)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="${X(1)}" y="${O(.75) + 6}" text-anchor="middle" font-size="17" font-weight="600" fill="var(--blau)">+A₁</text>
-    <text x="${X(2.5)}" y="${O(.375) + 5}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--blau)">+A₂</text>
-    ${marke(X(4), O(-.5), '−A₃', 'var(--abfluss-text)')}
-    ${text(X(5), O(0) - 7, 'b', 'text-anchor="middle"')}${text(X(5), U(0) + 18, 'b', 'text-anchor="middle"')}
-    <path d="M${X(0)} ${U(0)}V${U(1)}" stroke="var(--green)" stroke-width="6"/><circle cx="${X(0)}" cy="${U(1)}" r="5" fill="var(--green)"/><circle cx="${X(5)}" cy="${U(2.75)}" r="5" fill="var(--graph)"/>
-    <text x="${X(0) - 8}" y="${U(.75) + 5}" text-anchor="end" font-size="15" font-weight="600" fill="var(--green)">F(a)</text>${text(X(5) + 5, U(2.75) - 10, 'F(b)')}</svg>`;
-}
 
 /* ---------- Üben ---------- */
 TEILE.push({

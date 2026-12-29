@@ -159,3 +159,6 @@ function papier(k, { bild, alt, ml, video, danach = 'Vergleiche jetzt deinen gan
 }
 const gleich = (w, soll, tol = .006) => soll.map((x, i) => (Math.abs(w[i] - x) <= (Array.isArray(tol) ? tol[i] : tol) ? -1 : i)).filter((i) => i >= 0); // Nummern der falschen Felder
 const bruch = (z, n) => `<span class="bruch"><span>${z}</span><span>${n}</span></span>`;
+
+// Wissenskasten als Bild aus der Übungsserie, Tippen öffnet die Großansicht
+const kasten = (n, alt, [w, h]) => `<a class="m-blatt-link kasten" href="bild/${n}.png?v=${BILD_STAND}"><img src="bild/${n}.png?v=${BILD_STAND}" alt="${alt}" width="${w}" height="${h}"></a>`;
