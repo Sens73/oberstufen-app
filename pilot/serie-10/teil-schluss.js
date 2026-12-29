@@ -6,7 +6,7 @@
 const LEIT = 'Leitfrage: Ein Navi im Tunnel kennt nur die Geschwindigkeit. Tabelle: nach 0, 10, 20, 30, 40, 50, 60 Sekunden 22, 22, 20, 14, 14, 18, 22 Meter pro Sekunde. a) Ort nach einer Minute, b) Messfehler eines U-Boots nach einer Woche, c) die Leitfrage beantworten.';
 const loesungDazu = (k, n) => k.root.insertAdjacentHTML('beforeend', `<div class="stapel auf">${musterloesung(`lleit-${n}`, `Leitfrage ${n})`)}</div>`);
 const LEITFRAGE = [{ id: 'leit', kurz: 'Leitfrage', art: 'orange', aufgaben: [
-  { titel: 'Wie findet man seinen Weg, ohne hinauszusehen?', neu: 'Messwerte statt Graph: Weg schätzen und selbst angeben, wie genau die Schätzung ist.', baue(k) {
+  { titel: 'Wie kennt man seine Position ohne GPS?', neu: 'Messwerte statt Graph: Weg schätzen und selbst angeben, wie genau die Schätzung ist.', baue(k) {
     k.text('Löse Teil a) auf Papier und trage deine Ergebnisse ein. Rechne dabei so: Zwischen zwei Messungen liegt die Geschwindigkeit immer zwischen den beiden Messwerten.');
     papier(k, { bild: 'leit', alt: LEIT, ml: 'lleit-a', felder: [{ vor: 'Das Auto ist etwa bei Kilometer', name: 'Kilometer', nach: '.' }, { vor: 'Gefahren ist es mindestens', name: 'mindestens Meter', nach: 'Meter' }, { vor: 'und höchstens', name: 'höchstens Meter', nach: 'Meter.' }],
       pruefe([km, u, o]) { const nein = [...(Math.abs(km - 13.5) <= .021 ? [] : [0]), ...(u === 1020 ? [] : [1]), ...(o === 1180 ? [] : [2])]; if (!nein.length) return { ok: true };
@@ -18,7 +18,7 @@ const LEITFRAGE = [{ id: 'leit', kurz: 'Leitfrage', art: 'orange', aufgaben: [
     zahlFeld(k, { vor: 'um', nach: 'Kilometer', name: 'Kilometer', pruefe(w) { if (w >= 60 && w <= 61) { loesungDazu(k, 'b'); return { ok: true }; } return { ok: false, text: w === 60480 ? 'Sind das Meter oder Kilometer?' : Math.abs(w - 8.64) < .1 ? 'Wie viele Tage hat eine Woche?' : Math.abs(w - 16.8) < .1 || Math.abs(w - 1.008) < .01 ? 'Passt die Zeiteinheit zu Metern pro Sekunde?' : 'Um wie viele Meter verrechnet sich das Boot in einer Stunde?' }; },
       hilfe: 'Wie viele Sekunden hat eine Woche? Und was kommt in jeder dieser Sekunden dazu?', loese() { loesungDazu(k, 'b'); return { wert: 60.48, text: '0,1 · 7 · 24 · 3600 = 60 480 Meter, also etwa 60 Kilometer.' }; } });
   } },
-  { titel: 'Und jetzt die Leitfrage: Was braucht man, um seinen Weg zu finden?', neu: 'Die ganze Serie in einem Satz: Änderungsrate messen, Integral bilden, Anfangsbestand kennen.', baue(k) {
+  { titel: 'Und jetzt die Leitfrage: Wie kennt man seine Position ohne GPS?', neu: 'Die ganze Serie in einem Satz: Änderungsrate messen, Integral bilden, Anfangsbestand kennen.', baue(k) {
     k.text(KARTEN_TEXT); const S = ['Geschwindigkeit und Richtung', 'das Integral', 'der Startpunkt'];
     kaertchen(k, { klasse: 'zeilen', muster: ['Ständig messen:', { art: 'wort' }, 'Daraus berechnen:', { art: 'wort' }, 'Vorher wissen:', { art: 'wort' }], vorrat: [{ art: 'wort', werte: ['das Integral', 'der Startpunkt', 'Geschwindigkeit und Richtung', 'der Zielpunkt', 'die Ableitung', 'der gefahrene Weg'] }],
       pruefe(w) { const nein = w.map((x, i) => (x === S[i] ? -1 : i)).filter((i) => i >= 0); if (!nein.length) { loesungDazu(k, 'c'); return { ok: true }; }

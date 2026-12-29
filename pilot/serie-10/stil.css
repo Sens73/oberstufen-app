@@ -181,7 +181,7 @@ sub { font-size: .7em; line-height: 0; }
 .stand { font-size: 19px; font-weight: 600; text-align: center; margin: 4px 0; max-width: none; }
 .zweier { display: grid; gap: 14px; margin: 12px 0; } @media (min-width: 600px) { .zweier { grid-template-columns: 1fr 1fr; } }
 .zweier figure { margin: 0; } .zweier figcaption { text-align: center; font-weight: 600; margin-bottom: 4px; }
-.zweier.klein figcaption { font-weight: 500; margin: 6px 0 0; color: var(--muted); } .zweier img { width: 100%; display: block; border-radius: 16px; }
+.zweier.klein figcaption { font-weight: 500; margin: 6px 0 0; color: var(--muted); } .zweier img { width: 100%; display: block; border-radius: 16px; } .zweier.klein { align-items: start; } .zweier.klein figcaption { text-wrap: balance; }
 .gross { font-size: clamp(26px, 5.4vw, 40px); font-weight: 600; color: var(--orange); line-height: 1.2; text-align: center; margin: 26px auto 14px; max-width: 22ch; text-wrap: balance; }
 .idee { border-left: 4px solid var(--teal); padding: 4px 0 4px 14px; margin: 14px 0; }
 .teil-l { border-top: 1px solid var(--linie); } .teil-l summary { min-height: 48px; }
