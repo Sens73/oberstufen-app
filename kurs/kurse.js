@@ -113,7 +113,7 @@ export const BALD = [
 
 // Pilotseiten nur für die Lehrkraft, auch nicht für Tester (Andreas 24.12.2026): Serie 10, Abschnitt 1 als eigene Seite
 // unter pilot/serie-10/. Die Ankündigungskarte des Themas (BALD, gleicher Titel) wird für die Lehrkraft zum Link.
-const PILOTE = { 'Von der Änderung zum Bestand': { url: 'pilot/serie-10/index.html?v=f0a8e62626', unter: 'Pilot Serie 10 · nur für dich sichtbar' } };
+const PILOTE = { 'Von der Änderung zum Bestand': { url: 'pilot/serie-10/index.html?v=73234e57d7', unter: 'Pilot Serie 10 · nur für dich sichtbar' } };
 export const pilot = (b) => (rolle() === 'lehrer' && PILOTE[b.titel]) || null;
 
 // Fotos von Unsplash (Unsplash-Lizenz), lokal abgelegt, damit beim Öffnen keine Anfragen an fremde Server gehen

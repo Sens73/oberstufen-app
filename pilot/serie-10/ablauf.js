@@ -5,6 +5,8 @@
   const $ = (q) => document.querySelector(q), LEER = () => ({ offen: 0, jetzt: 0, aufgabe: 0, fertig: {}, merk: {}, zeit: {}, fehl: {} });
   const lies = (T) => { let z = LEER(); try { z = { ...z, ...JSON.parse(localStorage.getItem(T.schluessel) || '{}') }; } catch { /* ohne Speicher geht es auch */ } return z; };
   let T = null, z = LEER();
+  // Lehrkraft (Andreas 29.12.2026): alle Schritte offen, jede Aufgabe überspringbar. Der Fortschritt bleibt davon unberührt.
+  const LEHRKRAFT = (() => { try { return JSON.parse(localStorage.getItem('oberstufen-sitzung')).rolle === 'lehrer'; } catch { return false; } })();
   const sichern = () => { try { localStorage.setItem(T.schluessel, JSON.stringify(z)); } catch { /* egal */ } };
   const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -21,7 +23,8 @@
   /* ---------- Verstehen: der Weg ---------- */
   function wegZeigen() {
     const w = $('#weg'); w.hidden = T.schritte.length < 2; w.style.setProperty('--n', T.schritte.length);
-    w.innerHTML = T.schritte.map((s, i) => `<li class="${i <= z.offen ? 'offen' : ''} ${z.fertig[s.id] ? 'fertig' : ''} ${i === z.jetzt ? 'jetzt' : ''}"><button type="button" data-s="${i}" ${i > z.offen ? 'disabled' : ''} ${i === z.jetzt ? 'aria-current="step"' : ''} aria-label="Schritt ${i + 1}: ${s.kurz}${i > z.offen ? ', noch zu' : ''}"><i>${z.fertig[s.id] && i !== z.jetzt ? '✓' : i + 1}</i><span>${s.kurz}</span></button></li>`).join('');
+    const offen = LEHRKRAFT ? T.schritte.length - 1 : z.offen;
+    w.innerHTML = T.schritte.map((s, i) => `<li class="${i <= offen ? 'offen' : ''} ${z.fertig[s.id] ? 'fertig' : ''} ${i === z.jetzt ? 'jetzt' : ''}"><button type="button" data-s="${i}" ${i > offen ? 'disabled' : ''} ${i === z.jetzt ? 'aria-current="step"' : ''} aria-label="Schritt ${i + 1}: ${s.kurz}${i > offen ? ', noch zu' : ''}"><i>${z.fertig[s.id] && i !== z.jetzt ? '✓' : i + 1}</i><span>${s.kurz}</span></button></li>`).join('');
   }
   function gehe(i, a = 0, oben = true) {
     const y = $('#s-verstehen').getBoundingClientRect().top + scrollY - 10, hoch = oben && scrollY > y;
@@ -35,8 +38,9 @@
     const haupt = s.aufgaben.map((x, i) => i).filter((i) => !s.aufgaben[i].teil), ist = haupt.filter((i) => i <= z.aufgabe).length - 1; // Teile einer Aufgabe teilen sich einen Punkt
     const karte = $('#karte'); karte.innerHTML = '';
     const d = document.createElement('div'); d.className = `karte auf ${a.art || s.art || ''}`;
-    d.innerHTML = `<div class="kopf"><b>${s.kurz}</b>${haupt.length > 1 ? `<span class="punkte" role="img" aria-label="Aufgabe ${ist + 1} von ${haupt.length}">${haupt.map((_, i) => `<span class="${i < ist ? 'war' : i === ist ? 'ist' : ''}"></span>`).join('')}</span>` : ''}</div>${a.titel ? `<h2>${a.titel}</h2>` : ""}<div class="text"></div><div class="root"></div><div class="melde" aria-live="polite"></div>`;
+    d.innerHTML = `<div class="kopf"><b>${s.kurz}</b>${haupt.length > 1 ? `<span class="punkte" role="img" aria-label="Aufgabe ${ist + 1} von ${haupt.length}">${haupt.map((_, i) => `<span class="${i < ist ? 'war' : i === ist ? 'ist' : ''}"></span>`).join('')}</span>` : ''}${LEHRKRAFT ? '<button type="button" class="ohne">Überspringen ›</button>' : ''}</div>${a.titel ? `<h2>${a.titel}</h2>` : ""}<div class="text"></div><div class="root"></div><div class="melde" aria-live="polite"></div>`;
     karte.append(d);
+    d.querySelector('.ohne')?.addEventListener('click', () => { if (z.aufgabe < n - 1) gehe(z.jetzt, z.aufgabe + 1); else if (z.jetzt < T.schritte.length - 1) gehe(z.jetzt + 1); else schluss(); });
     const melde = d.querySelector('.melde'); z.fehl[marke] = 0;
     const k = {
       root: d.querySelector('.root'), merk: z.merk, fehl: z.fehl, merke(n, v) { z.merk[n] = v; sichern(); },
@@ -46,7 +50,7 @@
       geloest(h) { this.fertig(h, true); },
       // knopf: nur weitergehen, ohne Rückmeldung (h leer)
       fertig(h, geloest) {
-        delete melde.dataset.noch; sichern();
+        delete melde.dataset.noch; sichern(); d.querySelector('.ohne')?.remove();
         const letzte = z.aufgabe >= n - 1;
         melde.innerHTML = `${h ? `<div class="rueck ${geloest ? 'geloest' : 'ja'} auf"><p>${geloest ? '<b>Lösung:</b> ' : ''}${h}</p></div>` : ''}<div class="knoepfe"><button type="button" data-w>${letzte && z.jetzt === T.schritte.length - 1 ? 'Abschließen' : 'Weiter'}</button></div>`;
         const w = melde.querySelector('[data-w]'); w.addEventListener('click', () => { letzte ? schrittFertig() : gehe(z.jetzt, z.aufgabe + 1); }); w.focus({ preventScroll: true }); if (h) insBild(w);
@@ -101,6 +105,7 @@
   const zeitZeigen = () => { if (T?.schritte) $('#t-zeit').textContent = `Deine Zeit bisher: ${T.schritte.map((s) => `${s.kurz} ${min(z.zeit[s.id] || 0)} min`).join(', ')}. Zusammen ${min(T.schritte.reduce((x, s) => x + (z.zeit[s.id] || 0), 0))} min.`; };
   setInterval(() => { if (!T?.schritte || document.hidden || !document.hasFocus() || $('#s-verstehen').hidden) return; const id = T.schritte[z.jetzt].id; z.zeit[id] = (z.zeit[id] || 0) + 5; sichern(); if ($('#test').open) zeitZeigen(); }, 5000);
   $('#test').addEventListener('toggle', zeitZeigen);
+  $('#t-auf').hidden = LEHRKRAFT;
   $('#t-auf').addEventListener('click', () => { z.offen = T.schritte.length - 1; sichern(); wegZeigen(); });
   $('#t-neu').addEventListener('click', () => { z = LEER(); sichern(); zeitZeigen(); gehe(0); });
   seite();
