@@ -8,7 +8,7 @@ function beckenSystem(el, bis) {
   const W = breite(el), schmal = W < SCHMAL;
   return bis === 5
     ? system({ W, H: schmal ? 205 : 250, x: [0, 5], y: [0, 6], xs: [1, 2, 3, 4, 5], ys: [2, 5], xl: 't in h', yl: 'Änderungsrate in m³/h', mu: 40, mr: 30, mo: 50 })
-    : system({ W, H: schmal ? 270 : 320, mo: 50, x: [0, 9], y: [-5, 6], xs: [2, 3, 5, 9], ys: [-4, 2, 5], xl: 't in h', yl: 'Änderungsrate in m³/h', mu: 28, mr: 30 });
+    : system({ W, H: schmal ? 270 : 320, mo: 50, x: [0, 9], y: [-5, 6], xs: [2, 3, [4.74, '5'], 9], ys: [-4, 2, 5], xl: 't in h', yl: 'Änderungsrate in m³/h', mu: 28, mr: 30 });
 }
 
 
@@ -31,21 +31,21 @@ const uhr = (t) => `${Math.floor(t)}${t % 1 ? ':30' : ''} Uhr`;
 const seeFlaeche = (a, b, s, dazu) => a >= b ? '' : `<path d="${kurve(seeRate, a, b, s, .1)}L${s.X(b)} ${s.Y(0)}L${s.X(a)} ${s.Y(0)}Z" ${dazu ? 'fill="var(--blau)" fill-opacity=".2"' : 'fill="url(#weg-muster)"'}/>`;
 
 /* ---------- Ziehen im Beckenbild: Fläche und Becken laufen mit ---------- */
-function ziehAufgabe(k, { bis, ziel, start = 0, grund = 0, linie = null, falsch, hilfe, loesung }) {
-  const [g, b] = szene(k); let t = start, zahlen = false, betont = null;
+function ziehAufgabe(k, { bis, ziel, start = 0, grund = 0, linie = null, falsch, hilfe, loesung, richtig = '', ausgleich = null }) {
+  const [g, b] = szene(k); let t = start, zahlen = false, betont = null, klar = false;
   const st = BECKEN.filter((q) => q.a < bis), rate = () => t <= 0 ? 0 : st.find((q) => t <= q.b).r;
   const zeichne = () => {
     const s = beckenSystem(g, bis);
-    g.innerHTML = rahmen(s, `${flaechen(st, t, s, grund)}${betont ? rechteck(s, ...betont, 'fill="none" stroke="var(--marke)" stroke-width="3"') : ''}${stufenBild(st, s)}${s.vorn}${linie != null ? schieber(s, linie, GRAU) : ''}${zahlen ? inhalte(st, t, s, false) : ''}${schieber(s, t, { text: t ? `${zahl(t)} h` : '' })}`);
+    g.innerHTML = rahmen(s, `${flaechen(st, t, s, grund)}${betont ? rechteck(s, ...betont, 'fill="none" stroke="var(--marke)" stroke-width="3"') : ''}${stufenBild(st, s)}${s.vorn}${linie != null ? schieber(s, linie, GRAU) : ''}${zahlen ? inhalte(st, t, s, false) : ''}${schieber(s, t, { text: t ? `${zahl(t)} h` : '' })}${klar && ausgleich ? ausgleich(s) : ''}`);
     b.innerHTML = becken({ stand: anteil(t), rate: rate(), linie: linie != null ? anteil(linie) : null, linienText: linie != null ? `nach ${zahl(linie)} h` : '', text: `nach ${zahl(t)} h` });
   };
   let an = null;
   passe(g, () => { zeichne(); an ? an() : an = ziehbar(g, { lies: () => t, setze: (v) => { t = v; zahlen = false; zeichne(); p.aendern(); }, vonX: (x) => { const s = beckenSystem(g, bis); return (x - s.X(0)) / (s.X(bis) - s.X(0)) * bis; }, schritt: .5, min: 0, max: bis, name: 'Zeit in Stunden' }); });
   const p = pruefen(k, {
     bereit: () => t !== start,
-    pruefe: () => { if (t === ziel) { g.dataset.fest = 1; return { ok: true }; } return { ok: false, text: falsch(t) }; },
+    pruefe: () => { if (t === ziel) { klar = true; betont = null; zahlen = false; zeichne(); g.dataset.fest = 1; return { ok: true, text: richtig }; } return { ok: false, text: falsch(t) }; },
     hilfe: () => hilfe({ zeigeZahlen() { zahlen = true; zeichne(); an(); }, betone(...x) { betont = x; zeichne(); an(); } }),
-    loese: () => { t = ziel; zahlen = true; zeichne(); g.dataset.fest = 1; return loesung; },
+    loese: () => { t = ziel; klar = true; betont = null; zahlen = !ausgleich; zeichne(); g.dataset.fest = 1; return loesung; },
   });
 }
 
@@ -75,12 +75,52 @@ function pruefeTerm(w) {
   return f('Stimmt die Zahl hinter dem Gleichheitszeichen?', [5], [2, 5]);
 }
 
+/* ---------- Den Verlauf beschreiben: [Zeitabschnitt, Spalte], −1 passt nirgends ---------- */
+const ZEITEN = BECKEN.map((q) => `${q.a} bis ${q.b} Stunden`), SPALTEN = ['Änderungsrate', 'Bedeutung', 'Graph des Bestands'];
+const BAUSTEINE = {
+  'Er fällt.': [2, 2], 'Die Änderungsrate beträgt nur noch 2 m³/h.': [1, 0], 'Es kommt schnell Wasser hinzu.': [0, 1], 'Er fällt, weil die Änderungsrate kleiner wird.': [-1, 2],
+  'Er steigt weiter, aber flacher.': [1, 2], 'Die Änderungsrate beträgt −4 m³/h.': [2, 0], 'Es wird Wasser abgepumpt.': [2, 1], 'Er steigt steil.': [0, 2],
+  'Er verläuft waagerecht, weil die Änderungsrate konstant ist.': [-1, 2], 'Es kommt weiter Wasser hinzu, aber langsamer.': [1, 1], 'Die Änderungsrate beträgt 5 m³/h.': [0, 0],
+};
+const GANZER_TEXT = ['In den ersten 2 Stunden beträgt die Änderungsrate 5 m³/h. Es kommt schnell Wasser hinzu. Der Graph des Bestands steigt steil.', 'Von 2 bis 5 Stunden beträgt die Änderungsrate nur noch 2 m³/h. Es kommt weiter Wasser hinzu, aber langsamer. Der Graph des Bestands steigt weiter, aber flacher.', 'Von 5 bis 9 Stunden beträgt die Änderungsrate −4 m³/h. Es wird Wasser abgepumpt. Der Graph des Bestands fällt.'].join('</p><p>');
+function deuteFehler(z, spalte, wort) {
+  const [woher, art] = BAUSTEINE[wort], q = BECKEN[z];
+  if (art !== spalte) return `Dieser Satz ${['nennt die Änderungsrate', 'beschreibt, was mit dem Wasser geschieht', 'beschreibt den Graphen des Bestands'][art]}. Gesucht ist hier, ${['wie groß die Änderungsrate ist', 'was mit dem Wasser geschieht', 'wie der Graph des Bestands verläuft'][spalte]}.`;
+  if (spalte === 0) return `Welche Änderungsrate zeigt das Diagramm zwischen ${q.a} und ${q.b} Stunden?`;
+  if (wort.startsWith('Er verläuft')) return 'Bei welcher Änderungsrate würde sich der Bestand gar nicht ändern?';
+  if (woher < 0) return ['Wird die Änderungsrate in diesem Abschnitt kleiner?', 'Nimmt der Bestand ab, wenn die Änderungsrate kleiner, aber noch positiv ist?', 'Dass er fällt, stimmt. Aber auch nach 2 Stunden wird die Änderungsrate kleiner. Fällt der Graph des Bestands dort?'][z];
+  if (z === 2) return spalte === 1 ? 'Was bedeutet das Minuszeichen bei der Änderungsrate?' : 'Es wird Wasser abgepumpt. Kann der Graph des Bestands dann steigen?';
+  if (woher === 2) return spalte === 2 ? 'Es kommt Wasser hinzu. Kann der Graph des Bestands dann fallen?' : z === 0 ? 'Welches Vorzeichen hat die Änderungsrate in diesem Abschnitt?' : 'Die Änderungsrate ist kleiner geworden. Ist sie auch negativ?';
+  if (z === 0) return 'Womit vergleichst du? Das ist der erste Zeitabschnitt.';
+  return spalte === 1 ? 'Kommt in einer Stunde noch genauso viel Wasser hinzu wie vorher?' : 'Steigt der Graph hier genauso steil wie in den ersten 2 Stunden?';
+}
+
+/* ---------- Rückmeldungen zu den Beispielen, immer zum ersten falschen Wert (leere Felder: NaN) ---------- */
+function pruefeFollower([a, b, c]) {
+  const nein = gleich([a, b, c], [320, 340, 180]).filter((i) => !Number.isNaN([a, b, c][i])), i = nein[0], start = 'Hast du die Followerzahl angegeben oder nur die Änderung?';
+  if (i == null) return { ok: true };
+  const text = i === 0 ? (a === 120 ? (b === 20 ? start : 'Mit wie vielen Followern startet der Kanal?') : a === 230 ? 'Wie viele Tage lang kommen 30 Follower pro Tag dazu?' : 'Wie viele Follower kommen in den ersten 4 Tagen dazu?')
+    : i === 1 ? (b === 20 ? start : b === 220 ? 'Wie viele Follower hat der Kanal, wenn dieser Abschnitt beginnt?' : b === 380 ? 'Wie viele Tage lang beträgt die Änderungsrate 10 Follower pro Tag?' : 'Wie ändert sich die Followerzahl zwischen Tag 4 und Tag 6?')
+    : Math.abs(c) === 160 ? start : c === 40 ? 'Wie viele Follower hat der Kanal, wenn dieser Abschnitt beginnt?' : c === 500 ? 'Was bedeutet es, dass der Graph hier unterhalb der <em>t</em>-Achse liegt?' : c === -60 ? 'Wie viele Tage lang verliert der Kanal Follower?' : 'Wie ändert sich die Followerzahl zwischen Tag 6 und Tag 10?';
+  return { nein, text };
+}
+function pruefeFahrrad(w) {
+  const [a, b, c, d] = w, nein = gleich(w, [30, 150, 195, 65 / 3], [.006, .006, .006, .07]).filter((i) => !Number.isNaN(w[i])), i = nein[0], nah = (x, y) => Math.abs(x - y) < .06;
+  if (i == null) return { ok: true };
+  const immer6 = 'Fährt das Rad von Anfang an mit 6 m/s?', abgelesen = 'Hast du eine Strecke bestimmt oder eine Geschwindigkeit abgelesen?';
+  const text = i === 0 ? (a === 60 ? immer6 : a === 6 ? abgelesen : 'Welche Fläche gehört zu den ersten 10 Sekunden?')
+    : i === 1 ? (b === 180 ? immer6 : b === 6 ? abgelesen : b === 120 ? 'Wie weit ist das Rad schon nach 10 Sekunden gekommen?' : 'Welche Strecke legt das Rad zwischen 10 und 30 Sekunden zurück?')
+    : i === 2 ? (c === 0 ? abgelesen : c === 45 ? 'Wie weit ist das Rad schon nach 30 Sekunden gekommen?' : c === 105 ? 'Das Rad wird langsamer. Fährt es deshalb zurück?' : c === 240 ? 'Fährt das Rad in den letzten 15 Sekunden weiter mit 6 m/s?' : 'Welche Fläche gehört zu den letzten 15 Sekunden?')
+    : nah(d, 16.7) ? immer6 : nah(d, 11.7) ? 'Von welchem Zeitpunkt an zählst du diese Sekunden?' : d === 22 ? 'Fast. Wie lautet das Ergebnis auf eine Nachkommastelle?' : d > 45 ? 'Wie lange ist das Rad insgesamt unterwegs?' : 'Wie weit ist das Rad nach 20 Sekunden gekommen?';
+  return { nein, text };
+}
+
 /* ---------- Die Schritte ---------- */
 // neu: der eine neue Gedanke der Aufgabe (nur für uns). teil: gehört zur Aufgabe davor und bekommt keinen eigenen Punkt.
 const SCHRITTE = [
   { id: 'frage', kurz: 'Frage', art: 'orange', aufgaben: [
     { titel: 'Wann ist am meisten Wasser im Stausee?', neu: 'Neugier: Die eigene Vermutung festhalten.', baue(k) {
-      k.vor(seeBild()); k.text('Ein Regentag am Stausee. Das Bild zeigt die Änderungsrate der Wassermenge. Ziehe die blaue Linie an die Stelle, die du für richtig hältst.');
+      k.vor(seeBild()); k.text('Der Graph zeigt die Änderungsrate der Wassermenge an einem Regentag. Verschiebe die blaue Linie auf die Uhrzeit, zu der deiner Meinung nach am meisten Wasser im See ist.');
       const z = document.createElement('div'); z.className = 'knoepfe';
       const a = seeAufgabe(k, { start: k.merk.vermutung ?? 2, bewegt() { z.firstChild.disabled = false; } });
       z.innerHTML = `<button type="button" ${k.merk.vermutung == null ? 'disabled' : ''}>Das ist meine Vermutung</button>`; k.root.append(z);
@@ -89,7 +129,7 @@ const SCHRITTE = [
   ] },
   { id: 'dazu', kurz: 'Ausprobieren', aufgaben: [
     { titel: 'Wie viel Wasser kommt in den ersten 2 Stunden dazu?', neu: 'Änderungsrate mal Zeit ergibt eine Menge, auch in den Einheiten.', baue(k) {
-      k.text(`Ein Schwimmbecken wird gefüllt. Der Graph zeigt die Änderungsrate der Wassermenge.</p><p><b>Stelle einen Term auf, mit dem man die Wassermenge berechnen kann.</b> ${KARTEN_TEXT}`);
+      k.text(`Ein Schwimmbecken wird gefüllt. Der Graph zeigt die Änderungsrate der Wassermenge.</p><p><b>Gib einen Term an, mit dem man berechnen kann, wie viel Wasser in den ersten 2 Stunden dazukommt.</b> ${KARTEN_TEXT}`);
       const [g, b] = szene(k); g.parentElement.classList.add('eng'); let recht = null, t = 0, gut = false;
       const zeichne = () => {
         const s = beckenSystem(g, 5), h = recht && [Math.min(recht[0], 5), Math.min(recht[1], 6)];
@@ -136,59 +176,44 @@ const SCHRITTE = [
       const W = ['der Höhe des Graphen', 'der Steigung des Graphen', 'der Fläche unter dem Graphen'];
       kaertchen(k, { muster: ['Man erkennt es an', [{ art: 'wort' }, '.']], vorrat: [{ art: 'wort', werte: W }],
         pruefe([w]) { if (w === W[2]) { f = true; zeichne(); return { ok: true }; }
-          return { ok: false, nein: [0], text: w === W[0] ? 'Nach 1 Stunde und nach 2 Stunden ist der Graph gleich hoch. Ist auch gleich viel Wasser dazugekommen?' : 'Die Steigung ist hier überall 0. Kommt also kein Wasser dazu?' }; },
-        hilfe: 'Was wird im Bild größer, wenn die Linie nach rechts wandert?',
+          return { ok: false, nein: [0], text: w === W[0] ? 'Nach 3 Stunden und nach 4 Stunden ist der Graph gleich hoch. Ist auch gleich viel Wasser dazugekommen?' : 'Die Steigung ist hier überall 0. Kommt also kein Wasser dazu?' }; },
+        hilfe: 'In der letzten Aufgabe hast du die Linie nach rechts gezogen. Was wurde dabei immer größer?',
         loese() { f = true; zeichne(); return { werte: [W[2]], text: 'Je weiter die Linie nach rechts wandert, desto größer wird die Fläche und desto mehr Wasser ist dazugekommen.' }; } });
     } },
   ] },
   { id: 'weg', kurz: 'Abpumpen', aufgaben: [
-    { titel: 'Nach wie vielen Stunden ist wieder genauso viel Wasser im Becken wie nach 3 Stunden?', neu: 'Eine Fläche unterhalb der Achse gleicht eine Fläche oberhalb aus. Erst sehen, …', baue(k) {
+    { titel: 'Wann ist wieder so viel Wasser im Becken wie nach 3 Stunden?', neu: 'Eine Fläche unterhalb der Achse gleicht eine gleich große Fläche oberhalb aus.', baue(k) {
       k.text('Nach 5 Stunden wird Wasser abgepumpt. Ziehe die blaue Linie an die gesuchte Stelle.');
       ziehAufgabe(k, { bis: 9, ziel: 6, start: 5, grund: 9, linie: 3,
         falsch: (t) => t === 3 ? 'Das ist die graue Linie selbst. Gesucht ist eine spätere Stelle.' : `Nach ${zahl(t)} ${t === 1 ? 'Stunde' : 'Stunden'} steht das Wasser ${aenderung(BECKEN, t) > aenderung(BECKEN, 3) ? 'höher' : 'tiefer'} als nach 3 Stunden.`,
-        hilfe: (z) => { z.betone(3, 5, 2); return 'Wie viel Wasser kommt nach 3 Stunden noch dazu?'; }, loesung: 'Von 3 bis 5 Stunden kommen 4 m³ dazu. Die Pumpe schafft 4 m³ in einer Stunde. Also nach 6 Stunden.' });
+        hilfe: (z) => { z.betone(3, 5, 2); return 'Wie viel Wasser kommt nach 3 Stunden noch dazu?'; }, loesung: 'Von 3 bis 5 Stunden kommen 4 m³ dazu. Die Pumpe schafft 4 m³ in einer Stunde. Also nach 6 Stunden.',
+        richtig: 'Richtig. Von 3 bis 5 Stunden sind 4 m³ dazugekommen, von 5 bis 6 Stunden wurden 4 m³ wieder abgepumpt.',
+        ausgleich: (s) => { const rand = (farbe) => `fill="none" stroke="${farbe}" stroke-width="3"`; return rechteck(s, 3, 5, 2, rand('var(--blau)')) + rechteck(s, 5, 6, -4, rand('var(--abfluss)')) + marke(s.X(4), s.Y(1), '+4') + marke(s.X(5.5), s.Y(-2), '−4', 'var(--abfluss-text)'); } });
     } },
-    { teil: true, titel: 'Warum gerade nach 6 Stunden?', neu: '… dann begründen: Was dazukam, muss wieder heraus.', baue(k) {
-      const [g] = szene(k, false); let klar = false;
-      const zeichne = () => { const s = beckenSystem(g, 9), rand = (farbe) => `fill="none" stroke="${farbe}" stroke-width="3"`; g.innerHTML = rahmen(s, `${flaechen(BECKEN, 6, s)}${stufenBild(BECKEN, s)}${s.vorn}${schieber(s, 3, GRAU)}${schieber(s, 6, { farbe: 'var(--green)', griff: false, text: '6 h' })}${klar ? rechteck(s, 3, 5, 2, rand('var(--blau)')) + rechteck(s, 5, 6, -4, rand('var(--abfluss)')) + marke(s.X(4), s.Y(1), '+4 m³') + marke(s.X(5.5), s.Y(-2), '−4 m³', 'var(--abfluss-text)') : ''}`); };
-      passe(g, zeichne);
-      auswahl(k, { wahl: ['Die Pumpe hat bis dahin so viel Wasser herausgeholt, wie nach 3 Stunden noch dazukam.', 'Die Pumpe ist bis dahin so lange gelaufen, wie nach 3 Stunden noch Wasser dazukam.', 'Die Pumpe hat das Becken bis dahin geleert.'], ok: 0,
-        texte: ['', 'Nach 3 Stunden kam noch 2 Stunden lang Wasser dazu. Wie lange läuft die Pumpe bis dahin?', 'In den ersten 5 Stunden kamen 16 m³ dazu. Schafft die Pumpe so viel in einer Stunde?'],
-        danach() { klar = true; zeichne(); } });
-    } },
-    { titel: 'Wie viel Wasser ist nach 9 Stunden im Becken?', neu: 'Der Graph verrät nur die Änderung, der Anfangsbestand fehlt. Erst merken, …', baue(k) {
-      k.text('Reicht der Graph, um das anzugeben?');
+    { titel: 'Wie viel Wasser ist nach 9 Stunden im Becken?', neu: 'Der Graph zeigt nur die Änderung, der Anfangsbestand fehlt.', baue(k) {
       const [g] = szene(k, false); passe(g, () => { const s = beckenSystem(g, 9); g.innerHTML = rahmen(s, `${flaechen(BECKEN, 9, s)}${stufenBild(BECKEN, s)}${s.vorn}`); });
-      auswahl(k, { quer: true, wahl: ['Ja, es sind 0 m³.', 'Ja, es sind 16 m³.', 'Nein, es fehlt die Wassermenge am Anfang.', 'Nein, es fehlt die Größe des Beckens.'], ok: 2,
+      auswahl(k, { wahl: ['Es sind 0 m³.', 'Es sind 16 m³.', 'Das kann man nicht angeben. Es fehlt die Wassermenge am Anfang.', 'Das kann man nicht angeben. Es fehlt die Größe des Beckens.'], ok: 2,
+        richtig: 'Richtig. Der Graph zeigt nur, wie sich die Wassermenge ändert, und macht keine Aussage über den Anfangsbestand.',
         texte: ['Angenommen, am Anfang waren 50 m³ im Becken. Wären es nach 9 Stunden dann 0 m³?', 'Was geschieht zwischen 5 und 9 Stunden?', '', 'Angenommen, das Becken fasst 100 m³. Weißt du dann, wie viel Wasser nach 9 Stunden darin ist?'] });
-    } },
-    { teil: true, titel: 'Am Anfang waren 30 m³ im Becken. Wie viel Wasser ist es nach 9 Stunden?', neu: '… dann damit rechnen.', baue(k) {
-      const [g] = szene(k, false); let nur = []; const zeichne = () => { const s = beckenSystem(g, 9); g.innerHTML = rahmen(s, `${flaechen(BECKEN, 9, s)}${stufenBild(BECKEN, s)}${s.vorn}${nur.length ? inhalte(BECKEN, 9, s, nur.length > 1, nur) : ''}`); };
-      passe(g, zeichne); const alle = () => { nur = [0, 1, 2]; zeichne(); };
-      zahlFeld(k, { vor: 'Es sind', nach: 'm³.', name: 'Wassermenge in m³',
-        pruefe(w) { if (w === 30) { alle(); return { ok: true }; }
-          return { ok: false, text: { 0: 'Dann wäre das Becken leer. Hat die Pumpe so viel geschafft?', 62: 'Kommt zwischen 5 und 9 Stunden Wasser dazu?', 46: 'Was geschieht zwischen 5 und 9 Stunden?', 33: 'Wie lange kommen 5 m³ pro Stunde dazu?', 31: 'Wie lange kommen 5 m³ pro Stunde dazu?' }[w] || `Dann hätte sich die Wassermenge um ${zahl(Math.abs(w - 30))} m³ ${w > 30 ? 'vergrößert' : 'verringert'}. Passt das zu den Flächen?` }; },
-        hilfe() { nur = [0]; zeichne(); return 'Das erste Rechteck steht für 10 m³. Wofür stehen die anderen beiden?'; },
-        loese() { alle(); return { wert: 30, text: '30 + 10 + 6 − 16 = 30. Es sind wieder 30 m³.' }; } });
     } },
   ] },
   { id: 'film', kurz: 'Wissen', art: 'rot', aufgaben: [ // kein Video zu diesem Kasten (Andreas 26.12.2026); Kennung bleibt wegen des Speicherstands
-    { titel: 'Wie viel ist dazugekommen, und wie viel ist da?', neu: 'Das Gefundene bekommt Namen: Änderungsrate, Bestand, orientierter Flächeninhalt.', baue(k) {
+    { titel: 'Von der Änderungsrate zum Bestand', neu: 'Das Gefundene bekommt Namen: Änderungsrate, Bestand, orientierter Flächeninhalt.', baue(k) {
       k.root.innerHTML = kasten('wissen1', 'Wissensbox Änderungsrate und Bestand', [2201, 1618]);
       k.fertig('');
     } },
   ] },
   { id: 'beide', kurz: 'Zwei Graphen', aufgaben: [
-    { titel: 'Wie sieht der Graph der Wassermenge aus?', neu: 'Eine Fläche oben ist ein Höhenunterschied unten, die Änderungsrate ist die Steigung.', baue(k) {
-      k.text('Oben siehst du die Änderungsrate. Diesmal sind am Anfang 6 m³ im Becken. Ziehe unten die drei Punkte an die richtigen Stellen.');
-      const d = document.createElement('div'); k.root.append(d); d.className = 'szene'; d.innerHTML = '<div></div><div></div>';
-      const [o, u] = d.children, zeiten = [2, 5, 9], ziel = [16, 22, 6]; let y = [6, 6, 6], falsch = -1, betont = -1, fertig = false;
-      const su = () => system({ W: breite(u), H: breite(u) < SCHMAL ? 250 : 290, x: [0, 9], y: [0, 25], xs: [2, 5, 9], ys: [5, 10, 15, 20, 25], xl: 't in h', yl: 'Wassermenge in m³', gy: 5, mr: 30 });
+    { titel: '', neu: 'Eine Fläche der Änderungsrate ist ein Höhenunterschied beim Bestand, die Änderungsrate ist seine Steigung.', baue(k) {
+      k.text('In einem Becken sind zu Beginn 6 m³ Wasser.');
+      const d = document.createElement('div'); k.root.append(d); d.className = 'szene'; d.innerHTML = '<div></div><p>Zeichne den Graphen des Bestands. Verschiebe dazu die Punkte so, dass der Graph zu den gegebenen Änderungsraten passt.</p><div></div>';
+      const [o, , u] = d.children, zeiten = [2, 5, 9], ziel = [16, 22, 6]; let y = [6, 6, 6], falsch = -1, betont = -1, fertig = false;
+      const su = () => system({ W: breite(u), H: breite(u) < SCHMAL ? 250 : 290, x: [0, 9], y: [0, 25], xs: [2, 5, 9], ys: [5, 10, 15, 20, 25], xl: 't in h', yl: 'Bestand in m³', gy: 5, mr: 30 });
       const zeichne = () => {
         const s = beckenSystem(o, 9), q = BECKEN[betont]; o.innerHTML = rahmen(s, `${flaechen(BECKEN, 9, s)}${q ? rechteck(s, q.a, q.b, q.r, 'fill="none" stroke="var(--marke)" stroke-width="3"') : ''}${stufenBild(BECKEN, s)}${s.vorn}${fertig ? inhalte(BECKEN, 9, s) : ''}`);
         const f = su(), pt = [[0, 6], ...zeiten.map((t, i) => [t, y[i]])];
         u.innerHTML = rahmen(f, `${f.vorn}${pt.slice(1).map((q, i) => `<path d="M${f.X(pt[i][0])} ${f.Y(pt[i][1])}L${f.X(q[0])} ${f.Y(q[1])}" stroke="${i === falsch ? 'var(--marke)' : 'var(--graph)'}" stroke-width="${i === falsch ? 3.6 : 2.2}" ${i === falsch ? 'stroke-dasharray="8 6"' : ''}/>`).join('')}
-          <circle cx="${f.X(0)}" cy="${f.Y(6)}" r="6" fill="var(--graph)"/>${zeiten.map((t, i) => `<g class="griff hoch" data-g="${i}" tabindex="${fertig ? -1 : 0}" role="slider" aria-label="Wassermenge nach ${t} Stunden" aria-valuenow="${y[i]}" aria-valuemin="0" aria-valuemax="25"><circle cx="${f.X(t)}" cy="${f.Y(y[i])}" r="24" fill="transparent"/><circle class="ring" cx="${f.X(t)}" cy="${f.Y(y[i])}" r="${fertig ? 7 : 13}" fill="${fertig ? 'var(--green)' : '#fff'}" stroke="var(--green)" stroke-width="3"/>${marke(klemme(f.X(t), 30, f.W - 44) + (i === 2 ? 0 : 34), f.Y(y[i]) + (y[i] < 4 ? -26 : i === 2 ? -28 : 20), `${y[i]}`, 'var(--green)')}</g>`).join('')}`);
+          <circle cx="${f.X(0)}" cy="${f.Y(6)}" r="6" fill="var(--graph)"/>${zeiten.map((t, i) => `<g class="griff hoch" data-g="${i}" tabindex="${fertig ? -1 : 0}" role="slider" aria-label="Bestand nach ${t} Stunden" aria-valuenow="${y[i]}" aria-valuemin="0" aria-valuemax="25"><circle cx="${f.X(t)}" cy="${f.Y(y[i])}" r="24" fill="transparent"/><circle class="ring" cx="${f.X(t)}" cy="${f.Y(y[i])}" r="6" fill="var(--green)"/>${marke(f.X(t) + [30, 0, y[2] < 4 || y[2] >= y[1] ? -4 : -24][i], f.Y(y[i]) + (y[i] < 4 || i === 1 || (i === 2 && y[2] >= y[1]) ? -26 : [20, 0, 14][i]), `${y[i]}`, 'var(--green)')}</g>`).join('')}`);
       };
       passe(d, zeichne); let zieht = null;
       const setze = (i, v) => { v = klemme(Math.round(v), 0, 25); if (v === y[i]) return; y[i] = v; falsch = -1; zeichne(); p.aendern(); };
@@ -200,66 +225,65 @@ const SCHRITTE = [
         const vor = [6, ...y]; falsch = zeiten.findIndex((_, i) => vor[i + 1] - vor[i] !== BECKEN[i].r * (BECKEN[i].b - BECKEN[i].a));
         if (falsch < 0) { fertig = true; betont = -1; zeichne(); return { ok: true }; }
         betont = -1; zeichne(); const q = BECKEN[falsch], diff = vor[falsch + 1] - vor[falsch];
-        return { ok: false, text: `Zwischen ${q.a} und ${q.b} Stunden ${diff === 0 ? 'bleibt die Wassermenge bei dir gleich' : `${diff > 0 ? 'steigt' : 'sinkt'} die Wassermenge bei dir um ${zahl(Math.abs(diff))} m³`}. Passt das zum oberen Graphen?` };
+        return { ok: false, text: `Zwischen ${q.a} und ${q.b} Stunden ${diff === 0 ? 'bleibt der Bestand bei dir gleich' : `${diff > 0 ? 'steigt' : 'sinkt'} der Bestand bei dir um ${zahl(Math.abs(diff))} m³`}. Passt das zur Änderungsrate in diesem Abschnitt?` };
       }, hilfe() { betont = falsch; zeichne(); return falsch === 2 ? 'Wie viel Wasser wird in diesem Abschnitt abgepumpt?' : 'Wie viel Wasser kommt in diesem Abschnitt dazu?'; },
       loese() { y = [...ziel]; falsch = betont = -1; fertig = true; zeichne(); return '6 + 10 = 16, dann 16 + 6 = 22 und 22 − 16 = 6.'; } });
     } },
-    { titel: 'Oben springt der Graph nach 5 Stunden. Warum springt er unten nicht?', neu: 'Die Änderungsrate kann springen, der Bestand braucht Zeit: oben Sprung, unten Knick.', baue(k) {
-      const d = document.createElement('div'); d.className = 'szene'; d.innerHTML = '<div></div><div></div>'; k.root.append(d);
-      passe(d, () => { const s = beckenSystem(d.children[0], 9); d.children[0].innerHTML = rahmen(s, `${stufenBild(BECKEN, s)}${s.vorn}${schieber(s, 5, GRAU)}`);
-        const f = system({ W: s.W, H: 210, x: [0, 9], y: [0, 25], xs: [2, 5, 9], ys: [5, 10, 15, 20, 25], xl: 't in h', yl: 'Wassermenge in m³', gy: 5, mr: 30 });
-        d.children[1].innerHTML = rahmen(f, `<path d="M${f.X(0)} ${f.Y(6)}L${f.X(2)} ${f.Y(16)}L${f.X(5)} ${f.Y(22)}L${f.X(9)} ${f.Y(6)}" fill="none" stroke="var(--graph)" stroke-width="2.2"/>${f.vorn}${schieber(f, 5, GRAU)}`); });
-      auswahl(k, { wahl: ['Weil die Pumpe nicht alles Wasser abpumpt.', 'Weil die Pumpe für jeden Kubikmeter Zeit braucht.', 'Weil die Pumpe immer gleich schnell arbeitet.'], ok: 1,
-        texte: ['Angenommen, sie pumpt das Becken ganz leer. Springt der untere Graph dann?', '', 'Angenommen, sie arbeitet mal schneller und mal langsamer. Springt der untere Graph dann?'] });
+    { titel: 'Den Verlauf beschreiben und deuten', neu: 'Die Fachsprache: Änderungsrate, Bedeutung und Graph des Bestands gehören zusammen.', baue(k) {
+      const d = document.createElement('div'); d.className = 'szene gleich'; d.innerHTML = '<div></div><div></div>'; k.root.append(d); let betont = -1, zuletzt = 0;
+      const zeichne = () => {
+        const [l, r] = d.children, s = beckenSystem(l, 9), q = BECKEN[betont], f = system({ W: breite(r), H: s.H, mo: 50, x: [0, 9], y: [0, 25], xs: [2, 5, 9], ys: [5, 10, 15, 20, 25], xl: 't in h', yl: 'Bestand in m³', gy: 5, mr: 30 });
+        const band = (x) => (q ? `<rect x="${x.X(q.a)}" y="${x.Y(x.y1)}" width="${x.X(q.b) - x.X(q.a)}" height="${x.Y(x.y0) - x.Y(x.y1)}" fill="var(--teal)" fill-opacity=".22"/>` : '');
+        l.innerHTML = rahmen(s, `${band(s)}${stufenBild(BECKEN, s)}${s.vorn}`);
+        r.innerHTML = rahmen(f, `${band(f)}<path d="M${f.X(0)} ${f.Y(6)}L${f.X(2)} ${f.Y(16)}L${f.X(5)} ${f.Y(22)}L${f.X(9)} ${f.Y(6)}" fill="none" stroke="var(--graph)" stroke-width="2.2"/>${f.vorn}`);
+      };
+      passe(d, zeichne);
+      k.root.insertAdjacentHTML('beforeend', '<p>Beschreibe den Verlauf der Änderungsrate und deute ihn für den Bestand. Setze dazu die Textbausteine passend zusammen.</p>');
+      const voll = (w, z) => [0, 1, 2].every((i) => w[z * 3 + i] != null), ort = (w) => BAUSTEINE[w];
+      kaertchen(k, { klasse: 'dreischritt', reihe: 3,
+        muster: [{ html: `<div class="zeile kopfzeile"><span></span>${SPALTEN.map((x) => `<b>${x}</b>`).join('')}</div>` }, ...ZEITEN.flatMap((zeit, z) => [
+          { html: (fest) => { const fertig = (y) => [0, 1, 2].every((i) => fest.has(y * 3 + i)), offen = [0, 1, 2].find((y) => !fertig(y)); return `<div class="zeile${fertig(z) ? ' fertig' : z !== offen ? ' spaeter' : ''}"><b>${zeit}<small>${z + 1} von 3</small></b>`; } },
+          ...SPALTEN.map(() => ({ art: 'baustein' })), { html: '</div>' }])],
+        vorrat: [{ art: 'baustein', werte: Object.keys(BAUSTEINE).map((w) => [w, w.replace(' m³', '\u00a0m³')]) }],
+        bereit: (w, fest) => [0, 1, 2].some((z) => voll(w, z) && ![0, 1, 2].every((i) => fest.has(z * 3 + i))),
+        pruefe(w) {
+          const dran = [0, 1, 2].filter((z) => voll(w, z)).flatMap((z) => [0, 1, 2].map((i) => z * 3 + i)), gut = (i) => ort(w[i])[0] === Math.floor(i / 3) && ort(w[i])[1] === i % 3;
+          const fest = dran.filter(gut), nein = dran.filter((i) => !gut(i)); zuletzt = nein.length ? Math.floor(nein[0] / 3) : -1; betont = -1; zeichne();
+          if (nein.length) return { ok: false, nein, fest, text: deuteFehler(zuletzt, nein[0] % 3, w[nein[0]]) };
+          return fest.length === 9 ? { ok: true, text: `Richtig.</p><p>${GANZER_TEXT}` } : { halb: true, neu: true, fest, text: 'Richtig.' };
+        },
+        hilfe() { betont = zuletzt; zeichne(); return `Vergleiche die beiden Graphen zwischen ${BECKEN[zuletzt].a} und ${BECKEN[zuletzt].b} Stunden.`; },
+        loese() { betont = -1; zeichne(); const w = []; for (const [t, [z, s]] of Object.entries(BAUSTEINE)) if (z >= 0) w[z * 3 + s] = t; return { werte: w, text: GANZER_TEXT }; } });
     } },
   ] },
-  { id: 'papier', kurz: 'Auf Papier', aufgaben: [
-    { titel: 'Jetzt du, auf Papier.', neu: 'Selbst aufschreiben. In c) neu: der größte Bestand am Graphen der Änderungsrate.', baue(k) {
-      k.text('Löse Beispiel 1.1 ganz auf Papier, auch b) und c). Trage danach deine Ergebnisse aus a) ein.');
-      papier(k, { bild: 'b11', alt: 'Beispiel 1.1: Follower. Ein Kanal hat zu Beginn 200 Follower. Die Änderungsrate beträgt 30 Follower pro Tag bis Tag 4, 10 bis Tag 6 und minus 40 bis Tag 10.', ml: 'bl11', video: 'Video 1.1', danach: 'Vergleiche jetzt auch b) und c) mit der Musterlösung.',
-        felder: [4, 6, 10].map((t) => ({ vor: `nach ${t} Tagen`, name: `Follower nach ${t} Tagen` })),
-        pruefe(w) { const nein = gleich(w, [320, 340, 180]), t = w.join(); if (!nein.length) return { ok: true };
-          return { ok: false, nein, text: t === '120,140,-20' ? 'Nach 10 Tagen hätte der Kanal dann −20 Follower. Kann das sein?' : w[2] === 500 ? 'Kommen nach 6 Tagen noch Follower dazu?' : /^120,20,-?160$/.test(t) ? 'Hat der Kanal nach 6 Tagen wirklich nur noch 20 Follower?' : 'Die gelben Felder stimmen noch nicht.' }; },
-        hilfe: 'Mit wie vielen Followern startet der Kanal? Und wie viele kommen in den ersten 4 Tagen dazu?',
-        loese: () => ({ werte: [320, 340, 180], text: 'Es sind 320, 340 und 180 Follower. Den ganzen Weg zeigt die Musterlösung.' }) });
+  { id: 'beispiele', kurz: 'Beispiele', aufgaben: [
+    { titel: '', neu: 'Selbst aufschreiben. In c) neu: der größte Bestand am Graphen der Änderungsrate.', baue(k) {
+      papier(k, { bild: 'b11', alt: 'Beispiel 1.1: Follower. Ein Kanal hat zu Beginn 200 Follower. Die Änderungsrate beträgt 30 Follower pro Tag bis Tag 4, 10 bis Tag 6 und minus 40 bis Tag 10.', ml: 'bl11', video: 'Video 1.1', einzeln: true,
+        felder: [4, 6, 10].map((t) => ({ vor: `nach ${t} Tagen`, name: `Follower nach ${t} Tagen`, minus: true })), pruefe: pruefeFollower });
+    } },
+    { titel: '', neu: 'Die Geschwindigkeit ist die Änderungsrate des Weges. Neu: Dreiecke, und eine Zeit zu gegebenem Weg.', baue(k) {
+      papier(k, { bild: 'b12', alt: 'Beispiel 1.2: Fahrradfahrt. Die Geschwindigkeit steigt in 10 Sekunden gleichmäßig auf 6 Meter pro Sekunde, bleibt bis 30 Sekunden gleich und sinkt bis 45 Sekunden gleichmäßig auf 0.', ml: 'bl12', video: 'Video 1.2', einzeln: true,
+        felder: [...[10, 30, 45].map((t, i) => ({ vor: `${i ? '' : 'a) '}nach ${t} s`, name: `Strecke in Metern nach ${t} Sekunden`, nach: 'm', minus: true })), { vor: 'b) 100 m sind nach', name: 'Zeit in Sekunden für 100 Meter', nach: 's gefahren (auf eine Nachkommastelle).', neueZeile: true }], pruefe: pruefeFahrrad });
     } },
   ] },
-  // Kurzcheck: Hier darf Bekanntes geprüft werden. Beim ersten Fehler gibt es noch keine Hilfe.
-  { id: 'check', kurz: 'Kurzcheck', aufgaben: [
-    { titel: 'Wie viele Liter sind am Ende im Tank?', neu: 'Prüft Schritt 3 ohne Bild.', baue(k) {
-      k.text('In einem Tank sind 30 Liter. 5 Minuten lang fließen 4 Liter pro Minute hinein. Danach fließen 3 Minuten lang 6 Liter pro Minute heraus.');
-      const [g] = szene(k, false), st = [{ a: 0, b: 5, r: 4 }, { a: 5, b: 8, r: -6 }]; g.parentElement.hidden = true;
-      const zeige = () => { g.parentElement.hidden = false; const s = system({ W: breite(g), H: 230, x: [0, 8], y: [-7, 5], xs: [5, 8], ys: [-6, 4], xl: 't in min', yl: 'Änderungsrate in Liter pro Minute', mu: 14, mr: 34 }); g.innerHTML = rahmen(s, `${flaechen(st, 8, s)}${stufenBild(st, s)}${s.vorn}`); };
-      zahlFeld(k, { vor: 'Es sind', nach: 'Liter.', name: 'Liter im Tank',
-        pruefe: (w, n) => w === 32 ? { ok: true } : { ok: false, text: n < 2 ? NOCH_NICHT : { 2: 'Am Anfang waren es 30 Liter. Sind jetzt nur noch 2 Liter da?', 68: 'Fließt in den letzten 3 Minuten Wasser hinein?', 28: 'Wie viele Liter kommen in den ersten 5 Minuten dazu?', 50: 'Was geschieht in den letzten 3 Minuten?', 12: 'Was geschieht in den ersten 5 Minuten?' }[w] || NOCH_NICHT },
-        hilfe() { zeige(); return 'Hier siehst du die Änderungsrate. Wofür stehen die beiden Flächen?'; }, loese() { zeige(); return { wert: 32, text: '30 + 5 · 4 − 3 · 6 = 30 + 20 − 18 = 32' }; } });
-    } },
-    { titel: 'Welcher Bestand gehört zu dieser Änderungsrate?', neu: 'Prüft Schritt 5, auch bei Änderungsrate 0.', baue(k) {
-      const [g] = szene(k, false), R = [{ a: 0, b: 3, r: 2 }, { a: 3, b: 5, r: 0 }, { a: 5, b: 7, r: -3 }];
-      const kl = (y) => system({ W: 220, H: 170, x: [0, 7], y, xs: [3, 5, 7], ys: [], xl: '', yl: 'Bestand', ml: 30, mr: 16 });
-      passe(g, () => { const s = system({ W: breite(g), H: 215, x: [0, 7], y: [-4, 3], xs: [3, 5, 7], ys: [-3, 2], xl: 't', yl: 'Änderungsrate', mr: 24, mu: 16 }); g.innerHTML = rahmen(s, `${s.vorn}${stufenBild(R, s)}`); });
-      const f = kl([0, 15]), linie = (p) => rahmen(f, `<path d="${p.map(([x, y], i) => `${i ? 'L' : 'M'}${f.X(x)} ${f.Y(y)}`).join('')}" fill="none" stroke="var(--graph)" stroke-width="2.2" stroke-linejoin="round"/>${f.vorn}`);
-      const h = kl([0, 15]), stufen = rahmen(h, `${stufenBild([{ a: 0, b: 3, r: 12 }, { a: 3, b: 5, r: 7 }, { a: 5, b: 7, r: 2 }], h)}${h.vorn}`);
-      auswahl(k, { quer: true, ohneHilfe: true, wahl: [linie([[0, 2], [3, 8], [5, 8], [7, 14]]), linie([[0, 2], [3, 8], [5, 8], [7, 2]]), stufen], ok: 1,
-        texte: ['Was macht ein Bestand, solange die Änderungsrate −3 ist?', '', 'Was macht ein Bestand, solange die Änderungsrate 2 ist?'] });
-    } },
-    { titel: 'Zurück zum Stausee: Wann ist am meisten Wasser im See?', art: 'orange', neu: 'Überträgt Beispiel 1.1 c) auf eine gekrümmte Kurve und löst die Frage vom Anfang auf.', baue(k) {
+  { id: 'stausee', kurz: 'Stausee', art: 'orange', aufgaben: [
+    { titel: 'Zurück zum Stausee: Wann ist am meisten Wasser im See?', art: 'orange', neu: 'Löst die Frage vom Anfang auf, jetzt an einer gekrümmten Kurve.', baue(k) {
       const v = k.merk.vermutung; k.text(v == null ? 'Ziehe die blaue Linie an die richtige Stelle.' : `Am Anfang hast du ${uhr(v)} vermutet. Bleibst du dabei?`);
       const a = seeAufgabe(k, { start: v ?? 2 });
-      pruefen(k, { pruefe(n) { const t = a.t(); if (Math.abs(t - 14) <= .5) { a.fest(true); return { ok: true }; }
-        return { ok: false, text: n < 2 ? NOCH_NICHT : t < 14 ? `Kommt nach ${uhr(t)} noch Wasser dazu?` : `Kommt kurz vor ${uhr(t)} noch Wasser dazu?` }; },
+      const GRUND = 'Um 14 Uhr. Bis dahin kommt immer noch Wasser dazu, danach fließt welches ab.';
+      pruefen(k, { pruefe() { const t = a.t(); if (Math.abs(t - 14) <= .5) { a.fest(true); return { ok: true, text: `Richtig. ${GRUND}` }; }
+        return { ok: false, text: Math.abs(t - 8) <= .5 ? 'Um 8 Uhr ist die Änderungsrate am größten. Kommt danach noch Wasser dazu?' : t < 14 ? `Kommt nach ${uhr(t)} noch Wasser dazu?` : `Kommt kurz vor ${uhr(t)} noch Wasser dazu?` }; },
       hilfe() { a.faerbe(); return 'Ziehe die Linie noch einmal von links nach rechts und beobachte die Fläche.'; },
-      loese() { a.fest(true); return 'Um 14 Uhr. Bis dahin kommt immer noch Wasser dazu, danach fließt welches ab.'; } });
+      loese() { a.fest(true); return GRUND; } });
     } },
   ] },
 ];
 
 /* ---------- Üben ---------- */
 TEILE.push({
-  id: '1', nr: '1', titel: 'Vom Ändern zum Bestand', unter: 'Wann ist am meisten Wasser im Stausee?', schluessel: 'serie10-abschnitt1-v2', schritte: SCHRITTE,
-  schluss: { titel: 'Abschnitt 1 ist geschafft.', text: '<p>Du kommst jetzt vom Graphen der Änderungsrate zum Bestand. Weiter geht es mit den Übungen zu Abschnitt 1.</p>', knoepfe: [['1/ueben', 'Zu den Übungen'], ['2', 'Weiter mit Abschnitt 2']] },
+  id: '1', nr: '1', titel: 'Vom Ändern zum Bestand', unter: 'Wann ist am meisten Wasser im Stausee?', schluessel: 'serie10-abschnitt1-v3', schritte: SCHRITTE,
+  schluss: { titel: 'Abschnitt 1 ist geschafft.', text: '<p>Du kannst jetzt aus dem Graphen der Änderungsrate den Bestand bestimmen. Weiter geht es mit den Übungen zu Abschnitt 1.</p>', knoepfe: [['1/ueben', 'Zu den Übungen'], ['2', 'Weiter mit Abschnitt 2']] },
   ueben: [
-    { titel: 'Noch ein Beispiel', liste: [{ bild: 'b12', titel: 'Beispiel 1.2: Fahrradfahrt', ml: 'bl12', video: 'Video 1.2' }] },
     { titel: 'Übungen zu Abschnitt 1', liste: [
       { bild: 'u11', titel: '1.1 Infusion', ergebnis: 'a) 10 min, 5 ml; b) 2,5; 5; 4; 3; 2; 1; 0 (in ml)', ml: 'l11' },
       { bild: 'u12', titel: '1.2 Jonas und Achim', ergebnis: 'Beide Wege führen auf 150 Millionen Liter Zunahme. Jonas fehlt die Einheit, beiden der Anfangsbestand.', ml: 'l12' },

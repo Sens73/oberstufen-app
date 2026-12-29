@@ -7,6 +7,7 @@
   let T = null, z = LEER();
   // Lehrkraft (Andreas 29.12.2026): alle Schritte offen, jede Aufgabe überspringbar. Der Fortschritt bleibt davon unberührt.
   const LEHRKRAFT = (() => { try { return JSON.parse(localStorage.getItem('oberstufen-sitzung')).rolle === 'lehrer'; } catch { return false; } })();
+  const zusammen = (h) => h.replace(/(\d) (?=m³)/g, '$1\u00a0'); // Zahl und Einheit nie trennen
   const sichern = () => { try { localStorage.setItem(T.schluessel, JSON.stringify(z)); } catch { /* egal */ } };
   const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -46,10 +47,11 @@
       root: d.querySelector('.root'), merk: z.merk, fehl: z.fehl, merke(n, v) { z.merk[n] = v; sichern(); },
       text(t) { d.querySelector('.text').innerHTML = `<p>${t}</p>`; }, vor(h) { d.insertAdjacentHTML('afterbegin', h); },
       still() { if (melde.dataset.noch) { melde.innerHTML = ''; delete melde.dataset.noch; } },
-      noch(h, halb) { if (!halb) z.fehl[marke]++; melde.dataset.noch = 1; melde.innerHTML = `<div class="rueck ${halb ? 'ja' : 'noch'} auf">${h}</div>`; insBild(melde); },
+      noch(h, halb) { h = zusammen(h); if (!halb) z.fehl[marke]++; melde.dataset.noch = 1; melde.innerHTML = `<div class="rueck ${halb ? 'ja' : 'noch'} auf">${h}</div>`; insBild(melde); },
       geloest(h) { this.fertig(h, true); },
       // knopf: nur weitergehen, ohne Rückmeldung (h leer)
       fertig(h, geloest) {
+        h = zusammen(h);
         delete melde.dataset.noch; sichern(); d.querySelector('.ohne')?.remove();
         const letzte = z.aufgabe >= n - 1;
         melde.innerHTML = `${h ? `<div class="rueck ${geloest ? 'geloest' : 'ja'} auf"><p>${geloest ? '<b>Lösung:</b> ' : ''}${h}</p></div>` : ''}<div class="knoepfe"><button type="button" data-w>${letzte && z.jetzt === T.schritte.length - 1 ? 'Abschließen' : 'Weiter'}</button></div>`;
@@ -77,7 +79,7 @@
   // Eintrag: { bild, titel, fragen, hilfen, ergebnis, ml, video }
   const auf = (t, h, art = '') => `<details class="loesung ${art}"><summary>${t}</summary><div>${h}</div></details>`;
   const kette = (hs, i = 0) => auf(`Hilfe ${i + 1}`, `<p>${hs[i]}</p>${hs[i + 1] ? kette(hs, i + 1) : ''}`); // die nächste Hilfe erscheint erst in der vorigen
-  const eintrag = (e) => `<details><summary>${e.titel}</summary><div>${[].concat(e.bild).map((b) => blatt(b, e.titel)).join('')}${e.fragen ? auf('Fragen, die dir weiterhelfen', `<ul>${e.fragen.map((f) => `<li>${f}</li>`).join('')}</ul>`) : ''}${e.hilfen ? kette(e.hilfen) : ''}${auf(e.ergebnis ? 'Ergebnis vergleichen' : 'Musterlösung vergleichen', `${e.ergebnis ? `<p>${e.ergebnis}</p>${auf('Musterlösung ansehen', musterloesung(e.ml, e.titel))}` : musterloesung(e.ml, e.titel)}${e.video ? platz(e.video) : ''}`)}</div></details>`;
+  const eintrag = (e) => `<details><summary>${e.titel}</summary><div>${[].concat(e.bild).map((b) => blatt(b, e.titel)).join('')}${e.fragen ? auf('Fragen, die dir weiterhelfen', `<ul>${e.fragen.map((f) => `<li>${f}</li>`).join('')}</ul>`) : ''}${e.hilfen ? kette(e.hilfen) : ''}${e.video ? platz(e.video) : ''}${auf(e.ergebnis ? 'Ergebnis vergleichen' : 'Musterlösung vergleichen', `${e.ergebnis ? `<p>${e.ergebnis}</p>${auf('Musterlösung ansehen', musterloesung(e.ml, e.titel))}` : musterloesung(e.ml, e.titel)}`)}</div></details>`;
   const uebenZeigen = () => { $('#s-ueben').innerHTML = `<div class="stapel">${T.ueben.map((g) => `<h2>${g.titel}</h2>${g.text ? `<p>${g.text}</p>` : ''}${g.liste.map(eintrag).join('')}`).join('')}<p class="leise tipp">Tippe ein Bild an, um es zu vergrößern.</p></div>`; };
 
   /* ---------- Adresse: #teil oder #teil/ueben ---------- */

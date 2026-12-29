@@ -221,3 +221,21 @@ details ul { padding-left: 22px; margin: 0; } details li + li { margin-top: 6px;
 @media (max-width: 640px) { .kasten { margin-inline: -14px; } }
 /* Handy quer: Knopf neben statt auf dem Bild */
 @media (max-height: 500px) and (orientation: landscape) { .m-gross-sichern { left: auto !important; right: calc(12px + env(safe-area-inset-right)); transform: none !important; width: 104px; padding: 8px !important; font-size: 14px !important; } }
+
+/* Beispiele: Ergebnisfelder, Video, Musterlösung */
+.ergebnisse { font-weight: 600; margin: 16px 0 0; } .umbruch { flex-basis: 100%; height: 0; } .antwort { margin-bottom: 14px; }
+.klapp { border-top: 1px solid var(--linie); } .antwort + .klapp { margin-top: 18px; }
+.szene > p { margin: 10px 0 0; } @media (min-width: 640px) { .szene.gleich { grid-template-columns: 1fr 1fr; } }
+
+/* Den Verlauf beschreiben: drei Zeitabschnitte mal drei Bausteine. Am Handy ist immer nur ein Zeitabschnitt offen, fertige stehen als Text darüber. */
+.karte-teil.baustein, .luecke.baustein { --g: #e6ebef; --r: #a3b1bc; --s: #2b3b47; height: auto; min-height: 44px; min-width: 0; padding: 6px 12px; font-size: 16px; font-weight: 500; line-height: 1.25; white-space: normal; text-align: left; }
+.term.dreischritt { display: grid; justify-content: stretch; gap: 8px; font-size: 16px; font-weight: 400; }
+.dreischritt .zeile { display: grid; grid-template-columns: 96px repeat(3, 1fr); gap: 8px; align-items: stretch; } .dreischritt .zeile > b { font-weight: 600; align-self: center; line-height: 1.25; }
+.dreischritt small { display: none; } .dreischritt .luecke { width: 100%; min-height: 52px; }
+@media (max-width: 639px) {
+  .dreischritt .kopfzeile, .dreischritt .spaeter { display: none; }
+  .dreischritt .zeile { grid-template-columns: 1fr; gap: 5px; } .dreischritt .zeile > b { display: flex; justify-content: space-between; } .dreischritt small { display: inline; font-size: 14px; font-weight: 400; color: var(--muted); }
+  .dreischritt .luecke { min-height: 36px; } .dreischritt .luecke:not(.voll)::before { content: 'Änderungsrate'; color: var(--muted); font-weight: 400; } .dreischritt .luecke:nth-of-type(2):not(.voll)::before { content: 'Bedeutung'; } .dreischritt .luecke:nth-of-type(3):not(.voll)::before { content: 'Graph des Bestands'; }
+  .dreischritt .fertig { gap: 0; } .dreischritt .fertig .luecke { border: 0; background: none; padding: 0; min-height: 0; color: var(--ink); }
+  .karte-teil.baustein, .luecke.baustein { font-size: 15px; padding: 4px 9px; } .karte-teil.baustein { min-height: 36px; } .dreischritt + .vorrat { margin-top: 14px; } .dreischritt + .vorrat > div { gap: 6px; }
+}

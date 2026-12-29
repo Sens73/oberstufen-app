@@ -118,18 +118,16 @@ const SCHRITTE = [
       papier(k, { bild: 'b31', alt: 'Beispiel 3.1: Integral und Flächeninhalt. Gegeben ist f(x) = x − 2. a) Das Integral von 0 bis 6 mithilfe von Dreiecken berechnen. b) Den Inhalt der gefärbten Fläche berechnen und mit a) vergleichen.', ml: 'bl31', video: 'Video 3.1',
         felder: [{ vor: 'a) Integral:', name: 'Integral', minus: true }, { vor: 'b) Flächeninhalt:', name: 'Flächeninhalt' }],
         pruefe(w) { const nein = gleich(w, [6, 10]), t = w.join(); if (!nein.length) return { ok: true };
-          return { ok: false, nein, text: t === '10,6' ? 'Bei welchem von beiden zählt das linke Dreieck negativ?' : t === '10,10' || t === '6,6' ? 'Zählt das linke Dreieck in a) und b) gleich?' : 'Die gelben Felder stimmen noch nicht.' }; },
-        hilfe: 'Wo schneidet der Graph die x-Achse? Wie breit und wie hoch sind die beiden Dreiecke?',
-        loese: () => ({ werte: [6, 10], text: 'Das Integral ist −2 + 8 = 6, der Flächeninhalt 2 + 8 = 10. Den ganzen Weg zeigt die Musterlösung.' }) });
+          return { ok: false, nein, text: t === '10,6' ? 'Bei welchem von beiden zählt das linke Dreieck negativ?' : t === '10,10' || t === '6,6' ? 'Zählt das linke Dreieck in a) und b) gleich?' : '' }; },
+        hilfe: 'Wo schneidet der Graph die x-Achse? Wie breit und wie hoch sind die beiden Dreiecke?' });
     } },
     { titel: 'Geht es auch ohne Rechnung?', neu: 'Begründen mit Symmetrie und Verschiebung statt rechnen.', baue(k) {
       k.text('Löse Beispiel 3.2 auf Papier. Schreibe deine Begründungen auf und trage danach beide Werte ein.');
       papier(k, { bild: 'b32', alt: 'Beispiel 3.2: Integral ohne Rechnung. Gegeben sind f(x) = x³ − 4x und g(x) = f(x) + 3. a) Begründen, dass das Integral von f von −2 bis 2 null ist. b) Das Integral von g von −2 bis 2 ohne Rechnung bestimmen und begründen. c) Mit dem Taschenrechner kontrollieren.', ml: 'bl32', video: 'Video 3.2', danach: 'Vergleiche jetzt vor allem deine Begründungen mit der Musterlösung.',
         felder: [{ vor: 'Integral von <em>f</em>:', name: 'Integral von f', minus: true }, { vor: 'Integral von <em>g</em>:', name: 'Integral von g', minus: true }],
         pruefe(w) { const nein = gleich(w, [0, 12]); if (!nein.length) return { ok: true };
-          return { ok: false, nein, text: w[1] === 3 ? 'Der Graph liegt 3 höher. Auf welcher Breite?' : nein[0] === 0 ? 'Was fällt dir an den beiden Flächen links und rechts der y-Achse auf?' : 'Das gelbe Feld stimmt noch nicht.' }; },
-        hilfe: 'Der Graph von g entsteht, wenn man den Graphen von f nach oben verschiebt. Welche Figur kommt in jedem Streifen dazu?',
-        loese: () => ({ werte: [0, 12], text: 'Das Integral von f ist 0, das von g ist 4 · 3 = 12. Die Begründungen stehen in der Musterlösung.' }) });
+          return { ok: false, nein, text: w[1] === 3 ? 'Der Graph liegt 3 höher. Auf welcher Breite?' : nein[0] === 0 ? 'Was fällt dir an den beiden Flächen links und rechts der y-Achse auf?' : '' }; },
+        hilfe: 'Der Graph von g entsteht, wenn man den Graphen von f nach oben verschiebt. Welche Figur kommt in jedem Streifen dazu?' });
     } },
   ] },
   { id: 'check', kurz: 'Kurzcheck', aufgaben: [

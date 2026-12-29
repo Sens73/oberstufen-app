@@ -11,8 +11,7 @@ const LEITFRAGE = [{ id: 'leit', kurz: 'Leitfrage', art: 'orange', aufgaben: [
     papier(k, { bild: 'leit', alt: LEIT, ml: 'lleit-a', felder: [{ vor: 'Das Auto ist etwa bei Kilometer', name: 'Kilometer', nach: '.' }, { vor: 'Gefahren ist es mindestens', name: 'mindestens Meter', nach: 'Meter' }, { vor: 'und höchstens', name: 'höchstens Meter', nach: 'Meter.' }],
       pruefe([km, u, o]) { const nein = [...(Math.abs(km - 13.5) <= .021 ? [] : [0]), ...(u === 1020 ? [] : [1]), ...(o === 1180 ? [] : [2])]; if (!nein.length) return { ok: true };
         return { ok: false, nein, text: u === 1100 || o === 1100 ? 'Steht der kleinere von zwei Messwerten immer links?' : u > o ? 'Kann „mindestens“ größer sein als „höchstens“?' : nein[0] === 0 ? (km > 1000 ? 'In welcher Einheit sind die Kilometersteine angegeben?' : km < 12.4 ? 'Bei welchem Kilometer liegt die Einfahrt?' : 'Wie weit fährt das Auto in den ersten 10 Sekunden ungefähr?') : 'Welche Geschwindigkeit hat das Auto zwischen 20 und 30 Sekunden mindestens, welche höchstens?' }; },
-      hilfe: 'Zeichne die sieben Messwerte in ein Koordinatensystem. Wo steckt der Weg?',
-      loese: () => ({ werte: ['13,5', '1020', '1180'], text: 'Das Auto ist etwa bei Kilometer 13,5. Es ist mindestens 1020 und höchstens 1180 Meter gefahren.' }) });
+      hilfe: 'Zeichne die sieben Messwerte in ein Koordinatensystem. Wo steckt der Weg?' });
   } },
   { titel: 'Um wie viele Kilometer hat sich das U-Boot verrechnet?', neu: 'Ein winziger Fehler in der Änderungsrate wächst im Bestand immer weiter an.', baue(k) {
     k.text('Das Messgerät zeigt ständig 0,1 Meter pro Sekunde zu viel an. Eine Woche lang rechnet das U-Boot damit.');

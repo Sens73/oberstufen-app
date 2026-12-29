@@ -53,7 +53,9 @@ const marke = (x, y, t, f = 'var(--blau)') => `<g><rect x="${x - 7 - t.length * 
 // Senkrechte Linie mit Griff an der Zeitachse
 function schieber(s, t, { farbe = 'var(--blau)', text = '', griff = true } = {}) {
   const x = s.X(t);
-  return `<path d="M${x} ${s.Y(s.y1)}V${s.Y(s.y0)}" stroke="${farbe}" stroke-width="2.5" stroke-dasharray="6 5"/>${griff ? `<circle class="ring" cx="${x}" cy="${s.Y(s.y0) + 8}" r="14" fill="#fff" stroke="${farbe}" stroke-width="3"/><circle cx="${x}" cy="${s.Y(s.y0) + 8}" r="6.5" fill="${farbe}"/>` : ''}${text ? `<text x="${x}" y="${s.Y(s.y1) - 4}" text-anchor="${x > s.W - 90 ? 'end' : x < 90 ? 'start' : 'middle'}" font-size="14" font-weight="600" fill="${farbe}" paint-order="stroke" stroke="#fff" stroke-width="5">${text}</text>` : ''}`;
+  // Die Linie lässt die Zahlen an der Achse frei
+  const strich = (a, b) => `<path d="M${x} ${a}V${b}" stroke="${farbe}" stroke-width="2.5" stroke-dasharray="6 5"/>`, null_ = s.Y(0), unten = s.Y(s.y0);
+  return `${strich(s.Y(s.y1), null_)}${unten > null_ + 24 ? strich(null_ + 24, unten) : ''}${griff ? `<circle class="ring" cx="${x}" cy="${s.Y(s.y0) + 8}" r="14" fill="#fff" stroke="${farbe}" stroke-width="3"/><circle cx="${x}" cy="${s.Y(s.y0) + 8}" r="6.5" fill="${farbe}"/>` : ''}${text ? `<text x="${x}" y="${s.Y(s.y1) - 4}" text-anchor="${x > s.W - 90 ? 'end' : x < 90 ? 'start' : 'middle'}" font-size="14" font-weight="600" fill="${farbe}" paint-order="stroke" stroke="#fff" stroke-width="5">${text}</text>` : ''}`;
 }
 // Zieht einen Wert waagerecht (oder senkrecht); wirkt mit Finger, Maus und Pfeiltasten
 function ziehbar(huelle, { lies, setze, vonX, schritt, min, max, name }) {

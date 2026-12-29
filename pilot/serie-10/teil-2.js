@@ -218,9 +218,8 @@ const SCHRITTE = [
       papier(k, { bild: 'b21', alt: 'Beispiel 2.1: Fläche unter der Normalparabel über [0; 4]. a) U₄ und O₄ einzeichnen, b) berechnen, c) U₁₀₀ und O₁₀₀ mit dem Taschenrechner berechnen und den Flächeninhalt schätzen.', ml: 'bl21', video: 'Video 2.1',
         felder: [['<em>U₄</em> =', 'U 4'], ['<em>O₄</em> =', 'O 4'], ['<em>U₁₀₀</em> ≈', 'U 100'], ['<em>O₁₀₀</em> ≈', 'O 100']].map(([vor, name]) => ({ vor, name })),
         pruefe(w) { const nein = gleich(w, [14, 30, 21.0144, 21.6544], [.01, .01, .06, .06]); if (!nein.length) return { ok: true };
-          return { ok: false, nein, text: w[0] === 30 && w[1] === 14 ? 'Welche der beiden Summen muss größer sein?' : w[2] > 400 || w[3] > 400 || (w[2] > 100 && !nein.includes(0)) ? 'Hast du an die Breite der Streifen gedacht?' : 'Die gelben Felder stimmen noch nicht.' }; },
-        hilfe: 'Der Graph steigt. Welcher Rand liefert dann in jedem Streifen den kleinsten Wert, welcher den größten?',
-        loese: () => ({ werte: [14, 30, '21,0144', '21,6544'], text: 'U₄ = 14 und O₄ = 30, U₁₀₀ ≈ 21,0144 und O₁₀₀ ≈ 21,6544. Den ganzen Weg zeigt die Musterlösung.' }) });
+          return { ok: false, nein, text: w[0] === 30 && w[1] === 14 ? 'Welche der beiden Summen muss größer sein?' : w[2] > 400 || w[3] > 400 || (w[2] > 100 && !nein.includes(0)) ? 'Hast du an die Breite der Streifen gedacht?' : '' }; },
+        hilfe: 'Der Graph steigt. Welcher Rand liefert dann in jedem Streifen den kleinsten Wert, welcher den größten?' });
     } },
     { titel: 'Und mit unendlich vielen Streifen?', neu: 'Der Grenzwert für n gegen unendlich, und was daraus für die Fläche folgt.', baue(k) {
       k.text('Löse Beispiel 2.2 auf Papier. Trage danach die beiden Grenzwerte ein. Prüfe dein Ergebnis aus d) an <em>b</em> = 6. Brüche schreibst du so: 5/3.');
@@ -228,8 +227,7 @@ const SCHRITTE = [
         felder: [{ vor: 'Grenzwert von <em>O<sub>n</sub></em>:', name: 'Grenzwert der Obersumme' }, { vor: 'Grenzwert von <em>U<sub>n</sub></em>:', name: 'Grenzwert der Untersumme' }, { vor: 'Flächeninhalt über [0; 6]:', name: 'Flächeninhalt über 0 bis 6' }],
         pruefe(w) { const nein = gleich(w, [64 / 3, 64 / 3, 72], .04); if (!nein.length) return { ok: true };
           return { ok: false, nein, text: nein.length === 1 && nein[0] === 2 ? 'Setze b = 4 in deinen Term aus d) ein. Kommt der Flächeninhalt aus c) heraus?' : nein.includes(0) ? 'Vergleiche mit U₁₀₀ und O₁₀₀ aus Beispiel 2.1. Passt dein Grenzwert der Obersumme dazu?' : 'Die Untersumme liegt immer unter der Obersumme. Passt dein Grenzwert zu U₁₀₀?' }; },
-        hilfe: 'Jede Höhe ist das Quadrat eines rechten Randes, zum Beispiel (3 · 4 : n)². Was lässt sich aus allen Summanden ausklammern?',
-        loese: () => ({ werte: ['64/3', '64/3', 72], text: 'Beide Grenzwerte sind 64/3, über [0; 6] sind es 72 Flächeneinheiten. Den ganzen Weg zeigt die Musterlösung.' }) });
+        hilfe: 'Jede Höhe ist das Quadrat eines rechten Randes, zum Beispiel (3 · 4 : n)². Was lässt sich aus allen Summanden ausklammern?' });
     } },
   ] },
   { id: 'check', kurz: 'Kurzcheck', aufgaben: [
