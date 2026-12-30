@@ -118,7 +118,7 @@ function pruefeFahrrad(w) {
 /* ---------- Die Schritte ---------- */
 // neu: der eine neue Gedanke der Aufgabe (nur für uns). teil: gehört zur Aufgabe davor und bekommt keinen eigenen Punkt.
 const SCHRITTE = [
-  { id: 'frage', kurz: 'Frage', art: 'orange', aufgaben: [
+  { id: 'frage', kurz: 'Frage', kopf: 'Erkunden 1.1 Stausee', art: 'orange', aufgaben: [
     { titel: 'Wann ist am meisten Wasser im Stausee?', neu: 'Neugier: Die eigene Vermutung festhalten.', baue(k) {
       k.vor(seeBild()); k.text('Der Graph zeigt die Änderungsrate der Wassermenge an einem Regentag. Verschiebe die blaue Linie auf die Uhrzeit, zu der deiner Meinung nach am meisten Wasser im See ist.');
       const z = document.createElement('div'); z.className = 'knoepfe';
@@ -127,7 +127,7 @@ const SCHRITTE = [
       z.firstChild.addEventListener('click', () => { k.merke('vermutung', a.t()); z.remove(); a.fest(false); k.fertig(`Gemerkt: ${uhr(a.t())}. Ob das stimmt, findest du in diesem Abschnitt selbst heraus. Am Ende kommst du zu diesem Bild zurück.`); });
     } },
   ] },
-  { id: 'dazu', kurz: 'Ausprobieren', aufgaben: [
+  { id: 'dazu', kurz: 'Erkunden', kopf: 'Erkunden 1.2 Schwimmbecken', aufgaben: [
     { titel: 'Wie viel Wasser kommt in den ersten 2 Stunden dazu?', neu: 'Änderungsrate mal Zeit ergibt eine Menge, auch in den Einheiten.', baue(k) {
       k.text(`Ein Schwimmbecken wird gefüllt. Der Graph zeigt die Änderungsrate der Wassermenge.</p><p><b>Gib einen Term an, mit dem man berechnen kann, wie viel Wasser in den ersten 2 Stunden dazukommt.</b> ${KARTEN_TEXT}`);
       const [g, b] = szene(k); g.parentElement.classList.add('eng'); let recht = null, t = 0, gut = false;
@@ -181,7 +181,7 @@ const SCHRITTE = [
         loese() { f = true; zeichne(); return { werte: [W[2]], text: 'Je weiter die Linie nach rechts wandert, desto größer wird die Fläche und desto mehr Wasser ist dazugekommen.' }; } });
     } },
   ] },
-  { id: 'weg', kurz: 'Abpumpen', aufgaben: [
+  { id: 'weg', kurz: 'Abpumpen', kopf: 'Erkunden 1.3 Abpumpen', aufgaben: [
     { titel: 'Wann ist wieder so viel Wasser im Becken wie nach 3 Stunden?', neu: 'Eine Fläche unterhalb der Achse gleicht eine gleich große Fläche oberhalb aus.', baue(k) {
       k.text('Nach 5 Stunden wird Wasser abgepumpt. Ziehe die blaue Linie an die gesuchte Stelle.');
       ziehAufgabe(k, { bis: 9, ziel: 6, start: 5, grund: 9, linie: 3,
@@ -204,7 +204,7 @@ const SCHRITTE = [
     } },
   ] },
   { id: 'beide', kurz: 'Zwei Graphen', aufgaben: [
-    { titel: '', neu: 'Eine Fläche der Änderungsrate ist ein Höhenunterschied beim Bestand, die Änderungsrate ist seine Steigung.', baue(k) {
+    { titel: '', kopf: 'Erkunden 1.4 Zwei Graphen', neu: 'Eine Fläche der Änderungsrate ist ein Höhenunterschied beim Bestand, die Änderungsrate ist seine Steigung.', baue(k) {
       k.text('In einem Becken sind zu Beginn 6 m³ Wasser.');
       const d = document.createElement('div'); k.root.append(d); d.className = 'szene'; d.innerHTML = '<div></div><p>Zeichne den Graphen des Bestands. Verschiebe dazu die Punkte so, dass der Graph zu den gegebenen Änderungsraten passt.</p><div></div>';
       const [o, , u] = d.children, zeiten = [2, 5, 9], ziel = [16, 22, 6]; let y = [6, 6, 6], falsch = -1, betont = -1, fertig = false;
@@ -229,7 +229,7 @@ const SCHRITTE = [
       }, hilfe() { betont = falsch; zeichne(); return falsch === 2 ? 'Wie viel Wasser wird in diesem Abschnitt abgepumpt?' : 'Wie viel Wasser kommt in diesem Abschnitt dazu?'; },
       loese() { y = [...ziel]; falsch = betont = -1; fertig = true; zeichne(); return '6 + 10 = 16, dann 16 + 6 = 22 und 22 − 16 = 6.'; } });
     } },
-    { titel: 'Den Verlauf beschreiben und deuten', neu: 'Die Fachsprache: Änderungsrate, Bedeutung und Graph des Bestands gehören zusammen.', baue(k) {
+    { titel: 'Den Verlauf beschreiben und deuten', kopf: 'Erkunden 1.5', neu: 'Die Fachsprache: Änderungsrate, Bedeutung und Graph des Bestands gehören zusammen.', baue(k) {
       const d = document.createElement('div'); d.className = 'szene gleich'; d.innerHTML = '<div></div><div></div>'; k.root.append(d); let betont = -1, zuletzt = 0;
       const zeichne = () => {
         const [l, r] = d.children, s = beckenSystem(l, 9), q = BECKEN[betont], f = system({ W: breite(r), H: s.H, mo: 50, x: [0, 9], y: [0, 25], xs: [2, 5, 9], ys: [5, 10, 15, 20, 25], xl: 't in h', yl: 'Bestand in m³', gy: 5, mr: 30 });
@@ -266,7 +266,7 @@ const SCHRITTE = [
         felder: [...[10, 30, 45].map((t, i) => ({ vor: `${i ? '' : 'a) '}nach ${t} s`, name: `Strecke in Metern nach ${t} Sekunden`, nach: 'm', minus: true })), { vor: 'b) 100 m sind nach', name: 'Zeit in Sekunden für 100 Meter', nach: 's gefahren (auf eine Nachkommastelle).', neueZeile: true }], pruefe: pruefeFahrrad });
     } },
   ] },
-  { id: 'stausee', kurz: 'Stausee', art: 'orange', aufgaben: [
+  { id: 'stausee', kurz: 'Stausee', kopf: 'Erkunden 1.6', art: 'orange', aufgaben: [
     { titel: 'Zurück zum Stausee: Wann ist am meisten Wasser im See?', art: 'orange', neu: 'Löst die Frage vom Anfang auf, jetzt an einer gekrümmten Kurve.', baue(k) {
       const v = k.merk.vermutung; k.text(v == null ? 'Ziehe die blaue Linie an die richtige Stelle.' : `Am Anfang hast du ${uhr(v)} vermutet. Bleibst du dabei?`);
       const a = seeAufgabe(k, { start: v ?? 2 });

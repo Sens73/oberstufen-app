@@ -1,4 +1,4 @@
-// Zum Schluss: Zurück zur Leitfrage, Entdecken, Abituraufgaben, Selbsttest
+// Zum Schluss: Zurück zur Leitfrage, Weiterdenken, Abituraufgaben, Selbsttest
 'use strict';
 {
 /* ---------- Zurück zur Leitfrage ---------- */
@@ -28,13 +28,13 @@ const LEITFRAGE = [{ id: 'leit', kurz: 'Leitfrage', art: 'orange', aufgaben: [
   } },
 ] }];
 TEILE.push({ id: 'leitfrage', nr: '?', titel: 'Zurück zur Leitfrage', unter: 'Tunnel und U-Boot', schluessel: 'serie10-leitfrage-v1', schritte: LEITFRAGE,
-  schluss: { titel: 'Die Leitfrage ist beantwortet.', text: '<p>Jetzt kannst du auf Entdeckungsreise gehen oder dich an Abituraufgaben versuchen. Mit dem Selbsttest prüfst du, ob alles sitzt.</p>', knoepfe: [['abitur', 'Zu den Abituraufgaben'], ['entdecken', 'Entdecken'], ['selbsttest', 'Selbsttest']] } });
+  schluss: { titel: 'Die Leitfrage ist beantwortet.', text: '<p>Jetzt kannst du weiterdenken oder dich an Abituraufgaben versuchen. Mit dem Selbsttest prüfst du, ob alles sitzt.</p>', knoepfe: [['abitur', 'Zu den Abituraufgaben'], ['weiterdenken', 'Weiterdenken'], ['selbsttest', 'Selbsttest']] } });
 
-/* ---------- Entdecken ---------- */
-TEILE.push({ id: 'entdecken', nr: '★', titel: 'Entdecken', unter: 'Für alle, die mehr wissen wollen', frei: true,
+/* ---------- Weiterdenken ---------- */
+TEILE.push({ id: 'weiterdenken', nr: '★', titel: 'Weiterdenken', unter: 'Für alle, die mehr wissen wollen', frei: true,
   ueben: [{ titel: 'Zwei Aufgaben zum Knobeln', text: 'Diese Aufgaben gehen über den Unterricht hinaus. Such dir eine aus und nimm dir Zeit.', liste: [
-    { bild: ['e1a', 'e1b'], titel: 'E1 Arbeit auf krummen Wegen', ergebnis: 'b) 4; c) etwa 5,25; d) 16/3 ≈ 5,33; e) 8; f) auf allen drei Wegen −4<em>G</em>', ml: 'le1' },
-    { bild: 'e2', titel: 'E2 Quadratzahlen als Punktmuster', ml: 'le2', hilfen: ['Betrachte jede Farbe für sich. Welche Figuren bilden die roten Punkte? Und welche die violetten?', 'Zähle die blauen Punkte spaltenweise. Welche Zahlen kommen vor, und wie oft? Es gilt 1 = 1², 1 + 3 = 2², 1 + 3 + 5 = 3² und so weiter.', 'Alle Punkte zusammen bilden ein Rechteck. Bestimme seine Breite und seine Höhe für ein beliebiges <em>n</em>. Wie oft steckt die Summe 1² + 2² + … + <em>n</em>² in diesem Rechteck?'] },
+    { bild: ['e1a', 'e1b'], titel: 'W1 Arbeit auf krummen Wegen', ergebnis: 'b) 4; c) etwa 5,25; d) 16/3 ≈ 5,33; e) 8; f) auf allen drei Wegen −4<em>G</em>', ml: 'le1' },
+    { bild: 'e2', titel: 'W2 Quadratzahlen als Punktmuster', ml: 'le2', hilfen: ['Betrachte jede Farbe für sich. Welche Figuren bilden die roten Punkte? Und welche die violetten?', 'Zähle die blauen Punkte spaltenweise. Welche Zahlen kommen vor, und wie oft? Es gilt 1 = 1², 1 + 3 = 2², 1 + 3 + 5 = 3² und so weiter.', 'Alle Punkte zusammen bilden ein Rechteck. Bestimme seine Breite und seine Höhe für ein beliebiges <em>n</em>. Wie oft steckt die Summe 1² + 2² + … + <em>n</em>² in diesem Rechteck?'] },
   ] }] });
 
 /* ---------- Abituraufgaben ---------- */
@@ -59,7 +59,7 @@ const TEST = [
   wahlFrage('Welche Einheit hat die Fläche unter dem Graphen?', ['m³/h', 'm³', 'h', 'm³/h²'], 1, ['Welche Einheiten multiplizierst du, wenn du einen Flächeninhalt berechnest?', '', 'Welche Einheiten multiplizierst du, wenn du einen Flächeninhalt berechnest?', 'Wird hier mit Stunden multipliziert oder durch Stunden geteilt?'], '1', 'Eine Änderungsrate wird in m³/h angegeben, die Zeit in h.'),
   zahlFrage('Wie viel Wasser enthält der Speicher am Ende?', 'Ein Speicher enthält 50 m³. Vier Stunden lang fließen 20 m³/h zu, danach drei Stunden lang 10 m³/h ab.', { vor: '', nach: 'm³', name: 'Kubikmeter', wert: 100, fallen: { 50: 'Was war schon am Anfang im Speicher?', 160: 'Fließt in den letzten drei Stunden Wasser zu oder ab?', 60: 'Wie lange fließt das Wasser jeweils?' }, hilfe: 'Wie viel kommt dazu, wie viel verschwindet, und wie viel war vorher da?', loesung: '50 + 4 · 20 − 3 · 10 = 100' }, '1'),
   wahlFrage('Ist dann auch um 14 Uhr am meisten Wasser im Becken?', ['Ja, denn der Graph ist dort am höchsten.', 'Nein, denn das Wasser steigt danach noch weiter.', 'Nein, denn das Wasser sinkt dort schon wieder.'], 1, ['Was gibt die Höhe des Graphen an: die Wassermenge oder ihre Änderungsrate?', '', 'Fließt kurz nach 14 Uhr noch Wasser zu?'], '1', 'In ein Becken fließt den ganzen Tag Wasser. Um 14 Uhr ist der Zufluss am größten.'),
-  wahlFrage('Liefert der rechte Rand jedes Streifens die Untersumme?', ['Ja, immer.', 'Nur, wenn der Graph steigt.', 'Nur, wenn der Graph fällt.', 'Nein, nie.'], 2, ['Skizziere einen steigenden Graphen. Wo ist im Streifen der kleinste Funktionswert?', 'Skizziere einen steigenden Graphen. Wo ist im Streifen der kleinste Funktionswert?', '', 'Skizziere einen fallenden Graphen. Wo ist im Streifen der kleinste Funktionswert?'], '2'),
+  wahlFrage('Liefert der rechte Rand jedes Teilintervalls die Untersumme?', ['Ja, immer.', 'Nur, wenn der Graph steigt.', 'Nur, wenn der Graph fällt.', 'Nein, nie.'], 2, ['Skizziere einen steigenden Graphen. Wo ist im Teilintervall der kleinste Funktionswert?', 'Skizziere einen steigenden Graphen. Wo ist im Teilintervall der kleinste Funktionswert?', '', 'Skizziere einen fallenden Graphen. Wo ist im Teilintervall der kleinste Funktionswert?'], '2'),
   zahlFrage('Bestimme das Integral mithilfe von Dreiecken.', 'Skizziere dazu den Graphen auf Papier.', { vor: '<span class="int"><i>∫</i><span><em>4</em><em>0</em></span><em>(x − 3) dx</em></span> =', nach: '', name: 'Integral', minus: true, wert: -4, fallen: { 4: 'Welches der beiden Dreiecke zählt negativ?', 5: 'Welches der beiden Dreiecke zählt negativ?', '-8': 'Wie berechnet man den Flächeninhalt eines Dreiecks?' }, hilfe: 'Wo schneidet der Graph die x-Achse? Wie breit und wie hoch sind die beiden Dreiecke?', loesung: '−½ · 3 · 3 + ½ · 1 · 1 = −4' }, '3'),
   wahlFrage('Folgt daraus, dass f die Nullfunktion ist?', ['Ja, denn der Flächeninhalt ist dann null.', 'Ja, denn sonst würde sich der Bestand ändern.', 'Nein, denn zwei Flächen können sich aufheben.'], 2, ['Sind Integral und Flächeninhalt immer dasselbe?', 'Kann ein Bestand erst steigen und dann um genauso viel sinken?', ''], '3', 'Ein Integral hat den Wert null.'),
   wahlFrage('Was fehlt noch, um den Bestand anzugeben?', ['die Fläche unter dem Graphen', 'die Steigung des Graphen', 'der Anfangsbestand'], 2, ['Kannst du die Fläche nicht aus dem Graphen bestimmen?', 'Kannst du die Steigung nicht am Graphen ablesen?', ''], '1', 'Gegeben ist der Graph der Änderungsrate.'),

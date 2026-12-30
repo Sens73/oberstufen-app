@@ -39,7 +39,7 @@
     const haupt = s.aufgaben.map((x, i) => i).filter((i) => !s.aufgaben[i].teil), ist = haupt.filter((i) => i <= z.aufgabe).length - 1; // Teile einer Aufgabe teilen sich einen Punkt
     const karte = $('#karte'); karte.innerHTML = '';
     const d = document.createElement('div'); d.className = `karte auf ${a.art || s.art || ''}`;
-    d.innerHTML = `<div class="kopf"><b>${s.kurz}</b>${haupt.length > 1 ? `<span class="punkte" role="img" aria-label="Aufgabe ${ist + 1} von ${haupt.length}">${haupt.map((_, i) => `<span class="${i < ist ? 'war' : i === ist ? 'ist' : ''}"></span>`).join('')}</span>` : ''}${LEHRKRAFT ? '<button type="button" class="ohne">Überspringen ›</button>' : ''}</div>${a.titel ? `<h2>${a.titel}</h2>` : ""}<div class="text"></div><div class="root"></div><div class="melde" aria-live="polite"></div>`;
+    d.innerHTML = `<div class="kopf"><b>${a.kopf || s.kopf || s.kurz}</b>${haupt.length > 1 ? `<span class="punkte" role="img" aria-label="Aufgabe ${ist + 1} von ${haupt.length}">${haupt.map((_, i) => `<span class="${i < ist ? 'war' : i === ist ? 'ist' : ''}"></span>`).join('')}</span>` : ''}${LEHRKRAFT ? '<button type="button" class="ohne">Überspringen ›</button>' : ''}</div>${a.titel ? `<h2>${a.titel}</h2>` : ""}<div class="text"></div><div class="root"></div><div class="melde" aria-live="polite"></div>`;
     karte.append(d);
     d.querySelector('.ohne')?.addEventListener('click', () => { if (z.aufgabe < n - 1) gehe(z.jetzt, z.aufgabe + 1); else if (z.jetzt < T.schritte.length - 1) gehe(z.jetzt + 1); else schluss(); });
     const melde = d.querySelector('.melde'); z.fehl[marke] = 0;

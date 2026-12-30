@@ -14,19 +14,6 @@ const tage = (k) => { const d = document.createElement('div'); d.className = 'zw
   const b = d.querySelectorAll('div'), zeichne = () => b.forEach((x, i) => { x.innerHTML = tagBild(breite(x), i, voll); }); passe(d, zeichne); return () => { voll = true; zeichne(); }; };
 const TAGE = ['am ersten Tag', 'am zweiten Tag', 'an beiden Tagen gleich viel'];
 
-/* ---------- Wissen 3 ---------- */
-const WELLE = glatt([[0, -.5, .3], [1, 0, .9], [2, 1.35, 0], [3, 0, -1.7], [4, -1.05, 0], [5, 0, 1.7], [6, 1.2, 0], [7, 0, -.8]]);
-const wissen3 = () => { const s = system({ W: 420, H: 210, x: [0, 7.4], y: [-1.5, 1.9], xs: [[1, 'a'], [7, 'b']], ys: [], xl: 'x', yl: 'y', gx: 99, gy: 99, ml: 26, mr: 18, mo: 30, mu: 8 });
-  return `<div class="wissen"><h3>Das bestimmte Integral</h3>
-  <h4>Definition: Bestimmtes Integral</h4><p>Die Funktion <em>f</em> sei auf [<em>a</em>; <em>b</em>] stetig. Dann haben <i>alle</i> Zerlegungssummen für <em>n → ∞</em> denselben Grenzwert, egal wie man die Stützstellen wählt. Er heißt <i class="begriff">bestimmtes Integral</i> von <em>f</em> über [<em>a</em>; <em>b</em>]:</p>
-  <p class="stand"><span class="lim">lim<small>n → ∞</small></span> <em>U<sub>n</sub></em> = <span class="lim">lim<small>n → ∞</small></span> <em>S<sub>n</sub></em> = <span class="lim">lim<small>n → ∞</small></span> <em>O<sub>n</sub></em> = ${integral('a', 'b', 'f(x)')}</p>
-  <svg class="namen" viewBox="0 0 420 170" role="img" aria-label="Bezeichnungen: b ist die obere Grenze, a die untere Grenze, f(x) der Integrand, x die Integrationsvariable."><g font-family="Times New Roman, serif" font-style="italic" fill="var(--ink)"><text x="150" y="104" font-size="70" font-style="normal">∫</text><text x="184" y="50" font-size="22">b</text><text x="168" y="122" font-size="22">a</text><text x="198" y="94" font-size="34">f(x)</text><text x="268" y="94" font-size="34">dx</text></g>
-    <g fill="var(--blau)" font-size="16"><text x="60" y="26">obere Grenze</text><text x="36" y="156">untere Grenze</text><text x="250" y="26">Integrand</text><text x="236" y="156">Integrationsvariable x</text></g><g stroke="var(--blau)" stroke-width="1.6" fill="none"><path d="M150 32L178 42M170 38l9 4l-8 5"/><path d="M118 142L160 122M150 122l11 0l-6 8"/><path d="M262 34L230 62M232 52l-3 11l11 -3"/><path d="M300 138L286 104M281 113l4 -10l9 6"/></g></svg>
-  <h4>Was gibt das Integral an?</h4><p>Das Integral ist die <i class="begriff">Summe der orientierten Flächeninhalte</i>, hier</p><p class="stand">${integral('a', 'b', 'f(x)')} = <em><span class="zu">A₁</span> − <span class="ab">A₂</span> + <span class="zu">A₃</span></em></p>
-  <div class="bild2">${rahmen(s, `${flaecheUnter(WELLE, 1, 7, s)}${graph(WELLE, .3, 7.2, s)}${s.vorn}${marke(s.X(2), s.Y(.6), 'A₁')}${marke(s.X(4), s.Y(-.45), 'A₂', 'var(--abfluss-text)')}${marke(s.X(6), s.Y(.55), 'A₃')}`)}</div>
-  <p>Ist <em>f</em> eine Änderungsrate, so gibt es die <i class="begriff">Änderung des Bestands</i> von <em>a</em> bis <em>b</em> an.</p>
-  <h4>Worauf musst du achten?</h4><p><i>Achtung:</i> Liegt der Graph teilweise <span class="ab">unterhalb</span> der <em>x</em>-Achse, so ist das Integral nicht der Flächeninhalt.</p><p><i>Achtung:</i> Das <em>dx</em> gehört immer dazu. Es steht für die Streifenbreite und nennt die Variable.</p><p><i>Taschenrechner:</i> Der Befehl ∫ dx berechnet das Integral, auch im Grafikmenü.</p></div>`; };
-
 /* ---------- Die Schritte ---------- */
 const WUERFEL = (x) => 3 * Math.cos(Math.PI * x / 8) + .75; // Integral über [0; 8] ist 6
 const SCHRITTE = [
@@ -37,43 +24,43 @@ const SCHRITTE = [
       d.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; k.merke('vermutung', Number(b.dataset.i)); for (const x of d.children) { x.disabled = true; } b.classList.add('gut'); k.fertig('Gemerkt. Am Ende des Abschnitts kommst du zu diesen beiden Tagen zurück.'); });
     } },
   ] },
-  { id: 'dazu', kurz: 'Ausprobieren', aufgaben: [
+  { id: 'dazu', kurz: 'Erkunden', aufgaben: [
     { titel: 'Welchen Wert hat diese Zerlegungssumme?', neu: 'Unterhalb der Achse sind die Funktionswerte negativ. Die Summanden zählen dort von selbst negativ.', baue(k) {
-      k.text('Der Graph verläuft diesmal auch unterhalb der <em>x</em>-Achse. Die Stützstellen liegen in der Mitte der vier Streifen.'); const F = glatt([[0, 3.4, 0], [1, 3, -.7], [3, 1, -1.4], [5, -2, -.8], [5.8, -2.3, 0], [7, -1, 1.1], [8, -.2, .5]]), M = [1, 3, 5, 7], [g] = szene(k, false); let da = 0, zahlen = false;
+      k.text('Der Graph verläuft diesmal auch unterhalb der <em>x</em>-Achse. Die Stützstellen liegen in der Mitte der vier Teilintervalle.'); const F = glatt([[0, 3.4, 0], [1, 3, -.7], [3, 1, -1.4], [5, -2, -.8], [5.8, -2.3, 0], [7, -1, 1.1], [8, -.2, .5]]), M = [1, 3, 5, 7], [g] = szene(k, false); let da = 0, zahlen = false;
       const zeichne = () => { const s = system({ W: breite(g), H: breite(g) < SCHMAL ? 260 : 300, mo: 38, x: [0, 8], y: [-3, 4], xs: [2, 4, 6, 8], ys: [-2, -1, 1, 2, 3], xl: 'x', yl: 'f(x)', mr: 26, mu: 12 }), hs = M.map(F);
         g.innerHTML = rahmen(s, `${hs.map((h, i) => (i < da ? saeulen([h], 2 * i, 2 * i + 2, s) : `<path d="M${s.X(M[i])} ${s.Y(0)}V${s.Y(h)}" stroke="var(--marke)" stroke-width="1.6" stroke-dasharray="4 4"/>`)).join('')}${graph(F, 0, 8, s)}${M.map((x) => `<circle cx="${s.X(x)}" cy="${s.Y(F(x))}" r="5.5" fill="var(--graph)"/>`).join('')}${s.vorn}${zahlen ? hs.map((h, i) => marke(s.X(M[i]), s.Y(h / 2), mitVz(2 * h), h > 0 ? 'var(--blau)' : 'var(--abfluss-text)')).join('') : ''}`); };
       passe(g, zeichne); const zeige = () => { da = 4; zahlen = true; zeichne(); };
       zahlFeld(k, { vor: '<em>S₄</em> =', nach: '', name: 'S 4', minus: true, pruefe(w) { if (Math.abs(w - 2) < .01) { zeige(); return { ok: true }; }
-          return { ok: false, text: { 14: 'Welchen Wert hat f(5)?', 7: 'Welchen Wert hat f(5)? Und wie breit ist ein Streifen?', 1: 'Wie breit ist ein Streifen?', 8: 'Was geschieht mit den beiden rechten Streifen?', 4: 'Was geschieht mit den beiden rechten Streifen?', 0.5: 'Wie breit ist ein Streifen?' }[w] || 'Das passt noch nicht zu den vier Punkten.' }; },
+          return { ok: false, text: { 14: 'Welchen Wert hat f(5)?', 7: 'Welchen Wert hat f(5)? Und wie breit ist ein Rechteck?', 1: 'Wie breit ist ein Rechteck?', 8: 'Was geschieht mit den beiden rechten Rechtecken?', 4: 'Was geschieht mit den beiden rechten Rechtecken?', 0.5: 'Wie breit ist ein Rechteck?' }[w] || 'Das passt noch nicht zu den vier Punkten.' }; },
         hilfe() { da = 4; zeichne(); return 'Hier siehst du die vier Rechtecke. Welchen Wert hat f an jeder Stützstelle?'; },
         loese() { zeige(); return { wert: 2, text: '2 · 3 + 2 · 1 + 2 · (−2) + 2 · (−1) = 2' }; } });
     } },
-    { titel: 'Der Zufall wählt die Stützstellen. Auf welchen Wert laufen die Summen zu?', neu: 'Egal wie die Stützstellen liegen: Mit immer mehr Streifen nähern sich alle Summen demselben Wert.', baue(k) {
-      k.text('Wähle die Zahl <em>n</em> der Streifen und würfle mehrmals. Jeder Wurf legt alle Stützstellen neu fest.');
+    { titel: 'Der Zufall wählt die Stützstellen. Auf welchen Wert laufen die Summen zu?', neu: 'Egal wie die Stützstellen liegen: Mit immer mehr Rechtecken nähern sich alle Summen demselben Wert.', baue(k) {
+      k.text('Wähle die Zahl <em>n</em> der Rechtecke und würfle mehrmals. Jeder Wurf legt alle Stützstellen neu fest.');
       const [g] = szene(k, false), sch = document.createElement('div'); sch.className = 'schalter'; const N = [4, 16, 64, 256]; let n = 4, xs = null, fertig = false; const w = { 4: [], 16: [], 64: [], 256: [] };
       sch.innerHTML = `<span><em>n</em> =</span>${N.map((x) => `<button type="button" class="teil" data-n="${x}" aria-pressed="${x === 4}">${x}</button>`).join('')}<button type="button" class="teil wurf" data-wurf>Würfeln</button>`; k.root.append(sch); sch.insertAdjacentHTML('afterend', '<p class="stand" aria-live="polite">Noch kein Wurf</p>'); const st = sch.nextElementSibling;
       const zeichne = () => {
         const s = system({ W: breite(g), H: 240, mo: 34, x: [0, 8], y: [-3, 4.4], xs: [2, 4, 6, 8], ys: [], xl: 'x', yl: 'f(x)', mr: 26, mu: 8 }), q = { W: s.W, H: 176 }, X = (v) => 46 + klemme(v - 0, 0, 12) / 12 * (q.W - 66);
         const punkte = N.map((m, r) => `<text x="4" y="${27 + r * 32}" font-size="14" fill="${m === n ? 'var(--blau)' : 'var(--muted)'}" font-weight="${m === n ? 600 : 400}">${m}</text><path d="M${X(0)} ${22 + r * 32}H${X(12)}" stroke="var(--gitter)" stroke-width="1"/>${w[m].map((v) => `<circle cx="${X(v)}" cy="${22 + r * 32}" r="6" fill="var(--blau)" fill-opacity=".45"/>`).join('')}`).join('');
         g.innerHTML = rahmen(s, `${xs ? saeulen(xs.map(WUERFEL), 0, 8, s).replace(n > 16 ? / stroke="[^"]*" stroke-width="1.6"/g : '', '') : ''}${graph(WUERFEL, 0, 8, s)}${s.vorn}`)
-          + `<svg viewBox="0 0 ${q.W} ${q.H}" role="img" aria-label="Zahlenstrahl mit allen gewürfelten Summen, eine Zeile je Zahl der Streifen">${fertig ? `<path d="M${X(6)} 6V136" stroke="var(--green)" stroke-width="3"/>` : ''}${punkte}<g font-size="14" fill="var(--tinte)" text-anchor="middle"><path d="M${X(0)} 140H${X(12)}" stroke="var(--tinte)" stroke-width="1.5"/>${[0, 2, 4, 6, 8, 10, 12].map((v) => `<path d="M${X(v)} 136V144" stroke="var(--tinte)" stroke-width="1.5"/><text x="${X(v)}" y="162">${v}</text>`).join('')}</g></svg>`;
+          + `<svg viewBox="0 0 ${q.W} ${q.H}" role="img" aria-label="Zahlenstrahl mit allen gewürfelten Summen, eine Zeile je Zahl der Rechtecke">${fertig ? `<path d="M${X(6)} 6V136" stroke="var(--green)" stroke-width="3"/>` : ''}${punkte}<g font-size="14" fill="var(--tinte)" text-anchor="middle"><path d="M${X(0)} 140H${X(12)}" stroke="var(--tinte)" stroke-width="1.5"/>${[0, 2, 4, 6, 8, 10, 12].map((v) => `<path d="M${X(v)} 136V144" stroke="var(--tinte)" stroke-width="1.5"/><text x="${X(v)}" y="162">${v}</text>`).join('')}</g></svg>`;
       };
       passe(g, zeichne);
       sch.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || fertig) return; if (b.dataset.n) { n = Number(b.dataset.n); xs = null; for (const x of sch.querySelectorAll('[data-n]')) x.setAttribute('aria-pressed', x === b); st.textContent = `Letzte Summe mit n = ${n}: ${w[n].length ? zahl(w[n].at(-1)) : 'noch kein Wurf'}`; zeichne(); return; }
         xs = streifen(0, 8, n).map(([u, v]) => u + (v - u) * Math.random()); const wert = xs.reduce((a, x) => a + WUERFEL(x), 0) * 8 / n; w[n].push(wert); if (w[n].length > 40) w[n].shift(); st.textContent = `Summe mit n = ${n}: ${zahl(wert)}`; zeichne(); });
       zahlFeld(k, { vor: 'auf den Wert', nach: '', name: 'Wert', pruefe(v) { if (Math.abs(v - 6) <= .1) { fertig = true; zeichne(); return { ok: true }; }
-          return { ok: false, text: w[256].length < 3 ? `Bleiben die Summen auch mit mehr Streifen in der Nähe von ${zahl(v)}?` : `Liegen die Punkte bei n = 256 wirklich um ${zahl(v)} herum?` }; },
+          return { ok: false, text: w[256].length < 3 ? `Bleiben die Summen auch mit mehr Rechtecken in der Nähe von ${zahl(v)}?` : `Liegen die Punkte bei n = 256 wirklich um ${zahl(v)} herum?` }; },
         hilfe: 'Würfle für jedes n mindestens fünfmal. Wie verändern sich die Punkte von Zeile zu Zeile?',
-        loese() { while (w[256].length < 5) w[256].push(streifen(0, 8, 256).reduce((a, [u, v]) => a + WUERFEL(u + (v - u) * Math.random()), 0) / 32); fertig = true; zeichne(); return { wert: 6, text: 'Mit wenigen Streifen streuen die Summen noch stark, mit vielen liegen alle dicht bei 6.' }; } });
+        loese() { while (w[256].length < 5) w[256].push(streifen(0, 8, 256).reduce((a, [u, v]) => a + WUERFEL(u + (v - u) * Math.random()), 0) / 32); fertig = true; zeichne(); return { wert: 6, text: 'Mit wenigen Rechtecken streuen die Summen noch stark, mit vielen liegen alle dicht bei 6.' }; } });
     } },
   ] },
   { id: 'wissen', kurz: 'Wissen', art: 'rot', aufgaben: [
     { titel: 'Dieser gemeinsame Wert bekommt einen Namen und ein Zeichen.', neu: 'Das Zeichen lesen: ∫ kommt von der Summe, f(x) ist die Höhe, dx die Breite.', baue(k) {
-      k.text('Die Streifen werden unendlich schmal. Tippe auf die drei Teile der Summe und sieh, was aus ihnen wird. Danach öffnet sich der Wissenskasten.');
+      k.text('Die Rechtecke werden unendlich schmal. Tippe auf die drei Teile der Summe und sieh, was aus ihnen wird. Danach öffnet sich die Wissensbox.');
       const T = [['<span class="summe">Σ</span>', '<span class="summe">∫</span>', 'die Summe'], ['f(xᵢ)', 'f(x)', 'die Höhe'], ['Δx', 'dx', 'die Breite']], d = document.createElement('div'), w = document.createElement('div'); d.className = 'umbau'; k.root.append(d, w);
       const neu = new Set(k.merk.gelesen ? [0, 1, 2] : []);
       const zeichne = () => { d.innerHTML = T.map((t, i) => `<button type="button" data-i="${i}" class="${neu.has(i) ? 'neu' : ''}"><em>${t[neu.has(i) ? 1 : 0]}</em><small>${t[2]}</small></button>`).join('<span></span>'); };
-      const auf = () => { w.innerHTML = wissen3(); };
+      const auf = () => { w.innerHTML = kasten('wissen3', 'Wissensbox Das bestimmte Integral', [2201, 2185]); };
       zeichne(); if (k.merk.gelesen) { auf(); k.fertig(''); }
       d.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const i = Number(b.dataset.i); if (neu.has(i)) return; neu.add(i); zeichne(); if (neu.size === 3) { auf(); w.firstElementChild.classList.add('auf'); k.merke('gelesen', true); k.fertig(''); } });
     } },
@@ -85,8 +72,8 @@ const SCHRITTE = [
       const SOLL = ['3', '-1', 'g(t)', 'dt'];
       kaertchen(k, { klasse: 'integral', muster: [{ html: '<span class="intzeichen">∫</span>' }, { hoch: [{ art: 'zahl' }, { art: 'zahl' }] }, { art: 'aus' }, { art: 'einheit' }], vorrat: [{ art: 'zahl', werte: [['-1', '−1'], '0', '3', '4'] }, { art: 'aus', werte: [['t', '<em>t</em>'], ['g(x)', '<em>g(x)</em>'], ['g(t)', '<em>g(t)</em>']] }, { art: 'einheit', werte: [['dx', '<em>dx</em>'], ['dt', '<em>dt</em>'], ['Δt', '<em>Δt</em>']] }],
         pruefe(w) { const nein = w.map((x, i) => (x === SOLL[i] ? -1 : i)).filter((i) => i >= 0); if (!nein.length) return { ok: true };
-          const t = w[0] === '-1' && w[1] === '3' ? 'Welche Grenze liegt im Bild links?' : nein[0] < 2 ? 'Wo beginnt die gefärbte Fläche, und wo endet sie?' : w[2] === 't' ? 'Wie hoch ist ein Rechteck an der Stelle t?' : w[3] === 'Δt' ? 'Die Streifen sind jetzt unendlich schmal. Wie schreibt man ihre Breite?' : 'Welche Variable steht an der Achse?'; return { ok: false, nein, text: t }; },
-        hilfe: 'Unten steht die linke Grenze, oben die rechte. Danach folgen Höhe und Breite eines Streifens.',
+          const t = w[0] === '-1' && w[1] === '3' ? 'Welche Grenze liegt im Bild links?' : nein[0] < 2 ? 'Wo beginnt die gefärbte Fläche, und wo endet sie?' : w[2] === 't' ? 'Wie hoch ist ein Rechteck an der Stelle t?' : w[3] === 'Δt' ? 'Die Rechtecke sind jetzt unendlich schmal. Wie schreibt man ihre Breite?' : 'Welche Variable steht an der Achse?'; return { ok: false, nein, text: t }; },
+        hilfe: 'Unten steht die linke Grenze, oben die rechte. Danach folgen Höhe und Breite eines Rechtecks.',
         loese: () => ({ werte: SOLL, text: 'Die Fläche reicht von −1 bis 3, der Graph gehört zu g, und an der Achse steht t.' }) });
     } },
     { titel: 'Baue einen Graphen: Das Integral hat den Wert 2, der Flächeninhalt ist 8.', neu: 'Integral und Flächeninhalt sind zweierlei. Rückwärts gedacht: Wie viel muss oben liegen, wie viel unten?', baue(k) {
@@ -127,7 +114,7 @@ const SCHRITTE = [
         felder: [{ vor: 'Integral von <em>f</em>:', name: 'Integral von f', minus: true }, { vor: 'Integral von <em>g</em>:', name: 'Integral von g', minus: true }],
         pruefe(w) { const nein = gleich(w, [0, 12]); if (!nein.length) return { ok: true };
           return { ok: false, nein, text: w[1] === 3 ? 'Der Graph liegt 3 höher. Auf welcher Breite?' : nein[0] === 0 ? 'Was fällt dir an den beiden Flächen links und rechts der y-Achse auf?' : '' }; },
-        hilfe: 'Der Graph von g entsteht, wenn man den Graphen von f nach oben verschiebt. Welche Figur kommt in jedem Streifen dazu?' });
+        hilfe: 'Der Graph von g entsteht, wenn man den Graphen von f nach oben verschiebt. Welche Figur kommt über jedem Teilintervall dazu?' });
     } },
   ] },
   { id: 'check', kurz: 'Kurzcheck', aufgaben: [
