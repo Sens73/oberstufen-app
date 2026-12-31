@@ -86,7 +86,7 @@ const SCHRITTE = [
   ] },
   { id: 'video', kurz: 'Wissen', art: 'rot', aufgaben: [ // Kasten als Bild aus der Übungsserie; der stumme Platzhalterfilm entfällt wie in Abschnitt 1
     { titel: '', neu: 'Das Gefundene bekommt Namen: Stützstelle, Zerlegungssumme, Untersumme, Obersumme.', baue(k) {
-      k.root.innerHTML = kasten('wissen2', 'Wissensbox Zerlegungssummen', [2201, 2388]) + platz('Video 2');
+      k.root.innerHTML = kasten('wissen2', 'Wissensbox Zerlegungssummen', [2201, 2404]) + platz('Video 2');
       k.fertig('');
     } },
   ] },

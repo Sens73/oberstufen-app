@@ -60,7 +60,7 @@ const SCHRITTE = [
       const T = [['<span class="summe">Σ</span>', '<span class="summe">∫</span>', 'die Summe'], ['f(xᵢ)', 'f(x)', 'die Höhe'], ['Δx', 'dx', 'die Breite']], d = document.createElement('div'), w = document.createElement('div'); d.className = 'umbau'; k.root.append(d, w);
       const neu = new Set(k.merk.gelesen ? [0, 1, 2] : []);
       const zeichne = () => { d.innerHTML = T.map((t, i) => `<button type="button" data-i="${i}" class="${neu.has(i) ? 'neu' : ''}"><em>${t[neu.has(i) ? 1 : 0]}</em><small>${t[2]}</small></button>`).join('<span></span>'); };
-      const auf = () => { w.innerHTML = kasten('wissen3', 'Wissensbox Das bestimmte Integral', [2201, 2185]); };
+      const auf = () => { w.innerHTML = kasten('wissen3', 'Wissensbox Das bestimmte Integral', [2201, 2231]); };
       zeichne(); if (k.merk.gelesen) { auf(); k.fertig(''); }
       d.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const i = Number(b.dataset.i); if (neu.has(i)) return; neu.add(i); zeichne(); if (neu.size === 3) { auf(); w.firstElementChild.classList.add('auf'); k.merke('gelesen', true); k.fertig(''); } });
     } },

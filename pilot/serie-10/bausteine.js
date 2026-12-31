@@ -146,7 +146,7 @@ const platz = (t) => VIDEOS[t] ? video(t) : `<div class="platz"><svg viewBox="0 
 const breitGenug = () => matchMedia('(min-width: 640px)').matches;
 
 /* ---------- Aufgabenblätter und Musterlösungen aus der Serie ---------- */
-const BILD_STAND = '301226'; // bei neuen Bildern erhöhen, sonst zeigt der Browser noch alte
+const BILD_STAND = '311226'; // bei neuen Bildern erhöhen, sonst zeigt der Browser noch alte
 const blatt = (n, alt, w = MASSE[n]) => `<img class="blatt" loading="lazy" src="bild/${n}.png?v=${BILD_STAND}" alt="${alt}"${w ? ` width="${w[0]}" height="${w[1]}"` : ''}>`;
 // Musterlösung Teil für Teil: Wer nur a) vergleichen will, sieht b) noch nicht.
 function musterloesung(n, titel, offen = false) {
