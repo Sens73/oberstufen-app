@@ -140,6 +140,8 @@ const VIDEOS = {
   'Video 0': { id: 'QENawoEXfKY', titel: 'Einstieg: Von der Änderung zum Bestand' },
   'Video 1.1': { id: 'uoePBtgRsMw', titel: 'Video zu Beispiel 1.1: Follower' },
   'Video 1.2': { id: 'h_WfOdIGb1Y', titel: 'Video zu Beispiel 1.2: Fahrradfahrt' },
+  'Video 2.1': { id: 'v5jV0KEW3wI', titel: 'Video zu Beispiel 2.1: Fläche unter der Normalparabel' },
+  'Video 2.2': { id: 'jV496ruBX10', titel: 'Video zu Beispiel 2.2: Unendlich viele Rechtecke' },
 };
 const video = (t) => `<figure class="yt"><figcaption>${VIDEOS[t].titel}</figcaption><div><iframe src="https://www.youtube-nocookie.com/embed/${VIDEOS[t].id}?rel=0" title="${VIDEOS[t].titel}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></figure>`;
 const platz = (t) => VIDEOS[t] ? video(t) : `<div class="platz"><svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="var(--orange)"/><path d="M13 6l10 6l-10 6Z" fill="#fff"/></svg><span><b>${t}</b> kommt hierher, sobald es aufgenommen ist.</span></div>`;
