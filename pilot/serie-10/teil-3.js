@@ -1,8 +1,6 @@
 // Abschnitt 3: Das bestimmte Integral
 'use strict';
 {
-const integral = (u, o, rest, v = 'x') => `<span class="int"><i>∫</i><span><em>${o}</em><em>${u}</em></span><em>${rest} d${v}</em></span>`;
-
 /* ---------- Zwei Tage am Speicher: beide Integrale haben den Wert 4 ---------- */
 const TAG = [strecken([[0, 0], [4, 1], [8, 0]]), strecken([[0, 0], [2, 5], [4, 0], [6, -3], [8, 0]])];
 const tagBild = (W, i, voll) => {
@@ -14,27 +12,110 @@ const tage = (k) => { const d = document.createElement('div'); d.className = 'zw
   const b = d.querySelectorAll('div'), zeichne = () => b.forEach((x, i) => { x.innerHTML = tagBild(breite(x), i, voll); }); passe(d, zeichne); return () => { voll = true; zeichne(); }; };
 const TAGE = ['am ersten Tag', 'am zweiten Tag', 'an beiden Tagen gleich viel'];
 
+/* ---------- Erkunden 3.1: Mit dem E-Auto über den Berg. Messung ADAC/ÖAMTC 2024, Kesselberg, Tesla Model Y, je 5,5 km: bergauf 2,77 − 0,07 = 2,70 kWh, bergab 0,18 − 1,18 = −1,00 kWh.
+   Gemessen sind nur diese Summen; der Verlauf dazwischen ist modelliert: eben 0,15 kWh/km, je Prozent Steigung 0,0721 mehr, je Prozent Gefälle 0,0702 weniger (260 m Höhenunterschied) ---------- */
+const BEDARF = glatt([[0, .15, .12], [3.3, .7512, 0], [5.5, .15, -.28], [8, -.3652, 0], [11, .06, .17]]), ANZAHL = { min: 2, max: 10, schritt: 2 }; // gerade Anzahlen: Der höchste Punkt bei 5,5 km liegt dann immer zwischen zwei Teilintervallen
+const KWH = [0], PROFIL = [0]; for (let i = 1; i <= 220; i++) { const f = BEDARF(i / 20 - .025); KWH[i] = KWH[i - 1] + .05 * f; PROFIL[i] = PROFIL[i - 1] + .05 * (f - .15) / (f > .15 ? .00721 : .00702); }
+const beim = (F, t) => { const q = klemme(t * 20, 0, 220), i = Math.min(219, Math.floor(q)); return F[i] + (F[i + 1] - F[i]) * (q - i); };
+const rund2 = (x) => Math.round(x * 100) / 100, kwh = (x) => `${zahl(rund2(x))}\u00a0kWh`;
+const autoSystem = (el, n = 4) => { const W = breite(el), eng = W < SCHMAL; return system({ W, H: eng ? 300 : 330, mo: 46, mu: 30, x: [0, 11], y: [-.4, .8], xs: n === 10 ? [1.1, 3.3, 5.5, 7.7, 9.9] : n === 8 ? [2.75, 5.5, 8.25, 11] : Array.from({ length: n }, (_, i) => 11 * (i + 1) / n), ys: [-.4, -.2, .2, .4, .6, .8], xl: 'Weg in km', yl: 'Änderungsrate in kWh/km', gx: 11 / n, gy: .2, ml: 44, mr: 30 }); };
+const WAGEN = '<path d="M-22 -5V-12Q-21 -16 -14 -16L-8 -24H7L14 -16Q22 -15 22 -10V-5Z" fill="var(--blau)"/><path d="M-6 -21.5H-1V-16H-11ZM1.5 -21.5H5.8L10.5 -16H1.5Z" fill="#e8f0fd"/><circle cx="-12" cy="-5" r="5" fill="#1b1f1d"/><circle cx="13" cy="-5" r="5" fill="#1b1f1d"/>';
+// Batterie als Balken; voll von 0 bis 1, richtung: 1 lädt, −1 leert sich
+const batterie = (x, y, voll, richtung = 0) => `<g transform="translate(${x} ${y})"><rect width="64" height="26" rx="5" fill="#fff" stroke="#46504b" stroke-width="2"/><rect x="65" y="8" width="5" height="10" rx="1.5" fill="#46504b"/><rect x="4" y="4" width="${56 * klemme(voll, 0, 1)}" height="18" rx="2.5" fill="${richtung > 0 ? '#2f9e6e' : 'var(--teal)'}"/>${richtung > 0 ? '<path d="M35 3L25 15H32L29 24L40 11H33Z" fill="#fff" stroke="#1b6b49" stroke-width="1"/>' : ''}</g>`;
+const tanne = (x, y, h) => `<path d="M${x} ${y}V${y - h * .3}" stroke="#6b5846" stroke-width="2.5"/><path d="M${x - h * .28} ${y - h * .22}L${x} ${y - h * .72}L${x + h * .28} ${y - h * .22}ZM${x - h * .21} ${y - h * .5}L${x} ${y - h}L${x + h * .21} ${y - h * .5}Z" fill="#2f6f54"/>`;
+// Der Berg liegt genau über dem Graphen; die Steigung passt an jeder Stelle zur benötigten Energie. energie: Energie seit dem Start oder null
+function bergBild(el, t, energie = null, text = false) {
+  const s = autoSystem(el), H = 212, Y = (p) => 176 - p * .36, hoehe = (x) => beim(PROFIL, x), d = kurve(hoehe, 0, 11, { X: s.X, Y }, .1), a = Math.max(0, t - .25), b = Math.min(11, t + .25), w = Math.atan2(Y(hoehe(b)) - Y(hoehe(a)), s.X(b) - s.X(a)) * 180 / Math.PI;
+  const schild = (x, q, an = 'middle') => `<text x="${s.X(x)}" y="206" text-anchor="${an}" font-size="14" fill="var(--tinte)">${q}</text>`, hinten = [[0, 120], [.14, 74], [.27, 104], [.43, 46], [.58, 96], [.74, 62], [.88, 108], [1, 84]].map(([x, y]) => `${s.X(0) + x * (s.X(11) - s.X(0))} ${y}`).join('L');
+  const rest = energie == null ? .8 : .8 - energie * .17;
+  return `<svg viewBox="0 0 ${s.W} ${H}" role="img" aria-label="Straße über den Berg, das Auto steht bei Kilometer ${zahl(Math.round(t * 10) / 10)}"><rect x="${s.X(0)}" width="${s.X(11) - s.X(0)}" height="188" fill="#e9f3fb"/><path d="M${hinten}V188H${s.X(0)}Z" fill="#cbdde3"/>
+    <path d="${d}V188H${s.X(0)}Z" fill="#8fbf9f"/>${[[1.1, 22], [1.7, 28], [2.6, 24], [4.1, 26], [6.9, 27], [8.2, 23], [9.2, 29], [10.1, 22]].map(([x, h]) => tanne(s.X(x), Math.min(184, Y(hoehe(x)) + 36), h)).join('')}<path d="${d}" fill="none" stroke="#59625e" stroke-width="7" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="8 7"/>
+    <g transform="translate(${s.X(t)} ${Y(hoehe(t)) - 3}) rotate(${w})">${WAGEN}</g>${schild(0, 'Start', 'start')}${schild(5.5, s.W < SCHMAL ? 'höchster Punkt' : 'höchster Punkt, 5,5\u00a0km')}${schild(11, s.W < SCHMAL ? 'Ziel' : 'Ziel, 11\u00a0km', 'end')}
+    ${batterie(s.X(0) + 8, 8, rest, t > 0 && energie != null && BEDARF(t) < 0 ? 1 : 0)}${text ? `<text x="${s.X(11) - 8}" y="26" text-anchor="end" font-size="16" font-weight="600" fill="var(--tinte)">benötigt: ${zahl(Math.round(energie * 10) / 10)}\u00a0kWh</text>` : ''}</svg>`;
+}
+// Fußnote für alle, die es genauer wissen wollen (Andreas 01.01.2027)
+const REKU = `<details class="genauer"><summary>Genauer: Was ist Rekuperation?</summary><p>Energie geht nicht verloren, sie wird nur umgewandelt. Bergauf wird elektrische Energie aus der Batterie zu Höhenenergie, ein Teil wird zu Wärme. Bergab treiben die Räder den Motor an. Er arbeitet dann als Generator und wandelt einen Teil der Energie wieder in elektrische Energie um. Diese Rückgewinnung heißt Rekuperation, vom lateinischen Wort recuperare für „zurückgewinnen“.</p><p>Weil dabei wieder Wärme entsteht, kommt nie alles zurück. In der Messung am Kesselberg waren es beim Tesla Model\u00a0Y rund 40\u00a0%.</p><p><a href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/elektroauto/rekuperation-elektroauto/" target="_blank" rel="noopener">Mehr dazu beim ADAC</a></p></details>`;
+const VOLLER = ['voller als am höchsten Punkt', 'genauso voll wie am höchsten Punkt', 'leerer als am höchsten Punkt'], KOPF31 = 'Erkunden 3.1 Mit dem E\u2011Auto über den Berg';
+const jeKm = (p) => .15 + p * (p > 0 ? .0721 : .0702);
+const AUTO = [
+  { titel: 'Ist die Batterie am Ziel voller oder leerer als am höchsten Punkt?', kopf: KOPF31, neu: 'Neugier: Die eigene Vermutung festhalten, noch ohne Graph.', baue(k) {
+    k.text('Ein Elektroauto fährt in Bayern über den Kesselberg: 5,5\u00a0km hinauf und 5,5\u00a0km hinunter. Was vermutest du?');
+    const [g] = szene(k, false); passe(g, () => { g.innerHTML = bergBild(g, 0); });
+    const d = document.createElement('div'); d.className = 'wahl'; d.innerHTML = VOLLER.map((t, i) => `<button type="button" class="teil" data-i="${i}">${t}</button>`).join(''); k.root.append(d);
+    d.addEventListener('click', (e) => { const q = e.target.closest('[data-i]'); if (!q || q.disabled) return; for (const x of d.children) x.disabled = true; q.classList.add('gut'); k.merke('batterie', Number(q.dataset.i)); k.fertig('Gemerkt. Jetzt probierst du aus, wovon das abhängt.'); });
+  } },
+  { titel: 'Ab welchem Gefälle lädt sich die Batterie auf?', kopf: KOPF31, neu: 'Vorwissen zum Ausprobieren: bergauf viel Energie, eben wenig, bergab negativ. Negativ heißt: Die Batterie wird geladen.', baue(k) {
+    k.text('Neige die Straße mit dem Regler und beobachte die Batterie. Stelle das kleinste Gefälle ein, bei dem sich die Batterie auflädt.');
+    const [g] = szene(k, false), sag = gestuft(); let p = 0, voll = .6, vor = 0, zu = 0;
+    const zeichne = () => { const W = breite(g), H = 230, m = W / 2, y = 150, w = -Math.atan(p / 100) * 180 / Math.PI * 2.2, e = jeKm(p), L = W; // Neigung im Bild zur Deutlichkeit verstärkt
+      g.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Auto auf der Straße, ${p > 0 ? `${p} Prozent Steigung` : p < 0 ? `${-p} Prozent Gefälle` : 'eben'}"><rect width="${W}" height="${H}" rx="10" fill="#e9f3fb"/><g transform="translate(${m} ${y}) rotate(${w})"><path d="M${-L} 0H${L}V${H}H${-L}Z" fill="#8fbf9f"/>${[-3, -2, -1, 0, 1, 2, 3].map((i) => tanne(((i * 150 - vor * 150 + 525) % 1050 + 1050) % 1050 - 525, 62, 42)).join('')}<path d="M${-L} 3H${L}" stroke="#59625e" stroke-width="9"/><path d="M${-L} 3H${L}" stroke="#fff" stroke-width="1.5" stroke-dasharray="14 12" stroke-dashoffset="${vor * 260 % 26}"/><g transform="scale(1.5)">${WAGEN}</g></g>
+        ${batterie(14, 14, voll, e < 0 ? 1 : 0)}<text x="${W - 14}" y="30" text-anchor="end" font-size="16" font-weight="600" fill="var(--tinte)">${zahl(rund2(e))}\u00a0kWh pro km</text><text x="${W - 14}" y="50" text-anchor="end" font-size="14" fill="var(--tinte)">${e < 0 ? 'Batterie wird geladen' : 'Batterie wird leerer'}</text></svg>`; };
+    passe(g, zeichne);
+    const r = document.createElement('div'); r.className = 'regler'; r.innerHTML = '<label>Neigung der Straße <input type="range" min="-8" max="8" step="1" value="0"></label><div class="zeile"><output>eben</output></div>'; k.root.append(r);
+    const x = r.querySelector('input'), o = r.querySelector('output'), wort = () => (p > 0 ? `${p}\u00a0% bergauf` : p < 0 ? `${-p}\u00a0% bergab` : 'eben');
+    x.addEventListener('input', () => { p = Number(x.value); o.textContent = wort(); x.setAttribute('aria-valuetext', wort()); zeichne(); q.aendern(); });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { let t0 = 0; const los = (n) => { if (!g.isConnected) return; const dt = Math.min(.05, (n - (t0 || n)) / 1000); t0 = n; vor += dt * .8; voll = klemme(voll - jeKm(p) * dt * .25, .06, 1); if (n > zu) { zeichne(); zu = n + 30; } requestAnimationFrame(los); }; requestAnimationFrame(los); }
+    const ende = () => { x.disabled = true; };
+    const q = pruefen(k, { bereit: () => p !== 0, pruefe() { if (p === -3) { ende(); return { ok: true, text: `Richtig. Erst ab etwa 3\u00a0% Gefälle wird die Batterie geladen. Die benötigte Energie pro Kilometer ist dann negativ. Vorher reicht das Gefälle nicht, denn das Auto muss auch Rollwiderstand und Luftwiderstand überwinden.</p>${REKU}<p>` }; }
+        return { ok: false, text: p < -3 ? sag('tief', ['Hier lädt sich die Batterie auf. Reicht auch ein kleineres Gefälle?', 'Verringere das Gefälle Schritt für Schritt. Wann hört das Laden auf?', 'Suche die Stelle, an der die Energie pro Kilometer gerade noch negativ ist.']) : sag('leer', ['Wird die Batterie hier wirklich voller?', p > 0 ? 'In welche Richtung musst du die Straße neigen?' : 'Achte auf die Energie pro Kilometer. Was müsste sich ändern?', 'Die Batterie wird geladen, wenn die Energie pro Kilometer negativ ist.']) }; },
+      loese() { p = -3; x.value = -3; o.textContent = wort(); zeichne(); ende(); return `Bei 2\u00a0% Gefälle benötigt das Auto noch 0,01\u00a0kWh pro Kilometer, bei 3\u00a0% sind es −0,06\u00a0kWh. Erst dann wird die Batterie geladen.</p>${REKU}<p>`; } });
+  } },
+  { titel: 'Wie viel Energie benötigt das Auto für die ganze Fahrt?', kopf: KOPF31, neu: 'Zerlegungssumme mit negativen Höhen: Die Summanden werden von selbst negativ. Mehr Teilintervalle passen besser, machen aber mehr Arbeit.', baue(k) {
+    k.text('Der Graph zeigt die Änderungsrate der benötigten Energie in kWh pro km für die Fahrt über den Kesselberg. Berechne Näherungswerte für die Energie, die das Auto bis zum höchsten Punkt und für die ganze Fahrt benötigt.');
+    const [b, g] = szene(k); b.parentElement.className = 'szene'; b.className = 'passbild'; g.className = 'graph'; g.parentElement.insertAdjacentHTML('afterend', `<div class="regler anzahl"><label for="anzahl31">Anzahl der Teilintervalle: <output>4</output></label><div class="stufen"><button type="button" data-d="-1" aria-label="weniger Teilintervalle">−</button><input id="anzahl31" type="range" min="${ANZAHL.min}" max="${ANZAHL.max}" step="${ANZAHL.schritt}" value="4"><button type="button" data-d="1" aria-label="mehr Teilintervalle">+</button></div></div><p class="quelle">Werte nach einer Messung von ADAC und ÖAMTC mit einem Tesla Model\u00a0Y. Gemessen wurden nur die Energie bergauf und die Energie bergab, der Verlauf des Graphen ist modelliert.</p>`);
+    const h = [], gesetzt = new Set(), teile = [], offen = [], sag = gestuft(), breit = () => 11 / h.length, teil = (bis) => rund2(breit() * h.slice(0, bis).reduce((x, y) => x + y, 0)), halb = () => h.length / 2; let t = 0, faehrt = false;
+    const teileEin = (n) => { const alt = h.slice(), m = alt.length, war = new Set(gesetzt); gesetzt.clear(); h.length = teile.length = offen.length = 0; for (let i = 0; i < n; i++) { const v = Math.floor((i + .5) * m / n); h.push(m ? alt[v] : .8); if (war.has(v)) gesetzt.add(i); teile.push([i, i + 1].map((x) => Math.round(x * 1100 / n) / 100)); offen.push(i); } }; teileEin(4);
+    const gut = (i) => { let m = 0; for (let j = 0; j < 40; j++) m += BEDARF(teile[i][0] + breit() * (j + .5) / 40) / 40; return rund2(m); };
+    passe(b, () => { b.innerHTML = bergBild(b, t, faehrt ? beim(KWH, t) : null, faehrt); });
+    const reihe = (u) => u.map((v) => (v < 0 ? `(${zahl(v)})` : zahl(v))).join(' + '); let rech = null;
+    const neu = () => { k.still(); rech?.zeig(); for (const x of k.root.querySelectorAll('.eingabe input')) x.className = ''; };
+    const z = streckenZiehen(g, { h, offen, gesetzt, seiten: true, tippe: (i) => rech?.hoehe(i), benutzt: (i) => !!rech?.hat(i), bewegt: neu, abschnitte: teile, sys: (el) => autoSystem(el, h.length), f: BEDARF, schritt: .01, grenzen: [-.4, .8], flach: .1 });
+    const wahl = k.root.querySelector('.regler'), x = wahl.querySelector('input'); x.setAttribute('aria-valuetext', '4'); const stufen = [...wahl.querySelectorAll('[data-d]')];
+    x.addEventListener('input', () => { const n = Number(x.value); if (n === h.length) return; teileEin(n); rech?.leere(); wahl.querySelector('output').textContent = n; x.setAttribute('aria-valuetext', n); stufen[0].disabled = n === ANZAHL.min; stufen[1].disabled = n === ANZAHL.max; z.fest(false); neu(); });
+    for (const q of stufen) q.addEventListener('click', () => { x.value = Number(x.value) + Number(q.dataset.d) * ANZAHL.schritt; x.dispatchEvent(new Event('input')); });
+    const mass = (i) => { const e = extrem(BEDARF, ...teile[i]); return h[i] >= e.min[1] - .006 && h[i] <= e.max[1] + .006; };
+    const fahre = (q) => { t = q; faehrt = true; b.innerHTML = bergBild(b, t, beim(KWH, t), true); z.hinten((s) => (t > .05 ? flaecheUnter(BEDARF, 0, t, s) : '')); z.mehr((s) => `<path d="M${s.X(t)} ${s.Y(-.4)}V${s.Y(.8)}" stroke="var(--marke)" stroke-width="2" stroke-dasharray="6 5"/>`); };
+    const entscheiden = () => { rech.weg(); z.fest(true); for (const q of [x, ...stufen]) q.disabled = true; const A = teil(halb()), B = teil(h.length), soll = Math.abs(A - B) < .006 ? 1 : B < A ? 0 : 2, d = document.createElement('div');
+      d.innerHTML = `<p class="frage">Bis zum höchsten Punkt sind es bei dir ${kwh(A)}, für die ganze Fahrt ${kwh(B)}. Wie voll ist die Batterie also am Ziel?</p><div class="wahl">${VOLLER.map((q, i) => `<button type="button" class="teil" data-i="${i}">${q}</button>`).join('')}</div>`; k.root.append(d);
+      d.addEventListener('click', (e) => { const q = e.target.closest('[data-i]'); if (!q || q.disabled) return; if (Number(q.dataset.i) !== soll) { q.classList.add('nein'); q.disabled = true; k.noch('<p>Passt das zu deinen beiden Werten? Was bedeutet es für die Batterie, wenn das Auto mehr oder weniger Energie benötigt hat?</p>'); return; }
+        k.still(); for (const y of d.querySelectorAll('button')) y.disabled = true; q.classList.add('gut'); los(A, B); }); };
+    const los = (A, B) => { z.nurGraph(); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      let da = false; laufe(0, 11, 7000, (q) => { if (!g.isConnected || da) return; fahre(Math.round(q * 20) / 20); if (q < 11) return; da = true;
+        wahl.innerHTML = '<label>Verschiebe das Auto selbst. <input type="range" min="0" max="11" step="0.25" value="11"></label>'; wahl.querySelector('input').addEventListener('input', (e) => fahre(Number(e.target.value)));
+        const v = k.merk.batterie, weit = Math.max(Math.abs(A - 2.7), Math.abs(B - 1.7)) > .15;
+        if (weit) { const n = document.createElement('div'); n.className = 'knoepfe'; n.innerHTML = '<button type="button" class="hell">Noch einmal mit anderen Strecken</button>'; k.root.append(n); n.firstChild.addEventListener('click', () => { k.still(); k.root.innerHTML = ''; AUTO[2].baue(k); }); }
+        k.fertig(`Gemessen wurden 2,7\u00a0kWh bis zum höchsten Punkt und 1,7\u00a0kWh für die ganze Fahrt. ${weit ? `Deine Näherungswerte sind ${kwh(A)} und ${kwh(B)}. Mit mehr Teilintervallen wird die Näherung in der Regel genauer.` : `Deine Näherungswerte ${kwh(A)} und ${kwh(B)} passen gut dazu.`} Die Batterie ist am Ziel also voller als am höchsten Punkt.${v == null ? '' : v === 0 ? ' Das hattest du vermutet.' : ` Vermutet hattest du: ${VOLLER[v]}.`}</p><p>Bergab ist die Höhe der Rechtecke negativ, ihre Breite bleibt positiv. Deshalb sind diese Summanden negativ, und die Summe wird wieder kleiner.</p>${REKU}<p>`); }); };
+    const kk = { ...k, root: k.root, fertig: () => { k.still(); entscheiden(); }, geloest: (q) => { k.noch(`<p><b>Lösung:</b> ${q}</p>`, true); entscheiden(); } };
+    felder(kk, { felder: [{ vor: 'Bis zum höchsten Punkt benötigt das Auto ungefähr', nach: 'kWh,', name: 'Energie bis zum höchsten Punkt' }, { vor: 'für die ganze Fahrt ungefähr', nach: 'kWh.', name: 'Energie für die ganze Fahrt' }],
+      pruefe([p, q]) { const i = h.findIndex((_, j) => !mass(j)); const nah = (u, v) => Math.abs(u - v) < .06;
+        if (i >= 0) { const text = sag('hoehe', ['Noch nicht alle Strecken passen zum Graphen.', `Beträgt die Änderungsrate zwischen ${teile[i].map(zahl).join(' und ')}\u00a0km irgendwann ${zahl(h[i])}?`]); if (text.startsWith('Beträgt')) z.zeige(i); return { ok: false, text }; }
+        const A = teil(halb()), B = teil(h.length), nein = [...(nah(p, A) ? [] : [0]), ...(nah(q, B) ? [] : [1])], erst = `Im ersten Teilintervall benötigt das Auto bei dir ${zahl(breit())} · ${zahl(h[0])} ≈ ${kwh(breit() * h[0])}.`; if (!nein.length) { x.disabled = true; return { ok: true }; }
+        const text = nah(p, A) && nah(q, 2 * A - B) ? sag('minus', [GEDANKE, 'Schau dir noch einmal genau an, was eine negative Änderungsrate bedeutet.', 'Bergab wird die Batterie geladen. Wird die benötigte Energie dann größer oder kleiner?'])
+          : nah(p, A) && nah(Math.abs(q), Math.abs(A - B)) ? sag('rest', [GEDANKE, 'Welchen Teil des Weges beschreibt deine zweite Zahl?', 'Gesucht ist die Energie vom Start bis zum Ziel.'])
+          : nah(p, A / breit()) ? sag('breite', [GEDANKE, 'Schau dir noch einmal genau an, was die Änderungsrate beschreibt.', 'Wie breit ist jedes Teilintervall?'])
+          : ohneKlammer(p, h.slice(0, halb()), breit(), .03) || ohneKlammer(q, h, breit(), .03) ? sag('klammer', KLAMMER)
+          : nah(p, A) ? sag('danach', ['Die erste Zahl stimmt. Wie hast du die zweite berechnet?', 'Welche Teilintervalle gehören zur ganzen Fahrt?', 'Gesucht ist die Energie vom Start bis zum Ziel.'])
+          : nah(q, B) ? sag('davor', ['Die zweite Zahl stimmt. Wie hast du die erste berechnet?', 'Welche Teilintervalle liegen vor dem höchsten Punkt?', erst])
+          : sag('zahl', ['Das passt noch nicht zu deinen Strecken. Wie hast du gerechnet?', 'Hast du alle Teilintervalle vom Start an berücksichtigt?', erst]);
+        return { ok: false, nein, text }; },
+      loese() { h.forEach((_, i) => { if (!mass(i)) h[i] = gut(i); }); z.zeichne(); return { werte: [teil(halb()), teil(h.length)], text: `Bis zum höchsten Punkt: ${zahl(breit())} · (${reihe(h.slice(0, halb()))}) ≈ ${kwh(teil(halb()))}. Ganze Fahrt: ${zahl(breit())} · (${reihe(h)}) ≈ ${kwh(teil(h.length))}.` }; } });
+    const feld = k.root.querySelector('.eingabe'), xs = feld.querySelectorAll('input'); feld.classList.add('satz');
+    rech = rechner(k.root, { h, ziele: [['bis zum höchsten Punkt', xs[0]], ['ganze Fahrt', xs[1]]], geaendert: () => z.zeichne(), zu: true }); k.root.querySelector('.quelle').before(k.root.querySelector('.rechner'));
+  } },
+];
+
 /* ---------- Die Schritte ---------- */
 const WUERFEL = (x) => 3 * Math.cos(Math.PI * x / 8) + .75; // Integral über [0; 8] ist 6
 const SCHRITTE = [
   { id: 'frage', kurz: 'Frage', art: 'orange', aufgaben: [
     { titel: 'Was sagt ein Integral, und was verschweigt es?', neu: 'Neugier: Zwei sehr verschiedene Verläufe. Eigene Vermutung festhalten.', baue(k) {
-      k.text('Was ein Integral ist, erfährst du gleich. Vorher eine Vermutung: Hier siehst du die Änderungsrate der Wassermenge in einem Speicher an zwei Tagen. <b>An beiden Tagen ist am Anfang gleich viel Wasser im Speicher. An welchem Tag ist es am Ende mehr?</b>');
+      k.text('Was ein Integral ist, erfährst du gleich. Vorher eine Vermutung: Hier siehst du die Änderungsrate der Wassermenge in einem Speicher an zwei Tagen. An beiden Tagen ist am Anfang gleich viel Wasser im Speicher. An welchem Tag ist es am Ende mehr?');
       tage(k); const d = document.createElement('div'); d.className = 'wahl quer'; d.innerHTML = TAGE.map((t, i) => `<button type="button" class="teil" data-i="${i}">${t}</button>`).join(''); k.root.append(d);
       d.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; k.merke('vermutung', Number(b.dataset.i)); for (const x of d.children) { x.disabled = true; } b.classList.add('gut'); k.fertig('Gemerkt. Am Ende des Abschnitts kommst du zu diesen beiden Tagen zurück.'); });
     } },
   ] },
   { id: 'dazu', kurz: 'Erkunden', aufgaben: [
-    { titel: 'Welchen Wert hat diese Zerlegungssumme?', neu: 'Unterhalb der Achse sind die Funktionswerte negativ. Die Summanden zählen dort von selbst negativ.', baue(k) {
-      k.text('Der Graph verläuft diesmal auch unterhalb der <em>x</em>-Achse. Die Stützstellen liegen in der Mitte der vier Teilintervalle.'); const F = glatt([[0, 3.4, 0], [1, 3, -.7], [3, 1, -1.4], [5, -2, -.8], [5.8, -2.3, 0], [7, -1, 1.1], [8, -.2, .5]]), M = [1, 3, 5, 7], [g] = szene(k, false); let da = 0, zahlen = false;
-      const zeichne = () => { const s = system({ W: breite(g), H: breite(g) < SCHMAL ? 260 : 300, mo: 38, x: [0, 8], y: [-3, 4], xs: [2, 4, 6, 8], ys: [-2, -1, 1, 2, 3], xl: 'x', yl: 'f(x)', mr: 26, mu: 12 }), hs = M.map(F);
-        g.innerHTML = rahmen(s, `${hs.map((h, i) => (i < da ? saeulen([h], 2 * i, 2 * i + 2, s) : `<path d="M${s.X(M[i])} ${s.Y(0)}V${s.Y(h)}" stroke="var(--marke)" stroke-width="1.6" stroke-dasharray="4 4"/>`)).join('')}${graph(F, 0, 8, s)}${M.map((x) => `<circle cx="${s.X(x)}" cy="${s.Y(F(x))}" r="5.5" fill="var(--graph)"/>`).join('')}${s.vorn}${zahlen ? hs.map((h, i) => marke(s.X(M[i]), s.Y(h / 2), mitVz(2 * h), h > 0 ? 'var(--blau)' : 'var(--abfluss-text)')).join('') : ''}`); };
-      passe(g, zeichne); const zeige = () => { da = 4; zahlen = true; zeichne(); };
-      zahlFeld(k, { vor: '<em>S₄</em> =', nach: '', name: 'S 4', minus: true, pruefe(w) { if (Math.abs(w - 2) < .01) { zeige(); return { ok: true }; }
-          return { ok: false, text: { 14: 'Welchen Wert hat f(5)?', 7: 'Welchen Wert hat f(5)? Und wie breit ist ein Rechteck?', 1: 'Wie breit ist ein Rechteck?', 8: 'Was geschieht mit den beiden rechten Rechtecken?', 4: 'Was geschieht mit den beiden rechten Rechtecken?', 0.5: 'Wie breit ist ein Rechteck?' }[w] || 'Das passt noch nicht zu den vier Punkten.' }; },
-        hilfe() { da = 4; zeichne(); return 'Hier siehst du die vier Rechtecke. Welchen Wert hat f an jeder Stützstelle?'; },
-        loese() { zeige(); return { wert: 2, text: '2 · 3 + 2 · 1 + 2 · (−2) + 2 · (−1) = 2' }; } });
-    } },
+    ...AUTO,
     { titel: 'Der Zufall wählt die Stützstellen. Auf welchen Wert laufen die Summen zu?', neu: 'Egal wie die Stützstellen liegen: Mit immer mehr Rechtecken nähern sich alle Summen demselben Wert.', baue(k) {
       k.text('Wähle die Zahl <em>n</em> der Rechtecke und würfle mehrmals. Jeder Wurf legt alle Stützstellen neu fest.');
       const [g] = szene(k, false), sch = document.createElement('div'); sch.className = 'schalter'; const N = [4, 16, 64, 256]; let n = 4, xs = null, fertig = false; const w = { 4: [], 16: [], 64: [], 256: [] };
@@ -70,7 +151,7 @@ const SCHRITTE = [
       k.text(KARTEN_TEXT); const F = glatt([[-2, .4, .5], [0, 2, .6], [1.6, 2.6, 0], [3, 2, -.7], [5, .8, -.4]]), [g] = szene(k, false);
       passe(g, () => { const s = system({ W: breite(g), H: 250, mo: 36, x: [-2, 5], y: [0, 3.2], xs: [-2, -1, 1, 2, 3, 4, 5], ys: [], xl: 't', yl: '', mr: 26, mu: 30, ml: 24, ohneY: true }); g.innerHTML = rahmen(s, `${flaecheUnter(F, -1, 3, s)}${graph(F, -2, 5, s)}${s.vorn}<path d="M${s.X(0)} ${s.Y(0)}V24M${s.X(0) - 4} 31l4 -7l4 7" stroke="var(--tinte)" stroke-width="1.2" fill="none"/><text x="${s.X(4)}" y="${s.Y(1.75)}" font-size="19" font-family="Times New Roman, serif" font-style="italic">g</text>`); });
       const SOLL = ['3', '-1', 'g(t)', 'dt'];
-      kaertchen(k, { klasse: 'integral', muster: [{ html: '<span class="intzeichen">∫</span>' }, { hoch: [{ art: 'zahl' }, { art: 'zahl' }] }, { art: 'aus' }, { art: 'einheit' }], vorrat: [{ art: 'zahl', werte: [['-1', '−1'], '0', '3', '4'] }, { art: 'aus', werte: [['t', '<em>t</em>'], ['g(x)', '<em>g(x)</em>'], ['g(t)', '<em>g(t)</em>']] }, { art: 'einheit', werte: [['dx', '<em>dx</em>'], ['dt', '<em>dt</em>'], ['Δt', '<em>Δt</em>']] }],
+      kaertchen(k, { klasse: 'integral', muster: [{ hoch: [{ art: 'zahl' }, { html: '<span class="intzeichen">∫</span>' }, { art: 'zahl' }] }, { art: 'aus' }, { art: 'einheit' }], vorrat: [{ art: 'zahl', werte: [['-1', '−1'], '0', '3', '4'] }, { art: 'aus', werte: [['t', '<em>t</em>'], ['g(x)', '<em>g(x)</em>'], ['g(t)', '<em>g(t)</em>']] }, { art: 'einheit', werte: [['dx', '<em>dx</em>'], ['dt', '<em>dt</em>'], ['Δt', '<em>Δt</em>']] }],
         pruefe(w) { const nein = w.map((x, i) => (x === SOLL[i] ? -1 : i)).filter((i) => i >= 0); if (!nein.length) return { ok: true };
           const t = w[0] === '-1' && w[1] === '3' ? 'Welche Grenze liegt im Bild links?' : nein[0] < 2 ? 'Wo beginnt die gefärbte Fläche, und wo endet sie?' : w[2] === 't' ? 'Wie hoch ist ein Rechteck an der Stelle t?' : w[3] === 'Δt' ? 'Die Rechtecke sind jetzt unendlich schmal. Wie schreibt man ihre Breite?' : 'Welche Variable steht an der Achse?'; return { ok: false, nein, text: t }; },
         hilfe: 'Unten steht die linke Grenze, oben die rechte. Danach folgen Höhe und Breite eines Rechtecks.',
@@ -110,11 +191,11 @@ const SCHRITTE = [
     } },
     { titel: 'Geht es auch ohne Rechnung?', neu: 'Begründen mit Symmetrie und Verschiebung statt rechnen.', baue(k) {
       k.text('Löse Beispiel 3.2 auf Papier. Schreibe deine Begründungen auf und trage danach beide Werte ein.');
-      papier(k, { bild: 'b32', alt: 'Beispiel 3.2: Integral ohne Rechnung. Gegeben sind f(x) = x³ − 4x und g(x) = f(x) + 3. a) Begründen, dass das Integral von f von −2 bis 2 null ist. b) Das Integral von g von −2 bis 2 ohne Rechnung bestimmen und begründen. c) Mit dem Taschenrechner kontrollieren.', ml: 'bl32', video: 'Video 3.2', danach: 'Vergleiche jetzt vor allem deine Begründungen mit der Musterlösung.',
+      papier(k, { bild: 'b32', alt: 'Beispiel 3.2: Integral ohne Rechnung. Gegeben sind f(x) = x³ − 4x und g(x) = f(x) + 3. a) Begründen, dass das Integral von f von −2 bis 2 null ist. b) Das Integral von g von −2 bis 2 ohne Rechnung bestimmen und begründen. c) Beide Werte mit dem Taschenrechner kontrollieren (RUN-Menü: OPTN, CALC, ∫dx).', ml: 'bl32', video: 'Video 3.2', danach: 'Vergleiche jetzt vor allem deine Begründungen mit der Musterlösung.',
         felder: [{ vor: 'Integral von <em>f</em>:', name: 'Integral von f', minus: true }, { vor: 'Integral von <em>g</em>:', name: 'Integral von g', minus: true }],
         pruefe(w) { const nein = gleich(w, [0, 12]); if (!nein.length) return { ok: true };
           return { ok: false, nein, text: w[1] === 3 ? 'Der Graph liegt 3 höher. Auf welcher Breite?' : nein[0] === 0 ? 'Was fällt dir an den beiden Flächen links und rechts der y-Achse auf?' : '' }; },
-        hilfe: 'Der Graph von g entsteht, wenn man den Graphen von f nach oben verschiebt. Welche Figur kommt über jedem Teilintervall dazu?' });
+        hilfe: 'Der Graph von g entsteht, wenn man den Graphen von f nach oben verschiebt. Welche Figur kommt dadurch dazu?' });
     } },
   ] },
   { id: 'check', kurz: 'Kurzcheck', aufgaben: [
@@ -141,7 +222,7 @@ const SCHRITTE = [
 ];
 
 TEILE.push({
-  id: '3', nr: '3', titel: 'Das bestimmte Integral', unter: 'Was sagt ein Integral, und was verschweigt es?', schluessel: 'serie10-abschnitt3-v1', schritte: SCHRITTE,
+  id: '3', nr: '3', titel: 'Das bestimmte Integral', unter: 'Was sagt ein Integral, und was verschweigt es?', schluessel: 'serie10-abschnitt3-v4', schritte: SCHRITTE,
   schluss: { titel: 'Abschnitt 3 ist geschafft.', text: '<p>Du kannst jetzt Integrale lesen, deuten und mit Flächen berechnen. Weiter geht es mit den Übungen zu Abschnitt 3.</p>', knoepfe: [['3/ueben', 'Zu den Übungen'], ['leitfrage', 'Zurück zur Leitfrage']] },
   ueben: [{ titel: 'Übungen zu Abschnitt 3', liste: [
     { bild: 'u31', titel: '3.1 Blitzrunde', ergebnis: 'Einheiten: a) Schläge, b) Meter, c) Kilowattstunden, d) Zentimeter, e) Meter', ml: 'l31' },

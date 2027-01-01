@@ -11,11 +11,28 @@
   const sichern = () => { try { localStorage.setItem(T.schluessel, JSON.stringify(z)); } catch { /* egal */ } };
   const ruhig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Serie als PDF: wie in kurs/werkzeug.js. Auf Tablet und Handy das Teilen-Menü, sonst ersetzt die PDF die App ohne Zurück (iOS); am Computer normaler Download ---------- */
+  const PDF = `../../kurs/serien/pdf/s10.pdf?v=${BILD_STAND}`, PDF_NAME = 'Serie 10 – Bestand und Integral.pdf'; let pdfDatei = null;
+  const eigeneApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const perTeilen = () => !!navigator.canShare && (eigeneApp() || matchMedia('(any-pointer: coarse)').matches);
+  const pdfLaden = () => (pdfDatei ||= fetch(PDF).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).catch((f) => { pdfDatei = null; throw f; }));
+  $('#s-uebersicht').addEventListener('pointerdown', (e) => { if (e.target.closest('a.pdf') && perTeilen()) pdfLaden().catch(() => {}); });
+  $('#s-uebersicht').addEventListener('click', async (e) => {
+    const a = e.target.closest('a.pdf'); if (!a || !(perTeilen() || eigeneApp())) return;
+    e.preventDefault(); a.textContent = 'PDF wird geladen …';
+    try {
+      const datei = new File([await pdfLaden()], PDF_NAME, { type: 'application/pdf' });
+      if (perTeilen() && navigator.canShare({ files: [datei] })) await navigator.share({ files: [datei], title: 'Serie 10 – Bestand und Integral' });
+      else { const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([datei], { type: 'application/octet-stream' })); l.download = PDF_NAME; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4000); }
+      a.textContent = 'Serie als PDF';
+    } catch (f) { a.textContent = f?.name === 'AbortError' ? 'Serie als PDF' : f?.name === 'NotAllowedError' ? 'PDF ist bereit, tippe noch einmal' : 'PDF gerade nicht erreichbar, versuche es später noch einmal'; }
+  });
+
   /* ---------- Übersicht ---------- */
   function uebersicht() {
     const stand = TEILE.map((t) => { if (!t.schritte) return null; const s = lies(t); return t.schritte.filter((x) => s.fertig[x.id]).length; });
     const dran = TEILE.findIndex((t, i) => t.schritte && !t.frei && stand[i] < t.schritte.length);
-    $('#s-uebersicht').innerHTML = `<ol class="teile">${TEILE.map((t, i) => {
+    $('#s-uebersicht').innerHTML = `<a class="pdf" href="${PDF}" download="${PDF_NAME}" target="_blank" rel="noopener">Serie als PDF</a><ol class="teile">${TEILE.map((t, i) => {
       const n = t.schritte?.length, f = stand[i], voll = n && f === n;
       return `<li class="${voll ? 'fertig' : ''} ${i === dran ? 'dran' : ''}"><a href="#${t.id}"><i>${voll ? '✓' : t.nr || ''}</i><span><b>${t.titel}</b><small>${t.unter}</small></span>${n > 1 ? `<span class="punkte" role="img" aria-label="${f} von ${n} Schritten geschafft">${t.schritte.map((_, j) => `<span class="${j < f ? 'war' : ''}"></span>`).join('')}</span>` : ''}</a></li>`;
     }).join('')}</ol>`;
@@ -39,7 +56,7 @@
     const haupt = s.aufgaben.map((x, i) => i).filter((i) => !s.aufgaben[i].teil), ist = haupt.filter((i) => i <= z.aufgabe).length - 1; // Teile einer Aufgabe teilen sich einen Punkt
     const karte = $('#karte'); karte.innerHTML = '';
     const d = document.createElement('div'); d.className = `karte auf ${a.art || s.art || ''}`;
-    d.innerHTML = `<div class="kopf"><b>${a.kopf || s.kopf || s.kurz}</b>${haupt.length > 1 ? `<span class="punkte" role="img" aria-label="Aufgabe ${ist + 1} von ${haupt.length}">${haupt.map((_, i) => `<span class="${i < ist ? 'war' : i === ist ? 'ist' : ''}"></span>`).join('')}</span>` : ''}${LEHRKRAFT ? '<button type="button" class="ohne">Überspringen ›</button>' : ''}</div>${a.titel ? `<h2>${a.titel}</h2>` : ""}<div class="text"></div><div class="root"></div><div class="melde" aria-live="polite"></div>`;
+    d.innerHTML = `<div class="kopf${/^Erkunden \d/.test(a.kopf || s.kopf || '') ? ' benannt' : ''}"><b>${a.kopf || s.kopf || s.kurz}</b>${haupt.length > 1 ? `<span class="punkte" role="img" aria-label="Aufgabe ${ist + 1} von ${haupt.length}">${haupt.map((_, i) => `<span class="${i < ist ? 'war' : i === ist ? 'ist' : ''}"></span>`).join('')}</span>` : ''}${LEHRKRAFT ? '<button type="button" class="ohne">Überspringen ›</button>' : ''}</div>${a.titel ? `<h2>${a.titel}</h2>` : ""}<div class="text"></div><div class="root"></div><div class="melde" aria-live="polite"></div>`;
     karte.append(d);
     d.querySelector('.ohne')?.addEventListener('click', () => { if (z.aufgabe < n - 1) gehe(z.jetzt, z.aufgabe + 1); else if (z.jetzt < T.schritte.length - 1) gehe(z.jetzt + 1); else schluss(); });
     const melde = d.querySelector('.melde'); z.fehl[marke] = 0;

@@ -1,6 +1,100 @@
 // Abschnitt 2: Zerlegungssummen
 'use strict';
 {
+/* ---------- Erkunden 2.1: noch einmal der Stausee. Mengen in Tausend m³, um 0 Uhr ist Platz für 50, bis 14 Uhr kommen 52,8 dazu ---------- */
+const PLATZ = 50, VOLL_UM = SEE.findIndex((v) => v >= PLATZ) / 10, ZWEI = Array.from({ length: 7 }, (_, i) => [2 * i, 2 * i + 2]), GUT = [1.9, 3.2, 4.7, 5.8, 5.6, 3.8, 1.3];
+const seeMass = (i) => { const e = extrem(seeRate, ...ZWEI[i]); return [e.min[1], e.max[1]]; };
+const inMass = (i, h) => { const [u, o] = seeMass(i); return h >= u - .05 && h <= o + .05; };
+const seeSystem = (el) => { const W = breite(el), eng = W < SCHMAL, s = system({ W, H: eng ? 290 : 330, mo: 46, mu: 48, x: [0, 14], y: [0, 7], xs: [2, 4, 6, 8, 10, 12, 14], ys: [1, 2, 3, 4, 5, 6], xl: '', yl: 'Änderungsrate in 1000 m³/h', gx: 2, ml: 36, mr: 22 }); // „Uhrzeit“ steht in einer eigenen Zeile unter den Zahlen
+  s.vorn += `<text x="${s.X(14) + 8}" y="${s.Y(0) + 40}" text-anchor="end" font-size="14" fill="var(--tinte)">Uhrzeit</text>`; return s; };
+const tausend = (v) => `${zahl(Math.round(v * 10) * 100).replace(/(\d\d)(\d{3})$/, '$1\u00a0$2')}\u00a0m³`;
+
+// Stausee im Schnitt: menge = seit 0 Uhr dazugekommen. Über der Mauerkrone fließt das Wasser ab.
+function stauseeBild({ menge = 0, text = '', platz = true }) {
+  const krone = 52, start = 138, y = Math.max(krone, start - menge / PLATZ * (start - krone)), ueber = menge > PLATZ;
+  return `<svg class="becken" viewBox="0 0 240 206" role="img" aria-label="Stausee im Schnitt${ueber ? ', das Wasser läuft über die Mauer' : ''}"><defs><linearGradient id="tief" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6db9ee"/><stop offset="1" stop-color="#2f7fc6"/></linearGradient></defs>
+    <path d="M0 ${y}H172V180H0Z" fill="url(#tief)"/><path d="M0 ${y}H172" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M0 40C18 62 24 104 46 132C66 158 96 168 166 172V186H240V206H0Z" fill="#7ba08f"/>
+    <path d="M160 ${krone}H178C181 104 190 148 206 186H160Z" fill="#c9c6bd"/><path d="M160 ${krone}H167V186H160Z" fill="#a7a498"/>
+    ${ueber ? `<path d="M150 ${krone - 5}H176C188 ${krone - 4} 186 104 196 142C200 160 206 174 214 184H240V190H200C190 168 180 120 179 ${krone + 2}H150Z" fill="#4f9fdc"/>` : ''}
+    ${platz ? `<g stroke="var(--tinte)" fill="none"><path d="M60 ${start}H156M60 ${krone}H156" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M108 ${krone + 3}V${start - 3}M104 ${krone + 9}l4 -6l4 6M104 ${start - 9}l4 6l4 -6" stroke-width="1.5"/></g><text x="108" y="${(krone + start) / 2 + 5}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--tinte)" paint-order="stroke" stroke="${y < 100 ? '#a5d3f3' : '#fff'}" stroke-width="7" stroke-linejoin="round">50 000 m³</text>` : ''}
+    ${text ? `<text x="116" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#24473b">${text}</text>` : ''}</svg>`;
+}
+const ACHSE = ['Schau dir die Beschriftung der Achse noch einmal an.', 'An der Achse steht „in 1000 m³/h“.'];
+const JA = 'Der Platz reicht', NEIN = 'Man muss vorher Wasser ablassen';
+const STAUSEE = [
+  { titel: 'Reicht der Platz im Stausee?', kopf: 'Erkunden 2.1 Noch einmal der Stausee', neu: 'Eine Frage, für die man die Wassermenge wirklich braucht.', baue(k) {
+    k.text('Das ist der Stausee aus Abschnitt 1. Um 0 Uhr ist noch Platz für 50 000 m³ Wasser.</p><p>Reicht der Platz bis 14 Uhr, oder muss man vorher Wasser ablassen? Entscheide zuerst nach Gefühl.');
+    const [g, b] = szene(k); passe(g, () => { const s = seeSystem(g); g.innerHTML = rahmen(s, graph(seeRate, 0, 14, s) + s.vorn); }); b.innerHTML = stauseeBild({ text: '0 Uhr' });
+    const d = document.createElement('div'); d.className = 'wahl quer'; d.innerHTML = [JA, NEIN].map((t, i) => `<button type="button" class="teil" data-i="${i}">${t}</button>`).join(''); k.root.append(d);
+    d.addEventListener('click', (e) => { const q = e.target.closest('[data-i]'); if (!q || q.disabled) return; for (const x of d.children) x.disabled = true; q.classList.add('gut'); k.merke('gefuehl', Number(q.dataset.i)); k.fertig('Gemerkt. Jetzt rechnest du nach.'); });
+  } },
+  { titel: 'Wie viel Wasser kommt zwischen 4 und 6 Uhr ungefähr dazu?', kopf: 'Erkunden 2.1 Noch einmal der Stausee', neu: 'Für kurze Zeit so tun, als wäre die Änderungsrate konstant. Dann gilt wieder: Änderungsrate mal Zeit.', baue(k) {
+    k.text('Beim Schwimmbecken blieb die Änderungsrate eine Zeit lang gleich. Hier ändert sie sich ständig. Ziehe die blaue Strecke auf eine Höhe, mit der du für diese 2 Stunden einen möglichst guten Näherungswert für die Wassermenge erhältst.');
+    const h = ZWEI.map((_, i) => (i === 2 ? 1 : null)), [g] = szene(k, false); const z = streckenZiehen(g, { h, seiten: true, offen: [2], bewegt: () => k.still(), abschnitte: ZWEI, sys: seeSystem, f: seeRate });
+    const ende = () => { k.merke('hoehe', h[2]); z.fest(true); };
+    // Wer die Änderungsrate selbst einträgt: 4700 beginnt auf Stufe 1, 4,7 auf Stufe 2 (Andreas 01.01.2027)
+    const sag = gestuft(), nein = (...x) => ({ ok: false, text: sag(...x) }), nah = (x, y, d = .051) => Math.abs(x - y) < d;
+    zahlFeld(k, { vor: 'Zwischen 4 und 6 Uhr kommen ungefähr', nach: 'm³ dazu.', satz: true, tausender: true, name: 'Wassermenge in Kubikmetern', pruefe(w) { const v = h[2];
+        if (!inMass(2, v)) return nein('hoehe', ['Passt die Höhe deiner Strecke zum Graphen?', `Beträgt die Änderungsrate zwischen 4 und 6 Uhr irgendwann ${zahl(v)}?`, 'Lies ab: Wie groß ist die Änderungsrate um 4 Uhr, wie groß um 6 Uhr?']);
+        if (v < 4.39 || v > 5.01) return nein('nah', ['Deine Strecke passt schon ungefähr. Geht es noch genauer?', `Wie lange liegt der Graph zwischen 4 und 6 Uhr über deiner Strecke, wie lange darunter?`, v < 4.4 ? 'Die meiste Zeit ist die Änderungsrate größer als deine Höhe.' : 'Die meiste Zeit ist die Änderungsrate kleiner als deine Höhe.']);
+        if (nah(w, v) || nah(w / 1000, v)) return nein('rate', [GEDANKE, 'Schau dir noch einmal genau an, was die Änderungsrate beschreibt.', nah(w, v) ? `In einer Stunde kämen ${tausend(v)} dazu.` : 'So viel käme in einer Stunde dazu.'], nah(w, v) ? 2 : 1);
+        if (nah(w, 2 * v, .501)) return nein('achse', [`Kann das stimmen: nur ${zahl(w)} m³ in 2 Stunden?`, ...ACHSE]);
+        if (!nah(w / 1000, 2 * v, .501)) return nein('zahl', ['Das passt noch nicht zu deiner Strecke. Wie hast du gerechnet?', `Angenommen, die Änderungsrate wäre die ganze Zeit ${zahl(v)}. Wie viel Wasser käme dann dazu?`, 'Beim Schwimmbecken hast du Änderungsrate mal Zeit gerechnet.']);
+        ende(); return { ok: true, text: `Richtig. In diesen 2 Stunden kommen ungefähr ${tausend(2 * v)} dazu.` }; },
+      loese() { h[2] = 4.7; ende(); return { wert: 9400, text: 'Zwischen 4 und 6 Uhr liegt die Änderungsrate zwischen 4000 und etwa 5400 m³/h. Mit 4700 m³/h kommen ungefähr 2 · 4700 = 9400 m³ dazu.' }; } });
+  } },
+  { titel: 'Reicht der Platz bis 14 Uhr?', kopf: 'Erkunden 2.1 Noch einmal der Stausee', neu: 'Alle Teilmengen addieren: eine Zerlegungssumme, noch ohne Namen. Die Simulation kommt erst nach der eigenen Entscheidung.', baue(k) {
+    k.text('Nähere nun die Änderungsrate im gesamten Zeitraum an. Ziehe dazu in jedem 2-Stunden-Abschnitt die Strecke auf eine passende Höhe. Berechne damit einen Näherungswert für die Wassermenge, die von 0 bis 14 Uhr dazukommt.');
+    const uhrzeit = (t) => `${Math.floor(t + 1e-6)} Uhr`; let bereit = () => {}; const sag = gestuft(), nein = (...x) => ({ ok: false, text: sag(...x) });
+    const h = ZWEI.map((_, i) => (i === 2 ? k.merk.hoehe ?? 4.7 : 1)), [g, b] = szene(k), mengeVon = () => Math.round(20 * h.reduce((x, y) => x + y, 0)) / 10;
+    let rech = null; const z = streckenZiehen(g, { h, seiten: true, offen: [0, 1, 2, 3, 4, 5, 6], gesetzt: new Set([2]), tippe: (i) => rech?.hoehe(i), benutzt: (i) => !!rech?.hat(i), bewegt: () => { k.still(); bereit(); rech?.zeig(); }, abschnitte: ZWEI, sys: seeSystem, f: seeRate }), bild = (t, text) => { b.innerHTML = stauseeBild({ menge: SEE[Math.round(t * 10)], text: text ?? uhrzeit(t) }); }; bild(0);
+    const rechnen = () => {
+      const q = document.createElement('div'); k.root.append(q); const kk = { ...k, root: q, still: () => k.still(), noch: (...x) => k.noch(...x), fertig: () => { k.still(); entscheiden(); }, geloest: (t) => { k.noch(`<p><b>Lösung:</b> ${t}</p>`, true); entscheiden(); } };
+      zahlFeld(kk, { vor: 'Von 0 bis 14 Uhr kommen ungefähr', nach: 'm³ dazu.', satz: true, tausender: true, name: 'Wassermenge bis 14 Uhr in Kubikmetern', pruefe(w) { const i = h.findIndex((v, j) => !inMass(j, v));
+          if (i >= 0) { const r = nein('hoehe', ['Noch nicht alle Strecken passen zum Graphen.', `Beträgt die Änderungsrate zwischen ${ZWEI[i].join(' und ')} Uhr irgendwann ${zahl(h[i])}?`]); if (r.text.startsWith('Beträgt')) z.zeige(i); return r; }
+          const m = mengeVon(), erst = `Im ersten Zeitabschnitt kommen bei dir 2 · ${zahl(Math.round(h[0] * 1000))} = ${tausend(2 * h[0])} dazu.`; if (Math.abs(w / 1000 - m) < .501) return { ok: true };
+          if (Math.abs(w - m) < .501) return nein('achse', [`Kann das stimmen: nur ${zahl(w)} m³ bis 14 Uhr?`, ...ACHSE]);
+          if (Math.abs(w / 1000 - m / 2) < .3 || Math.abs(w - m / 2) < .3) return nein('breite', [GEDANKE, 'Wie lange dauert jeder der sieben Zeitabschnitte?', erst]);
+          if (ohneKlammer(w / 1000, h, 2, .03) || ohneKlammer(w, h, 2, .03)) return nein('klammer', KLAMMER);
+          return nein('zahl', ['Das passt noch nicht zu deinen Strecken. Wie hast du gerechnet?', 'Hast du alle sieben Zeitabschnitte berücksichtigt?', erst]); },
+        loese() { h.forEach((v, i) => { if (!inMass(i, v)) h[i] = GUT[i]; }); z.zeichne(); return { wert: Math.round(mengeVon() * 1000), text: `2 · (${h.map((v) => Math.round(v * 1000)).join(' + ')}) = ${tausend(mengeVon())}` }; } });
+      const x = q.querySelector('input'); rech = rechner(q, { h, ziele: [['Wassermenge', x]], geaendert: () => z.zeichne(), zu: true }); q.prepend(q.lastChild); bereit = () => { if (!x.disabled) { x.className = ''; } };
+    };
+    const entscheiden = () => {
+      rech.weg(); rech = null; z.fest(true); const m = mengeVon(), d = document.createElement('div'); d.innerHTML = `<p class="frage">Nach deiner Rechnung kommen ungefähr ${tausend(m)} dazu. Was tust du?</p><div class="wahl quer">${[JA, NEIN].map((t, i) => `<button type="button" class="teil" data-i="${i}">${t}</button>`).join('')}</div>`; k.root.append(d);
+      d.addEventListener('click', (e) => { const q = e.target.closest('[data-i]'); if (!q || q.disabled) return; const i = Number(q.dataset.i);
+        if (m !== PLATZ && i !== (m > PLATZ ? 1 : 0)) { q.classList.add('nein'); q.disabled = true; k.noch('<p>Passt das zu deiner Rechnung? Platz ist für 50 000 m³.</p>'); return; }
+        k.still(); for (const x of d.querySelectorAll('button')) x.disabled = true; q.classList.add('gut'); ablaufen(m, d); });
+    };
+    const ablaufen = (m, d) => {
+      b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      let fertig = false; laufe(0, 14, 6000, (t) => { if (!g.isConnected || fertig) return; z.mehr((s) => `<path d="M${s.X(t)} ${s.Y(0)}V${s.Y(7)}" stroke="var(--marke)" stroke-width="2.5" stroke-dasharray="6 5"/>`); bild(t); if (t >= 14) { fertig = true; z.mehr(() => ''); ergebnis(m, d); } });
+    };
+    const ergebnis = (m, d) => {
+      const was = `Ohne Ablassen ist der See kurz vor ${Math.ceil(VOLL_UM)} Uhr voll. Bis 14 Uhr kommen etwa 52\u00a0800\u00a0m³ dazu, du hast ${tausend(m)} berechnet.`;
+      if (m <= PLATZ) { k.noch(`<p>${was} Bei welchen Strecken fehlt etwas?</p>`, true); const n = document.createElement('div'); n.className = 'knoepfe'; n.innerHTML = '<button type="button">Strecken noch einmal verschieben</button>'; k.root.append(n); n.firstChild.addEventListener('click', () => { n.remove(); d.remove(); k.still(); k.root.querySelectorAll('.eingabe').forEach((x) => x.parentElement.remove()); z.fest(false); bild(0); rechnen(); }); return; }
+      const v = k.merk.gefuehl; k.fertig(`${was}${v === 0 ? ' Nach Gefühl hattest du gedacht, der Platz reicht.' : v === 1 ? ' Dein Gefühl war also richtig.' : ''}`);
+    };
+    rechnen();
+  } },
+  { titel: 'Wie erhältst du einen noch genaueren Näherungswert?', kopf: 'Erkunden 2.1 Noch einmal der Stausee', neu: 'Kürzere Zeitabschnitte: Die Strecken liegen näher am Graphen. Bereitet Beispiel 2.2 vor, ohne neue Rechnung.', baue(k) {
+    k.text('Bisher hast du die Änderungsrate in Abschnitten von 2 Stunden angenähert. Vermute zuerst.');
+    const IDEE = ['mit kürzeren Zeitabschnitten', 'mit längeren Zeitabschnitten', 'mit Strecken, die alle etwas höher liegen'], DAUER = [[2, '7 Stunden'], [7, '2 Stunden'], [14, '1 Stunde'], [28, '30 Minuten']]; let i = 1; const war = new Set();
+    const mittel = (u, o) => { let m = 0; for (let j = 0; j < 20; j++) m += seeRate(u + (o - u) * (j + .5) / 20) / 20; return m; };
+    const [g] = szene(k, false), zeichne = () => { const s = seeSystem(g), n = DAUER[i][0], b = 14 / n, N = [...Array(n).keys()].map((j) => [j * b, j * b + b, mittel(j * b, j * b + b)]);
+      const spalt = ([u, o, m]) => { const P = []; for (let j = 0; j <= 24; j++) { const t = u + (o - u) * j / 24; P.push(`${s.X(t)} ${s.Y(seeRate(t))}`); } return `<path d="M${s.X(u)} ${s.Y(m)}L${P.join('L')}L${s.X(o)} ${s.Y(m)}Z" fill="#f0882a" fill-opacity=".55"/>`; };
+      g.innerHTML = rahmen(s, `${N.map(([u, o, m]) => rechteck(s, u, o, m, 'fill="var(--blau)" fill-opacity=".14"')).join('')}${N.map(spalt).join('')}${graph(seeRate, 0, 14, s)}${s.vorn}${N.map(([u, o, m]) => `<path d="M${s.X(u)} ${s.Y(m)}H${s.X(o)}" stroke="var(--blau)" stroke-width="3.5"/>`).join('')}`); };
+    passe(g, zeichne);
+    const d = document.createElement('div'); d.className = 'wahl'; d.innerHTML = IDEE.map((t, j) => `<button type="button" class="teil" data-i="${j}">${t}</button>`).join(''); k.root.append(d);
+    d.addEventListener('click', (e) => { const q = e.target.closest('[data-i]'); if (!q || q.disabled) return; for (const x of d.children) x.disabled = true; q.classList.add('gut'); const v = Number(q.dataset.i);
+      const r = document.createElement('div'); r.innerHTML = '<p>Probiere es aus: Verändere die Länge der Zeitabschnitte und beobachte die orange Fläche zwischen den Strecken und dem Graphen.</p><div class="regler"><label>Länge eines Zeitabschnitts <input type="range" min="0" max="3" step="1" value="1"></label><div class="zeile"><output>2 Stunden</output></div></div>'; k.root.append(r);
+      const x = r.querySelector('input'), o = r.querySelector('output'); x.setAttribute('aria-valuetext', '2 Stunden');
+      x.addEventListener('input', () => { i = Number(x.value); o.textContent = DAUER[i][1]; x.setAttribute('aria-valuetext', DAUER[i][1]); zeichne(); war.add(i); if (!war.has(3) || war.has('fertig')) return; war.add('fertig');
+        k.fertig(`Je kürzer die Zeitabschnitte, desto kleiner wird die orange Fläche.${v === 0 ? ' Das hattest du vermutet.' : ` Vermutet hattest du: ${IDEE[v]}.`}</p><p>Du hast für kurze Zeit so getan, als wäre die Änderungsrate konstant. So konntest du wieder Änderungsrate mal Zeit rechnen und alles addieren. Mit kürzeren Zeitabschnitten wird die Näherung in der Regel genauer.`); }); });
+  } },
+];
+
 /* ---------- Regentonne: Änderungsrate in Liter pro Minute, Unter- und Obersumme bei 1 Minute breiten Rechtecken 21 und 31 ---------- */
 const REGEN = glatt([[0, 2, .6], [1, 3, 2], [2, 6, 4], [3, 10, 3], [4, 12, .8]]);
 const regenSystem = (el, H = 300) => system({ W: breite(el), H: breite(el) < SCHMAL ? H - 45 : H, mo: 50, x: [0, 4], y: [0, 13], xs: [1, 2, 3, 4], ys: [2, 3, 6, 10, 12], xl: 't in min', yl: 'Änderungsrate in Liter pro Minute', gx: .5, mr: 30, mu: 40 });
@@ -34,56 +128,7 @@ const TEMPO = glatt([[0, 160, 45], [1, 220, 50], [2, 250, 0], [3, 220, -42], [5,
 /* ---------- Die Schritte ---------- */
 const dl = (n) => `${zahl(n)} Liter`;
 const SCHRITTE = [
-  { id: 'dazu', kurz: 'Erkunden', aufgaben: [
-    { titel: 'Wie viel Wasser kommt in der dritten Minute dazu?', neu: 'Ändert sich die Änderungsrate ständig, kann man die Menge nicht genau angeben, aber sicher eingrenzen.', baue(k) {
-      k.text(`Ein Gewitter zieht auf, der Regen füllt eine Regentonne. Genau lässt sich die Wassermenge nicht ablesen. <b>Grenze sie so eng ein, wie du kannst.</b> ${KARTEN_TEXT}`);
-      const [g] = szene(k, false); let band = false, gut = false;
-      const zeichne = () => { const s = regenSystem(g); g.innerHTML = rahmen(s, `${band ? rechteck(s, 2, 3, 13, 'fill="var(--marke)" fill-opacity=".1"') : ''}${gut ? rechteck(s, 2, 3, 10, `fill="var(--blau)" fill-opacity=".14" ${RAND}`) + rechteck(s, 2, 3, 6, `fill="var(--blau)" fill-opacity=".2" ${RAND}`) : ''}${graph(REGEN, 0, 4, s)}${s.vorn}`); };
-      passe(g, zeichne); const zeige = () => { band = false; gut = true; zeichne(); };
-      kaertchen(k, { satz: true, muster: ['Es sind mindestens', [{ art: 'zahl' }, 'Liter'], 'und höchstens', [{ art: 'zahl' }, 'Liter.']], vorrat: [{ art: 'zahl', werte: ['2', '3', '4', '6', '8', '10', '12'] }],
-        pruefe([a, b]) { a = Number(a); b = Number(b);
-          if (a === 6 && b === 10) { zeige(); return { ok: true }; }
-          const nein = [...(a === 6 ? [] : [0]), ...(b === 10 ? [] : [1])], f = (text) => ({ ok: false, nein, text });
-          if (a >= b) return f(`Können es mindestens ${a} und zugleich höchstens ${b} Liter sein?`);
-          if (a === 10 && b === 12) return f('Von wann bis wann dauert die dritte Minute?');
-          if (a <= 6 && b >= 10) return { halb: true, nein, text: 'Das stimmt. Geht es noch enger?' };
-          return f(a > 6 ? `Sind ${a} Liter in dieser Minute wirklich sicher?` : `Können es in dieser Minute nicht auch mehr als ${b} Liter sein?`); },
-        hilfe() { band = true; zeichne(); return 'Wie groß ist die Änderungsrate am Anfang der dritten Minute, wie groß an ihrem Ende?'; },
-        loese() { zeige(); return { werte: ['6', '10'], text: 'In der dritten Minute steigt die Änderungsrate von 6 auf 10 Liter pro Minute. Es kommen also mindestens 6 und höchstens 10 Liter dazu.' }; } });
-    } },
-    { titel: 'Wie viel Wasser kommt in allen 4 Minuten dazu?', neu: 'Die Grenzen aller vier Minuten werden addiert: So entsteht eine untere und eine obere Summe.', baue(k) {
-      k.text('Grenze auch hier so eng ein, wie du kannst. Nimm dazu jede Minute für sich.');
-      const [g] = szene(k, false); let da = 0; const zeichne = () => { const s = regenSystem(g); g.innerHTML = rahmen(s, `${da ? beideSummen(REGEN, 0, da, da, s) : ''}${graph(REGEN, 0, 4, s)}${s.vorn}`); };
-      passe(g, zeichne); const zeige = () => { da = 4; zeichne(); };
-      felder(k, { felder: [{ vor: 'mindestens', nach: 'Liter', name: 'mindestens' }, { vor: 'höchstens', nach: 'Liter', name: 'höchstens' }],
-        pruefe([a, b]) { const nein = gleich([a, b], [21, 31]);
-          if (!nein.length) { zeige(); return { ok: true }; }
-          if (a > b) return { ok: false, nein, text: 'Kann „mindestens“ größer sein als „höchstens“?' };
-          if (a <= 21 && b >= 31) return { halb: true, text: 'Das stimmt. Geht es noch enger?' };
-          return { ok: false, nein, text: a > 21 ? `Sind ${dl(a)} wirklich sicher?` : `Können es nicht auch mehr als ${dl(b)} sein?` }; },
-        hilfe() { da = 1; zeichne(); return 'Das helle Rechteck zeigt, was in der ersten Minute mindestens dazukommt. Wofür steht das dunkle Stück darüber?'; },
-        loese() { zeige(); return { werte: [21, 31], text: 'Mindestens 2 + 3 + 6 + 10 = 21 Liter, höchstens 3 + 6 + 10 + 12 = 31 Liter.' }; } });
-    } },
-    { titel: 'Welche Summe lässt sich nicht einstellen?', neu: 'Auch wer die Höhen irgendwo im Teilintervall abliest, landet immer zwischen beiden Grenzen.', baue(k) {
-      k.text('Jetzt entscheidest du selbst, an welcher Stelle du in jeder Minute die Höhe abliest. Ziehe die vier Punkte und beobachte die Summe der Rechtecke.');
-      const [g] = szene(k, false); g.insertAdjacentHTML('afterend', '<p class="stand"></p>'); const p = g.nextElementSibling;
-      const zeig = (x) => { p.textContent = `Summe: ${zahl(Math.round(summe(x.map(REGEN), 1) * 10) / 10)} Liter`; };
-      const z = stellenZiehen(g, { f: REGEN, a: 0, b: 4, n: 4, sys: () => regenSystem(g), start: [.3, 1.2, 2.3, 3.2], bewegt(x) { zeig(x); } }); zeig(z.x);
-      const ein = (n) => `${n} Liter lassen sich einstellen. ${n === 26 ? 'Bekommst du sie hin?' : n < 26 ? 'Wie weit nach unten kommst du?' : 'Wie weit nach oben kommst du?'}`;
-      auswahl(k, { quer: true, wahl: ['22 Liter', '26 Liter', '30 Liter', '33 Liter'], ok: 3, texte: [ein(22), ein(26), ein(30), ''], danach() { z.stelle([1, 2, 3, 4]); zeig(z.x); z.fest(); } });
-    } },
-    { titel: 'Mindestens 21, höchstens 31 Liter. Wie wird es genauer?', neu: 'Schmalere Rechtecke bringen die beiden Grenzen näher zusammen.', baue(k) {
-      k.text('Verändere die Breite der Rechtecke, bis sich die beiden Zahlen um weniger als 1 Liter unterscheiden.');
-      const B = [[2, '2 Minuten'], [4, '1 Minute'], [8, '30 Sekunden'], [16, '15 Sekunden'], [24, '10 Sekunden'], [48, '5 Sekunden']]; let i = 1;
-      const [g] = szene(k, false); const r = document.createElement('div'); r.className = 'regler'; r.innerHTML = '<label>Breite eines Rechtecks <input type="range" min="0" max="5" step="1" value="1"></label><div class="zeile"><output></output><output></output></div>'; k.root.append(r);
-      const x = r.querySelector('input'), [o1, o2] = r.querySelectorAll('output'), werte = () => { const h = hoehen(REGEN, 0, 4, B[i][0]); return [summe(h.u, 4 / B[i][0]), summe(h.o, 4 / B[i][0])]; };
-      const zeichne = () => { const s = regenSystem(g), [u, o] = werte(); g.innerHTML = rahmen(s, `${beideSummen(REGEN, 0, 4, B[i][0], s)}${graph(REGEN, 0, 4, s)}${s.vorn}`); o1.textContent = `Breite: ${B[i][1]}`; o2.textContent = `mindestens ${zahl(u)}, höchstens ${zahl(o)} Liter`; x.setAttribute('aria-valuetext', B[i][1]); };
-      passe(g, zeichne); x.addEventListener('input', () => { i = Number(x.value); zeichne(); p.aendern(); });
-      const fest = () => { x.disabled = true; };
-      const p = pruefen(k, { bereit: () => i !== 1, pruefe() { const [u, o] = werte(); if (o - u < 1) { fest(); return { ok: true }; } return { ok: false, text: `Jetzt unterscheiden sie sich ${i === 0 ? 'sogar' : 'noch'} um ${zahl(o - u)} Liter.` }; },
-        hilfe: 'Schau auf die dunklen Stücke. Wann werden sie kleiner?', loese() { i = 5; x.value = 5; zeichne(); fest(); return 'Bei 5 Sekunden breiten Rechtecken unterscheiden sich beide Zahlen nur noch um 0,83 Liter.'; } });
-    } },
-  ] },
+  { id: 'dazu', kurz: 'Erkunden', aufgaben: STAUSEE },
   { id: 'video', kurz: 'Wissen', art: 'rot', aufgaben: [ // Kasten als Bild aus der Übungsserie; der stumme Platzhalterfilm entfällt wie in Abschnitt 1
     { titel: '', neu: 'Das Gefundene bekommt Namen: Stützstelle, Zerlegungssumme, Untersumme, Obersumme.', baue(k) {
       k.root.innerHTML = kasten('wissen2', 'Wissensbox Zerlegungssummen', [2201, 2404]) + platz('Video 2');
@@ -143,7 +188,7 @@ const SCHRITTE = [
       papier(k, { bild: 'b22', alt: 'Beispiel 2.2: Unendlich viele Rechtecke. Normalparabel über [0; 4]. a) Terme für Obersumme und Untersumme aufstellen, b) O₁₀₀ und U₁₀₀ berechnen, c) beide für n gegen unendlich untersuchen, d) auf den Flächeninhalt A schließen, e) auf [0; b] verallgemeinern.', ml: 'bl22', video: 'Video 2.2',
         felder: [{ vor: '<em>O₁₀₀</em> ≈', name: 'O 100' }, { vor: '<em>U₁₀₀</em> ≈', name: 'U 100' }, { neueZeile: true, vor: 'Grenzwert von <em>O<sub>n</sub></em>:', name: 'Grenzwert der Obersumme' }, { vor: 'Grenzwert von <em>U<sub>n</sub></em>:', name: 'Grenzwert der Untersumme' }, { neueZeile: true, vor: 'Flächeninhalt über [0; 6]:', name: 'Flächeninhalt über 0 bis 6' }], einzeln: true,
         pruefe(w) { const nein = gleich(w, [21.6544, 21.0144, 64 / 3, 64 / 3, 72], [.006, .006, .04, .04, .04]).filter((i) => !Number.isNaN(w[i])); if (!nein.length) return { ok: true };
-          return { ok: false, nein, text: Math.abs(w[0] - 21.0144) < .006 && Math.abs(w[1] - 21.6544) < .006 ? 'Welche der beiden Summen muss größer sein?' : nein[0] < 2 ? 'Setze <em>n</em> = 4 in deinen Term aus a) ein. Kommt der Wert aus Beispiel 2.1 heraus?' : nein[0] === 4 ? 'Setze <em>b</em> = 4 in deinen Term aus e) ein. Kommt der Flächeninhalt aus d) heraus?' : 'Vergleiche mit <em>U₁₀₀</em> und <em>O₁₀₀</em> aus b). Passt dein Grenzwert dazu?' }; },
+          return { ok: false, nein, text: Math.abs(w[0] - 21.0144) < .006 && Math.abs(w[1] - 21.6544) < .006 ? 'Welche der beiden Summen muss größer sein?' : nein[0] === 1 ? 'Wo beginnt das erste Rechteck der Untersumme?' : nein[0] < 2 ? 'Setze <em>n</em> = 4 in deinen Term aus a) ein. Kommt der Wert aus Beispiel 2.1 heraus?' : nein[0] === 4 ? 'Setze <em>b</em> = 4 in deinen Term aus e) ein. Kommt der Flächeninhalt aus d) heraus?' : 'Vergleiche mit <em>U₁₀₀</em> und <em>O₁₀₀</em> aus b). Passt dein Grenzwert dazu?' }; },
         hilfe: '' });
     } },
   ] },
@@ -171,7 +216,7 @@ const SCHRITTE = [
 ];
 
 TEILE.push({
-  id: '2', nr: '2', titel: 'Zerlegungssummen', unter: 'Untersumme und Obersumme', schluessel: 'serie10-abschnitt2-v2', schritte: SCHRITTE,
+  id: '2', nr: '2', titel: 'Zerlegungssummen', unter: 'Untersumme und Obersumme', schluessel: 'serie10-abschnitt2-v4', schritte: SCHRITTE,
   schluss: { titel: 'Abschnitt 2 ist geschafft.', text: '<p>Du kannst jetzt Flächen berechnen, die krummlinig begrenzt sind. Weiter geht es mit den Übungen zu Abschnitt 2.</p>', knoepfe: [['2/ueben', 'Zu den Übungen'], ['3', 'Weiter mit Abschnitt 3']] },
   ueben: [{ titel: 'Übungen zu Abschnitt 2', liste: [
     { bild: 'u21', titel: '2.1 Lisa und Theo', ergebnis: 'a) <em>O₅</em> = 1,76 und <em>U₅</em> = 1,56; <em>O₅₀₀</em> ≈ 1,6677 und <em>U₅₀₀</em> ≈ 1,6657; b) 1,6657 ≤ <em>A</em> ≤ 1,6677; c) beide Grenzwerte sind 5/3', ml: 'l21' },

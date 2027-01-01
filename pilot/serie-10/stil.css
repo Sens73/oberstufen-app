@@ -164,11 +164,12 @@ details > :last-child { margin-bottom: 18px; }
 
 /* Schreibweisen: Brüche, Grenzen am Integral */
 .bruch { display: inline-grid; justify-items: center; vertical-align: middle; line-height: 1.15; font-size: .86em; } .bruch > :first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
-.grenzen { display: inline-grid; gap: 34px; } .intzeichen { font: 400 92px/1 "Times New Roman", serif; margin: 0 -4px 6px 0; }
+.grenzen { display: inline-grid; justify-items: center; gap: 4px; } .intzeichen { font: 400 92px/1 "Times New Roman", serif; margin-bottom: 14px; }
 .term.integral { align-items: center; gap: 8px; }
 .karte-teil.aus, .luecke.aus { --g: #e6ecef; --r: #a5b4bd; --s: #2a3a44; --b: 74px; }
 .satz .luecke.aus { --b: 74px; }
-.int { display: inline-flex; align-items: center; white-space: nowrap; font-family: "Times New Roman", serif; font-size: 1.15em; vertical-align: middle; } .int > i { font-style: normal; font-size: 1.7em; line-height: 1; } .int > span { display: inline-grid; font-size: .66em; line-height: 1.1; gap: .75em; margin-right: 4px; } .int em { white-space: pre; }
+.int { display: inline-flex; align-items: center; white-space: nowrap; font-family: "Times New Roman", serif; font-size: 1.15em; vertical-align: middle; } .int em { white-space: pre; }
+.int > span { display: inline-grid; justify-items: center; margin-right: 3px; } .int > span > i { font-style: normal; font-size: 1.7em; line-height: 1; } .int > span > em { font-size: .66em; line-height: 1.05; } .int > span > em:first-child { margin-bottom: .1em; transform: translateX(.25em); } .int > span > em:last-child { margin-top: .5em; transform: translateX(-.2em); }
 em { font-family: "Times New Roman", serif; font-size: 1.08em; }
 sub { font-size: .7em; line-height: 0; }
 
@@ -225,17 +226,39 @@ details ul { padding-left: 22px; margin: 0; } details li + li { margin-top: 6px;
 /* Beispiele: Ergebnisfelder, Video, Musterlösung */
 .ergebnisse { font-weight: 600; margin: 16px 0 0; } .umbruch { flex-basis: 100%; height: 0; } .antwort { margin-bottom: 14px; }
 .klapp { border-top: 1px solid var(--linie); } .antwort + .klapp { margin-top: 18px; }
-.szene > p { margin: 10px 0 0; } @media (min-width: 640px) { .szene.gleich { grid-template-columns: 1fr 1fr; } }
+.szene > p { margin: 10px 0 0; }
 
-/* Den Verlauf beschreiben: drei Zeitabschnitte mal drei Bausteine. Am Handy ist immer nur ein Zeitabschnitt offen, fertige stehen als Text darüber. */
-.karte-teil.baustein, .luecke.baustein { --g: #e6ebef; --r: #a3b1bc; --s: #2b3b47; height: auto; min-height: 44px; min-width: 0; padding: 6px 12px; font-size: 16px; font-weight: 500; line-height: 1.25; white-space: normal; text-align: left; }
-.term.dreischritt { display: grid; justify-content: stretch; gap: 8px; font-size: 16px; font-weight: 400; }
-.dreischritt .zeile { display: grid; grid-template-columns: 96px repeat(3, 1fr); gap: 8px; align-items: stretch; } .dreischritt .zeile > b { font-weight: 600; align-self: center; line-height: 1.25; }
-.dreischritt small { display: none; } .dreischritt .luecke { width: 100%; min-height: 52px; }
-@media (max-width: 639px) {
-  .dreischritt .kopfzeile, .dreischritt .spaeter { display: none; }
-  .dreischritt .zeile { grid-template-columns: 1fr; gap: 5px; } .dreischritt .zeile > b { display: flex; justify-content: space-between; } .dreischritt small { display: inline; font-size: 14px; font-weight: 400; color: var(--muted); }
-  .dreischritt .luecke { min-height: 36px; } .dreischritt .luecke:not(.voll)::before { content: 'Änderungsrate'; color: var(--muted); font-weight: 400; } .dreischritt .luecke:nth-of-type(2):not(.voll)::before { content: 'Bedeutung'; } .dreischritt .luecke:nth-of-type(3):not(.voll)::before { content: 'Graph des Bestands'; }
-  .dreischritt .fertig { gap: 0; } .dreischritt .fertig .luecke { border: 0; background: none; padding: 0; min-height: 0; color: var(--ink); }
-  .karte-teil.baustein, .luecke.baustein { font-size: 15px; padding: 4px 9px; } .karte-teil.baustein { min-height: 36px; } .dreischritt + .vorrat { margin-top: 14px; } .dreischritt + .vorrat > div { gap: 6px; }
+/* Ballonfahrt: vier Zeitabschnitte mal zwei Bausteine. Am Handy ist immer nur ein Zeitabschnitt offen, fertige stehen als Text darüber. */
+.fahrt + .vorrat .karte-teil, .fahrt .luecke, .karte-teil.fliegt:is(.ballon, .hoehe) { --g: #e6ebef; --r: #a3b1bc; --s: #2b3b47; height: auto; min-height: 44px; min-width: 0; padding: 6px 12px; font-size: 16px; font-weight: 500; line-height: 1.25; white-space: normal; text-align: left; }
+.term.fahrt { display: grid; justify-content: stretch; gap: 8px; font-size: 16px; font-weight: 400; }
+.fahrt .zeile { display: grid; gap: 8px; align-items: stretch; } .fahrt .zeile > b { font-weight: 600; align-self: center; line-height: 1.25; }
+.fahrt small { display: none; } .fahrt .luecke { width: 100%; }
+@media (min-width: 640px) {
+  .fahrt .zeile, .fahrt + .vorrat:not([hidden]) { display: grid; grid-template-columns: 110px 2fr 3fr; gap: 8px; align-items: start; } .fahrt .zeile { align-items: stretch; }
+  .fahrt + .vorrat > div { display: grid; gap: 8px; justify-content: stretch; } .fahrt + .vorrat > div:first-child { grid-column: 2; }
 }
+@media (max-width: 639px) {
+  .fahrt .kopfzeile, .fahrt .spaeter { display: none; }
+  .fahrt .zeile { gap: 5px; } .fahrt .zeile > b { display: flex; justify-content: space-between; } .fahrt small { display: inline; font-size: 14px; font-weight: 400; color: var(--muted); }
+  .fahrt .luecke { min-height: 40px; } .fahrt .luecke:not(.voll)::before { color: var(--muted); font-weight: 400; } .fahrt .luecke.ballon::before { content: 'Der Ballon '; } .fahrt .luecke.hoehe::before { content: 'Der Graph der Höhe '; }
+  .fahrt .luecke.ballon:not(.voll)::before { content: 'Der Ballon …'; } .fahrt .luecke.hoehe:not(.voll)::before { content: 'Der Graph der Höhe …'; }
+  .fahrt .fertig { gap: 2px; } .fahrt .fertig .luecke { border: 0; background: none; padding: 0; min-height: 0; color: var(--ink); } .fahrt .fertig + .zeile { margin-top: 6px; }
+  .fahrt + .vorrat .karte-teil, .fahrt .luecke, .karte-teil.fliegt:is(.ballon, .hoehe) { font-size: 16px; padding: 5px 10px; } .fahrt + .vorrat { margin-top: 18px; gap: 18px; }
+}
+.szene svg { user-select: none; -webkit-user-select: none; } /* beim Ziehen keine Zahlen markieren */
+.genauer { margin: 10px 0 0; } .genauer summary { cursor: pointer; font-weight: 600; } .genauer p { margin-top: 6px; } .genauer a { color: var(--green); font-weight: 600; } .genauer > :last-child { margin-bottom: 0; }
+.quelle { font-size: .85em; color: var(--muted); margin: 6px 0 0; }
+.eingabe.satz { display: block; line-height: 3.2; } .eingabe.satz label { display: inline; } .eingabe.satz input { width: 5.2em; }
+.regler.anzahl label { display: block; } .stufen { display: flex; align-items: center; gap: 12px; max-width: 460px; } .stufen input { flex: 1; }
+.stufen button { flex: none; width: 48px; height: 48px; border: 1px solid #b9c9c1; border-radius: 12px; background: #fff; font-size: 24px; font-weight: 600; color: var(--blau); } .stufen button:disabled { opacity: .35; }
+.rechner { margin: 14px 0; padding: 12px 14px; border: 1px solid #b9c9c1; border-radius: 14px; background: #fff; max-width: 640px; } .rechner p { margin: 0 0 8px; }
+.rechner .klapp { padding: 0 16px; font-size: 16px; font-weight: 600; color: var(--blau); margin-bottom: 10px; } .rechner.zu { padding: 0; border: 0; background: none; } .rechner.zu .klapp { margin: 0; } .rechner.zu > :not(.klapp) { display: none; }
+.rechner .rterm { min-height: 48px; padding: 9px 12px; border-radius: 10px; background: #f2f6fd; font-size: 19px; line-height: 30px; overflow-wrap: anywhere; } .rechner .rterm i { font-style: normal; font-weight: 600; color: var(--blau); } .rechner .rterm b { white-space: nowrap; }
+.rechner .tasten { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 10px 0; touch-action: manipulation; } .rechner button { min-height: 44px; padding: 0 4px; border: 1px solid #b9c9c1; border-radius: 10px; background: #fff; font-size: 19px; color: var(--tinte); } .rechner .tasten button:last-child { grid-column: span 2; font-size: 15px; }
+.rechner .ziele { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .rechner .ziele button { padding: 0 14px; font-size: 16px; color: var(--blau); font-weight: 600; } .rechner button:disabled { opacity: .45; }
+@media (max-width: 480px) { .rechner { padding: 10px; } .rechner .tasten { grid-template-columns: repeat(7, 1fr); } .rechner .tasten button:last-child { grid-column: span 3; } }
+@media (max-width: 480px) { .kopf b { flex: 1 1 0; min-width: 0; } .kopf .punkte, .kopf .ohne { flex: none; } .kopf .punkte span { width: 11px; } } /* lange Titel neben „Überspringen“ */
+/* Erkunden: Der Name der Aufgabe ist die Überschrift, die Frage steht kleiner darunter (Andreas 01.01.2027, wie in der Übungsserie) */
+.kopf.benannt b { font-size: clamp(20px, 3.4vw, 25px); line-height: 1.22; text-wrap: balance; } .kopf.benannt + h2 { margin: 6px 0 8px; font-size: 18px; line-height: 1.35; }
+@media (max-width: 480px) { .kopf.benannt { flex-wrap: wrap; gap: 6px 12px; } .kopf.benannt b { flex: 1 1 100%; } }
+a.pdf { display: inline-block; margin: 0 0 14px; padding: 9px 16px; border: 1px solid #b9c9c1; border-radius: 999px; background: #fff; color: var(--green); font-weight: 600; text-decoration: none; } a.pdf::before { content: '⤓ '; }

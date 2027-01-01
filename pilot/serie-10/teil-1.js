@@ -75,24 +75,24 @@ function pruefeTerm(w) {
   return f('Stimmt die Zahl hinter dem Gleichheitszeichen?', [5], [2, 5]);
 }
 
-/* ---------- Den Verlauf beschreiben: [Zeitabschnitt, Spalte], −1 passt nirgends ---------- */
-const ZEITEN = BECKEN.map((q) => `${q.a} bis ${q.b} Stunden`), SPALTEN = ['Änderungsrate', 'Bedeutung', 'Graph des Bestands'];
-const BAUSTEINE = {
-  'Er fällt.': [2, 2], 'Die Änderungsrate beträgt nur noch 2 m³/h.': [1, 0], 'Es kommt schnell Wasser hinzu.': [0, 1], 'Er fällt, weil die Änderungsrate kleiner wird.': [-1, 2],
-  'Er steigt weiter, aber flacher.': [1, 2], 'Die Änderungsrate beträgt −4 m³/h.': [2, 0], 'Es wird Wasser abgepumpt.': [2, 1], 'Er steigt steil.': [0, 2],
-  'Er verläuft waagerecht, weil die Änderungsrate konstant ist.': [-1, 2], 'Es kommt weiter Wasser hinzu, aber langsamer.': [1, 1], 'Die Änderungsrate beträgt 5 m³/h.': [0, 0],
-};
-const GANZER_TEXT = ['In den ersten 2 Stunden beträgt die Änderungsrate 5 m³/h. Es kommt schnell Wasser hinzu. Der Graph des Bestands steigt steil.', 'Von 2 bis 5 Stunden beträgt die Änderungsrate nur noch 2 m³/h. Es kommt weiter Wasser hinzu, aber langsamer. Der Graph des Bestands steigt weiter, aber flacher.', 'Von 5 bis 9 Stunden beträgt die Änderungsrate −4 m³/h. Es wird Wasser abgepumpt. Der Graph des Bestands fällt.'].join('</p><p>');
-function deuteFehler(z, spalte, wort) {
-  const [woher, art] = BAUSTEINE[wort], q = BECKEN[z];
-  if (art !== spalte) return `Dieser Satz ${['nennt die Änderungsrate', 'beschreibt, was mit dem Wasser geschieht', 'beschreibt den Graphen des Bestands'][art]}. Gesucht ist hier, ${['wie groß die Änderungsrate ist', 'was mit dem Wasser geschieht', 'wie der Graph des Bestands verläuft'][spalte]}.`;
-  if (spalte === 0) return `Welche Änderungsrate zeigt das Diagramm zwischen ${q.a} und ${q.b} Stunden?`;
-  if (wort.startsWith('Er verläuft')) return 'Bei welcher Änderungsrate würde sich der Bestand gar nicht ändern?';
-  if (woher < 0) return ['Wird die Änderungsrate in diesem Abschnitt kleiner?', 'Nimmt der Bestand ab, wenn die Änderungsrate kleiner, aber noch positiv ist?', 'Dass er fällt, stimmt. Aber auch nach 2 Stunden wird die Änderungsrate kleiner. Fällt der Graph des Bestands dort?'][z];
-  if (z === 2) return spalte === 1 ? 'Was bedeutet das Minuszeichen bei der Änderungsrate?' : 'Es wird Wasser abgepumpt. Kann der Graph des Bestands dann steigen?';
-  if (woher === 2) return spalte === 2 ? 'Es kommt Wasser hinzu. Kann der Graph des Bestands dann fallen?' : z === 0 ? 'Welches Vorzeichen hat die Änderungsrate in diesem Abschnitt?' : 'Die Änderungsrate ist kleiner geworden. Ist sie auch negativ?';
-  if (z === 0) return 'Womit vergleichst du? Das ist der erste Zeitabschnitt.';
-  return spalte === 1 ? 'Kommt in einer Stunde noch genauso viel Wasser hinzu wie vorher?' : 'Steigt der Graph hier genauso steil wie in den ersten 2 Stunden?';
+/* ---------- Ballonfahrt: die Änderungsrate deuten (Andreas 01.01.2027) ---------- */
+// Jede Spalte hat einen eigenen Vorrat, jeder Baustein darf mehrfach vorkommen. Die Reihenfolge im Vorrat zeigt keine Zuordnung.
+const FAHRT = [{ a: 0, b: 10, r: 40 }, { a: 10, b: 20, r: 10 }, { a: 20, b: 35, r: 0 }, { a: 35, b: 55, r: -25 }];
+const FAHRT_LOESUNG = ['steigt schnell', 'hat eine große positive Steigung', 'steigt langsam', 'hat eine kleine positive Steigung', 'bleibt auf gleicher Höhe', 'verläuft waagerecht', 'sinkt', 'fällt'];
+const FAHRT_SPALTEN = [
+  { art: 'ballon', name: 'Der Ballon …', werte: ['bleibt auf gleicher Höhe', 'sinkt', 'steigt schnell', 'steigt langsam'] },
+  { art: 'hoehe', name: 'Der Graph der Höhe …', werte: ['fällt', 'hat eine kleine positive Steigung', 'verläuft waagerecht', 'hat eine große positive Steigung'] },
+];
+const FAHRT_TEXT = ['In den ersten 10 Minuten beträgt die Änderungsrate 40 m/min. Der Ballon steigt schnell. Der Graph der Höhe hat eine große positive Steigung.', 'Von 10 bis 20 Minuten beträgt die Änderungsrate 10 m/min. Der Ballon steigt langsam. Der Graph der Höhe hat eine kleine positive Steigung.', 'Von 20 bis 35 Minuten beträgt die Änderungsrate 0 m/min. Der Ballon bleibt auf gleicher Höhe. Der Graph der Höhe verläuft waagerecht, seine Steigung ist 0.', 'Von 35 bis 55 Minuten beträgt die Änderungsrate −25 m/min. Der Ballon sinkt. Der Graph der Höhe fällt, seine Steigung ist negativ.'].join('</p><p>');
+function fahrtFehler(z, spalte, wort) {
+  const { a, b, r } = FAHRT[z], zeit = (q) => `zwischen ${q.a} und ${q.b} Minuten`, tempo = /^steigt|Steigung$/.test(wort);
+  if (r > 0 && tempo) return `Wann gewinnt der Ballon in einer Minute mehr Höhe, ${zeit(FAHRT[0])} oder ${zeit(FAHRT[1])}?`;
+  if (spalte === 0) {
+    if (r === 10 && wort === 'sinkt') return 'Die Änderungsrate ist kleiner geworden. Ist sie auch negativ?';
+    return r < 0 && tempo ? 'Was bedeutet das Minuszeichen bei der Änderungsrate?' : `Was bedeutet eine Änderungsrate von ${zahl(r)} m/min für den Ballon?`;
+  }
+  if (wort === 'verläuft waagerecht') return 'Welcher Graph verläuft in diesem Abschnitt waagerecht, der Graph der Änderungsrate oder der Graph der Höhe?';
+  return 'Wie ändert sich die Höhe des Ballons in diesem Abschnitt? Was bedeutet das für den Graphen der Höhe?';
 }
 
 /* ---------- Rückmeldungen zu den Beispielen, immer zum ersten falschen Wert (leere Felder: NaN) ---------- */
@@ -129,7 +129,7 @@ const SCHRITTE = [
   ] },
   { id: 'dazu', kurz: 'Erkunden', kopf: 'Erkunden 1.2 Schwimmbecken', aufgaben: [
     { titel: 'Wie viel Wasser kommt in den ersten 2 Stunden dazu?', neu: 'Änderungsrate mal Zeit ergibt eine Menge, auch in den Einheiten.', baue(k) {
-      k.text(`Ein Schwimmbecken wird gefüllt. Der Graph zeigt die Änderungsrate der Wassermenge.</p><p><b>Gib einen Term an, mit dem man berechnen kann, wie viel Wasser in den ersten 2 Stunden dazukommt.</b> ${KARTEN_TEXT}`);
+      k.text(`Ein Schwimmbecken wird gefüllt. Der Graph zeigt die Änderungsrate der Wassermenge.</p><p>Gib einen Term an, mit dem man berechnen kann, wie viel Wasser in den ersten 2 Stunden dazukommt. ${KARTEN_TEXT}`);
       const [g, b] = szene(k); g.parentElement.classList.add('eng'); let recht = null, t = 0, gut = false;
       const zeichne = () => {
         const s = beckenSystem(g, 5), h = recht && [Math.min(recht[0], 5), Math.min(recht[1], 6)];
@@ -229,31 +229,39 @@ const SCHRITTE = [
       }, hilfe() { betont = falsch; zeichne(); return falsch === 2 ? 'Wie viel Wasser wird in diesem Abschnitt abgepumpt?' : 'Wie viel Wasser kommt in diesem Abschnitt dazu?'; },
       loese() { y = [...ziel]; falsch = betont = -1; fertig = true; zeichne(); return '6 + 10 = 16, dann 16 + 6 = 22 und 22 − 16 = 6.'; } });
     } },
-    { titel: 'Den Verlauf beschreiben und deuten', kopf: 'Erkunden 1.5', neu: 'Die Fachsprache: Änderungsrate, Bedeutung und Graph des Bestands gehören zusammen.', baue(k) {
-      const d = document.createElement('div'); d.className = 'szene gleich'; d.innerHTML = '<div></div><div></div>'; k.root.append(d); let betont = -1, zuletzt = 0;
+    { titel: 'Ballonfahrt', kopf: 'Erkunden 1.5', neu: 'Änderungsrate, Bewegung und Steigung des Bestandsgraphen gehören zusammen, auch bei der Änderungsrate 0.', baue(k) {
+      k.text('Ein Heißluftballon startet. Der Graph zeigt die Änderungsrate seiner Höhe.');
+      const [g] = szene(k, false), xs = FAHRT.map((q) => q.b); let betont = -1, zuletzt = 0;
       const zeichne = () => {
-        const [l, r] = d.children, s = beckenSystem(l, 9), q = BECKEN[betont], f = system({ W: breite(r), H: s.H, mo: 50, x: [0, 9], y: [0, 25], xs: [2, 5, 9], ys: [5, 10, 15, 20, 25], xl: 't in h', yl: 'Bestand in m³', gy: 5, mr: 30 });
-        const band = (x) => (q ? `<rect x="${x.X(q.a)}" y="${x.Y(x.y1)}" width="${x.X(q.b) - x.X(q.a)}" height="${x.Y(x.y0) - x.Y(x.y1)}" fill="var(--teal)" fill-opacity=".22"/>` : '');
-        l.innerHTML = rahmen(s, `${band(s)}${stufenBild(BECKEN, s)}${s.vorn}`);
-        r.innerHTML = rahmen(f, `${band(f)}<path d="M${f.X(0)} ${f.Y(6)}L${f.X(2)} ${f.Y(16)}L${f.X(5)} ${f.Y(22)}L${f.X(9)} ${f.Y(6)}" fill="none" stroke="var(--graph)" stroke-width="2.2"/>${f.vorn}`);
+        const s = system({ W: breite(g), H: breite(g) < SCHMAL ? 270 : 320, mo: 50, x: [0, 60], y: [-30, 45], xs, ys: [-25, 10, 40], xl: 't in min', yl: 'Änderungsrate der Höhe in m/min', gx: 5, gy: 5, mu: 16, mr: 34 }), q = FAHRT[betont];
+        g.innerHTML = rahmen(s, `${q ? `<rect x="${s.X(q.a)}" y="${s.Y(s.y1)}" width="${s.X(q.b) - s.X(q.a)}" height="${s.Y(s.y0) - s.Y(s.y1)}" fill="var(--teal)" fill-opacity=".22"/>` : ''}${s.vorn}<path d="${FAHRT.map((q) => `M${s.X(q.a)} ${s.Y(q.r)}H${s.X(q.b)}`).join('')}" stroke="var(--graph)" stroke-width="3.4"/>${stufenBild(FAHRT, s)}`);
       };
-      passe(d, zeichne);
-      k.root.insertAdjacentHTML('beforeend', '<p>Beschreibe den Verlauf der Änderungsrate und deute ihn für den Bestand. Setze dazu die Textbausteine passend zusammen.</p>');
-      const voll = (w, z) => [0, 1, 2].every((i) => w[z * 3 + i] != null), ort = (w) => BAUSTEINE[w];
-      kaertchen(k, { klasse: 'dreischritt', reihe: 3,
-        muster: [{ html: `<div class="zeile kopfzeile"><span></span>${SPALTEN.map((x) => `<b>${x}</b>`).join('')}</div>` }, ...ZEITEN.flatMap((zeit, z) => [
-          { html: (fest) => { const fertig = (y) => [0, 1, 2].every((i) => fest.has(y * 3 + i)), offen = [0, 1, 2].find((y) => !fertig(y)); return `<div class="zeile${fertig(z) ? ' fertig' : z !== offen ? ' spaeter' : ''}"><b>${zeit}<small>${z + 1} von 3</small></b>`; } },
-          ...SPALTEN.map(() => ({ art: 'baustein' })), { html: '</div>' }])],
-        vorrat: [{ art: 'baustein', werte: Object.keys(BAUSTEINE).map((w) => [w, w.replace(' m³', '\u00a0m³')]) }],
-        bereit: (w, fest) => [0, 1, 2].some((z) => voll(w, z) && ![0, 1, 2].every((i) => fest.has(z * 3 + i))),
+      passe(g, zeichne);
+      k.root.insertAdjacentHTML('beforeend', '<p>Beschreibe die Fahrt des Ballons und den Graphen seiner Höhe. Jeder Textbaustein darf mehrfach vorkommen.</p>');
+      // Der Graph der Höhe erscheint erst mit der Lösung, sonst könnte man die zweite Spalte ablesen.
+      const aufloesen = () => {
+        betont = -1; zeichne(); const d = document.createElement('div'); d.className = 'szene'; d.innerHTML = '<div class="graph"></div>'; k.root.querySelector('.vorrat').after(d); const r = d.firstChild;
+        passe(r, () => {
+          const f = system({ W: breite(r), H: breite(r) < SCHMAL ? 240 : 280, x: [0, 60], y: [0, 600], xs, ys: [100, 200, 300, 400, 500], xl: 't in min', yl: 'Höhe in m', gx: 5, gy: 100, mr: 34 });
+          r.innerHTML = rahmen(f, `${f.vorn}<path d="M${[0, ...xs].map((t) => `${f.X(t)} ${f.Y(aenderung(FAHRT, t))}`).join('L')}" fill="none" stroke="var(--graph)" stroke-width="2.2"/>`);
+        });
+      };
+      const alle = (z) => [z * 2, z * 2 + 1], voll = (w, z) => alle(z).every((i) => w[i] != null);
+      kaertchen(k, { klasse: 'fahrt', reihe: 2, mehrfach: true,
+        muster: [{ html: `<div class="zeile kopfzeile"><span></span>${FAHRT_SPALTEN.map((x) => `<b>${x.name}</b>`).join('')}</div>` }, ...FAHRT.flatMap((q, z) => [
+          { html: (fest) => { const fertig = (y) => alle(y).every((i) => fest.has(i)), offen = FAHRT.findIndex((_, y) => !fertig(y)); return `<div class="zeile${fertig(z) ? ' fertig' : z !== offen ? ' spaeter' : ''}"><b>${q.a} bis ${q.b}\u00a0min<small>${z + 1} von ${FAHRT.length}</small></b>`; } },
+          ...FAHRT_SPALTEN.map((x) => ({ art: x.art })), { html: '</div>' }])],
+        vorrat: FAHRT_SPALTEN.map(({ art, werte }) => ({ art, werte })),
+        bereit: (w, fest) => FAHRT.some((_, z) => voll(w, z) && !alle(z).every((i) => fest.has(i))),
         pruefe(w) {
-          const dran = [0, 1, 2].filter((z) => voll(w, z)).flatMap((z) => [0, 1, 2].map((i) => z * 3 + i)), gut = (i) => ort(w[i])[0] === Math.floor(i / 3) && ort(w[i])[1] === i % 3;
-          const fest = dran.filter(gut), nein = dran.filter((i) => !gut(i)); zuletzt = nein.length ? Math.floor(nein[0] / 3) : -1; betont = -1; zeichne();
-          if (nein.length) return { ok: false, nein, fest, text: deuteFehler(zuletzt, nein[0] % 3, w[nein[0]]) };
-          return fest.length === 9 ? { ok: true, text: `Richtig.</p><p>${GANZER_TEXT}` } : { halb: true, neu: true, fest, text: 'Richtig.' };
+          const dran = FAHRT.flatMap((_, z) => (voll(w, z) ? alle(z) : [])), fest = dran.filter((i) => w[i] === FAHRT_LOESUNG[i]), nein = dran.filter((i) => w[i] !== FAHRT_LOESUNG[i]);
+          zuletzt = nein.length ? Math.floor(nein[0] / 2) : -1; betont = -1; zeichne();
+          if (nein.length) return { ok: false, nein, fest, text: fahrtFehler(zuletzt, nein[0] % 2, w[nein[0]]) };
+          if (fest.length < FAHRT_LOESUNG.length) return { halb: true, neu: true, fest, text: 'Richtig.' };
+          aufloesen(); return { ok: true, text: `Richtig.</p><p>${FAHRT_TEXT}` };
         },
-        hilfe() { betont = zuletzt; zeichne(); return `Vergleiche die beiden Graphen zwischen ${BECKEN[zuletzt].a} und ${BECKEN[zuletzt].b} Stunden.`; },
-        loese() { betont = -1; zeichne(); const w = []; for (const [t, [z, s]] of Object.entries(BAUSTEINE)) if (z >= 0) w[z * 3 + s] = t; return { werte: w, text: GANZER_TEXT }; } });
+        hilfe() { betont = zuletzt; zeichne(); return `Um wie viele Meter ändert sich die Höhe zwischen ${FAHRT[zuletzt].a} und ${FAHRT[zuletzt].b} Minuten in jeder Minute?`; },
+        loese() { aufloesen(); return { werte: FAHRT_LOESUNG, text: FAHRT_TEXT }; } });
     } },
   ] },
   { id: 'beispiele', kurz: 'Beispiele', aufgaben: [
@@ -292,7 +300,7 @@ TEILE.push({
       { bild: 'u15', titel: '1.5 Fehlerdetektiv: Marina', ergebnis: 'Die Änderung ist −1800 m³, nicht die Wassermenge selbst.', ml: 'l15' },
       { bild: 'u16', titel: '1.6 Zulauf und Ablauf', ergebnis: 'a) Zunahme von 0 bis 7 h, Abnahme von 7 bis 10 h; b) nach 7 h, 56,5 m³; d) 40, 52, 56,5 und 52 m³ nach 0, 4, 7 und 10 h', ml: 'l16' },
       { bild: 'u17', titel: '1.7 Graphen zuordnen', ergebnis: 'A gehört zu 3, B zu 1, C zu 2.', ml: 'l17' },
-      { bild: 'u18', titel: '1.8 Aussagen beurteilen', ergebnis: 'a) richtig; b) falsch; c) richtig; d) falsch', ml: 'l18' },
+      { bild: 'u18', titel: '1.8 Aussagen beurteilen', ergebnis: 'a) richtig; b) falsch; c) richtig; d) falsch; e) falsch', ml: 'l18' },
     ] },
   ],
 });
