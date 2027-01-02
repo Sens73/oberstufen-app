@@ -105,13 +105,13 @@ function pruefeFollower([a, b, c]) {
   return { nein, text };
 }
 function pruefeFahrrad(w) {
-  const [a, b, c, d] = w, nein = gleich(w, [30, 150, 195, 65 / 3], [.006, .006, .006, .07]).filter((i) => !Number.isNaN(w[i])), i = nein[0], nah = (x, y) => Math.abs(x - y) < .06;
+  const [a, b, c, d] = w, nein = gleich(w, [30, 150, 195, 65 / 3], [.006, .006, .006, .05]).filter((i) => !Number.isNaN(w[i])), i = nein[0], nah = (x, y) => Math.abs(x - y) < .06;
   if (i == null) return { ok: true };
   const immer6 = 'Fährt das Rad von Anfang an mit 6 m/s?', abgelesen = 'Hast du eine Strecke bestimmt oder eine Geschwindigkeit abgelesen?';
   const text = i === 0 ? (a === 60 ? immer6 : a === 6 ? abgelesen : 'Welche Fläche gehört zu den ersten 10 Sekunden?')
     : i === 1 ? (b === 180 ? immer6 : b === 6 ? abgelesen : b === 120 ? 'Wie weit ist das Rad schon nach 10 Sekunden gekommen?' : 'Welche Strecke legt das Rad zwischen 10 und 30 Sekunden zurück?')
     : i === 2 ? (c === 0 ? abgelesen : c === 45 ? 'Wie weit ist das Rad schon nach 30 Sekunden gekommen?' : c === 105 ? 'Das Rad wird langsamer. Fährt es deshalb zurück?' : c === 240 ? 'Fährt das Rad in den letzten 15 Sekunden weiter mit 6 m/s?' : 'Welche Fläche gehört zu den letzten 15 Sekunden?')
-    : nah(d, 16.7) ? immer6 : nah(d, 11.7) ? 'Von welchem Zeitpunkt an zählst du diese Sekunden?' : d === 22 ? 'Fast. Wie lautet das Ergebnis auf eine Nachkommastelle?' : d > 45 ? 'Wie lange ist das Rad insgesamt unterwegs?' : 'Wie weit ist das Rad nach 20 Sekunden gekommen?';
+    : nah(d, 16.7) ? immer6 : nah(d, 11.7) ? 'Von welchem Zeitpunkt an zählst du diese Sekunden?' : d === 22 ? 'Fast. Wie lautet das Ergebnis auf eine Nachkommastelle?' : nah(d, 21.6) ? 'Fast. Hast du richtig gerundet?' : d > 45 ? 'Wie lange ist das Rad insgesamt unterwegs?' : 'Wie weit ist das Rad nach 20 Sekunden gekommen?';
   return { nein, text };
 }
 
@@ -176,7 +176,7 @@ const SCHRITTE = [
       const W = ['der Höhe des Graphen', 'der Steigung des Graphen', 'der Fläche unter dem Graphen'];
       kaertchen(k, { muster: ['Man erkennt es an', [{ art: 'wort' }, '.']], vorrat: [{ art: 'wort', werte: W }],
         pruefe([w]) { if (w === W[2]) { f = true; zeichne(); return { ok: true }; }
-          return { ok: false, nein: [0], text: w === W[0] ? 'Nach 3 Stunden und nach 4 Stunden ist der Graph gleich hoch. Ist auch gleich viel Wasser dazugekommen?' : 'Die Steigung ist hier überall 0. Kommt also kein Wasser dazu?' }; },
+          return { ok: false, nein: [0], text: w === W[0] ? 'Nach 3 Stunden und nach 4 Stunden ist der Graph gleich hoch. Ist auch gleich viel Wasser dazugekommen?' : 'Zwischen 2 und 4 Stunden ist die Steigung 0. Kommt in dieser Zeit kein Wasser dazu?' }; },
         hilfe: 'In der letzten Aufgabe hast du die Linie nach rechts gezogen. Was wurde dabei immer größer?',
         loese() { f = true; zeichne(); return { werte: [W[2]], text: 'Je weiter die Linie nach rechts wandert, desto größer wird die Fläche und desto mehr Wasser ist dazugekommen.' }; } });
     } },
@@ -279,7 +279,7 @@ const SCHRITTE = [
       const v = k.merk.vermutung; k.text(v == null ? 'Ziehe die blaue Linie an die richtige Stelle.' : `Am Anfang hast du ${uhr(v)} vermutet. Bleibst du dabei?`);
       const a = seeAufgabe(k, { start: v ?? 2 });
       const GRUND = 'Um 14 Uhr. Bis dahin kommt immer noch Wasser dazu, danach fließt welches ab.';
-      pruefen(k, { pruefe() { const t = a.t(); if (Math.abs(t - 14) <= .5) { a.fest(true); return { ok: true, text: `Richtig. ${GRUND}` }; }
+      pruefen(k, { pruefe() { const t = a.t(); if (t === 14) { a.fest(true); return { ok: true, text: `Richtig. ${GRUND}` }; }
         return { ok: false, text: Math.abs(t - 8) <= .5 ? 'Um 8 Uhr ist die Änderungsrate am größten. Kommt danach noch Wasser dazu?' : t < 14 ? `Kommt nach ${uhr(t)} noch Wasser dazu?` : `Kommt kurz vor ${uhr(t)} noch Wasser dazu?` }; },
       hilfe() { a.faerbe(); return 'Ziehe die Linie noch einmal von links nach rechts und beobachte die Fläche.'; },
       loese() { a.fest(true); return GRUND; } });

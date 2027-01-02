@@ -25,7 +25,7 @@ const JA = 'Der Platz reicht', NEIN = 'Man muss vorher Wasser ablassen';
 const STAUSEE = [
   { titel: 'Reicht der Platz im Stausee?', kopf: 'Erkunden 2.1 Noch einmal der Stausee', neu: 'Eine Frage, für die man die Wassermenge wirklich braucht.', baue(k) {
     k.text('Das ist der Stausee aus Abschnitt 1. Um 0 Uhr ist noch Platz für 50 000 m³ Wasser.</p><p>Reicht der Platz bis 14 Uhr, oder muss man vorher Wasser ablassen? Entscheide zuerst nach Gefühl.');
-    const [g, b] = szene(k); passe(g, () => { const s = seeSystem(g); g.innerHTML = rahmen(s, graph(seeRate, 0, 14, s) + s.vorn); }); b.innerHTML = stauseeBild({ text: '0 Uhr' });
+    const [g, b] = szene(k); g.parentElement.classList.add('see'); passe(g, () => { const s = seeSystem(g); g.innerHTML = rahmen(s, graph(seeRate, 0, 14, s) + s.vorn); }); b.innerHTML = stauseeBild({ text: '0 Uhr' });
     const d = document.createElement('div'); d.className = 'wahl quer'; d.innerHTML = [JA, NEIN].map((t, i) => `<button type="button" class="teil" data-i="${i}">${t}</button>`).join(''); k.root.append(d);
     d.addEventListener('click', (e) => { const q = e.target.closest('[data-i]'); if (!q || q.disabled) return; for (const x of d.children) x.disabled = true; q.classList.add('gut'); k.merke('gefuehl', Number(q.dataset.i)); k.fertig('Gemerkt. Jetzt rechnest du nach.'); });
   } },
@@ -47,7 +47,7 @@ const STAUSEE = [
   { titel: 'Reicht der Platz bis 14 Uhr?', kopf: 'Erkunden 2.1 Noch einmal der Stausee', neu: 'Alle Teilmengen addieren: eine Zerlegungssumme, noch ohne Namen. Die Simulation kommt erst nach der eigenen Entscheidung.', baue(k) {
     k.text('Nähere nun die Änderungsrate im gesamten Zeitraum an. Ziehe dazu in jedem 2-Stunden-Abschnitt die Strecke auf eine passende Höhe. Berechne damit einen Näherungswert für die Wassermenge, die von 0 bis 14 Uhr dazukommt.');
     const uhrzeit = (t) => `${Math.floor(t + 1e-6)} Uhr`; let bereit = () => {}; const sag = gestuft(), nein = (...x) => ({ ok: false, text: sag(...x) });
-    const h = ZWEI.map((_, i) => (i === 2 ? k.merk.hoehe ?? 4.7 : 1)), [g, b] = szene(k), mengeVon = () => Math.round(20 * h.reduce((x, y) => x + y, 0)) / 10;
+    const h = ZWEI.map((_, i) => (i === 2 ? k.merk.hoehe ?? 4.7 : 1)), [g, b] = szene(k), mengeVon = () => Math.round(20 * h.reduce((x, y) => x + y, 0)) / 10; g.parentElement.classList.add('see');
     let rech = null; const z = streckenZiehen(g, { h, seiten: true, offen: [0, 1, 2, 3, 4, 5, 6], gesetzt: new Set([2]), tippe: (i) => rech?.hoehe(i), benutzt: (i) => !!rech?.hat(i), bewegt: () => { k.still(); bereit(); rech?.zeig(); }, abschnitte: ZWEI, sys: seeSystem, f: seeRate }), bild = (t, text) => { b.innerHTML = stauseeBild({ menge: SEE[Math.round(t * 10)], text: text ?? uhrzeit(t) }); }; bild(0);
     const rechnen = () => {
       const q = document.createElement('div'); k.root.append(q); const kk = { ...k, root: q, still: () => k.still(), noch: (...x) => k.noch(...x), fertig: () => { k.still(); entscheiden(); }, geloest: (t) => { k.noch(`<p><b>Lösung:</b> ${t}</p>`, true); entscheiden(); } };
@@ -103,26 +103,6 @@ const summe = (hs, dx) => hs.reduce((x, y) => x + y, 0) * dx;
 const leer = 'fill="none" stroke="var(--blau)" stroke-width="1.6" stroke-dasharray="6 5"';
 const beideSummen = (f, a, b, n, s) => { const h = hoehen(f, a, b, n); return saeulen(h.o, a, b, s, n > 24 ? 'fill="var(--blau)" fill-opacity=".28"' : `fill="var(--blau)" fill-opacity=".28" ${RAND}`) + saeulen(h.u, a, b, s, n > 24 ? 'fill="#e8f0fd"' : `fill="#e8f0fd" ${RAND}`); };
 
-// Punkte auf dem Graphen, einer je Teilintervall, waagerecht ziehbar. Das Rechteck geht mit.
-function stellenZiehen(g, { f, a, b, n, sys, start, schritt = .1, bewegt, mehr = () => '' }) {
-  const x = [...start]; let nr = null, farben = [], fest = false;
-  const dx = (b - a) / n, rand = (i) => [a + i * dx, a + (i + 1) * dx];
-  const zeichne = () => {
-    const s = sys();
-    g.innerHTML = rahmen(s, `${x.map((q, i) => rechteck(s, ...rand(i), f(q), farben[i] || `fill="var(--blau)" fill-opacity=".2" ${RAND}`)).join('')}${graph(f, a, b, s)}${s.vorn}${x.map((q, i) => `<path d="M${s.X(q)} ${s.Y(0)}V${s.Y(f(q))}" stroke="var(--blau)" stroke-width="1.6" stroke-dasharray="4 4"/>`).join('')}${mehr(s, x)}
-      ${x.map((q, i) => `<g class="griff" data-g="${i}" tabindex="${fest ? -1 : 0}" role="slider" aria-label="Stützstelle im ${i + 1}. Teilintervall" aria-valuemin="${zahl(rand(i)[0])}" aria-valuemax="${zahl(rand(i)[1])}" aria-valuenow="${zahl(q)}"><circle cx="${s.X(q)}" cy="${s.Y(f(q))}" r="22" fill="transparent"/><circle class="ring" cx="${s.X(q)}" cy="${s.Y(f(q))}" r="${fest ? 6 : 11}" fill="${fest ? 'var(--blau)' : '#fff'}" stroke="var(--blau)" stroke-width="3"/></g>`).join('')}`);
-    g.querySelector('svg').style.touchAction = 'pan-y';
-  };
-  const setze = (i, v) => { const [u, o] = rand(i); v = Math.round(klemme(Math.round((v - u) / schritt) * schritt + u, u, o) * 1e6) / 1e6; if (v === x[i]) return; x[i] = v; farben = []; zeichne(); bewegt?.(x); };
-  const stelle = (e) => { const r = g.querySelector('svg').getBoundingClientRect(), s = sys(); return a + ((e.clientX - r.left) * s.W / r.width - s.X(a)) / (s.X(b) - s.X(a)) * (b - a); };
-  g.addEventListener('pointerdown', (e) => { if (fest || !e.target.closest('svg')) return; const p = stelle(e), h = e.target.closest('[data-g]'); nr = h ? Number(h.dataset.g) : klemme(Math.floor((p - a) / dx), 0, n - 1); g.setPointerCapture(e.pointerId); if (!h) setze(nr, p); });
-  g.addEventListener('pointermove', (e) => { if (nr != null) setze(nr, stelle(e)); });
-  for (const w of ['pointerup', 'pointercancel']) g.addEventListener(w, () => { nr = null; });
-  g.addEventListener('keydown', (e) => { const h = e.target.closest('[data-g]'), d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!h || !d || fest) return; e.preventDefault(); const i = Number(h.dataset.g); setze(i, x[i] + d * schritt); g.querySelector(`[data-g="${i}"]`).focus(); });
-  passe(g, zeichne);
-  return { x, zeichne, faerbe(fs) { farben = fs; zeichne(); }, stelle(neu) { neu.forEach((v, i) => { x[i] = v; }); farben = []; zeichne(); }, fest() { fest = true; farben = []; zeichne(); } };
-}
-
 /* ---------- Tempo (Kurzcheck) ---------- */
 const TEMPO = glatt([[0, 160, 45], [1, 220, 50], [2, 250, 0], [3, 220, -42], [5, 140, -28], [5.8, 130, 0], [7, 180, 65], [8, 260, 80]]);
 /* ---------- Die Schritte ---------- */
@@ -131,21 +111,23 @@ const SCHRITTE = [
   { id: 'dazu', kurz: 'Erkunden', aufgaben: STAUSEE },
   { id: 'video', kurz: 'Wissen', art: 'rot', aufgaben: [ // Kasten als Bild aus der Übungsserie; der stumme Platzhalterfilm entfällt wie in Abschnitt 1
     { titel: '', neu: 'Das Gefundene bekommt Namen: Stützstelle, Zerlegungssumme, Untersumme, Obersumme.', baue(k) {
-      k.root.innerHTML = kasten('wissen2', 'Wissensbox Zerlegungssummen', [2201, 2404]) + platz('Video 2');
+      k.root.innerHTML = kasten('wissen2', 'Wissensbox Zerlegungssummen', [2201, 2404]);
       k.fertig('');
     } },
   ] },
   { id: 'genau', kurz: 'Genau hinsehen', aufgaben: [
     { titel: 'Stelle die Untersumme U₄ ein.', neu: 'Der kleinste Wert kann links, rechts oder mitten im Teilintervall stehen. Man muss in jedem Teilintervall einzeln nachsehen.', baue(k) {
-      k.text('Ziehe in jedem Teilintervall die Stützstelle an die richtige Stelle.');
-      const F = glatt([[0, 5, -1.2], [1, 3.6, -1.7], [2, 1.7, -1.6], [2.5, 1.2, 0], [3, 1.9, 2.3], [4, 5.2, 3.4]]), ZIEL = [1, 2, 2.5, 3], [g] = szene(k, false);
-      const z = stellenZiehen(g, { f: F, a: 0, b: 4, n: 4, schritt: .125, sys: () => system({ W: breite(g), H: breite(g) < SCHMAL ? 250 : 290, mo: 40, x: [0, 4], y: [0, 6], xs: [1, 2, 3, 4], ys: [2, 4, 6], xl: 'x', yl: 'f(x)', mr: 26, mu: 30 }), start: [.5, 1.5, 2.25, 3.5], bewegt() { p.aendern(); } });
-      let letzter = 0; const falsch = () => z.x.findIndex((x, i) => Math.abs(F(x) - F(ZIEL[i])) > .02);
-      const rot = (i) => z.faerbe(z.x.map((_, j) => (j === i ? 'fill="var(--gold-soft)" fill-opacity=".8" stroke="#c9a02e" stroke-width="2"' : '')));
-      const p = pruefen(k, { pruefe() { const i = falsch(); if (i < 0) { z.fest(); return { ok: true }; } letzter = i;
-          return { ok: false, text: `Im ${i + 1}. Teilintervall gibt es noch einen kleineren Funktionswert.` }; },
-        hilfe() { rot(letzter); return 'Fahre mit dem Punkt das ganze Teilintervall mit dem gelben Rechteck ab. Wo ist das Rechteck am niedrigsten?'; },
-        loese() { z.stelle(ZIEL); z.fest(); return 'Solange der Graph fällt, steht der kleinste Wert rechts, danach links. Im dritten Teilintervall liegt er am Tiefpunkt, mitten im Teilintervall.'; } });
+      k.text('Ziehe in jedem Teilintervall die Strecke auf die richtige Höhe.');
+      // Höhe ziehen wie in Erkunden 2.1 (Andreas 02.01.2027). Alle kleinsten Werte liegen auf dem Raster von 0,2, damit man sie genau trifft.
+      const F = glatt([[0, 5, -1.2], [1, 3.6, -1.7], [2, 1.6, -1.6], [2.5, 1.2, 0], [3, 1.8, 2.3], [4, 5.2, 3.4]]), STELLEN = [1, 2, 2.5, 3], ZIEL = [3.6, 1.6, 1.2, 1.8], h = [4.4, 2.8, 2.2, 3.4], [g] = szene(k, false);
+      const z = streckenZiehen(g, { h, seiten: true, offen: [0, 1, 2, 3], abschnitte: [[0, 1], [1, 2], [2, 3], [3, 4]], f: F, schritt: .2, grenzen: [0, 6], bewegt: () => p.aendern(),
+        sys: () => system({ W: breite(g), H: breite(g) < SCHMAL ? 250 : 290, mo: 40, x: [0, 4], y: [0, 6], xs: [1, 2, 3, 4], ys: [2, 4, 6], xl: 'x', yl: 'f(x)', mr: 26, mu: 30 }) });
+      const fertig = () => { z.fest(true); z.mehr((s) => STELLEN.map((x, i) => `<path d="M${s.X(x)} ${s.Y(0)}V${s.Y(ZIEL[i])}" stroke="var(--blau)" stroke-width="1.6" stroke-dasharray="4 4"/><circle cx="${s.X(x)}" cy="${s.Y(ZIEL[i])}" r="6" fill="var(--blau)"/>`).join('')); };
+      let letzter = 0;
+      const p = pruefen(k, { pruefe() { const i = h.findIndex((v, j) => Math.abs(v - ZIEL[j]) > .01); if (i < 0) { fertig(); return { ok: true, text: 'Richtig. Die Punkte markieren die Stützstellen.' }; } letzter = i;
+          return { ok: false, text: h[i] > ZIEL[i] ? `Im ${i + 1}. Teilintervall gibt es noch einen kleineren Funktionswert.` : `Im ${i + 1}. Teilintervall ist kein Funktionswert so klein.` }; },
+        hilfe() { z.zeige(letzter); return 'Verfolge den Graphen im Teilintervall mit dem gelben Rechteck. Wo ist der Funktionswert am kleinsten?'; },
+        loese() { ZIEL.forEach((v, i) => { h[i] = v; }); fertig(); return 'Solange der Graph fällt, steht der kleinste Wert rechts, danach links. Im dritten Teilintervall liegt er am Tiefpunkt, mitten im Teilintervall.'; } });
     } },
     { titel: 'Stelle einen Term für die Obersumme O₄ auf.', neu: 'Aus dem Bild wird ein Term: Breite ausklammern, Höhen mit f berechnen. Die Breite ist nicht mehr 1.', baue(k) {
       k.text(`Gegeben ist <em>f(x) = x² + 1</em> über [0; 2]. ${KARTEN_TEXT}`);
@@ -195,7 +177,7 @@ const SCHRITTE = [
   { id: 'check', kurz: 'Kurzcheck', aufgaben: [
     { titel: 'Berechne die Untersumme U₃.', neu: 'Prüft: kleinste Werte bei fallendem Graphen, Breite nicht vergessen.', baue(k) {
       k.text('Der Graph gehört zu einer Funktion über [0; 6].'); const F = glatt([[0, 5, -.4], [2, 4, -.8], [4, 2, -.8], [6, 1, -.3]]), [g] = szene(k, false); let da = false;
-      const zeichne = () => { const s = system({ W: breite(g), H: 250, mo: 38, x: [0, 6], y: [0, 5.5], xs: [2, 4, 6], ys: [1, 2, 3, 4, 5], xl: 'x', yl: 'f(x)', mr: 26, mu: 30 }); g.innerHTML = rahmen(s, `${da ? saeulen([4, 2, 1], 0, 6, s) : ''}${graph(F, 0, 6, s)}${[[0, 5], [2, 4], [4, 2], [6, 1]].map(([x, y]) => `<circle cx="${s.X(x)}" cy="${s.Y(y)}" r="5" fill="var(--graph)"/>`).join('')}${s.vorn}`); };
+      const zeichne = () => { const s = system({ W: breite(g), H: 250, mo: 38, x: [0, 6], y: [0, 5.5], xs: [1, 2, 3, 4, 5, 6], ys: [1, 2, 3, 4, 5], xl: 'x', yl: 'f(x)', mr: 26, mu: 30 }); g.innerHTML = rahmen(s, `${da ? saeulen([4, 2, 1], 0, 6, s) : ''}${graph(F, 0, 6, s)}${s.vorn}`); };
       passe(g, zeichne); const zeige = () => { da = true; zeichne(); };
       zahlFeld(k, { vor: '<em>U₃</em> =', nach: '', name: 'U 3', pruefe(w, n) { if (w === 14) { zeige(); return { ok: true }; } return { ok: false, text: n < 2 ? NOCH_NICHT : { 22: 'Sind das in jedem Teilintervall die kleinsten Funktionswerte?', 7: 'Wie breit ist ein Rechteck?', 11: 'Wie breit ist ein Rechteck?', 24: 'Das Intervall wird in 3 Teilintervalle zerlegt. Wie viele Rechtecke hast du addiert?' }[w] || NOCH_NICHT }; },
         hilfe() { zeige(); return 'Hier siehst du die drei Rechtecke der Untersumme.'; }, loese() { zeige(); return { wert: 14, text: 'U₃ = 2 · (4 + 2 + 1) = 14' }; } });
@@ -205,12 +187,16 @@ const SCHRITTE = [
       auswahl(k, { quer: true, ohneHilfe: true, wahl: ['<em>U₈</em> = 10, <em>O₈</em> = 18', '<em>U₈</em> = 14, <em>O₈</em> = 18', '<em>U₈</em> = 14, <em>O₈</em> = 22', '<em>U₈</em> = 6, <em>O₈</em> = 10'], ok: 1,
         texte: ['Kann die Untersumme kleiner werden, wenn man ein Teilintervall teilt?', '', 'Kann die Obersumme größer werden, wenn man ein Teilintervall teilt?', 'Aus jedem Rechteck werden zwei, die halb so breit sind. Halbiert sich dann die ganze Fläche?'] });
     } },
-    { titel: 'Wie weit kommt man in diesen 8 Minuten ungefähr?', neu: 'Überträgt die Zerlegungssumme auf einen Weg.', baue(k) {
-      k.text('Der Graph zeigt, wie sich die Geschwindigkeit ändert. Rechne mit vier Rechtecken und lies die Höhe jeweils in der Mitte ab.'); const [g] = szene(k, false); let da = false;
+    { titel: '', neu: 'Überträgt die Zerlegungssumme auf einen Weg.', baue(k) {
+      k.text('Eine Joggerin läuft 8 Minuten lang. Der Graph zeigt ihre Geschwindigkeit.</p><p>Berechne einen Näherungswert für die Strecke, die sie dabei zurücklegt.'); const WEG = 'vier Rechtecke, jedes 2 Minuten breit, Höhe in der Mitte abgelesen. 2 · (220 + 220 + 140 + 180) = 1520, also ungefähr 1500 Meter.'; let tipps = 0; const [g] = szene(k, false); let da = false;
       const zeichne = () => { const s = system({ W: breite(g), H: breite(g) < SCHMAL ? 270 : 320, mo: 50, x: [0, 8], y: [0, 280], xs: [1, 2, 3, 4, 5, 6, 7, 8], ys: [40, 80, 120, 160, 200, 240], xl: 't in min', yl: 'v in Metern pro Minute', gy: 20, ml: 46, mr: 30, mu: 30 }); g.innerHTML = rahmen(s, `${da ? saeulen([1, 3, 5, 7].map(TEMPO), 0, 8, s) : ''}${graph(TEMPO, 0, 8, s)}${s.vorn}`); };
       passe(g, zeichne); const zeige = () => { da = true; zeichne(); };
-      zahlFeld(k, { vor: 'ungefähr', nach: 'Meter', name: 'Weg in Metern', pruefe(w, n) { if (w >= 1440 && w <= 1600) { zeige(); return { ok: true }; } return { ok: false, text: n < 2 ? NOCH_NICHT : w >= 720 && w <= 800 ? 'Wie breit ist ein Rechteck?' : w > 1600 ? 'Wie weit käme man, wenn man 8 Minuten lang 200 Meter pro Minute zurücklegt?' : 'Wie weit kommt man in den ersten 2 Minuten ungefähr?' }; },
-        hilfe() { zeige(); return 'Wie hoch und wie breit ist das erste Rechteck?'; }, loese() { zeige(); return { wert: 1520, text: '2 · (220 + 220 + 140 + 180) = 1520, also ungefähr 1500 Meter.' }; } });
+      // Der Weg ist frei (Andreas 02.01.2027). 1350 bis 1700 enthält linke, rechte und mittlere Höhen ab 4 Abschnitten und U und O ab 8; genau sind es etwa 1526. Gröbere Werte (U₄ = 1197, O₄ = 1873) sind nicht falsch, aber ungenau.
+      zahlFeld(k, { vor: 'Sie läuft ungefähr', nach: 'm weit.', satz: true, tausender: true, name: 'Strecke in Metern', pruefe(w, n) {
+          if (w >= 1350 && w <= 1700) { zeige(); return { ok: true, text: `Richtig. Das Bild zeigt einen möglichen Weg: ${WEG}` }; }
+          if (w >= 1150 && w <= 1900) return { ok: false, halb: true, text: 'Das ist schon ein grober Näherungswert. Geht es noch genauer?' };
+          return { ok: false, text: n < 2 ? NOCH_NICHT : w >= 1.15 && w <= 1.9 ? 'Sind das Meter oder Kilometer?' : w >= 590 && w <= 940 ? 'Wie lange läuft sie ungefähr mit jeder Geschwindigkeit, die du abgelesen hast?' : w > 1900 ? 'Wie weit käme sie, wenn sie die ganze Zeit 200 Meter pro Minute liefe?' : 'Wie weit läuft sie in den ersten 2 Minuten ungefähr?' }; },
+        hilfe() { if (tipps++) { zeige(); return 'Das Bild zeigt eine mögliche Zerlegung. Wie hoch und wie breit ist das erste Rechteck?'; } return 'Für kurze Zeitabschnitte kannst du so tun, als wäre die Geschwindigkeit konstant.'; }, loese() { zeige(); return { wert: 1520, text: `Ein möglicher Weg: ${WEG}` }; } });
     } },
   ] },
 ];

@@ -49,7 +49,8 @@ h2 { margin: 2px 0 8px; font-size: clamp(20px, 3.4vw, 25px); line-height: 1.22; 
 p { margin: 0 0 10px; max-width: 66ch; }
 .leise { color: var(--muted); font-size: 15px; }
 .szene { display: grid; gap: 8px; margin: 12px 0; }
-@media (min-width: 640px) { .szene.zwei { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: end; } }
+@media (min-width: 640px) { .szene.zwei { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: end; }
+  .szene.see > .becken { margin-bottom: 48px; } .szene.see svg { display: block; } } /* Stausee steht auf der Zeitachse: 48 = mu in seeSystem */
 @media (max-width: 639px) { .szene.zwei .becken { order: -1; max-width: 170px; margin-inline: auto; width: 100%; } }
 svg { display: block; width: 100%; height: auto; }
 svg text { font-family: inherit; }
@@ -164,12 +165,18 @@ details > :last-child { margin-bottom: 18px; }
 
 /* Schreibweisen: Brüche, Grenzen am Integral */
 .bruch { display: inline-grid; justify-items: center; vertical-align: middle; line-height: 1.15; font-size: .86em; } .bruch > :first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
-.grenzen { display: inline-grid; justify-items: center; gap: 4px; } .intzeichen { font: 400 92px/1 "Times New Roman", serif; margin-bottom: 14px; }
-.term.integral { align-items: center; gap: 8px; }
+/* Integral: Zeichen als Zeichnung, obere Grenze am oberen rechten, untere Grenze am unteren linken Ende wie in der Wissensbox */
+.intzeichen { display: block; width: auto; }
+.grenzen { display: inline-grid; justify-items: center; gap: 7px; } .grenzen .intzeichen { height: 98px; }
+.grenzen > :first-child { transform: translateX(15px); } .grenzen > :last-child { transform: translateX(-15px); }
+.term.integral { align-items: center; gap: 6px; }
+.integral .luecke, .integral + .vorrat .karte-teil { font: 400 23px/1 "Times New Roman", serif; } .integral em, .integral + .vorrat em { font-size: 1em; }
+.integral .grenzen .luecke { --b: 42px; height: 40px; font-size: 21px; } .term.integral .aus { margin-left: 4px; }
 .karte-teil.aus, .luecke.aus { --g: #e6ecef; --r: #a5b4bd; --s: #2a3a44; --b: 74px; }
 .satz .luecke.aus { --b: 74px; }
-.int { display: inline-flex; align-items: center; white-space: nowrap; font-family: "Times New Roman", serif; font-size: 1.15em; vertical-align: middle; } .int em { white-space: pre; }
-.int > span { display: inline-grid; justify-items: center; margin-right: 3px; } .int > span > i { font-style: normal; font-size: 1.7em; line-height: 1; } .int > span > em { font-size: .66em; line-height: 1.05; } .int > span > em:first-child { margin-bottom: .1em; transform: translateX(.25em); } .int > span > em:last-child { margin-top: .5em; transform: translateX(-.2em); }
+.int { display: inline-flex; align-items: center; gap: .18em; white-space: nowrap; font-family: "Times New Roman", serif; font-size: 1.15em; font-weight: 400; line-height: 1; vertical-align: middle; margin: .15em .1em; } .int em { font-size: 1em; }
+.int .intzeichen { height: 2.05em; } .int .dx { margin-left: .17em; }
+.zeichen-mit-grenzen { display: inline-grid; justify-items: center; gap: .16em; font-size: 1em; } .zeichen-mit-grenzen > span { font-size: .74em; line-height: .8; } .zeichen-mit-grenzen > :first-child { transform: translateX(.38em); } .zeichen-mit-grenzen > :last-child { transform: translateX(-.38em); }
 em { font-family: "Times New Roman", serif; font-size: 1.08em; }
 sub { font-size: .7em; line-height: 0; }
 
@@ -188,7 +195,7 @@ sub { font-size: .7em; line-height: 0; }
 .teil-l { border-top: 1px solid var(--linie); } .teil-l summary { min-height: 48px; }
 .film textarea { max-width: 520px; min-height: 64px; } .film .halt .knoepfe { margin: 0; }
 details ul { padding-left: 22px; margin: 0; } details li + li { margin-top: 6px; }
-.umbau { display: flex; justify-content: center; align-items: center; gap: 6px; font: 34px/1.2 "Times New Roman", serif; margin: 18px 0; flex-wrap: wrap; }
+.umbau { display: flex; justify-content: center; align-items: stretch; gap: 6px; font: 34px/1.2 "Times New Roman", serif; margin: 18px 0; flex-wrap: wrap; }
 .umbau button { font: inherit; min-height: 74px; padding: 4px 14px; border: 1px solid #c4d4cc; border-bottom-width: 3px; border-radius: 14px; background: #fff; cursor: pointer; transition: background .4s, color .4s; } .umbau button.neu { background: var(--rotbraun-soft); border-color: var(--rotbraun); color: var(--rotbraun); }
 .umbau .summe { font-size: 52px; line-height: 1; } .umbau small { display: block; font-size: 15px; line-height: 1.1; } 
 .dreier { display: grid; gap: 14px; margin: 12px 0; } @media (min-width: 640px) { .dreier { grid-template-columns: repeat(3, 1fr); } }
@@ -200,7 +207,7 @@ details ul { padding-left: 22px; margin: 0; } details li + li { margin-top: 6px;
 .blatt { height: auto; } .zweier { align-items: end; }
 .bilanz { padding-left: 0; list-style: none; display: grid; gap: 6px; margin: 12px 0; } .bilanz li { padding: 8px 12px 8px 40px; border-radius: 10px; background: #eef7f2; position: relative; } .bilanz li::before { content: "✓"; position: absolute; left: 14px; font-weight: 700; color: var(--green); } .bilanz li.noch { background: var(--gold-soft); } .bilanz li.noch::before { content: "↻"; color: var(--orange); }
 .term.zeilen { display: grid; justify-content: start; justify-items: start; gap: 4px; } @media (min-width: 560px) { .term.zeilen { grid-template-columns: auto auto; gap: 8px 12px; align-items: center; } }
-.umbau .summe { display: block; margin-bottom: 4px; }
+.umbau .summe { display: block; margin-bottom: 4px; } .umbau .intzeichen { height: 48px; margin: 0 auto; } .umbau .gerade { font-style: normal; margin-right: .03em; }
 
 /* Einbau in die Oberstufen-App: Rückweg auf der Übersicht; in den Teilen führt „‹ Übersicht“ zurück */
 #zur-app { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0 0 -4px; padding: 0 4px; color: var(--green); font-weight: 600; text-decoration: none; }

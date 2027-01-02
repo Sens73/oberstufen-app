@@ -86,7 +86,7 @@ function kaertchen(k, { muster, vorrat, pruefe, loese, geaendert, ...rest }) {
     if (!zug.bild) {
       if (Math.hypot(e.clientX - zug.x, e.clientY - zug.y) < 6) return;
       const q = zug.b.getBoundingClientRect(); zug.dx = zug.x - q.left; zug.dy = zug.y - q.top; gezogen = true;
-      zug.bild = document.createElement('div'); zug.bild.className = `karte-teil fliegt ${zug.art}`; zug.bild.innerHTML = schau[zug.wert] ?? zug.wert; zug.bild.style.width = `${q.width}px`; zug.bild.style.height = `${q.height}px`; document.body.append(zug.bild);
+      zug.bild = document.createElement('div'); zug.bild.className = `karte-teil fliegt ${zug.art}`; zug.bild.innerHTML = `<span>${schau[zug.wert] ?? zug.wert}</span>`; zug.bild.style.width = `${q.width}px`; zug.bild.style.height = `${q.height}px`; zug.bild.style.font = getComputedStyle(zug.b).font; document.body.append(zug.bild);
       r.querySelectorAll(`.luecke.${zug.art}`).forEach((l) => l.classList.add('ziel')); zug.b.classList.add('unterwegs');
     }
     e.preventDefault(); zug.bild.style.transform = `translate(${e.clientX - zug.dx}px, ${e.clientY - zug.dy}px) rotate(-2deg)`;
@@ -114,7 +114,7 @@ const KARTEN_TEXT = 'Ziehe die Kärtchen in die Lücken oder tippe sie an.';
 function zahlFeld(k, { vor, nach, name, minus, satz, ...rest }) {
   const e = document.createElement('div'); e.className = satz ? 'eingabe satz' : 'eingabe'; e.innerHTML = `<label>${vor} <input inputmode="${minus ? 'text' : 'decimal'}" autocomplete="off" aria-label="${name}"> ${nach}</label>`; k.root.append(e);
   const x = e.querySelector('input');
-  const p = pruefen(k, { ...rest, bereit: () => x.value.trim(), pruefe(n) { const w = zahlAus(rest.tausender ? x.value.replace(/\.(?=\d{3}(?!\d))/g, '') : x.value), r = Number.isNaN(w) ? { ok: false, text: 'Trage eine Zahl ein.' } : rest.pruefe(w, n); x.className = r.ok ? 'gut' : 'nein'; x.disabled = !!r.ok; return r; },
+  const p = pruefen(k, { ...rest, bereit: () => x.value.trim(), pruefe(n) { const w = zahlAus(rest.tausender ? x.value.replace(/\.(?=\d{3}(?!\d))/g, '') : x.value), r = Number.isNaN(w) ? { ok: false, text: 'Trage eine Zahl ein.' } : rest.pruefe(w, n); x.className = r.ok ? 'gut' : r.halb ? '' : 'nein'; x.disabled = !!r.ok; return r; },
     loese() { const r = rest.loese(); x.value = zahl(r.wert); x.className = 'gut'; x.disabled = true; return r.text; } });
   x.addEventListener('input', () => { x.className = ''; p.aendern(); });
   x.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') k.root.querySelector('[data-p]:not(:disabled)')?.click(); });
@@ -125,8 +125,8 @@ function felder(k, { felder: f, ...rest }) {
   const e = document.createElement('div'); e.className = 'eingabe'; e.innerHTML = f.map((x) => `<label>${x.vor} <input inputmode="${x.minus ? 'text' : 'decimal'}" autocomplete="off" aria-label="${x.name}"> ${x.nach || ''}</label>`).join(' '); k.root.append(e);
   const xs = [...e.querySelectorAll('input')], fest = () => xs.forEach((x) => { x.className = 'gut'; x.disabled = true; });
   const p = pruefen(k, { ...rest, bereit: () => xs.every((x) => x.value.trim()), pruefe(n) {
-    const w = xs.map((x) => zahlAus(x.value)), leer = w.map((v, i) => (Number.isNaN(v) ? i : -1)).filter((i) => i >= 0), r = leer.length ? { ok: false, text: 'Trage in jedes Feld eine Zahl ein.', nein: leer } : rest.pruefe(w, n);
-    if (r.ok) fest(); else xs.forEach((x, i) => { x.className = r.halb ? '' : (r.nein || xs.map((_, j) => j)).includes(i) ? 'nein' : 'gut'; });
+    const w = xs.map((x) => zahlAus(x.value)), leer = w.map((v, i) => (Number.isNaN(v) ? i : -1)).filter((i) => i >= 0), r = leer.length ? { ok: false, text: 'Trage in jedes Feld eine Zahl ein.', nein: leer, ohne: true } : rest.pruefe(w, n);
+    if (r.ok) fest(); else xs.forEach((x, i) => { x.className = r.halb ? '' : (r.nein || xs.map((_, j) => j)).includes(i) ? 'nein' : r.ohne ? '' : 'gut'; });
     return r;
   }, loese() { const r = rest.loese(); r.werte.forEach((v, i) => { xs[i].value = typeof v === 'string' ? v : zahl(v); }); fest(); return r.text; } });
   e.addEventListener('input', (ev) => { ev.target.className = ''; p.aendern(); });
@@ -209,7 +209,7 @@ const GRAU = { farbe: 'var(--marke)', griff: false };
 
 // Gesprochene Videos: YouTube, nicht gelistet, eingebettet wie in den übrigen Serien (kurs/werkzeug.js). Fehlt eines, steht der Platzhalter da.
 const VIDEOS = {
-  'Video 0': { id: 'QENawoEXfKY', titel: 'Einstieg: Von der Änderung zum Bestand' },
+  'Video 0': { id: 'mwnuxEBKao4', titel: 'Einstieg: Von der Änderung zum Bestand' },
   'Video 1.1': { id: 'uoePBtgRsMw', titel: 'Video zu Beispiel 1.1: Follower' },
   'Video 1.2': { id: 'h_WfOdIGb1Y', titel: 'Video zu Beispiel 1.2: Fahrradfahrt' },
   'Video 2.1': { id: 'v5jV0KEW3wI', titel: 'Video zu Beispiel 2.1: Fläche unter der Normalparabel' },
@@ -220,7 +220,10 @@ const VIDEOS = {
 const video = (t) => `<figure class="yt"><figcaption>${VIDEOS[t].titel}</figcaption><div><iframe src="https://www.youtube-nocookie.com/embed/${VIDEOS[t].id}?rel=0" title="${VIDEOS[t].titel}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></figure>`;
 const platz = (t) => VIDEOS[t] ? video(t) : `<div class="platz"><svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="6" fill="var(--orange)"/><path d="M13 6l10 6l-10 6Z" fill="#fff"/></svg><span><b>${t}</b> kommt hierher, sobald es aufgenommen ist.</span></div>`;
 // Integral mit den Grenzen über und unter dem Zeichen (Andreas 01.01.2027: in der ganzen Serie)
-const integral = (u, o, rest, v = 'x') => `<span class="int"><span><em>${o}</em><i>∫</i><em>${u}</em></span><em>${rest} d${v}</em></span>`;
+// Das Zeichen ist gezeichnet (Latin Modern Math wie in der Wissensbox), sonst sieht es auf jedem Gerät anders aus. Die Grenzen sitzen mittig an den beiden Enden des Zeichens. Buchstaben kursiv; Ziffern, Klammern und das d aufrecht.
+const INTZEICHEN = '<svg class="intzeichen" viewBox="0 0 887 2222" aria-hidden="true"><path fill="currentColor" d="M887 93C887 39 833 0 778 0C702 0 646 109 591 313C588 324 452 826 342 1480C316 1633 287 1800 254 1939C236 2012 190 2200 109 2200C73 2200 48 2177 48 2177C80 2175 97 2153 97 2128C97 2095 72 2079 49 2079C25 2079 0 2094 0 2129C0 2180 50 2222 111 2222C263 2222 320 1988 391 1698C468 1382 533 1063 587 742C624 529 661 329 695 200C707 151 741 22 780 22C811 22 836 41 840 45C807 47 790 69 790 94C790 127 815 143 838 143C862 143 887 128 887 93Z"/></svg>';
+const gesetzt = (x) => x.replace(/[a-z]+/g, '<em>$&</em>');
+const integral = (u, o, rest, v = 'x') => `<span class="int" role="math" aria-label="Integral von ${u} bis ${o} über ${rest} d${v}"><span class="zeichen-mit-grenzen"><span>${gesetzt(o)}</span>${INTZEICHEN}<span>${gesetzt(u)}</span></span><span>${gesetzt(rest)}<span class="dx">d<em>${v}</em></span></span></span>`;
 const breitGenug = () => matchMedia('(min-width: 640px)').matches;
 
 /* ---------- Aufgabenblätter und Musterlösungen aus der Serie ---------- */
@@ -246,7 +249,7 @@ function papier(k, { bild, alt, ml, video, danach = 'Vergleiche jetzt deinen gan
   p.addEventListener('click', () => {
     const w = xs.map((x) => zahlAus(x.value)), leer = xs.map((x) => !x.value.trim()), keine = w.map((v, i) => (Number.isNaN(v) && !leer[i] ? i : -1)).filter((i) => i >= 0);
     const r = keine.length ? { nein: keine, text: 'Trage hier eine Zahl ein.' } : pruefe(w), nein = (r.nein || []).filter((i) => !leer[i]);
-    xs.forEach((x, i) => { x.className = leer[i] ? '' : nein.includes(i) ? 'nein' : 'gut'; });
+    xs.forEach((x, i) => { x.className = leer[i] ? '' : nein.includes(i) ? 'nein' : keine.length ? '' : 'gut'; }); // fehlt irgendwo eine Zahl, ist noch nichts bewertet
     if (!nein.length) { fehler = 0; return leer.includes(true) ? sage('Das stimmt schon.', true) : sage(`Stimmt. ${da ? 'Schau dir jetzt das Video an.' : danach}`, true); }
     if (!keine.length) fehler++;
     sage(`${r.text || hilfe}${fehler >= 3 && !keine.length ? `</p><p>${da ? 'Im Video' : 'In der Musterlösung'} siehst du den ganzen Weg.` : ''}`);

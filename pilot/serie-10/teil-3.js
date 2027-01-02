@@ -104,6 +104,21 @@ const AUTO = [
   } },
 ];
 
+/* ---------- Integral und Flächeninhalt am selbst gebauten Graphen (Andreas 02.01.2027): vier Strecken, senkrecht ziehbar, ohne Werte ---------- */
+const BAU_START = [1, 1, 1, 1], oder = (v) => (v > 0 ? 'größer' : 'kleiner');
+function bauGraph(k, start, bewegt) {
+  const [g] = szene(k, false); let h = [...start], nr = null, fest = false, zahlen = false;
+  const sys = () => system({ W: breite(g), H: breite(g) < SCHMAL ? 290 : 330, mo: 34, x: [0, 4], y: [-4, 4], xs: [1, 2, 3, 4], ys: [-3, -2, -1, 1, 2, 3], xl: 'x', yl: 'f(x)', mr: 26, mu: 10 });
+  const zeichne = () => { const s = sys(); g.innerHTML = rahmen(s, `${saeulen(h, 0, 4, s, '').replace(/ stroke="[^"]*" stroke-width="1.6"/g, '')}${s.vorn}${h.map((v, i) => `<g class="griff hoch" data-g="${i}" tabindex="${fest ? -1 : 0}" role="slider" aria-label="Höhe zwischen ${i} und ${i + 1}" aria-valuemin="-4" aria-valuemax="4" aria-valuenow="${v}"><rect x="${s.X(i)}" y="${s.Y(v) - 22}" width="${s.X(1) - s.X(0)}" height="44" fill="transparent"/><path d="M${s.X(i)} ${s.Y(v)}H${s.X(i + 1)}" stroke="var(--graph)" stroke-width="2.2" stroke-linecap="round"/>${fest ? '' : `<circle class="ring" cx="${s.X(i + .5)}" cy="${s.Y(v)}" r="10" fill="#fff" stroke="var(--blau)" stroke-width="3"/>`}</g>`).join('')}<g pointer-events="none">${sprungstellen(h.map((v, i) => ({ a: i, b: i + 1, r: v })), s)}</g>${zahlen ? h.map((v, i) => (v ? marke(s.X(i + .5), Math.abs(v) < 2 ? s.Y(v) + (v > 0 ? -19 : 19) : s.Y(v / 2), mitVz(v), v > 0 ? 'var(--blau)' : 'var(--abfluss-text)') : '')).join('') : ''}`); };
+  const setze = (i, v) => { v = klemme(Math.round(v), -4, 4); if (v === h[i]) return; h[i] = v; zahlen = false; zeichne(); bewegt(); };
+  g.addEventListener('pointerdown', (e) => { const q = e.target.closest('[data-g]'); if (!q || fest) return; nr = Number(q.dataset.g); g.setPointerCapture(e.pointerId); e.preventDefault(); });
+  g.addEventListener('pointermove', (e) => { if (nr == null) return; const r = g.querySelector('svg').getBoundingClientRect(), s = sys(), y = (e.clientY - r.top) * s.H / r.height; setze(nr, (s.Y(0) - y) / (s.Y(0) - s.Y(1))); });
+  for (const w of ['pointerup', 'pointercancel']) g.addEventListener(w, () => { nr = null; });
+  g.addEventListener('keydown', (e) => { const q = e.target.closest('[data-g]'), d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (!q || !d || fest) return; e.preventDefault(); const i = Number(q.dataset.g); setze(i, h[i] + d); g.querySelector(`[data-g="${i}"]`).focus(); });
+  passe(g, zeichne);
+  return { h: () => h, I: () => h.reduce((a, b) => a + b, 0), A: () => h.reduce((a, b) => a + Math.abs(b), 0), fest(neu) { if (neu) h = [...neu]; fest = zahlen = true; zeichne(); } };
+}
+
 /* ---------- Die Schritte ---------- */
 const WUERFEL = (x) => 3 * Math.cos(Math.PI * x / 8) + .75; // Integral über [0; 8] ist 6
 const SCHRITTE = [
@@ -138,7 +153,7 @@ const SCHRITTE = [
   { id: 'wissen', kurz: 'Wissen', art: 'rot', aufgaben: [
     { titel: 'Dieser gemeinsame Wert bekommt einen Namen und ein Zeichen.', neu: 'Das Zeichen lesen: ∫ kommt von der Summe, f(x) ist die Höhe, dx die Breite.', baue(k) {
       k.text('Die Rechtecke werden unendlich schmal. Tippe auf die drei Teile der Summe und sieh, was aus ihnen wird. Danach öffnet sich die Wissensbox.');
-      const T = [['<span class="summe">Σ</span>', '<span class="summe">∫</span>', 'die Summe'], ['f(xᵢ)', 'f(x)', 'die Höhe'], ['Δx', 'dx', 'die Breite']], d = document.createElement('div'), w = document.createElement('div'); d.className = 'umbau'; k.root.append(d, w);
+      const T = [['<span class="summe">Σ</span>', `<span class="summe">${INTZEICHEN}</span>`, 'die Summe'], ['f(xᵢ)', 'f(x)', 'die Höhe'], ['Δx', '<span class="gerade">d</span>x', 'die Breite']], d = document.createElement('div'), w = document.createElement('div'); d.className = 'umbau'; k.root.append(d, w);
       const neu = new Set(k.merk.gelesen ? [0, 1, 2] : []);
       const zeichne = () => { d.innerHTML = T.map((t, i) => `<button type="button" data-i="${i}" class="${neu.has(i) ? 'neu' : ''}"><em>${t[neu.has(i) ? 1 : 0]}</em><small>${t[2]}</small></button>`).join('<span></span>'); };
       const auf = () => { w.innerHTML = kasten('wissen3', 'Wissensbox Das bestimmte Integral', [2201, 2231]); };
@@ -151,25 +166,33 @@ const SCHRITTE = [
       k.text(KARTEN_TEXT); const F = glatt([[-2, .4, .5], [0, 2, .6], [1.6, 2.6, 0], [3, 2, -.7], [5, .8, -.4]]), [g] = szene(k, false);
       passe(g, () => { const s = system({ W: breite(g), H: 250, mo: 36, x: [-2, 5], y: [0, 3.2], xs: [-2, -1, 1, 2, 3, 4, 5], ys: [], xl: 't', yl: '', mr: 26, mu: 30, ml: 24, ohneY: true }); g.innerHTML = rahmen(s, `${flaecheUnter(F, -1, 3, s)}${graph(F, -2, 5, s)}${s.vorn}<path d="M${s.X(0)} ${s.Y(0)}V24M${s.X(0) - 4} 31l4 -7l4 7" stroke="var(--tinte)" stroke-width="1.2" fill="none"/><text x="${s.X(4)}" y="${s.Y(1.75)}" font-size="19" font-family="Times New Roman, serif" font-style="italic">g</text>`); });
       const SOLL = ['3', '-1', 'g(t)', 'dt'];
-      kaertchen(k, { klasse: 'integral', muster: [{ hoch: [{ art: 'zahl' }, { html: '<span class="intzeichen">∫</span>' }, { art: 'zahl' }] }, { art: 'aus' }, { art: 'einheit' }], vorrat: [{ art: 'zahl', werte: [['-1', '−1'], '0', '3', '4'] }, { art: 'aus', werte: [['t', '<em>t</em>'], ['g(x)', '<em>g(x)</em>'], ['g(t)', '<em>g(t)</em>']] }, { art: 'einheit', werte: [['dx', '<em>dx</em>'], ['dt', '<em>dt</em>'], ['Δt', '<em>Δt</em>']] }],
+      kaertchen(k, { klasse: 'integral', muster: [{ hoch: [{ art: 'zahl' }, { html: INTZEICHEN }, { art: 'zahl' }] }, { art: 'aus' }, { art: 'einheit' }], vorrat: [{ art: 'zahl', werte: [['-1', '−1'], '0', '3', '4'] }, { art: 'aus', werte: [['t', '<em>t</em>'], ['g(x)', gesetzt('g(x)')], ['g(t)', gesetzt('g(t)')]] }, { art: 'einheit', werte: [['dx', 'd<em>x</em>'], ['dt', 'd<em>t</em>'], ['Δt', 'Δ<em>t</em>']] }],
         pruefe(w) { const nein = w.map((x, i) => (x === SOLL[i] ? -1 : i)).filter((i) => i >= 0); if (!nein.length) return { ok: true };
           const t = w[0] === '-1' && w[1] === '3' ? 'Welche Grenze liegt im Bild links?' : nein[0] < 2 ? 'Wo beginnt die gefärbte Fläche, und wo endet sie?' : w[2] === 't' ? 'Wie hoch ist ein Rechteck an der Stelle t?' : w[3] === 'Δt' ? 'Die Rechtecke sind jetzt unendlich schmal. Wie schreibt man ihre Breite?' : 'Welche Variable steht an der Achse?'; return { ok: false, nein, text: t }; },
         hilfe: 'Unten steht die linke Grenze, oben die rechte. Danach folgen Höhe und Breite eines Rechtecks.',
         loese: () => ({ werte: SOLL, text: 'Die Fläche reicht von −1 bis 3, der Graph gehört zu g, und an der Achse steht t.' }) });
     } },
-    { titel: 'Baue einen Graphen: Das Integral hat den Wert 2, der Flächeninhalt ist 8.', neu: 'Integral und Flächeninhalt sind zweierlei. Rückwärts gedacht: Wie viel muss oben liegen, wie viel unten?', baue(k) {
-      k.text('Ziehe die vier Strecken nach oben oder unten. Ein Kästchen hat den Inhalt 1.'); const [g] = szene(k, false); let h = [1, 1, 1, 1], nr = null, fest = false, zahlen = false;
-      const sys = () => system({ W: breite(g), H: breite(g) < SCHMAL ? 290 : 330, mo: 34, x: [0, 4], y: [-4, 4], xs: [1, 2, 3, 4], ys: [-3, -2, -1, 1, 2, 3], xl: 'x', yl: 'f(x)', mr: 26, mu: 10 });
-      const zeichne = () => { const s = sys(); g.innerHTML = rahmen(s, `${saeulen(h, 0, 4, s, '').replace(/ stroke="[^"]*" stroke-width="1.6"/g, '')}${s.vorn}${h.map((v, i) => `<g class="griff hoch" data-g="${i}" tabindex="${fest ? -1 : 0}" role="slider" aria-label="Höhe zwischen ${i} und ${i + 1}" aria-valuemin="-4" aria-valuemax="4" aria-valuenow="${v}"><rect x="${s.X(i)}" y="${s.Y(v) - 22}" width="${s.X(1) - s.X(0)}" height="44" fill="transparent"/><path d="M${s.X(i)} ${s.Y(v)}H${s.X(i + 1)}" stroke="var(--graph)" stroke-width="2.2" stroke-linecap="round"/>${fest ? '' : `<circle class="ring" cx="${s.X(i + .5)}" cy="${s.Y(v)}" r="10" fill="#fff" stroke="var(--blau)" stroke-width="3"/>`}</g>`).join('')}<g pointer-events="none">${sprungstellen(h.map((v, i) => ({ a: i, b: i + 1, r: v })), s)}</g>${zahlen ? h.map((v, i) => (v ? marke(s.X(i + .5), s.Y(v / 2) + (Math.abs(v) < 2 ? (v > 0 ? 24 : -24) : 0), mitVz(v), v > 0 ? 'var(--blau)' : 'var(--abfluss-text)') : '')).join('') : ''}`); };
-      const setze = (i, v) => { v = klemme(Math.round(v), -4, 4); if (v === h[i]) return; h[i] = v; zahlen = false; zeichne(); p.aendern(); };
-      g.addEventListener('pointerdown', (e) => { const q = e.target.closest('[data-g]'); if (!q || fest) return; nr = Number(q.dataset.g); g.setPointerCapture(e.pointerId); e.preventDefault(); });
-      g.addEventListener('pointermove', (e) => { if (nr == null) return; const r = g.querySelector('svg').getBoundingClientRect(), s = sys(), y = (e.clientY - r.top) * s.H / r.height; setze(nr, (s.Y(0) - y) / (s.Y(0) - s.Y(1))); });
-      for (const w of ['pointerup', 'pointercancel']) g.addEventListener(w, () => { nr = null; });
-      g.addEventListener('keydown', (e) => { const q = e.target.closest('[data-g]'), d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (!q || !d || fest) return; e.preventDefault(); const i = Number(q.dataset.g); setze(i, h[i] + d); g.querySelector(`[data-g="${i}"]`).focus(); });
-      passe(g, zeichne); const I = () => h.reduce((a, b) => a + b, 0), A = () => h.reduce((a, b) => a + Math.abs(b), 0);
-      const p = pruefen(k, { bereit: () => h.join() !== '1,1,1,1', pruefe() { if (I() === 2 && A() === 8) { fest = true; zahlen = true; zeichne(); return { ok: true }; } return { ok: false, text: `Dein Integral hat den Wert ${zahl(I())}, dein Flächeninhalt ist ${A()}.` }; },
-        hilfe() { zahlen = true; zeichne(); return 'Welche Kästchen zählen beim Flächeninhalt anders als beim Integral?'; },
-        loese() { h = [3, 2, -3, 0]; fest = true; zahlen = true; zeichne(); return 'Oben müssen 5 Kästchen liegen und unten 3: 5 − 3 = 2 und 5 + 3 = 8. Das ist eine von vielen Möglichkeiten.'; } });
+    { titel: 'Integral und Flächeninhalt', neu: 'Eine Fläche unterhalb der Achse verkleinert das Integral, vergrößert aber den Flächeninhalt.', baue(k) {
+      k.text('Ein Kästchen hat den Inhalt 1. Das Integral und der Flächeninhalt haben hier beide den Wert 4.</p><p>a) Verändere den Graphen so, dass das Integral gleich bleibt, der Flächeninhalt aber größer wird. Ziehe dazu die Strecken.');
+      const b = bauGraph(k, BAU_START, () => p.aendern()), sag = gestuft(), ANDERS = 'Welche Flächen zählen beim Integral anders als beim Flächeninhalt?';
+      const p = pruefen(k, { bereit: () => b.h().join() !== BAU_START.join(),
+        pruefe() { const I = b.I(), A = b.A(), was = 'Was hat sich verändert: das Integral, der Flächeninhalt oder beides?';
+          if (I === 4 && A > 4) { k.merke('bau', b.h()); b.fest(); return { ok: true, text: `Richtig. Das Integral hat weiter den Wert 4, der Flächeninhalt ist jetzt ${A}.` }; }
+          return { ok: false, text: sag('a', [was, ...(I === 4 ? ['Das Integral ist gleich geblieben, der Flächeninhalt aber auch.', ANDERS]
+            : I === A ? [`Das Integral und der Flächeninhalt sind beide ${oder(I - 4)} geworden.`, ANDERS]
+            : [`Das Integral ist jetzt ${oder(I - 4)} als am Anfang.`, `Das Integral hat jetzt den Wert ${zahl(I)}. Wie erreichst du wieder 4?`])]) }; },
+        loese() { const h = [3, 3, -2, 0]; k.merke('bau', h); b.fest(h); return 'Zum Beispiel so: Das Integral ist 3 + 3 − 2 = 4, der Flächeninhalt ist 3 + 3 + 2 = 8.'; } });
+    } },
+    { teil: true, titel: 'Integral und Flächeninhalt', neu: 'Das Integral ist nie größer als der Flächeninhalt. Selbst feststellen und begründen.', baue(k) {
+      k.text('b) Kannst du den Graphen auch so verändern, dass der Flächeninhalt kleiner ist als das Integral?');
+      const b = bauGraph(k, k.merk.bau || BAU_START, () => k.still()), sag = gestuft(), d = document.createElement('div'); d.className = 'wahl quer';
+      d.innerHTML = ['Ja, mein Graph zeigt es', 'Nein, das geht nicht'].map((t, i) => `<button type="button" class="teil" data-i="${i}">${t}</button>`).join(''); k.root.append(d); // beide Antworten stehen von Anfang an da, damit nichts verraten wird
+      d.addEventListener('click', (e) => { const q = e.target.closest('[data-i]'); if (!q || q.disabled) return;
+        if (q.dataset.i === '0') { k.noch(`<p>${sag('ja', ['Vergleiche bei deinem Graphen noch einmal das Integral mit dem Flächeninhalt.', `Bei deinem Graphen hat das Integral den Wert ${zahl(b.I())}, der Flächeninhalt ist ${b.A()}.`, `Das Integral hat den Wert ${zahl(b.I())}, der Flächeninhalt ist ${b.A()}. Welche Flächen müssten dafür beim Flächeninhalt weniger zählen als beim Integral?`])}</p>`); return; }
+        k.still(); for (const x of d.children) x.disabled = true; q.classList.add('gut'); k.root.insertAdjacentHTML('beforeend', '<p class="frage">Warum geht das nicht?</p>');
+        auswahl(k, { wahl: ['Das Integral und der Flächeninhalt sind immer gleich groß.', 'Flächen unterhalb der x-Achse zählen beim Integral negativ, beim Flächeninhalt aber positiv.', 'Beim Integral zählen nur die Flächen oberhalb der x-Achse.'], ok: 1, danach: () => b.fest(),
+          texte: ['Waren beide auch bei deinem Graphen in a) gleich groß?', '', 'Was geschieht mit dem Integral, wenn du eine Strecke unter die x-Achse ziehst?'],
+          richtig: 'Richtig. Das Integral kann deshalb nie größer sein als der Flächeninhalt. Liegt der Graph nirgends unterhalb der x-Achse, sind beide gleich groß.' }); });
     } },
     { titel: `Was bedeutet ${integral('14', '17', 'f(t)', 't')} = −40 hier?`, neu: 'Den Wert im Sachzusammenhang deuten: eine Änderung, kein Bestand und keine Änderungsrate.', baue(k) {
       k.text(`In einem Museum gibt <em>f(t)</em> die Änderungsrate der Besucherzahl in Personen pro Stunde an, <em>t</em> ist die Uhrzeit. ${KARTEN_TEXT}`); const T = ['um 40 Personen', 'auf 40 Personen', 'um 40 Personen pro Stunde'];
